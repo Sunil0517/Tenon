@@ -4,7 +4,7 @@
 
 **Goal:** Ship a zero-dependency npm CLI package (`tenon-ui` in `packages/cli/`) **and** upgrade Tenon's existing `public/r/*.json` output to full shadcn CLI compatibility, so developers can install any of the 238 editable TSX components (plus local `/media/` assets, peer dependencies, Tailwind v4 tokens, and AI prompts) in one command.
 
-**Architecture:** `scripts/pipeline/compile-registry.ts` is upgraded (backwards-compatibly) to emit shadcn-valid `registry:block` payloads inside `public/r/<slug>.json`, a compact index `public/r/registry.json`, and `public/r/theme.json`. The new `packages/cli` workspace package compiles pure TypeScript with `tsc` into a tiny ESM Node 18+ binary (`bin: { "tenon-ui": "./dist/index.js" }`) with zero runtime dependencies, fetching from `${TENON_REGISTRY_URL || "https://tenon-rho.vercel.app"}/r/`. `src/components/detail/InstallGuide.tsx` surfaces copyable `npx tenon-ui`, `pnpm dlx`, `bunx`, `shadcn`, and `prompt` commands driven strictly by `SITE_URL`.
+**Architecture:** `scripts/pipeline/compile-registry.ts` is upgraded (backwards-compatibly) to emit shadcn-valid `registry:block` payloads inside `public/r/<slug>.json`, a compact index `public/r/registry.json`, and `public/r/theme.json`. The new `packages/cli` workspace package compiles pure TypeScript with `tsc` into a tiny ESM Node 18+ binary (`bin: { "tenon-ui": "./dist/index.js" }`) with zero runtime dependencies, fetching from `${TENON_REGISTRY_URL || "https://tenon-ui.vercel.app"}/r/`. `src/components/detail/InstallGuide.tsx` surfaces copyable `npx tenon-ui`, `pnpm dlx`, `bunx`, `shadcn`, and `prompt` commands driven strictly by `SITE_URL`.
 
 **Tech Stack:** TypeScript 5 (strict, ESM), Node 18+ built-ins (`fetch`, `node:fs`, `node:path`, `node:child_process`), Bun (`bun test`), Next.js 16 (`InstallGuide.tsx`), GitHub Actions (tag-based npm publish with `--provenance`).
 
@@ -14,7 +14,7 @@
 
 - **CLI-first, NOT runtime bundle:** Keep all 238 components as editable standalone TSX copied into the user's repository (never publish a monolithic runtime React bundle).
 - **Zero runtime dependencies in `packages/cli`:** Use only Node 18+ built-ins so `npx tenon-ui` runs fast and clean with zero dependency bloat.
-- **Single site URL convention:** `InstallGuide.tsx` MUST derive registry URLs strictly from `SITE_URL` (`NEXT_PUBLIC_SITE_URL`); the CLI defaults to `https://tenon-rho.vercel.app` and honors `TENON_REGISTRY_URL` override for future custom domains.
+- **Single site URL convention:** `InstallGuide.tsx` MUST derive registry URLs strictly from `SITE_URL` (`NEXT_PUBLIC_SITE_URL`); the CLI defaults to `https://tenon-ui.vercel.app` and honors `TENON_REGISTRY_URL` override for future custom domains.
 - **Backwards-compatible `public/r/<slug>.json`:** Keep every existing `CompiledRegistryPayload` field intact while adding `$schema`, `name`, `type`, and `files`.
 - **Standalone component contract untouched:** Do not edit `src/registry/components/*` or `src/registry/metadata/*`.
 - **Security & clean-room:** Reject path traversal (`..`, absolute paths, non-kebab slugs, non-`/media/` asset paths) and keep zero legacy references anywhere in CLI code, README, or tests.
@@ -41,7 +41,7 @@
 - Create: `packages/cli/src/helpers.ts` — Pure helpers: `isValidSlug`, `resolveSafePath`, `detectPackageManager`, `detectComponentsDir`, `formatPromptMarkdown`, `getInstallCommand`.
 - Create: `packages/cli/src/index.ts` — CLI router (`init`, `add`, `list`, `search`, `prompt`, `--help`, `--version`).
 - Create: `packages/cli/src/cli.test.ts` — Unit tests covering all helpers, path-traversal defenses, command argument parsing, and end-to-end `add` against a temporary local fixture server.
-- Create: `packages/cli/README.md` — Clear npmjs.com documentation (commands, flags, shadcn compatibility, `TENON_REGISTRY_URL`, link to `tenon-rho.vercel.app` & GitHub).
+- Create: `packages/cli/README.md` — Clear npmjs.com documentation (commands, flags, shadcn compatibility, `TENON_REGISTRY_URL`, link to `tenon-ui.vercel.app` & GitHub).
 - Create: `packages/cli/LICENSE` — MIT license copy for the published tarball.
 - Modify: `eslint.config.mjs` & `tsconfig.json` — Exclude `packages/cli/dist` (and `packages/cli` from Next.js root `tsc` if needed, keeping root `typecheck` focused and adding `"cli:build"` / `"cli:test"` scripts in root `package.json`).
 - Create: `.github/workflows/publish-cli.yml` — Automated npm publish on `cli-v*` tags using `NPM_TOKEN` and `--provenance`.
@@ -119,7 +119,7 @@
 
 **Interfaces:**
 - Produces in `packages/cli/src/helpers.ts`:
-  - `export const DEFAULT_REGISTRY_URL = "https://tenon-rho.vercel.app"`
+  - `export const DEFAULT_REGISTRY_URL = "https://tenon-ui.vercel.app"`
   - `export type PackageManager = "bun" | "pnpm" | "yarn" | "npm"`
   - `export function resolveRegistryUrl(envUrl?: string): string`
   - `export function isValidSlug(slug: string): boolean`

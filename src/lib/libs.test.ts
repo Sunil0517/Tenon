@@ -409,10 +409,10 @@ describe("seo helpers", () => {
   it("normalizes site URLs safely without throwing", () => {
     expect(resolveSiteUrl("https://custom.example///")).toBe("https://custom.example");
     expect(resolveSiteUrl("  https://custom.example/docs/  ")).toBe("https://custom.example/docs");
-    expect(resolveSiteUrl("")).toBe("https://tenon-rho.vercel.app");
-    expect(resolveSiteUrl("   ")).toBe("https://tenon-rho.vercel.app");
-    expect(resolveSiteUrl("not-a-url")).toBe("https://tenon-rho.vercel.app");
-    expect(resolveSiteUrl("ftp://custom.example")).toBe("https://tenon-rho.vercel.app");
+    expect(resolveSiteUrl("")).toBe("https://tenon-ui.vercel.app");
+    expect(resolveSiteUrl("   ")).toBe("https://tenon-ui.vercel.app");
+    expect(resolveSiteUrl("not-a-url")).toBe("https://tenon-ui.vercel.app");
+    expect(resolveSiteUrl("ftp://custom.example")).toBe("https://tenon-ui.vercel.app");
     expect(getSiteHost()).toBe(new URL(SITE_URL).host);
   });
 
@@ -474,7 +474,7 @@ describe("seo helpers", () => {
     expect(orgNode).toBeDefined();
     expect(orgNode?.["@id"]).toBe(`${SITE_URL}/#organization`);
     expect(orgNode?.alternateName).toEqual([...SITE_ALTERNATE_NAMES]);
-    expect(orgNode?.sameAs).toEqual([GITHUB_URL]);
+    expect(orgNode?.sameAs).toEqual([GITHUB_URL, "https://www.npmjs.com/package/tenon-ui"]);
 
     expect(websiteNode).toBeDefined();
     expect(websiteNode?.["@id"]).toBe(`${SITE_URL}/#website`);

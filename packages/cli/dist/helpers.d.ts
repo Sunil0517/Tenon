@@ -1,4 +1,4 @@
-export declare const DEFAULT_REGISTRY_URL = "https://tenon-rho.vercel.app";
+export declare const DEFAULT_REGISTRY_URL = "https://tenon-ui.vercel.app";
 export type PackageManager = "bun" | "pnpm" | "yarn" | "npm";
 export interface PromptSpec {
     purpose?: string;

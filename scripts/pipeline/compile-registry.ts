@@ -147,7 +147,7 @@ export function compileRegistry(repoRoot: string): { count: number } {
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "tenon-ui",
     homepage: (
-      process.env.NEXT_PUBLIC_SITE_URL || "https://tenon-rho.vercel.app"
+      process.env.NEXT_PUBLIC_SITE_URL || "https://tenon-ui.vercel.app"
     ).replace(/\/+$/, ""),
     items: records.map(({ meta }) => ({
       name: meta.slug,

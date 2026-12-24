@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "tenon-ui",
-  "homepage": "https://tenon-rho.vercel.app",
+  "homepage": "https://tenon-ui.vercel.app",
   "items": [
     {
       "name": "article-author-related",

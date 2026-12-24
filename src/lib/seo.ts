@@ -6,7 +6,7 @@ export const SITE_NAME = "Tenon UI";
 export const SITE_ALTERNATE_NAMES = ["TenonUI", "Tenon"] as const;
 export const GITHUB_URL = "https://github.com/Sunil0517/Tenon";
 
-const DEFAULT_SITE_URL = "https://tenon-rho.vercel.app";
+const DEFAULT_SITE_URL = "https://tenon-ui.vercel.app";
 
 export function resolveSiteUrl(raw?: string): string {
   const trimmed = raw?.trim();

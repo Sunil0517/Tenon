@@ -4,7 +4,7 @@
 
 **Goal:** Ship a unified **Geometric "T" Joinery Block** brand identity (logo, SVG/PNG favicons, Apple touch icon, web manifest, dynamic 1200×630 PNG OG cards) and comprehensive technical/on-page/entity/AI-search SEO driven everywhere from a single `SITE_URL` derived from `NEXT_PUBLIC_SITE_URL`.
 
-**Architecture:** `src/lib/seo.ts` becomes the single source of truth for `SITE_URL` (reading `process.env.NEXT_PUBLIC_SITE_URL`, defaulting to `https://tenon-rho.vercel.app`), `stripBrandSuffix`, `buildRootMetadata`, `buildWebsiteJsonLd` (`Organization` + `WebSite` + `alternateName` + `sameAs`), `buildCollectionJsonLd`, `buildComponentMetadata`, and `buildCategoryMetadata`. Every dynamic route (`sitemap.ts`, `robots.ts`, `llms.txt/route.ts`, `manifest.ts`, `opengraph-image.tsx`) reads `SITE_URL` directly so switching domains requires changing only `NEXT_PUBLIC_SITE_URL`.
+**Architecture:** `src/lib/seo.ts` becomes the single source of truth for `SITE_URL` (reading `process.env.NEXT_PUBLIC_SITE_URL`, defaulting to `https://tenon-ui.vercel.app`), `stripBrandSuffix`, `buildRootMetadata`, `buildWebsiteJsonLd` (`Organization` + `WebSite` + `alternateName` + `sameAs`), `buildCollectionJsonLd`, `buildComponentMetadata`, and `buildCategoryMetadata`. Every dynamic route (`sitemap.ts`, `robots.ts`, `llms.txt/route.ts`, `manifest.ts`, `opengraph-image.tsx`) reads `SITE_URL` directly so switching domains requires changing only `NEXT_PUBLIC_SITE_URL`.
 
 **Tech Stack:** Next.js 16 (App Router, Turbopack, built-in `next/og` `ImageResponse`), React 19, TypeScript 5 (strict), Tailwind CSS v4, Lucide React, Bun (`bun test`).
 
@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- **Single `SITE_URL` source of truth:** Every URL (canonicals, `sitemap.xml`, `robots.txt`, `llms.txt`, `og:url`, `og:image`, `twitter:image`, JSON-LD) MUST derive from `SITE_URL` (`process.env.NEXT_PUBLIC_SITE_URL || "https://tenon-rho.vercel.app"`). Never hardcode `tenon-rho.vercel.app` or `tenon.dev` anywhere else (including `llms.txt` — served via `src/app/llms.txt/route.ts`, NOT static `public/llms.txt`).
+- **Single `SITE_URL` source of truth:** Every URL (canonicals, `sitemap.xml`, `robots.txt`, `llms.txt`, `og:url`, `og:image`, `twitter:image`, JSON-LD) MUST derive from `SITE_URL` (`process.env.NEXT_PUBLIC_SITE_URL || "https://tenon-ui.vercel.app"`). Never hardcode `tenon-ui.vercel.app` or `tenon.dev` anywhere else (including `llms.txt` — served via `src/app/llms.txt/route.ts`, NOT static `public/llms.txt`).
 - **Zero new dependencies:** Use built-in `next/og` `ImageResponse` and existing Tailwind/Lucide setup.
 - **No double-branded `<title>` tags:** Strip trailing ` | Tenon UI`, ` — Tenon UI`, or ` - Tenon UI` before Next.js applies `title.template: "%s | Tenon UI"`.
 - **Clean-room rule & standalone contract untouched:** Do not edit `src/registry/components/*` or `src/registry/metadata/*`; zero legacy references anywhere.
@@ -22,7 +22,7 @@
 ## Review Focus
 
 1. **Double-branded `<title>` tags** (e.g., `"Free React Hero Sections | Tenon UI"` or `"... — Tenon UI"` passed into `title.template: "%s | Tenon UI"`) → `stripBrandSuffix` must normalize all variants cleanly so rendered titles never repeat `Tenon UI`.
-2. **Hardcoded deployment URL in static files** (e.g., `llms.txt` or OG tags still emitting `tenon.dev` or `tenon-rho.vercel.app` when `NEXT_PUBLIC_SITE_URL=https://custom.example` is set) → `llms.txt` must be a route handler using `SITE_URL`, and `seo.ts` must handle trailing slashes safely (`https://custom.example/` → `https://custom.example`).
+2. **Hardcoded deployment URL in static files** (e.g., `llms.txt` or OG tags still emitting `tenon.dev` or the old preview URL when `NEXT_PUBLIC_SITE_URL=https://custom.example` is set) → `llms.txt` must be a route handler using `SITE_URL`, and `seo.ts` must handle trailing slashes safely (`https://custom.example/` → `https://custom.example`).
 3. **Malformed or empty `NEXT_PUBLIC_SITE_URL`** (e.g., `""`, whitespace, or missing protocol) → normalize safely without throwing `new URL(...)` crashes at build time.
 4. **Client-only `/saved` page indexing** → because `src/app/saved/page.tsx` is `"use client"`, put `export const metadata: Metadata = { robots: { index: false, follow: false } }` inside `src/app/saved/layout.tsx`, disallow `/saved` in `robots.ts`, and keep it out of `sitemap.ts`.
 5. **Logo mark mismatch across surfaces** → define the Geometric **"T" Joinery Block** once conceptually (`viewBox="0 0 32 32"`: rounded dark square badge or bare transparent ink mark with top horizontal lintel + left vertical stem + interlocking right indigo tenon notch) and mirror exact geometry across `Logo.tsx`, `icon.svg`, `icon.tsx`, `apple-icon.tsx`, `opengraph-image.tsx` files, and `public/og/tenon-og.svg`.
@@ -37,7 +37,7 @@
 - Create: `src/app/manifest.ts` — Web App Manifest (`name: "Tenon UI"`, `short_name: "TenonUI"`).
 - Modify: `src/components/site/Logo.tsx` — Update `LogoMark` to the exact unified Geometric "T" Joinery Block.
 - Modify: `public/og/tenon-og.svg` — Update vector reference mark to match Geometric "T" Joinery Block.
-- Modify: `src/lib/seo.ts` — `SITE_URL` env normalization defaulting to `https://tenon-rho.vercel.app`, `GITHUB_URL`, `stripBrandSuffix`, `robots`/`googleBot`, `verification`, `Organization` + `WebSite` (`alternateName: ["TenonUI", "Tenon"]`, `sameAs`) + `buildCollectionJsonLd`, explicit PNG OG/Twitter metadata hooks.
+- Modify: `src/lib/seo.ts` — `SITE_URL` env normalization defaulting to `https://tenon-ui.vercel.app`, `GITHUB_URL`, `stripBrandSuffix`, `robots`/`googleBot`, `verification`, `Organization` + `WebSite` (`alternateName: ["TenonUI", "Tenon"]`, `sameAs`) + `buildCollectionJsonLd`, explicit PNG OG/Twitter metadata hooks.
 - Modify: `src/lib/libs.test.ts` — Update & expand tests for `SITE_URL` normalization, `stripBrandSuffix`, `Organization`/`alternateName`/`sameAs` JSON-LD, and `buildCollectionJsonLd`.
 - Create: `src/app/opengraph-image.tsx` — Flagship 1200×630 PNG OG image (live component/category counts).
 - Create: `src/app/categories/[category]/opengraph-image.tsx` — Dynamic 1200×630 PNG OG image per category.
@@ -64,7 +64,7 @@
   - `export const SITE_NAME = "Tenon UI"`
   - `export const SITE_ALTERNATE_NAMES = ["TenonUI", "Tenon"] as const`
   - `export const GITHUB_URL = "https://github.com/Sunil0517/Tenon"`
-  - `export function resolveSiteUrl(raw?: string): string` (trims, validates http/https URL, strips trailing slash, falls back safely to `"https://tenon-rho.vercel.app"`)
+  - `export function resolveSiteUrl(raw?: string): string` (trims, validates http/https URL, strips trailing slash, falls back safely to `"https://tenon-ui.vercel.app"`)
   - `export const SITE_URL = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL)`
   - `export function stripBrandSuffix(title: string): string` (strips trailing `| Tenon UI`, `— Tenon UI`, `- Tenon UI`, `| TenonUI` case-insensitively)
   - `export function buildRootMetadata(): Metadata` (with `metadataBase`, `robots`, `googleBot`, `authors`, `creator`, `publisher`, `category: "technology"`, `verification.google` from `process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `openGraph`, `twitter`)
@@ -75,7 +75,7 @@
 
 - [ ] **Step 1: Update & add failing SEO unit tests in `src/lib/libs.test.ts`**
   - Verify `resolveSiteUrl("https://custom.example///")` → `"https://custom.example"`.
-  - Verify `resolveSiteUrl("")` and `resolveSiteUrl("not-a-url")` → `"https://tenon-rho.vercel.app"`.
+  - Verify `resolveSiteUrl("")` and `resolveSiteUrl("not-a-url")` → `"https://tenon-ui.vercel.app"`.
   - Verify `stripBrandSuffix("Hero Sections | Tenon UI")` → `"Hero Sections"`, `stripBrandSuffix("Card — Tenon UI")` → `"Card"`, `stripBrandSuffix("Grid - TenonUI")` → `"Grid"`.
   - Verify `buildComponentMetadata` and `buildCategoryMetadata` return titles without trailing `Tenon UI` (since `layout.tsx`'s `title.template` appends ` | Tenon UI`).
   - Verify `buildWebsiteJsonLd()` emits `@graph` with `Organization` (`sameAs` includes `GITHUB_URL`), `WebSite` (`alternateName` includes `"TenonUI"`, `SearchAction` uses `SITE_URL`), and `robots`/`googleBot` exist on `buildRootMetadata()`.

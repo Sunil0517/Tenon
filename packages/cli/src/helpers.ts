@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export const DEFAULT_REGISTRY_URL = "https://tenon-rho.vercel.app";
+export const DEFAULT_REGISTRY_URL = "https://tenon-ui.vercel.app";
 
 export type PackageManager = "bun" | "pnpm" | "yarn" | "npm";
 

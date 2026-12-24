@@ -2,7 +2,7 @@
 
 Zero-dependency CLI to add editable **Tenon UI** React, Next.js & Tailwind CSS v4 components, local `/media/` assets, semantic theme tokens, and structured AI prompts directly into your codebase.
 
-- Website & component catalog: [https://tenon-rho.vercel.app](https://tenon-rho.vercel.app)
+- Website & component catalog: [https://tenon-ui.vercel.app](https://tenon-ui.vercel.app)
 - Source repository: [https://github.com/Sunil0517/Tenon](https://github.com/Sunil0517/Tenon)
 
 ## Quick Start
@@ -74,10 +74,10 @@ npx tenon-ui prompt hero-glass-cube | pbcopy
 Tenon's registry exposes shadcn-compatible `registry:block` payloads at `/r/<slug>.json`:
 
 ```bash
-npx shadcn@latest add https://tenon-rho.vercel.app/r/hero-glass-cube.json
+npx shadcn@latest add https://tenon-ui.vercel.app/r/hero-glass-cube.json
 ```
 
 ## Environment Variables
 
-- `TENON_REGISTRY_URL` — Override the default registry origin (`https://tenon-rho.vercel.app`), useful for local previews or custom mirrors.
+- `TENON_REGISTRY_URL` — Override the default registry origin (`https://tenon-ui.vercel.app`), useful for local previews or custom mirrors.
 - `NO_COLOR` — Disable ANSI color output.

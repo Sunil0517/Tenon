@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-export const DEFAULT_REGISTRY_URL = "https://tenon-rho.vercel.app";
+export const DEFAULT_REGISTRY_URL = "https://tenon-ui.vercel.app";
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export function resolveRegistryUrl(envUrl) {
     const trimmed = envUrl?.trim();

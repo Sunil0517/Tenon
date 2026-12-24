@@ -40,7 +40,7 @@
     "url": "git+https://github.com/Sunil0517/Tenon.git",
     "directory": "packages/cli"
   },
-  "homepage": "https://tenon-rho.vercel.app",
+  "homepage": "https://tenon-ui.vercel.app",
   "bugs": {
     "url": "https://github.com/Sunil0517/Tenon/issues"
   }

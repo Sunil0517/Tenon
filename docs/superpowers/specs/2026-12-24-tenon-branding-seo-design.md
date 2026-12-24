@@ -16,7 +16,7 @@ Make **Tenon UI** immediately recognizable, trustworthy, and discoverable on Goo
 ## 2. Goals, Non-Goals & Anti-Goals
 
 **Goals**
-- Every indexable page emits accurate, self-referencing canonical URLs pointing to the live deployment (`https://tenon-rho.vercel.app` by default, overridden cleanly via `NEXT_PUBLIC_SITE_URL`).
+- Every indexable page emits accurate, self-referencing canonical URLs pointing to the live deployment (`https://tenon-ui.vercel.app` by default, overridden cleanly via `NEXT_PUBLIC_SITE_URL`).
 - Zero duplicate brand suffixes in `<title>` tags; every `<title>` stays ≤ 60–65 characters and aligns cleanly with its visible `<h1>`.
 - One unified geometric **"T" Joinery Block** brand mark rendered consistently across navbar, footer, SVG/PNG favicons (including 48×48 Google SERP friendly icon), Apple touch icon, web manifest, and dynamic 1200×630 **PNG** Open Graph cards (`opengraph-image.tsx`).
 - Rich valid Schema.org JSON-LD (`Organization`, `WebSite` with `alternateName: ["TenonUI", "Tenon"]`, `SearchAction`, `SoftwareSourceCode`, `CollectionPage`, `BreadcrumbList`, `FAQPage`).
@@ -42,7 +42,7 @@ Make **Tenon UI** immediately recognizable, trustworthy, and discoverable on Goo
 ## 4. Brand & SEO Decisions (Chosen as Best for SEO)
 
 - **Primary brand name:** **`Tenon UI`** (natural token boundary for `"UI"` queries), paired with `alternateName: ["TenonUI", "Tenon"]` in JSON-LD to capture exact-match `"TenonUI"` searches.
-- **Canonical default URL:** `https://tenon-rho.vercel.app` (reads `process.env.NEXT_PUBLIC_SITE_URL` first so switching to a future custom domain requires only one env var).
+- **Canonical default URL:** `https://tenon-ui.vercel.app` (reads `process.env.NEXT_PUBLIC_SITE_URL` first so switching to a future custom domain requires only one env var).
 - **Repository entity link:** `https://github.com/Sunil0517/Tenon` wired in `Organization.sameAs`, `SoftwareApplication.codeRepository`, Navbar (optional subtle GitHub icon button), and Footer.
 - **Logo mark — Geometric "T" Joinery Block:**
   - Bold architectural `"T"` rendered on a `32×32` square viewBox using two interlocking blocks:
@@ -72,5 +72,5 @@ Make **Tenon UI** immediately recognizable, trustworthy, and discoverable on Goo
 ## 5. What's Left to the Builder
 
 - Exact pixel proportions/corner radii inside `Logo.tsx` and `next/og` `ImageResponse` JSX (stay within the "T" Joinery Block geometry and Tenon palette `#090a0c`, `#111318`, `#f4f4f5`, `#3b5bdb`, `#6c8cff`).
-- Unit tests in `src/lib/libs.test.ts` updated for new default `SITE_URL` (`https://tenon-rho.vercel.app`), `stripBrandSuffix` / title deduplication, `Organization` + `alternateName` JSON-LD, and `robots`/`sitemap` integrity.
+- Unit tests in `src/lib/libs.test.ts` updated for new default `SITE_URL` (`https://tenon-ui.vercel.app`), `stripBrandSuffix` / title deduplication, `Organization` + `alternateName` JSON-LD, and `robots`/`sitemap` integrity.
 - Verification via `bun test`, `bun run typecheck`, `bun run lint`, and `bun run build` confirming all static PNG OG routes generate cleanly.

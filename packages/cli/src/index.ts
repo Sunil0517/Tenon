@@ -70,7 +70,7 @@ function printHelp(): void {
   console.log("  -h, --help                                Show this help message");
   console.log("  -v, --version                             Print CLI version\n");
   console.log(`${s.bold("ENVIRONMENT")}`);
-  console.log("  TENON_REGISTRY_URL                        Override registry base URL (default: https://tenon-rho.vercel.app)");
+  console.log("  TENON_REGISTRY_URL                        Override registry base URL (default: https://tenon-ui.vercel.app)");
   console.log("  NO_COLOR                                  Disable colored terminal output");
 }
 
