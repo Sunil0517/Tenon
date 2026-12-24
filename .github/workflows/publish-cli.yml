@@ -21,7 +21,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          registry-url: "https://registry.npmjs.org"
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -55,8 +54,9 @@ jobs:
       - name: Test CLI
         run: bun run cli:test
 
+      - name: Ensure npm supports Trusted Publishing (OIDC)
+        run: npm install -g npm@^11.5.1
+
       - name: Publish to npm
         working-directory: packages/cli
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm publish --provenance --access public
