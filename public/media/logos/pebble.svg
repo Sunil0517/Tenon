@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 36" width="140" height="36" fill="none" role="img" aria-label="pebble">
+  <title>pebble</title>
+  <g fill="#18181b">
+    <rect x="6" y="18.5" width="13" height="8.5" rx="4.25" />
+    <rect x="13" y="9" width="13" height="7.5" rx="3.75" opacity="0.55" />
+    <circle cx="23.5" cy="23" r="3.5" />
+  </g>
+  <text x="36" y="23.8" fill="#18181b" font-family="ui-sans-serif, system-ui, -apple-system, 'Inter', sans-serif" font-size="17" font-weight="700" letter-spacing="-0.035em">pebble</text>
+</svg>

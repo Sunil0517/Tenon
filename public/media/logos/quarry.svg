@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 36" width="140" height="36" fill="none" role="img" aria-label="Quarry">
+  <title>Quarry</title>
+  <g fill="#18181b">
+    <path d="M16 7L26 12.6V23.4L16 29L6 23.4V12.6L16 7ZM16 10.2L9.2 14V22L16 25.8L22.8 22V14L16 10.2Z" />
+    <path d="M16 14L20.5 16.5V21.5L16 24L11.5 21.5V16.5L16 14Z" />
+  </g>
+  <text x="35" y="23" fill="#18181b" font-family="ui-sans-serif, system-ui, -apple-system, 'Inter', sans-serif" font-size="14" font-weight="750" letter-spacing="0.06em">QUARRY</text>
+</svg>

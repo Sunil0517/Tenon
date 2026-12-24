@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 36" width="140" height="36" fill="none" role="img" aria-label="Anvil">
+  <title>Anvil</title>
+  <g fill="#18181b">
+    <path d="M5 10.5H27L22.5 17.5H19V22.5L23.5 26.5H8.5L13 22.5V17.5H9.5L5 10.5Z" />
+  </g>
+  <text x="36" y="23.8" fill="#18181b" font-family="ui-sans-serif, system-ui, -apple-system, 'Inter', sans-serif" font-size="16.5" font-weight="750" letter-spacing="-0.03em">Anvil</text>
+</svg>

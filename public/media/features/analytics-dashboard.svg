@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" fill="none" role="img" aria-label="Analytics dashboard product UI showing revenue metrics, growth spline chart, and segment breakdown">
+  <title>Analytics Dashboard</title>
+  <defs>
+    <pattern id="ad-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#d4d4d8" />
+    </pattern>
+    <linearGradient id="ad-area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b5bdb" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#3b5bdb" stop-opacity="0.01" />
+    </linearGradient>
+    <filter id="ad-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="14" stdDeviation="20" flood-color="#0f1115" flood-opacity="0.06" />
+    </filter>
+    <filter id="ad-tip-shadow" x="-15%" y="-15%" width="130%" height="145%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0f1115" flood-opacity="0.09" />
+    </filter>
+  </defs>
+
+  <!-- Canvas Backdrop -->
+  <rect width="1200" height="800" fill="#fafafa" />
+  <rect width="1200" height="800" fill="url(#ad-dots)" opacity="0.7" />
+
+  <!-- Subtle architectural frame lines -->
+  <line x1="60" y1="0" x2="60" y2="800" stroke="#e4e4e7" stroke-width="1" />
+  <line x1="1140" y1="0" x2="1140" y2="800" stroke="#e4e4e7" stroke-width="1" />
+
+  <!-- Main App Window -->
+  <g filter="url(#ad-shadow)">
+    <rect x="96" y="76" width="1008" height="648" rx="14" fill="#ffffff" stroke="#e4e4e7" stroke-width="1" />
+  </g>
+
+  <!-- Top Chrome Bar -->
+  <line x1="96" y1="128" x2="1104" y2="128" stroke="#e4e4e7" stroke-width="1" />
+  <circle cx="122" cy="102" r="5" fill="#e4e4e7" />
+  <circle cx="139" cy="102" r="5" fill="#e4e4e7" />
+  <circle cx="156" cy="102" r="5" fill="#e4e4e7" />
+  <rect x="186" y="88" width="220" height="28" rx="6" fill="#f4f4f5" stroke="#e4e4e7" stroke-width="1" />
+  <text x="200" y="106" fill="#666c7a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">overview / revenue-analytics</text>
+
+  <!-- Right Header Controls -->
+  <rect x="854" y="89" width="146" height="26" rx="6" fill="#f4f4f5" stroke="#e4e4e7" stroke-width="1" />
+  <rect x="903" y="91" width="46" height="22" rx="4.5" fill="#18181b" />
+  <text x="871" y="106" fill="#666c7a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="500">7D</text>
+  <text x="915" y="106" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="600">30D</text>
+  <text x="965" y="106" fill="#666c7a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="500">12M</text>
+
+  <rect x="1012" y="89" width="70" height="26" rx="6" fill="#ffffff" stroke="#e4e4e7" stroke-width="1" />
+  <text x="1029" y="106" fill="#18181b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="550">Export</text>
+
+  <!-- Left Sidebar Rail -->
+  <rect x="97" y="129" width="184" height="594" rx="0" fill="#fafafa" />
+  <line x1="281" y1="128" x2="281" y2="724" stroke="#e4e4e7" stroke-width="1" />
+
+  <text x="120" y="164" fill="#8e95a3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">WORKSPACE</text>
+
+  <!-- Active Nav Item -->
+  <rect x="112" y="178" width="154" height="32" rx="6" fill="#f0f2f8" />
+  <rect x="112" y="185" width="3" height="18" rx="1.5" fill="#3b5bdb" />
+  <rect x="126" y="188" width="12" height="12" rx="2.5" stroke="#3b5bdb" stroke-width="1.6" />
+  <line x1="129" y1="196" x2="135" y2="196" stroke="#3b5bdb" stroke-width="1.4" />
+  <text x="148" y="198.5" fill="#0f1115" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600">Overview</text>
+
+  <!-- Secondary Nav Items -->
+  <g fill="#666c7a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="500">
+    <rect x="126" y="226" width="12" height="12" rx="2.5" stroke="#8e95a3" stroke-width="1.4" />
+    <text x="148" y="236.5">Cohorts</text>
+
+    <circle cx="132" cy="268" r="5.5" stroke="#8e95a3" stroke-width="1.4" />
+    <text x="148" y="272.5">Funnels</text>
+
+    <rect x="126" y="298" width="12" height="10" rx="2" stroke="#8e95a3" stroke-width="1.4" />
+    <text x="148" y="308.5">Billing</text>
+
+    <path d="M126 341L132 335L138 341" stroke="#8e95a3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="148" y="344.5">Alerts</text>
+  </g>
+
+  <line x1="116" y1="378" x2="262" y2="378" stroke="#e4e4e7" stroke-width="1" />
+  <text x="120" y="408" fill="#8e95a3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">SAVED VIEWS</text>
+
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#52525b">
+    <circle cx="129" cy="434" r="3" fill="#3b5bdb" />
+    <text x="142" y="438">Net MRR Bridge</text>
+    <circle cx="129" cy="466" r="3" fill="#a1a1aa" />
+    <text x="142" y="470">Enterprise NRR</text>
+    <circle cx="129" cy="498" r="3" fill="#a1a1aa" />
+    <text x="142" y="502">Trial Velocity</text>
+  </g>
+
+  <!-- Sidebar Footer Status -->
+  <rect x="114" y="652" width="150" height="50" rx="8" fill="#ffffff" stroke="#e4e4e7" stroke-width="1" />
+  <circle cx="130" cy="670" r="3.5" fill="#16a34a" />
+  <text x="140" y="673.5" fill="#18181b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600">Warehouse synced</text>
+  <text x="126" y="690" fill="#8e95a3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">updated 2m ago</text>
+
+  <!-- Main Content Header -->
+  <text x="313" y="166" fill="#0f1115" font-family="ui-sans-serif, system-ui, sans-serif" font-size="19" font-weight="650" letter-spacing="-0.025em">Revenue Overview</text>
+  <text x="313" y="185" fill="#666c7a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Recurring expansion across self-serve and enterprise plans</text>
+
+  <!-- KPI Cards Row -->
+  <!-- Card 1 -->
+  <rect x="313" y="206" width="244" height="96" rx="10" fill="#ffffff" stroke="#e4e4e7" stroke-width="1" />
+  <text x="331" y="232" fill="#666c7a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="500">Net Revenue</text>
+  <rect x="492" y="218" width="49" height="20" rx="10" fill="#eef2ff" />
+  <text x="500" y="232" fill="#3b5bdb" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">+18.4%</text>
+  <text x="331" y="268" fill="#0f1115" font-family="ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.03em">$142,800</text>
+  <text x="331" y="287" fill="#8e95a3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">vs $120,600 prior 30d</text>
+
+  <!-- Card 2 -->
+  <rect x="573" y="206" width="244" height="96" rx="10" fill="#ffffff" stroke="#e4e4e7" stroke-width="1" />
+  <text x="591" y="232" fill="#666c7a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="500">Active Workspaces</text>
+  <rect x="758" y="218" width="43" height="20" rx="10" fill="#f4f4f5" />
+  <text x="766" y="232" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">+9.2%</text>
+  <text x="591" y="268" fill="#0f1115" font-family="ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.03em">4,912</text>
+  <text x="591" y="287" fill="#8e95a3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">+414 net new teams</text>
+
+  <!-- Card 3 -->
+  <rect x="833" y="206" width="244" height="96" rx="10" fill="#ffffff" stroke="#e4e4e7" stroke-width="1" />
+  <text x="851" y="232" fill="#666c7a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="500">Conversion Rate</text>
+  <rect x="1014" y="218" width="47" height="20" rx="10" fill="#f4f4f5" />
+  <text x="1022" y="232" fill="#18181b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">+1.1pp</text>
+  <text x="851" y="268" fill="#0f1115" font-family="ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.03em">6.42%</text>
+  <text x="851" y="287" fill="#8e95a3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Trial to paid activation</text>
+
+  <!-- Main Spline Chart Card -->
+  <rect x="313" y="318" width="764" height="248" rx="10" fill="#ffffff" stroke="#e4e4e7" stroke-width="1" />
+  <text x="333" y="346" fill="#0f1115" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="650">Daily Expansion Velocity</text>
+  <!-- Legend -->
+  <line x1="870" y1="342" x2="886" y2="342" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round" />
+  <text x="893" y="345.5" fill="#52525b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Current period</text>
+  <line x1="986" y1="342" x2="1002" y2="342" stroke="#a1a1aa" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round" />
+  <text x="1009" y="345.5" fill="#8e95a3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Baseline</text>
+
+  <!-- Horizontal Gridlines & Y Labels -->
+  <g stroke="#f0f0f2" stroke-width="1">
+    <line x1="364" y1="382" x2="1055" y2="382" />
+    <line x1="364" y1="422" x2="1055" y2="422" />
+    <line x1="364" y1="462" x2="1055" y2="462" />
+    <line x1="364" y1="502" x2="1055" y2="502" />
+    <line x1="364" y1="534" x2="1055" y2="534" stroke="#e4e4e7" />
+  </g>
+  <g fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">
+    <text x="331" y="385">$32k</text>
+    <text x="331" y="425">$24k</text>
+    <text x="331" y="465">$16k</text>
+    <text x="331" y="505">$8k</text>
+  </g>
+
+  <!-- Baseline Dashed Curve -->
+  <path d="M364 510 C425 504, 462 496, 514 486 C568 475, 610 479, 666 462 C722 446, 768 450, 824 436 C880 422, 936 426, 992 414 C1018 408, 1038 405, 1055 402" stroke="#a1a1aa" stroke-width="1.5" stroke-dasharray="4 4" fill="none" />
+
+  <!-- Primary Area Fill -->
+  <path d="M364 494 C422 486, 462 468, 514 460 C568 452, 608 424, 666 416 C722 408, 762 426, 824 398 C886 370, 932 396, 992 380 C1022 372, 1038 368, 1055 364 L1055 534 L364 534 Z" fill="url(#ad-area)" />
+
+  <!-- Primary Curve -->
+  <path d="M364 494 C422 486, 462 468, 514 460 C568 452, 608 424, 666 416 C722 408, 762 426, 824 398 C886 370, 932 396, 992 380 C1022 372, 1038 368, 1055 364" stroke="#3b5bdb" stroke-width="2.5" stroke-linecap="round" fill="none" />
+
+  <!-- Highlight Crosshair -->
+  <line x1="824" y1="364" x2="824" y2="534" stroke="#3b5bdb" stroke-width="1" stroke-dasharray="3 3" opacity="0.65" />
+  <circle cx="824" cy="398" r="9" fill="#3b5bdb" opacity="0.14" />
+  <circle cx="824" cy="398" r="4.5" fill="#ffffff" stroke="#3b5bdb" stroke-width="2.5" />
+
+  <!-- Floating Tooltip -->
+  <g filter="url(#ad-tip-shadow)">
+    <rect x="842" y="370" width="136" height="52" rx="8" fill="#18181b" />
+    <text x="856" y="390" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Oct 24 · Daily MRR</text>
+    <text x="856" y="410" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="650">$28,440</text>
+    <text x="916" y="410" fill="#6c8cff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">+24.1%</text>
+  </g>
+
+  <!-- X Axis Labels -->
+  <g fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">
+    <text x="364" y="553">Oct 01</text>
+    <text x="514" y="553">Oct 08</text>
+    <text x="664" y="553">Oct 16</text>
+    <text x="807" y="553" fill="#0f1115" font-weight="600">Oct 24</text>
+    <text x="955" y="553">Oct 30</text>
+  </g>
+
+  <!-- Bottom Row Split -->
+  <!-- Segment Breakdown -->
+  <rect x="313" y="582" width="414" height="114" rx="10" fill="#ffffff" stroke="#e4e4e7" stroke-width="1" />
+  <text x="333" y="608" fill="#0f1115" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="650">Revenue by Segment</text>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5">
+    <text x="333" y="632" fill="#52525b">Enterprise</text>
+    <rect x="424" y="623" width="236" height="8" rx="4" fill="#f4f4f5" />
+    <rect x="424" y="623" width="160" height="8" rx="4" fill="#3b5bdb" />
+    <text x="676" y="632" fill="#0f1115" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">68%</text>
+
+    <text x="333" y="655" fill="#52525b">Pro Team</text>
+    <rect x="424" y="646" width="236" height="8" rx="4" fill="#f4f4f5" />
+    <rect x="424" y="646" width="54" height="8" rx="4" fill="#18181b" />
+    <text x="676" y="655" fill="#0f1115" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">23%</text>
+
+    <text x="333" y="678" fill="#52525b">Self-Serve</text>
+    <rect x="424" y="669" width="236" height="8" rx="4" fill="#f4f4f5" />
+    <rect x="424" y="669" width="21" height="8" rx="4" fill="#94a3b8" />
+    <text x="676" y="678" fill="#0f1115" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">9%</text>
+  </g>
+
+  <!-- Mini Weekly Activity Bars -->
+  <rect x="743" y="582" width="334" height="114" rx="10" fill="#ffffff" stroke="#e4e4e7" stroke-width="1" />
+  <text x="763" y="608" fill="#0f1115" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="650">Weekly Upgrades</text>
+  <text x="1025" y="608" fill="#3b5bdb" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">+312</text>
+  <g>
+    <rect x="766" y="654" width="22" height="24" rx="3" fill="#e4e4e7" />
+    <rect x="798" y="642" width="22" height="36" rx="3" fill="#e4e4e7" />
+    <rect x="830" y="636" width="22" height="42" rx="3" fill="#d4d4d8" />
+    <rect x="862" y="648" width="22" height="30" rx="3" fill="#e4e4e7" />
+    <rect x="894" y="628" width="22" height="50" rx="3" fill="#d4d4d8" />
+    <rect x="926" y="634" width="22" height="44" rx="3" fill="#3b5bdb" opacity="0.55" />
+    <rect x="958" y="620" width="22" height="58" rx="3" fill="#3b5bdb" />
+    <rect x="990" y="630" width="22" height="48" rx="3" fill="#18181b" />
+    <rect x="1022" y="624" width="22" height="54" rx="3" fill="#3b5bdb" />
+  </g>
+</svg>

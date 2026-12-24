@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 36" width="140" height="36" fill="none" role="img" aria-label="Gridline">
+  <title>Gridline</title>
+  <g>
+    <rect x="6" y="8" width="20" height="20" rx="2" stroke="#18181b" stroke-width="1.8" />
+    <line x1="12.66" y1="8" x2="12.66" y2="28" stroke="#18181b" stroke-width="1.4" />
+    <line x1="19.33" y1="8" x2="19.33" y2="28" stroke="#18181b" stroke-width="1.4" />
+    <line x1="6" y1="14.66" x2="26" y2="14.66" stroke="#18181b" stroke-width="1.4" />
+    <line x1="6" y1="21.33" x2="26" y2="21.33" stroke="#18181b" stroke-width="1.4" />
+    <rect x="19.33" y="8" width="6.67" height="6.66" fill="#18181b" />
+    <rect x="6" y="21.33" width="6.66" height="6.67" fill="#18181b" />
+  </g>
+  <text x="35" y="22.8" fill="#18181b" font-family="ui-sans-serif, system-ui, -apple-system, 'Inter', sans-serif" font-size="13.5" font-weight="650" letter-spacing="0.1em">GRIDLINE</text>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 36" width="140" height="36" fill="none" role="img" aria-label="Harbor">
+  <title>Harbor</title>
+  <g fill="#18181b">
+    <rect x="6" y="9" width="4.5" height="17" rx="1.5" />
+    <rect x="21.5" y="9" width="4.5" height="17" rx="1.5" />
+    <path d="M10.5 17.5C10.5 14.5 13 12 16 12C19 12 21.5 14.5 21.5 17.5V21H18.2V17.5C18.2 16.28 17.22 15.3 16 15.3C14.78 15.3 13.8 16.28 13.8 17.5V21H10.5V17.5Z" />
+    <rect x="5" y="25.5" width="22" height="2.2" rx="1.1" />
+  </g>
+  <text x="36" y="23.5" fill="#18181b" font-family="ui-sans-serif, system-ui, -apple-system, 'Inter', sans-serif" font-size="16" font-weight="650" letter-spacing="-0.025em">Harbor</text>
+</svg>

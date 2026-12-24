@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" fill="none" role="img" aria-label="Dual mobile app shell presentation showcasing sprint overview and deployment metrics screens">
+  <title>Mobile App Shell</title>
+  <defs>
+    <pattern id="ma-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#d4d4d8" />
+    </pattern>
+    <filter id="ma-phone-shadow" x="-12%" y="-8%" width="124%" height="120%">
+      <feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#0f1115" flood-opacity="0.11" />
+    </filter>
+    <filter id="ma-pill-shadow" x="-12%" y="-18%" width="124%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f1115" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="800" fill="#f4f4f5" />
+  <rect width="1200" height="800" fill="url(#ma-dots)" opacity="0.65" />
+
+  <!-- Concentric Architectural Rings -->
+  <circle cx="600" cy="400" r="280" stroke="#e4e4e7" stroke-width="1" />
+  <circle cx="600" cy="400" r="390" stroke="#e4e4e7" stroke-width="1" stroke-dasharray="4 6" />
+
+  <!-- Right Secondary Phone (Back Layer) -->
+  <g filter="url(#ma-phone-shadow)">
+    <rect x="614" y="128" width="296" height="588" rx="44" fill="#18181b" />
+    <rect x="624" y="138" width="276" height="568" rx="35" fill="#ffffff" />
+  </g>
+  <!-- Right Dynamic Island -->
+  <rect x="722" y="150" width="80" height="20" rx="10" fill="#18181b" />
+
+  <!-- Right Screen Content -->
+  <text x="648" y="206" fill="#666c7a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="550">‹  Back</text>
+  <text x="648" y="242" fill="#0f1115" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.03em">Sprint Metrics</text>
+
+  <!-- Segmented Toggle -->
+  <rect x="648" y="260" width="228" height="34" rx="9" fill="#f4f4f5" />
+  <rect x="652" y="264" width="110" height="26" rx="6.5" fill="#ffffff" stroke="#e4e4e7" stroke-width="1" />
+  <text x="687" y="281" fill="#0f1115" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600">Week</text>
+  <text x="802" y="281" fill="#666c7a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="500">Month</text>
+
+  <!-- Daily Deploys Card -->
+  <rect x="648" y="312" width="228" height="176" rx="14" fill="#fafafa" stroke="#e4e4e7" stroke-width="1" />
+  <text x="666" y="338" fill="#666c7a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="550">Daily Deployments</text>
+  <text x="666" y="362" fill="#0f1115" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700">38</text>
+  <text x="696" y="361" fill="#3b5bdb" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">+14%</text>
+
+  <!-- Vertical Bars -->
+  <g>
+    <rect x="666" y="424" width="20" height="40" rx="4" fill="#e4e4e7" />
+    <rect x="695" y="410" width="20" height="54" rx="4" fill="#e4e4e7" />
+    <rect x="724" y="384" width="20" height="80" rx="4" fill="#3b5bdb" />
+    <rect x="753" y="404" width="20" height="60" rx="4" fill="#d4d4d8" />
+    <rect x="782" y="414" width="20" height="50" rx="4" fill="#e4e4e7" />
+    <rect x="811" y="396" width="20" height="68" rx="4" fill="#18181b" />
+    <rect x="840" y="420" width="20" height="44" rx="4" fill="#e4e4e7" />
+  </g>
+  <g fill="#8e95a3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">
+    <text x="673" y="479">M</text>
+    <text x="702" y="479">T</text>
+    <text x="730" y="479" fill="#3b5bdb" font-weight="600">W</text>
+    <text x="760" y="479">T</text>
+    <text x="789" y="479">F</text>
+    <text x="818" y="479">S</text>
+    <text x="847" y="479">S</text>
+  </g>
+
+  <!-- Mini Metric Tiles -->
+  <rect x="648" y="504" width="108" height="82" rx="12" fill="#fafafa" stroke="#e4e4e7" stroke-width="1" />
+  <text x="664" y="530" fill="#666c7a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">Pass Rate</text>
+  <text x="664" y="562" fill="#0f1115" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700">99.4%</text>
+
+  <rect x="768" y="504" width="108" height="82" rx="12" fill="#fafafa" stroke="#e4e4e7" stroke-width="1" />
+  <text x="784" y="530" fill="#666c7a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5">Build Avg</text>
+  <text x="784" y="562" fill="#0f1115" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700">42s</text>
+
+  <!-- CTA Button -->
+  <rect x="648" y="608" width="228" height="44" rx="12" fill="#18181b" />
+  <text x="717" y="635" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="600">Promote Build</text>
+  <!-- Home Indicator -->
+  <rect x="714" y="684" width="96" height="4" rx="2" fill="#d4d4d8" />
+
+  <!-- Left Primary Phone (Elevated Front Layer) -->
+  <g filter="url(#ma-phone-shadow)">
+    <rect x="290" y="84" width="308" height="616" rx="46" fill="#0f1115" />
+    <rect x="300" y="94" width="288" height="596" rx="37" fill="#ffffff" />
+  </g>
+  <!-- Dynamic Island -->
+  <rect x="404" y="106" width="80" height="20" rx="10" fill="#0f1115" />
+
+  <!-- Greeting Header -->
+  <text x="326" y="158" fill="#666c7a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="0.06em">TUESDAY · OCT 24</text>
+  <text x="326" y="186" fill="#0f1115" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.03em">Good morning</text>
+  <circle cx="546" cy="176" r="17" fill="#f4f4f5" stroke="#e4e4e7" stroke-width="1" />
+  <text x="537" y="181" fill="#18181b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700">ER</text>
+
+  <!-- Search Chip -->
+  <rect x="326" y="206" width="236" height="36" rx="10" fill="#f4f4f5" />
+  <circle cx="346" cy="224" r="5" stroke="#8e95a3" stroke-width="1.5" />
+  <line x1="350" y1="228" x2="354" y2="232" stroke="#8e95a3" stroke-width="1.5" stroke-linecap="round" />
+  <text x="364" y="228" fill="#8e95a3" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Search tasks or releases...</text>
+
+  <!-- Featured Indigo Velocity Card -->
+  <rect x="326" y="260" width="236" height="128" rx="16" fill="#3b5bdb" />
+  <text x="348" y="288" fill="#dbe4ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="0.06em">Q4 VELOCITY</text>
+  <text x="348" y="326" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.03em">94%</text>
+  <text x="418" y="324" fill="#dbe4ff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">on target</text>
+  <path d="M348 364 C378 358, 396 346, 426 352 C456 358, 474 334, 504 340 C520 343, 532 332, 542 328" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" fill="none" />
+  <circle cx="542" cy="328" r="3.5" fill="#ffffff" />
+
+  <!-- Activity List -->
+  <text x="326" y="420" fill="#8e95a3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">TODAY'S QUEUE</text>
+
+  <!-- Row 1 -->
+  <rect x="326" y="434" width="236" height="52" rx="12" fill="#fafafa" stroke="#e4e4e7" stroke-width="1" />
+  <circle cx="348" cy="460" r="9" fill="#3b5bdb" />
+  <path d="M344.5 460L347 462.5L352 457.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="366" y="457" fill="#0f1115" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600">Design review</text>
+  <text x="366" y="473" fill="#8e95a3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">09:30 · Room B</text>
+
+  <!-- Row 2 -->
+  <rect x="326" y="496" width="236" height="52" rx="12" fill="#fafafa" stroke="#e4e4e7" stroke-width="1" />
+  <circle cx="348" cy="522" r="9" stroke="#d4d4d8" stroke-width="1.6" fill="#ffffff" />
+  <text x="366" y="519" fill="#0f1115" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600">API migration</text>
+  <text x="366" y="535" fill="#8e95a3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">11:00 · Core team</text>
+  <rect x="506" y="512" width="42" height="19" rx="9.5" fill="#eef2ff" />
+  <text x="515" y="525" fill="#3b5bdb" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600">Live</text>
+
+  <!-- Row 3 -->
+  <rect x="326" y="558" width="236" height="52" rx="12" fill="#fafafa" stroke="#e4e4e7" stroke-width="1" />
+  <circle cx="348" cy="584" r="9" stroke="#d4d4d8" stroke-width="1.6" fill="#ffffff" />
+  <text x="366" y="581" fill="#0f1115" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600">Release notes</text>
+  <text x="366" y="597" fill="#8e95a3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">14:15 · v2.4.0</text>
+
+  <!-- Bottom Tab Bar -->
+  <line x1="300" y1="628" x2="588" y2="628" stroke="#f0f0f2" stroke-width="1" />
+  <g>
+    <rect x="342" y="642" width="16" height="14" rx="3" fill="#3b5bdb" />
+    <circle cx="350" cy="664" r="2" fill="#3b5bdb" />
+    <rect x="406" y="642" width="16" height="14" rx="3" stroke="#a1a1aa" stroke-width="1.5" />
+    <circle cx="478" cy="649" r="7" stroke="#a1a1aa" stroke-width="1.5" />
+    <line x1="534" y1="644" x2="550" y2="644" stroke="#a1a1aa" stroke-width="1.6" stroke-linecap="round" />
+    <line x1="534" y1="650" x2="550" y2="650" stroke="#a1a1aa" stroke-width="1.6" stroke-linecap="round" />
+    <line x1="534" y1="656" x2="546" y2="656" stroke="#a1a1aa" stroke-width="1.6" stroke-linecap="round" />
+  </g>
+  <rect x="396" y="676" width="96" height="4" rx="2" fill="#d4d4d8" />
+
+  <!-- Floating Callout Chips -->
+  <g filter="url(#ma-pill-shadow)">
+    <rect x="132" y="218" width="142" height="36" rx="18" fill="#ffffff" stroke="#e4e4e7" stroke-width="1" />
+    <circle cx="152" cy="236" r="3.5" fill="#3b5bdb" />
+    <text x="164" y="240" fill="#0f1115" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600">iOS &amp; Android</text>
+
+    <rect x="928" y="346" width="152" height="36" rx="18" fill="#ffffff" stroke="#e4e4e7" stroke-width="1" />
+    <circle cx="948" cy="364" r="3.5" fill="#18181b" />
+    <text x="960" y="368" fill="#0f1115" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600">Adaptive Layouts</text>
+
+    <rect x="150" y="556" width="124" height="36" rx="18" fill="#18181b" />
+    <text x="172" y="578" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">60fps native</text>
+  </g>
+</svg>

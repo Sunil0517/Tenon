@@ -1,0 +1,1214 @@
+[
+  {
+    "localPath": "/media/logos/kestrel.svg",
+    "category": "logos",
+    "altHint": "Kestrel monochrome brand logo mark and wordmark",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "logo",
+      "monochrome",
+      "brand",
+      "saas",
+      "kestrel"
+    ]
+  },
+  {
+    "localPath": "/media/logos/fieldnote.svg",
+    "category": "logos",
+    "altHint": "fieldnote monochrome brand logo mark and wordmark",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "logo",
+      "monochrome",
+      "brand",
+      "notes",
+      "fieldnote"
+    ]
+  },
+  {
+    "localPath": "/media/logos/gridline.svg",
+    "category": "logos",
+    "altHint": "Gridline monochrome brand logo mark and wordmark",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "logo",
+      "monochrome",
+      "brand",
+      "grid",
+      "gridline"
+    ]
+  },
+  {
+    "localPath": "/media/logos/northwind.svg",
+    "category": "logos",
+    "altHint": "Northwind monochrome brand logo mark and wordmark",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "logo",
+      "monochrome",
+      "brand",
+      "compass",
+      "northwind"
+    ]
+  },
+  {
+    "localPath": "/media/logos/pebble.svg",
+    "category": "logos",
+    "altHint": "pebble monochrome brand logo mark and wordmark",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "logo",
+      "monochrome",
+      "brand",
+      "minimal",
+      "pebble"
+    ]
+  },
+  {
+    "localPath": "/media/logos/halcyon.svg",
+    "category": "logos",
+    "altHint": "Halcyon monochrome brand logo mark and wordmark",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "logo",
+      "monochrome",
+      "brand",
+      "editorial",
+      "halcyon"
+    ]
+  },
+  {
+    "localPath": "/media/logos/bramble.svg",
+    "category": "logos",
+    "altHint": "Bramble monochrome brand logo mark and wordmark",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "logo",
+      "monochrome",
+      "brand",
+      "geometric",
+      "bramble"
+    ]
+  },
+  {
+    "localPath": "/media/logos/cairn.svg",
+    "category": "logos",
+    "altHint": "cairn monochrome brand logo mark and wordmark",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "logo",
+      "monochrome",
+      "brand",
+      "stack",
+      "cairn"
+    ]
+  },
+  {
+    "localPath": "/media/logos/ledgerly.svg",
+    "category": "logos",
+    "altHint": "Ledgerly monochrome brand logo mark and wordmark",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "logo",
+      "monochrome",
+      "brand",
+      "fintech",
+      "ledgerly"
+    ]
+  },
+  {
+    "localPath": "/media/logos/meridian.svg",
+    "category": "logos",
+    "altHint": "Meridian monochrome brand logo mark and wordmark",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "logo",
+      "monochrome",
+      "brand",
+      "global",
+      "meridian"
+    ]
+  },
+  {
+    "localPath": "/media/logos/trellis.svg",
+    "category": "logos",
+    "altHint": "Trellis monochrome brand logo mark and wordmark",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "logo",
+      "monochrome",
+      "brand",
+      "lattice",
+      "trellis"
+    ]
+  },
+  {
+    "localPath": "/media/logos/quarry.svg",
+    "category": "logos",
+    "altHint": "Quarry monochrome brand logo mark and wordmark",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "logo",
+      "monochrome",
+      "brand",
+      "data",
+      "quarry"
+    ]
+  },
+  {
+    "localPath": "/media/logos/lumen.svg",
+    "category": "logos",
+    "altHint": "Lumen monochrome brand logo mark and wordmark",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "logo",
+      "monochrome",
+      "brand",
+      "light",
+      "lumen"
+    ]
+  },
+  {
+    "localPath": "/media/logos/sable.svg",
+    "category": "logos",
+    "altHint": "Sable monochrome brand logo mark and wordmark",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "logo",
+      "monochrome",
+      "brand",
+      "studio",
+      "sable"
+    ]
+  },
+  {
+    "localPath": "/media/logos/harbor.svg",
+    "category": "logos",
+    "altHint": "Harbor monochrome brand logo mark and wordmark",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "logo",
+      "monochrome",
+      "brand",
+      "infrastructure",
+      "harbor"
+    ]
+  },
+  {
+    "localPath": "/media/logos/anvil.svg",
+    "category": "logos",
+    "altHint": "Anvil monochrome brand logo mark and wordmark",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "logo",
+      "monochrome",
+      "brand",
+      "devtools",
+      "anvil"
+    ]
+  },
+  {
+    "localPath": "/media/features/analytics-dashboard.svg",
+    "category": "features",
+    "altHint": "Architectural analytics dashboard UI showing revenue KPIs, expansion spline chart, and segment breakdown",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "feature",
+      "dashboard",
+      "analytics",
+      "charts",
+      "saas",
+      "ui"
+    ]
+  },
+  {
+    "localPath": "/media/features/workflow-canvas.svg",
+    "category": "features",
+    "altHint": "Connected node graph workflow automation board with conditional branching and property inspector",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "feature",
+      "workflow",
+      "automation",
+      "nodes",
+      "canvas",
+      "ui"
+    ]
+  },
+  {
+    "localPath": "/media/features/design-tokens.svg",
+    "category": "features",
+    "altHint": "Layered design system cards illustrating typography scale, zinc and indigo color tokens, spacing bars, and dark primitives",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "feature",
+      "design-system",
+      "tokens",
+      "typography",
+      "swatches",
+      "ui"
+    ]
+  },
+  {
+    "localPath": "/media/features/api-metrics.svg",
+    "category": "features",
+    "altHint": "API observability console featuring latency percentile sparklines, throughput histogram, and endpoint health table",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "feature",
+      "api",
+      "metrics",
+      "latency",
+      "observability",
+      "devtools"
+    ]
+  },
+  {
+    "localPath": "/media/features/mobile-app-shell.svg",
+    "category": "features",
+    "altHint": "Dual mobile frame composition showing daily overview and sprint deployment metrics screens",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "feature",
+      "mobile",
+      "app",
+      "responsive",
+      "screens",
+      "ui"
+    ]
+  },
+  {
+    "localPath": "/media/features/global-latency.svg",
+    "category": "features",
+    "altHint": "Minimal isometric edge network lattice with signal indigo routing arcs connecting seven global regions",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "feature",
+      "global",
+      "latency",
+      "isometric",
+      "edge",
+      "network"
+    ]
+  },
+  {
+    "localPath": "/og/tenon-og.svg",
+    "category": "heroes",
+    "altHint": "Tenon UI Open Graph dark architectural card with geometric joinery mark and tagline",
+    "license": "MIT",
+    "attribution": "Tenon UI Original",
+    "semanticTags": [
+      "og",
+      "social-card",
+      "hero",
+      "tenon-ui",
+      "branding",
+      "dark"
+    ]
+  },
+  {
+    "localPath": "/media/heroes/hero-studio-monolith.jpg",
+    "category": "heroes",
+    "altHint": "Matte anodized dark aluminum monoliths on pale limestone under soft natural studio lighting",
+    "license": "MIT",
+    "attribution": "Tenon UI Generated",
+    "semanticTags": [
+      "heroes",
+      "architecture",
+      "monolith",
+      "light",
+      "minimal"
+    ]
+  },
+  {
+    "localPath": "/media/heroes/hero-glass-prism.jpg",
+    "category": "heroes",
+    "altHint": "Dark translucent smoked glass wave sculpture with subtle indigo rim lighting",
+    "license": "MIT",
+    "attribution": "Tenon UI Generated",
+    "semanticTags": [
+      "heroes",
+      "dark",
+      "glass",
+      "indigo",
+      "abstract"
+    ]
+  },
+  {
+    "localPath": "/media/heroes/hero-01.webp",
+    "category": "heroes",
+    "altHint": "A modern living room with a large window",
+    "license": "Unsplash License",
+    "attribution": "Prydumano Design (Unsplash)",
+    "semanticTags": [
+      "heroes",
+      "hero",
+      "minimalist",
+      "modern",
+      "architecture",
+      "interior"
+    ]
+  },
+  {
+    "localPath": "/media/heroes/hero-02.webp",
+    "category": "heroes",
+    "altHint": "a modern living room with a large window",
+    "license": "Unsplash License",
+    "attribution": "Lumbardh Plluzhina (Unsplash)",
+    "semanticTags": [
+      "heroes",
+      "hero",
+      "minimalist",
+      "modern",
+      "architecture",
+      "interior"
+    ]
+  },
+  {
+    "localPath": "/media/heroes/hero-03.webp",
+    "category": "heroes",
+    "altHint": "Modern room with large window overlooking a bare tree courtyard",
+    "license": "Unsplash License",
+    "attribution": "rawkkim (Unsplash)",
+    "semanticTags": [
+      "heroes",
+      "hero",
+      "minimalist",
+      "modern",
+      "architecture",
+      "interior"
+    ]
+  },
+  {
+    "localPath": "/media/heroes/hero-04.webp",
+    "category": "heroes",
+    "altHint": "white and black wooden cabinet",
+    "license": "Unsplash License",
+    "attribution": "Trude Jonsson Stangel (Unsplash)",
+    "semanticTags": [
+      "heroes",
+      "hero",
+      "minimalist",
+      "modern",
+      "architecture",
+      "interior"
+    ]
+  },
+  {
+    "localPath": "/media/heroes/hero-05.webp",
+    "category": "heroes",
+    "altHint": "black wooden table near brown wooden chair",
+    "license": "Unsplash License",
+    "attribution": "Erik Mclean (Unsplash)",
+    "semanticTags": [
+      "heroes",
+      "hero",
+      "minimalist",
+      "modern",
+      "architecture",
+      "interior"
+    ]
+  },
+  {
+    "localPath": "/media/heroes/hero-06.webp",
+    "category": "heroes",
+    "altHint": "black and gray exercise equipment on brown wooden floor",
+    "license": "Unsplash License",
+    "attribution": "Claudio Schwarz (Unsplash)",
+    "semanticTags": [
+      "heroes",
+      "hero",
+      "minimalist",
+      "modern",
+      "architecture",
+      "interior"
+    ]
+  },
+  {
+    "localPath": "/media/heroes/hero-07.webp",
+    "category": "heroes",
+    "altHint": "closed wooden door",
+    "license": "Unsplash License",
+    "attribution": "和国 谢 (Unsplash)",
+    "semanticTags": [
+      "heroes",
+      "hero",
+      "minimalist",
+      "modern",
+      "architecture",
+      "interior"
+    ]
+  },
+  {
+    "localPath": "/media/heroes/hero-08.webp",
+    "category": "heroes",
+    "altHint": "Modern empty room with large glass sliding doors",
+    "license": "Unsplash License",
+    "attribution": "Filipe Nobre (Unsplash)",
+    "semanticTags": [
+      "heroes",
+      "hero",
+      "minimalist",
+      "modern",
+      "architecture",
+      "interior"
+    ]
+  },
+  {
+    "localPath": "/media/heroes/hero-dark-01.webp",
+    "category": "heroes",
+    "altHint": "a black and white photo of a building",
+    "license": "Unsplash License",
+    "attribution": "Samuel Scalzo (Unsplash)",
+    "semanticTags": [
+      "heroes",
+      "hero-dark",
+      "dark",
+      "abstract",
+      "glass",
+      "geometric"
+    ]
+  },
+  {
+    "localPath": "/media/heroes/hero-dark-02.webp",
+    "category": "heroes",
+    "altHint": "Curved black ribbons with soft highlights against a dark background",
+    "license": "Unsplash License",
+    "attribution": "Andrew Kliatskyi (Unsplash)",
+    "semanticTags": [
+      "heroes",
+      "hero-dark",
+      "dark",
+      "abstract",
+      "glass",
+      "geometric"
+    ]
+  },
+  {
+    "localPath": "/media/heroes/hero-dark-03.webp",
+    "category": "heroes",
+    "altHint": "a black and white photo of a wavy object",
+    "license": "Unsplash License",
+    "attribution": "Trophim Laptev (Unsplash)",
+    "semanticTags": [
+      "heroes",
+      "hero-dark",
+      "dark",
+      "abstract",
+      "glass",
+      "geometric"
+    ]
+  },
+  {
+    "localPath": "/media/heroes/hero-dark-04.webp",
+    "category": "heroes",
+    "altHint": "a black and white photo of a curved object",
+    "license": "Unsplash License",
+    "attribution": "Pawel Czerwinski (Unsplash)",
+    "semanticTags": [
+      "heroes",
+      "hero-dark",
+      "dark",
+      "abstract",
+      "glass",
+      "geometric"
+    ]
+  },
+  {
+    "localPath": "/media/features/feature-01.webp",
+    "category": "features",
+    "altHint": "A chair and a table in a room",
+    "license": "Unsplash License",
+    "attribution": "Suleman Serwar (Unsplash)",
+    "semanticTags": [
+      "features",
+      "feature",
+      "minimal",
+      "workspace",
+      "laptop",
+      "desk"
+    ]
+  },
+  {
+    "localPath": "/media/features/feature-02.webp",
+    "category": "features",
+    "altHint": "a computer monitor sitting on top of a white desk",
+    "license": "Unsplash License",
+    "attribution": "Teddy GR (Unsplash)",
+    "semanticTags": [
+      "features",
+      "feature",
+      "minimal",
+      "workspace",
+      "laptop",
+      "desk"
+    ]
+  },
+  {
+    "localPath": "/media/features/feature-03.webp",
+    "category": "features",
+    "altHint": "monitor, keyboard, and mouse on table",
+    "license": "Unsplash License",
+    "attribution": "Zarak Khan (Unsplash)",
+    "semanticTags": [
+      "features",
+      "feature",
+      "minimal",
+      "workspace",
+      "laptop",
+      "desk"
+    ]
+  },
+  {
+    "localPath": "/media/features/feature-04.webp",
+    "category": "features",
+    "altHint": "flat screen television on top of desk",
+    "license": "Unsplash License",
+    "attribution": "Fernando Hernandez (Unsplash)",
+    "semanticTags": [
+      "features",
+      "feature",
+      "minimal",
+      "workspace",
+      "laptop",
+      "desk"
+    ]
+  },
+  {
+    "localPath": "/media/features/feature-05.webp",
+    "category": "features",
+    "altHint": "Modern office space with wood paneling and plants",
+    "license": "Unsplash License",
+    "attribution": "Caroline Badran (Unsplash)",
+    "semanticTags": [
+      "features",
+      "feature",
+      "minimal",
+      "workspace",
+      "laptop",
+      "desk"
+    ]
+  },
+  {
+    "localPath": "/media/features/feature-06.webp",
+    "category": "features",
+    "altHint": "Modern office with wooden accents and dual monitors",
+    "license": "Unsplash License",
+    "attribution": "Caroline Badran (Unsplash)",
+    "semanticTags": [
+      "features",
+      "feature",
+      "minimal",
+      "workspace",
+      "laptop",
+      "desk"
+    ]
+  },
+  {
+    "localPath": "/media/features/feature-07.webp",
+    "category": "features",
+    "altHint": "Young woman drawing at a desk in a cozy room",
+    "license": "Unsplash License",
+    "attribution": "Hanna Lazar (Unsplash)",
+    "semanticTags": [
+      "features",
+      "feature",
+      "minimal",
+      "workspace",
+      "laptop",
+      "desk"
+    ]
+  },
+  {
+    "localPath": "/media/features/feature-08.webp",
+    "category": "features",
+    "altHint": "a laptop computer sitting on top of a white desk",
+    "license": "Unsplash License",
+    "attribution": "Ihor Dvoretskyi (Unsplash)",
+    "semanticTags": [
+      "features",
+      "feature",
+      "minimal",
+      "workspace",
+      "laptop",
+      "desk"
+    ]
+  },
+  {
+    "localPath": "/media/features/feature-09.webp",
+    "category": "features",
+    "altHint": "black lenovo laptop computer on white table",
+    "license": "Unsplash License",
+    "attribution": "Brandon Romanchuk (Unsplash)",
+    "semanticTags": [
+      "features",
+      "feature",
+      "minimal",
+      "workspace",
+      "laptop",
+      "desk"
+    ]
+  },
+  {
+    "localPath": "/media/features/feature-10.webp",
+    "category": "features",
+    "altHint": "a laptop computer sitting on top of a white desk",
+    "license": "Unsplash License",
+    "attribution": "Surja Sen Das Raj (Unsplash)",
+    "semanticTags": [
+      "features",
+      "feature",
+      "minimal",
+      "workspace",
+      "laptop",
+      "desk"
+    ]
+  },
+  {
+    "localPath": "/media/portfolios/portfolio-01.webp",
+    "category": "portfolios",
+    "altHint": "turned-on pendant lamp",
+    "license": "Unsplash License",
+    "attribution": "Rita Chou (Unsplash)",
+    "semanticTags": [
+      "portfolios",
+      "portfolio",
+      "industrial",
+      "design",
+      "product",
+      "ceramic"
+    ]
+  },
+  {
+    "localPath": "/media/portfolios/portfolio-02.webp",
+    "category": "portfolios",
+    "altHint": "Three pendant lights hanging in darkness",
+    "license": "Unsplash License",
+    "attribution": "Declan Sun (Unsplash)",
+    "semanticTags": [
+      "portfolios",
+      "portfolio",
+      "industrial",
+      "design",
+      "product",
+      "ceramic"
+    ]
+  },
+  {
+    "localPath": "/media/portfolios/portfolio-03.webp",
+    "category": "portfolios",
+    "altHint": "A white bird feeder hanging from a ceiling",
+    "license": "Unsplash License",
+    "attribution": "Alexandr Popadin (Unsplash)",
+    "semanticTags": [
+      "portfolios",
+      "portfolio",
+      "industrial",
+      "design",
+      "product",
+      "ceramic"
+    ]
+  },
+  {
+    "localPath": "/media/portfolios/portfolio-04.webp",
+    "category": "portfolios",
+    "altHint": "a row of white vases sitting on top of a counter",
+    "license": "Unsplash License",
+    "attribution": "Bret Lama (Unsplash)",
+    "semanticTags": [
+      "portfolios",
+      "portfolio",
+      "industrial",
+      "design",
+      "product",
+      "ceramic"
+    ]
+  },
+  {
+    "localPath": "/media/portfolios/portfolio-05.webp",
+    "category": "portfolios",
+    "altHint": "a white room with a vase and a white object on the floor",
+    "license": "Unsplash License",
+    "attribution": "nilufar nattaq (Unsplash)",
+    "semanticTags": [
+      "portfolios",
+      "portfolio",
+      "industrial",
+      "design",
+      "product",
+      "ceramic"
+    ]
+  },
+  {
+    "localPath": "/media/portfolios/portfolio-06.webp",
+    "category": "portfolios",
+    "altHint": "a white ceramic object with a design on it",
+    "license": "Unsplash License",
+    "attribution": "Paris Bilal (Unsplash)",
+    "semanticTags": [
+      "portfolios",
+      "portfolio",
+      "industrial",
+      "design",
+      "product",
+      "ceramic"
+    ]
+  },
+  {
+    "localPath": "/media/portfolios/portfolio-07.webp",
+    "category": "portfolios",
+    "altHint": "a white light hanging from a ceiling in a room",
+    "license": "Unsplash License",
+    "attribution": "Gilbert Ng (Unsplash)",
+    "semanticTags": [
+      "portfolios",
+      "portfolio",
+      "industrial",
+      "design",
+      "product",
+      "ceramic"
+    ]
+  },
+  {
+    "localPath": "/media/portfolios/portfolio-08.webp",
+    "category": "portfolios",
+    "altHint": "a white circle with a black line",
+    "license": "Unsplash License",
+    "attribution": "Victor Carvalho (Unsplash)",
+    "semanticTags": [
+      "portfolios",
+      "portfolio",
+      "industrial",
+      "design",
+      "product",
+      "ceramic"
+    ]
+  },
+  {
+    "localPath": "/media/portfolios/portfolio-09.webp",
+    "category": "portfolios",
+    "altHint": "a white object sitting on top of a table",
+    "license": "Unsplash License",
+    "attribution": "Javier Miranda (Unsplash)",
+    "semanticTags": [
+      "portfolios",
+      "portfolio",
+      "industrial",
+      "design",
+      "product",
+      "ceramic"
+    ]
+  },
+  {
+    "localPath": "/media/portfolios/portfolio-10.webp",
+    "category": "portfolios",
+    "altHint": "grayscale photo of pendant lamp",
+    "license": "Unsplash License",
+    "attribution": "Matthias Speicher (Unsplash)",
+    "semanticTags": [
+      "portfolios",
+      "portfolio",
+      "industrial",
+      "design",
+      "product",
+      "ceramic"
+    ]
+  },
+  {
+    "localPath": "/media/portfolios/portfolio-11.webp",
+    "category": "portfolios",
+    "altHint": "Desk lamp illuminates textured sculpture and art tools",
+    "license": "Unsplash License",
+    "attribution": "Atiyeh Fathi (Unsplash)",
+    "semanticTags": [
+      "portfolios",
+      "portfolio",
+      "industrial",
+      "design",
+      "product",
+      "ceramic"
+    ]
+  },
+  {
+    "localPath": "/media/portfolios/portfolio-12.webp",
+    "category": "portfolios",
+    "altHint": "black and white photograph of many white vases",
+    "license": "Unsplash License",
+    "attribution": "Bret Lama (Unsplash)",
+    "semanticTags": [
+      "portfolios",
+      "portfolio",
+      "industrial",
+      "design",
+      "product",
+      "ceramic"
+    ]
+  },
+  {
+    "localPath": "/media/articles/article-01.webp",
+    "category": "articles",
+    "altHint": "a pen and a cup of coffee on a table",
+    "license": "Unsplash License",
+    "attribution": "dlxmedia.hu (Unsplash)",
+    "semanticTags": [
+      "articles",
+      "article",
+      "creative",
+      "team",
+      "studio",
+      "notebook"
+    ]
+  },
+  {
+    "localPath": "/media/articles/article-02.webp",
+    "category": "articles",
+    "altHint": "brown notebook",
+    "license": "Unsplash License",
+    "attribution": "Laika Notebooks (Unsplash)",
+    "semanticTags": [
+      "articles",
+      "article",
+      "creative",
+      "team",
+      "studio",
+      "notebook"
+    ]
+  },
+  {
+    "localPath": "/media/articles/article-03.webp",
+    "category": "articles",
+    "altHint": "red ceramic mug on white notebook",
+    "license": "Unsplash License",
+    "attribution": "Elle Hughes (Unsplash)",
+    "semanticTags": [
+      "articles",
+      "article",
+      "creative",
+      "team",
+      "studio",
+      "notebook"
+    ]
+  },
+  {
+    "localPath": "/media/articles/article-04.webp",
+    "category": "articles",
+    "altHint": "Laika TAV book",
+    "license": "Unsplash License",
+    "attribution": "Laika Notebooks (Unsplash)",
+    "semanticTags": [
+      "articles",
+      "article",
+      "creative",
+      "team",
+      "studio",
+      "notebook"
+    ]
+  },
+  {
+    "localPath": "/media/articles/article-05.webp",
+    "category": "articles",
+    "altHint": "a book sitting on top of a table next to a pen",
+    "license": "Unsplash License",
+    "attribution": "Nubelson Fernandes (Unsplash)",
+    "semanticTags": [
+      "articles",
+      "article",
+      "creative",
+      "team",
+      "studio",
+      "notebook"
+    ]
+  },
+  {
+    "localPath": "/media/articles/article-06.webp",
+    "category": "articles",
+    "altHint": "a laptop computer sitting on top of a wooden desk",
+    "license": "Unsplash License",
+    "attribution": "laura adai (Unsplash)",
+    "semanticTags": [
+      "articles",
+      "article",
+      "creative",
+      "team",
+      "studio",
+      "notebook"
+    ]
+  },
+  {
+    "localPath": "/media/articles/article-07.webp",
+    "category": "articles",
+    "altHint": "white ceramic mug beside silver laptop computer and book",
+    "license": "Unsplash License",
+    "attribution": "Mounzer (Unsplash)",
+    "semanticTags": [
+      "articles",
+      "article",
+      "creative",
+      "team",
+      "studio",
+      "notebook"
+    ]
+  },
+  {
+    "localPath": "/media/articles/article-08.webp",
+    "category": "articles",
+    "altHint": "a person sitting at a table with a book and coffee",
+    "license": "Unsplash License",
+    "attribution": "Finde Zukunft (Unsplash)",
+    "semanticTags": [
+      "articles",
+      "article",
+      "creative",
+      "team",
+      "studio",
+      "notebook"
+    ]
+  },
+  {
+    "localPath": "/media/avatars/avatar-01.webp",
+    "category": "avatars",
+    "altHint": "man in white dress shirt wearing black fedora hat",
+    "license": "Unsplash License",
+    "attribution": "Korie Cull (Unsplash)",
+    "semanticTags": [
+      "avatars",
+      "avatar",
+      "editorial",
+      "studio",
+      "portrait",
+      "headshot"
+    ]
+  },
+  {
+    "localPath": "/media/avatars/avatar-02.webp",
+    "category": "avatars",
+    "altHint": "woman in white crew neck shirt smiling",
+    "license": "Unsplash License",
+    "attribution": "Jake Nackos (Unsplash)",
+    "semanticTags": [
+      "avatars",
+      "portrait",
+      "headshot",
+      "team",
+      "testimonial"
+    ]
+  },
+  {
+    "localPath": "/media/avatars/avatar-03.webp",
+    "category": "avatars",
+    "altHint": "closeup photography of woman smiling",
+    "license": "Unsplash License",
+    "attribution": "Michael Dam (Unsplash)",
+    "semanticTags": [
+      "avatars",
+      "portrait",
+      "headshot",
+      "team",
+      "testimonial"
+    ]
+  },
+  {
+    "localPath": "/media/avatars/avatar-04.webp",
+    "category": "avatars",
+    "altHint": "A smiling woman with curly hair wearing a green t-shirt at a wooden table",
+    "license": "Unsplash License",
+    "attribution": "Nolan Manning (Unsplash)",
+    "semanticTags": [
+      "avatars",
+      "portrait",
+      "headshot",
+      "team",
+      "testimonial"
+    ]
+  },
+  {
+    "localPath": "/media/avatars/avatar-05.webp",
+    "category": "avatars",
+    "altHint": "smiling woman in black fur coat",
+    "license": "Unsplash License",
+    "attribution": "Jonathan Borba (Unsplash)",
+    "semanticTags": [
+      "avatars",
+      "portrait",
+      "headshot",
+      "team",
+      "testimonial"
+    ]
+  },
+  {
+    "localPath": "/media/avatars/avatar-06.webp",
+    "category": "avatars",
+    "altHint": "woman in black leather jacket",
+    "license": "Unsplash License",
+    "attribution": "Zoran Borojevic (Unsplash)",
+    "semanticTags": [
+      "avatars",
+      "portrait",
+      "headshot",
+      "team",
+      "testimonial"
+    ]
+  },
+  {
+    "localPath": "/media/avatars/avatar-07.webp",
+    "category": "avatars",
+    "altHint": "smiling woman",
+    "license": "Unsplash License",
+    "attribution": "Kate Kozyrka (Unsplash)",
+    "semanticTags": [
+      "avatars",
+      "portrait",
+      "headshot",
+      "team",
+      "testimonial"
+    ]
+  },
+  {
+    "localPath": "/media/avatars/avatar-08.webp",
+    "category": "avatars",
+    "altHint": "woman in gray and black scarf",
+    "license": "Unsplash License",
+    "attribution": "Andre Styles (Unsplash)",
+    "semanticTags": [
+      "avatars",
+      "portrait",
+      "headshot",
+      "team",
+      "testimonial"
+    ]
+  },
+  {
+    "localPath": "/media/avatars/avatar-09.webp",
+    "category": "avatars",
+    "altHint": "a woman with long hair smiling at the camera",
+    "license": "Unsplash License",
+    "attribution": "Ivan Kazlouskij (Unsplash)",
+    "semanticTags": [
+      "avatars",
+      "portrait",
+      "headshot",
+      "team",
+      "testimonial"
+    ]
+  },
+  {
+    "localPath": "/media/avatars/avatar-10.webp",
+    "category": "avatars",
+    "altHint": "A woman with dreadlocks wearing a black t-shirt",
+    "license": "Unsplash License",
+    "attribution": "Jadon Johnson (Unsplash)",
+    "semanticTags": [
+      "avatars",
+      "portrait",
+      "headshot",
+      "team",
+      "testimonial"
+    ]
+  },
+  {
+    "localPath": "/media/avatars/avatar-11.webp",
+    "category": "avatars",
+    "altHint": "A young woman with dark hair smiles broadly",
+    "license": "Unsplash License",
+    "attribution": "Jadon Johnson (Unsplash)",
+    "semanticTags": [
+      "avatars",
+      "portrait",
+      "headshot",
+      "team",
+      "testimonial"
+    ]
+  },
+  {
+    "localPath": "/media/avatars/avatar-12.webp",
+    "category": "avatars",
+    "altHint": "A woman with dark hair in a ponytail wearing a white satin halter top",
+    "license": "Unsplash License",
+    "attribution": "DIEGO SÁNCHEZ (Unsplash)",
+    "semanticTags": [
+      "avatars",
+      "portrait",
+      "headshot",
+      "team",
+      "testimonial"
+    ]
+  },
+  {
+    "localPath": "/media/avatars/avatar-13.webp",
+    "category": "avatars",
+    "altHint": "Smiling young woman with curly hair in black and white",
+    "license": "Unsplash License",
+    "attribution": "melvin Ankrah (Unsplash)",
+    "semanticTags": [
+      "avatars",
+      "portrait",
+      "headshot",
+      "team",
+      "testimonial"
+    ]
+  },
+  {
+    "localPath": "/media/avatars/avatar-14.webp",
+    "category": "avatars",
+    "altHint": "A smiling woman poses for a portrait",
+    "license": "Unsplash License",
+    "attribution": "Brooke Balentine (Unsplash)",
+    "semanticTags": [
+      "avatars",
+      "portrait",
+      "headshot",
+      "team",
+      "testimonial"
+    ]
+  },
+  {
+    "localPath": "/media/avatars/avatar-15.webp",
+    "category": "avatars",
+    "altHint": "A smiling woman poses in front of a wall",
+    "license": "Unsplash License",
+    "attribution": "Brooke Balentine (Unsplash)",
+    "semanticTags": [
+      "avatars",
+      "portrait",
+      "headshot",
+      "team",
+      "testimonial"
+    ]
+  },
+  {
+    "localPath": "/media/avatars/avatar-16.webp",
+    "category": "avatars",
+    "altHint": "Smiling woman with long hair wearing a dark shirt",
+    "license": "Unsplash License",
+    "attribution": "Md Ishak Rahman (Unsplash)",
+    "semanticTags": [
+      "avatars",
+      "portrait",
+      "headshot",
+      "team",
+      "testimonial"
+    ]
+  }
+]

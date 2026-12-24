@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 36" width="140" height="36" fill="none" role="img" aria-label="Kestrel">
+  <title>Kestrel</title>
+  <g fill="#18181b">
+    <path d="M5 10.5L15.5 18L5 25.5V20.4L8.6 18L5 15.6V10.5Z" />
+    <path d="M12.2 8L26 18L12.2 28L10 25.4L20.3 18L10 10.6L12.2 8Z" />
+    <circle cx="24.5" cy="9.5" r="2" />
+  </g>
+  <text x="35" y="23.5" fill="#18181b" font-family="ui-sans-serif, system-ui, -apple-system, 'Inter', sans-serif" font-size="16" font-weight="650" letter-spacing="-0.03em">Kestrel</text>
+</svg>

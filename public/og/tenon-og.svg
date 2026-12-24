@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none" role="img" aria-label="Tenon UI — Free React, Next.js and Tailwind Components plus AI Prompts">
+  <title>Tenon UI</title>
+  <defs>
+    <pattern id="og-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#f4f4f5" fill-opacity="0.1" />
+    </pattern>
+    <radialGradient id="og-glow" cx="78%" cy="22%" r="58%">
+      <stop offset="0%" stop-color="#3b5bdb" stop-opacity="0.24" />
+      <stop offset="55%" stop-color="#3b5bdb" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#090a0c" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="og-card-line" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6c8cff" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#23262f" stop-opacity="0.8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Deep Dark Architectural Backdrop -->
+  <rect width="1200" height="630" fill="#090a0c" />
+  <rect width="1200" height="630" fill="url(#og-dots)" />
+  <rect width="1200" height="630" fill="url(#og-glow)" />
+
+  <!-- Outer Hairline Architectural Frame -->
+  <rect x="36" y="36" width="1128" height="558" rx="14" stroke="#23262f" stroke-width="1" />
+  <!-- Corner Crosshair Ticks -->
+  <g stroke="#6c8cff" stroke-width="1.5" opacity="0.65">
+    <path d="M36 56V36H56" />
+    <path d="M1144 36H1164V56" />
+    <path d="M36 574V594H56" />
+    <path d="M1144 594H1164V574" />
+  </g>
+
+  <!-- Top Brand Lockup: Geometric Tenon Joinery Mark -->
+  <g transform="translate(84, 88)">
+    <!-- Outer Mortise Frame -->
+    <rect x="0" y="0" width="44" height="44" rx="10" fill="#111318" stroke="#2d323e" stroke-width="1.2" />
+    <!-- Interlocking Tenon Geometry -->
+    <rect x="9" y="10" width="26" height="8" rx="2" fill="#f4f4f5" />
+    <rect x="18" y="18" width="8" height="16" rx="2" fill="#f4f4f5" />
+    <rect x="9" y="23" width="7" height="11" rx="2" fill="#6c8cff" />
+    <rect x="28" y="23" width="7" height="11" rx="2" fill="#6c8cff" />
+  </g>
+  <text x="142" y="117" fill="#f4f4f5" font-family="ui-sans-serif, system-ui, -apple-system, 'Inter', sans-serif" font-size="22" font-weight="650" letter-spacing="-0.025em">Tenon UI</text>
+
+  <!-- Subtle MIT Badge -->
+  <rect x="248" y="96" width="144" height="28" rx="14" fill="#111318" stroke="#23262f" stroke-width="1" />
+  <circle cx="264" cy="110" r="3" fill="#6c8cff" />
+  <text x="275" y="114.5" fill="#969eae" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="550">Open Source · MIT</text>
+
+  <!-- Headline -->
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Inter', sans-serif" font-weight="700" letter-spacing="-0.035em">
+    <text x="84" y="236" fill="#f4f4f5" font-size="56">Free React, Next.js &amp;</text>
+    <text x="84" y="302" fill="#f4f4f5" font-size="56">Tailwind Components</text>
+    <text x="84" y="368" fill="#6c8cff" font-size="56">+ AI Prompts</text>
+  </g>
+
+  <!-- Supporting Copy -->
+  <text x="84" y="424" fill="#969eae" font-family="ui-sans-serif, system-ui, -apple-system, 'Inter', sans-serif" font-size="21" font-weight="400">
+    Production-ready UI blocks with dark mode, motion specs,
+  </text>
+  <text x="84" y="454" fill="#969eae" font-family="ui-sans-serif, system-ui, -apple-system, 'Inter', sans-serif" font-size="21" font-weight="400">
+    and copy-paste prompts built for modern design systems.
+  </text>
+
+  <!-- Bottom Feature Pills -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="550">
+    <rect x="84" y="502" width="136" height="34" rx="8" fill="#111318" stroke="#23262f" />
+    <text x="104" y="523.5" fill="#f4f4f5">TypeScript</text>
+
+    <rect x="232" y="502" width="136" height="34" rx="8" fill="#111318" stroke="#23262f" />
+    <text x="252" y="523.5" fill="#f4f4f5">Tailwind v4</text>
+
+    <rect x="380" y="502" width="150" height="34" rx="8" fill="#1c2230" stroke="#31416b" />
+    <text x="400" y="523.5" fill="#6c8cff">AI Prompt Spec</text>
+  </g>
+
+  <!-- Right-Side Architectural UI Preview Plate -->
+  <g transform="translate(778, 128)">
+    <!-- Back Offset Card -->
+    <rect x="24" y="-14" width="320" height="394" rx="14" fill="#111318" stroke="#23262f" stroke-width="1" opacity="0.65" />
+
+    <!-- Foreground Specimen Plate -->
+    <rect x="0" y="0" width="320" height="394" rx="14" fill="#111318" stroke="url(#og-card-line)" stroke-width="1.2" />
+
+    <!-- Chrome Bar -->
+    <line x1="0" y1="42" x2="320" y2="42" stroke="#23262f" stroke-width="1" />
+    <circle cx="22" cy="21" r="4" fill="#2d323e" />
+    <circle cx="36" cy="21" r="4" fill="#2d323e" />
+    <circle cx="50" cy="21" r="4" fill="#2d323e" />
+    <text x="218" y="25" fill="#969eae" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">component.tsx</text>
+
+    <!-- Mini Token Swatches -->
+    <text x="24" y="72" fill="#969eae" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing="0.08em">TOKENS</text>
+    <rect x="24" y="84" width="62" height="24" rx="5" fill="#191c24" stroke="#23262f" />
+    <rect x="94" y="84" width="62" height="24" rx="5" fill="#6c8cff" />
+    <rect x="164" y="84" width="62" height="24" rx="5" fill="#3b5bdb" />
+    <rect x="234" y="84" width="62" height="24" rx="5" fill="#f4f4f5" />
+
+    <!-- Mini Chart Area -->
+    <rect x="24" y="128" width="272" height="122" rx="10" fill="#090a0c" stroke="#23262f" />
+    <text x="40" y="152" fill="#f4f4f5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">Preview Surface</text>
+    <text x="236" y="152" fill="#6c8cff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">+24%</text>
+    <path d="M40 226 C78 220, 102 198, 138 202 C174 206, 198 176, 234 182 C256 186, 268 170, 280 166" stroke="#6c8cff" stroke-width="2.2" stroke-linecap="round" fill="none" />
+    <circle cx="280" cy="166" r="3.5" fill="#f4f4f5" stroke="#6c8cff" stroke-width="2" />
+
+    <!-- Mini Prompt Block -->
+    <rect x="24" y="268" width="272" height="98" rx="10" fill="#181b22" stroke="#23262f" />
+    <text x="40" y="294" fill="#6c8cff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">&gt; promptSpec</text>
+    <rect x="40" y="308" width="208" height="7" rx="3.5" fill="#2d323e" />
+    <rect x="40" y="324" width="168" height="7" rx="3.5" fill="#2d323e" />
+    <rect x="40" y="340" width="124" height="7" rx="3.5" fill="#3b5bdb" opacity="0.65" />
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 36" width="140" height="36" fill="none" role="img" aria-label="cairn">
+  <title>cairn</title>
+  <g fill="#18181b">
+    <rect x="6" y="22.5" width="20" height="5.5" rx="2.75" />
+    <rect x="9" y="15.5" width="14" height="5" rx="2.5" />
+    <rect x="12.2" y="9" width="7.6" height="4.5" rx="2.25" />
+  </g>
+  <text x="36" y="23.5" fill="#18181b" font-family="ui-sans-serif, system-ui, -apple-system, 'Inter', sans-serif" font-size="17" font-weight="550" letter-spacing="0.02em">cairn</text>
+</svg>

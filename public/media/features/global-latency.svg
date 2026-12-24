@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" fill="none" role="img" aria-label="Minimal isometric edge network lattice with signal indigo latency arcs connecting global regions">
+  <title>Global Latency</title>
+  <defs>
+    <radialGradient id="gl-glow" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#3b5bdb" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#fafafa" stop-opacity="0" />
+    </radialGradient>
+    <filter id="gl-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0f1115" flood-opacity="0.07" />
+    </filter>
+  </defs>
+
+  <!-- Architectural Surface -->
+  <rect width="1200" height="800" fill="#fafafa" />
+  <rect width="1200" height="800" fill="url(#gl-glow)" />
+
+  <!-- Subtle Corner Registration -->
+  <g stroke="#d4d4d8" stroke-width="1">
+    <path d="M40 52V40H52M1148 40H1160V52M40 748V760H52M1160 748V760H1148" />
+  </g>
+  <text x="64" y="48" fill="#666c7a" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="0.08em">EDGE TOPOLOGY / ANYCAST ROUTING</text>
+  <text x="1018" y="48" fill="#3b5bdb" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">● 7 REGIONS LIVE</text>
+
+  <!-- Minimal Isometric Diamond Grid -->
+  <g stroke="#e4e4e7" stroke-width="1">
+    <!-- Down-right diagonals -->
+    <line x1="160" y1="390" x2="600" y2="610" />
+    <line x1="220" y1="360" x2="660" y2="580" />
+    <line x1="280" y1="330" x2="720" y2="550" />
+    <line x1="340" y1="300" x2="780" y2="520" />
+    <line x1="400" y1="270" x2="840" y2="490" />
+    <line x1="460" y1="240" x2="900" y2="460" />
+    <line x1="520" y1="210" x2="960" y2="430" />
+    <line x1="580" y1="180" x2="1020" y2="400" />
+    <!-- Down-left diagonals -->
+    <line x1="600" y1="170" x2="160" y2="390" />
+    <line x1="660" y1="200" x2="220" y2="420" />
+    <line x1="720" y1="230" x2="280" y2="450" />
+    <line x1="780" y1="260" x2="340" y2="480" />
+    <line x1="840" y1="290" x2="400" y2="510" />
+    <line x1="900" y1="320" x2="460" y2="540" />
+    <line x1="960" y1="350" x2="520" y2="570" />
+    <line x1="1020" y1="380" x2="580" y2="600" />
+  </g>
+
+  <!-- Raised Isometric Region Slabs -->
+  <!-- SFO (Left) -->
+  <g>
+    <polygon points="310,395 360,370 410,395 360,420" fill="#ffffff" stroke="#d4d4d8" stroke-width="1" />
+    <polygon points="310,395 360,420 360,438 310,413" fill="#e4e4e7" />
+    <polygon points="410,395 360,420 360,438 410,413" fill="#d4d4d8" />
+    <circle cx="360" cy="395" r="5" fill="#18181b" />
+  </g>
+
+  <!-- IAD (Center-Left Primary Hub) -->
+  <g>
+    <polygon points="470,455 530,425 590,455 530,485" fill="#eef2ff" stroke="#3b5bdb" stroke-width="1.4" />
+    <polygon points="470,455 530,485 530,510 470,480" fill="#c7d2fe" />
+    <polygon points="590,455 530,485 530,510 590,480" fill="#a5b4fc" />
+    <circle cx="530" cy="455" r="11" fill="#3b5bdb" opacity="0.18" />
+    <circle cx="530" cy="455" r="5.5" fill="#3b5bdb" />
+  </g>
+
+  <!-- LHR (Center-Top) -->
+  <g>
+    <polygon points="570,295 620,270 670,295 620,320" fill="#ffffff" stroke="#d4d4d8" stroke-width="1" />
+    <polygon points="570,295 620,320 620,336 570,311" fill="#e4e4e7" />
+    <polygon points="670,295 620,320 620,336 670,311" fill="#d4d4d8" />
+    <circle cx="620" cy="295" r="5" fill="#3b5bdb" />
+  </g>
+
+  <!-- FRA (Upper Center-Right) -->
+  <g>
+    <polygon points="690,345 740,320 790,345 740,370" fill="#ffffff" stroke="#d4d4d8" stroke-width="1" />
+    <polygon points="690,345 740,370 740,386 690,361" fill="#e4e4e7" />
+    <polygon points="790,345 740,370 740,386 790,361" fill="#d4d4d8" />
+    <circle cx="740" cy="345" r="5" fill="#18181b" />
+  </g>
+
+  <!-- NRT (Right) -->
+  <g>
+    <polygon points="840,395 890,370 940,395 890,420" fill="#ffffff" stroke="#d4d4d8" stroke-width="1" />
+    <polygon points="840,395 890,420 890,436 840,411" fill="#e4e4e7" />
+    <polygon points="940,395 890,420 890,436 940,411" fill="#d4d4d8" />
+    <circle cx="890" cy="395" r="5" fill="#3b5bdb" />
+  </g>
+
+  <!-- SIN (Lower Center-Right) -->
+  <g>
+    <polygon points="680,485 730,460 780,485 730,510" fill="#18181b" stroke="#0f1115" stroke-width="1" />
+    <polygon points="680,485 730,510 730,526 680,501" fill="#27272a" />
+    <polygon points="780,485 730,510 730,526 780,501" fill="#090a0c" />
+    <circle cx="730" cy="485" r="5" fill="#6c8cff" />
+  </g>
+
+  <!-- SYD (Bottom Right) -->
+  <g>
+    <polygon points="800,535 846,512 892,535 846,558" fill="#ffffff" stroke="#d4d4d8" stroke-width="1" />
+    <polygon points="800,535 846,558 846,572 800,549" fill="#e4e4e7" />
+    <polygon points="892,535 846,558 846,572 892,549" fill="#d4d4d8" />
+    <circle cx="846" cy="535" r="4.5" fill="#18181b" />
+  </g>
+
+  <!-- Signal Indigo Routing Arcs -->
+  <path d="M360 395 Q445 310 530 455" stroke="#3b5bdb" stroke-width="2" fill="none" stroke-opacity="0.85" />
+  <path d="M360 395 Q480 205 620 295" stroke="#6c8cff" stroke-width="1.6" stroke-dasharray="5 5" fill="none" />
+  <path d="M530 455 Q540 245 620 295" stroke="#3b5bdb" stroke-width="2.2" fill="none" />
+  <path d="M620 295 Q690 225 740 345" stroke="#3b5bdb" stroke-width="2" fill="none" />
+  <path d="M740 345 Q830 235 890 395" stroke="#3b5bdb" stroke-width="2" fill="none" />
+  <path d="M530 455 Q640 390 730 485" stroke="#6c8cff" stroke-width="1.8" stroke-dasharray="4 4" fill="none" />
+  <path d="M740 345 Q770 400 730 485" stroke="#3b5bdb" stroke-width="1.8" fill="none" stroke-opacity="0.7" />
+  <path d="M730 485 Q805 445 846 535" stroke="#3b5bdb" stroke-width="1.8" fill="none" />
+  <path d="M890 395 Q900 475 846 535" stroke="#6c8cff" stroke-width="1.5" fill="none" />
+
+  <!-- Floating Region & Latency Labels -->
+  <g filter="url(#gl-shadow)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <!-- SFO -->
+    <rect x="268" y="344" width="76" height="24" rx="6" fill="#ffffff" stroke="#e4e4e7" />
+    <text x="278" y="360" fill="#0f1115" font-size="10.5" font-weight="600">SFO · 14ms</text>
+    <!-- IAD -->
+    <rect x="444" y="514" width="84" height="24" rx="6" fill="#3b5bdb" />
+    <text x="455" y="530" fill="#ffffff" font-size="10.5" font-weight="600">IAD · 11ms</text>
+    <!-- LHR -->
+    <rect x="576" y="236" width="82" height="24" rx="6" fill="#ffffff" stroke="#e4e4e7" />
+    <text x="587" y="252" fill="#0f1115" font-size="10.5" font-weight="600">LHR · 22ms</text>
+    <!-- FRA -->
+    <rect x="756" y="302" width="82" height="24" rx="6" fill="#ffffff" stroke="#e4e4e7" />
+    <text x="767" y="318" fill="#0f1115" font-size="10.5" font-weight="600">FRA · 19ms</text>
+    <!-- NRT -->
+    <rect x="886" y="344" width="82" height="24" rx="6" fill="#ffffff" stroke="#e4e4e7" />
+    <text x="897" y="360" fill="#0f1115" font-size="10.5" font-weight="600">NRT · 34ms</text>
+    <!-- SIN -->
+    <rect x="614" y="528" width="82" height="24" rx="6" fill="#18181b" />
+    <text x="625" y="544" fill="#6c8cff" font-size="10.5" font-weight="600">SIN · 29ms</text>
+    <!-- SYD -->
+    <rect x="866" y="564" width="82" height="24" rx="6" fill="#ffffff" stroke="#e4e4e7" />
+    <text x="877" y="580" fill="#0f1115" font-size="10.5" font-weight="600">SYD · 41ms</text>
+  </g>
+
+  <!-- Bottom-Left Summary Card -->
+  <g filter="url(#gl-shadow)">
+    <rect x="76" y="618" width="322" height="114" rx="12" fill="#ffffff" stroke="#e4e4e7" stroke-width="1" />
+  </g>
+  <text x="102" y="649" fill="#8e95a3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">EDGE ROUTING MATRIX</text>
+  <text x="102" y="688" fill="#0f1115" font-family="ui-sans-serif, system-ui, sans-serif" font-size="30" font-weight="700" letter-spacing="-0.03em">24 ms</text>
+  <text x="196" y="685" fill="#666c7a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">global median</text>
+  <line x1="102" y1="704" x2="372" y2="704" stroke="#f0f0f2" stroke-width="1" />
+  <text x="102" y="721" fill="#3b5bdb" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">99.99% cache hit · auto-failover</text>
+</svg>

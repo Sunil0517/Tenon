@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 36" width="140" height="36" fill="none" role="img" aria-label="Sable">
+  <title>Sable</title>
+  <defs>
+    <mask id="sable-cut">
+      <rect x="6" y="8" width="20" height="20" rx="5" fill="#ffffff" />
+      <path d="M19.5 13.5H14.5C13.12 13.5 12 14.4 12 15.5C12 16.6 13.12 17.5 14.5 17.5H17.5C18.88 17.5 20 18.4 20 19.5C20 20.6 18.88 21.5 17.5 21.5H12.5" stroke="#000000" stroke-width="2.2" stroke-linecap="round" />
+    </mask>
+  </defs>
+  <rect x="6" y="8" width="20" height="20" rx="5" fill="#18181b" mask="url(#sable-cut)" />
+  <text x="36" y="23" fill="#18181b" font-family="ui-sans-serif, system-ui, -apple-system, 'Inter', sans-serif" font-size="14" font-weight="650" letter-spacing="0.16em">SABLE</text>
+</svg>

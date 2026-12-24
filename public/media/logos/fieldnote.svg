@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 36" width="140" height="36" fill="none" role="img" aria-label="fieldnote">
+  <title>fieldnote</title>
+  <g>
+    <path d="M7 7.5C7 6.395 7.895 5.5 9 5.5H19L24.5 11V28.5C24.5 29.605 23.605 30.5 22.5 30.5H9C7.895 30.5 7 29.605 7 28.5V7.5Z" stroke="#18181b" stroke-width="2" stroke-linejoin="round" />
+    <path d="M18.5 5.5V11.5H24.5" stroke="#18181b" stroke-width="2" stroke-linejoin="round" />
+    <rect x="11" y="16" width="9.5" height="2" rx="1" fill="#18181b" />
+    <rect x="11" y="20.5" width="6.5" height="2" rx="1" fill="#18181b" />
+    <circle cx="19.5" cy="24.5" r="1.5" fill="#18181b" />
+  </g>
+  <text x="34" y="23.5" fill="#18181b" font-family="ui-sans-serif, system-ui, -apple-system, 'Inter', sans-serif" font-size="16" font-weight="550" letter-spacing="-0.02em">fieldnote</text>
+</svg>

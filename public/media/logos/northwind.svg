@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 36" width="140" height="36" fill="none" role="img" aria-label="Northwind">
+  <title>Northwind</title>
+  <g>
+    <path d="M16 5.5L26.5 18L16 30.5L5.5 18L16 5.5Z" stroke="#18181b" stroke-width="1.9" stroke-linejoin="round" />
+    <path d="M16 9.5L20.5 18.5L16 16.5L11.5 18.5L16 9.5Z" fill="#18181b" />
+    <path d="M16 26.5L13.5 20.8L16 22L18.5 20.8L16 26.5Z" fill="#18181b" opacity="0.45" />
+  </g>
+  <text x="35" y="23.5" fill="#18181b" font-family="ui-sans-serif, system-ui, -apple-system, 'Inter', sans-serif" font-size="15.5" font-weight="600" letter-spacing="-0.025em">Northwind</text>
+</svg>
