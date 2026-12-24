@@ -30,15 +30,12 @@
     <path d="M1144 594H1164V574" />
   </g>
 
-  <!-- Top Brand Lockup: Geometric Tenon Joinery Mark -->
-  <g transform="translate(84, 88)">
-    <!-- Outer Mortise Frame -->
-    <rect x="0" y="0" width="44" height="44" rx="10" fill="#111318" stroke="#2d323e" stroke-width="1.2" />
-    <!-- Interlocking Tenon Geometry -->
-    <rect x="9" y="10" width="26" height="8" rx="2" fill="#f4f4f5" />
-    <rect x="18" y="18" width="8" height="16" rx="2" fill="#f4f4f5" />
-    <rect x="9" y="23" width="7" height="11" rx="2" fill="#6c8cff" />
-    <rect x="28" y="23" width="7" height="11" rx="2" fill="#6c8cff" />
+  <!-- Top Brand Lockup: Geometric "T" Joinery Block Mark -->
+  <g transform="translate(84, 88) scale(1.375)">
+    <rect x="0.5" y="0.5" width="31" height="31" rx="7" fill="#090a0c" stroke="#23262f" stroke-width="0.9" />
+    <rect x="6" y="7" width="20" height="6" rx="1.8" fill="#f4f4f5" />
+    <rect x="12" y="15" width="6" height="10" rx="1.8" fill="#f4f4f5" />
+    <rect x="20" y="15" width="6" height="10" rx="1.8" fill="#6c8cff" />
   </g>
   <text x="142" y="117" fill="#f4f4f5" font-family="ui-sans-serif, system-ui, -apple-system, 'Inter', sans-serif" font-size="22" font-weight="650" letter-spacing="-0.025em">Tenon UI</text>
 

@@ -3,17 +3,20 @@ import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { CATEGORIES, FAMILIES } from "@/registry/categories";
 import { REGISTRY_INDEX } from "@/registry/index.generated";
-import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import { buildCollectionJsonLd, SITE_NAME, SITE_URL } from "@/lib/seo";
 import { Badge } from "@/components/ui/badge";
 
+const TITLE = "UI Component Categories";
+const DESCRIPTION =
+  "Browse all 20 UI component categories organized across navigation, marketing, social proof, media, and ambient effects.";
+
 export const metadata: Metadata = {
-  title: "Categories",
-  description:
-    "Browse all 20 UI component categories organized across navigation, marketing, social proof, media, and ambient effects.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/categories` },
   openGraph: {
     siteName: SITE_NAME,
-    title: "Categories — Tenon UI",
+    title: `${TITLE} | ${SITE_NAME}`,
     description:
       "All 20 React & Tailwind CSS v4 component categories with live counts, intro guides, and AI prompts.",
     url: `${SITE_URL}/categories`,
@@ -21,6 +24,7 @@ export const metadata: Metadata = {
 };
 
 export default function CategoriesIndexPage() {
+  const jsonLd = buildCollectionJsonLd(TITLE, DESCRIPTION, "/categories");
   const counts = new Map<string, number>();
   for (const item of REGISTRY_INDEX) {
     counts.set(item.category, (counts.get(item.category) ?? 0) + 1);
@@ -28,6 +32,10 @@ export default function CategoriesIndexPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="border-b border-border pb-8">
         <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-brand">
           Taxonomy

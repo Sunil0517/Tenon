@@ -10,14 +10,20 @@ import {
 } from "./prompt-builder";
 import { filterAndSortComponents } from "./search";
 import {
+  GITHUB_URL,
+  SITE_ALTERNATE_NAMES,
   SITE_NAME,
   SITE_URL,
   buildCategoryJsonLd,
   buildCategoryMetadata,
+  buildCollectionJsonLd,
   buildComponentJsonLd,
   buildComponentMetadata,
   buildRootMetadata,
   buildWebsiteJsonLd,
+  getSiteHost,
+  resolveSiteUrl,
+  stripBrandSuffix,
 } from "./seo";
 import {
   clearSavedSlugs,
@@ -400,28 +406,109 @@ describe("filterAndSortComponents", () => {
 });
 
 describe("seo helpers", () => {
-  it("builds root, component, and category metadata with canonical URLs", () => {
+  it("normalizes site URLs safely without throwing", () => {
+    expect(resolveSiteUrl("https://custom.example///")).toBe("https://custom.example");
+    expect(resolveSiteUrl("  https://custom.example/docs/  ")).toBe("https://custom.example/docs");
+    expect(resolveSiteUrl("")).toBe("https://tenon-rho.vercel.app");
+    expect(resolveSiteUrl("   ")).toBe("https://tenon-rho.vercel.app");
+    expect(resolveSiteUrl("not-a-url")).toBe("https://tenon-rho.vercel.app");
+    expect(resolveSiteUrl("ftp://custom.example")).toBe("https://tenon-rho.vercel.app");
+    expect(getSiteHost()).toBe(new URL(SITE_URL).host);
+  });
+
+  it("strips trailing brand suffixes cleanly without double-branding", () => {
+    expect(stripBrandSuffix("Hero Sections | Tenon UI")).toBe("Hero Sections");
+    expect(stripBrandSuffix("Card — Tenon UI")).toBe("Card");
+    expect(stripBrandSuffix("Grid - TenonUI")).toBe("Grid");
+    expect(stripBrandSuffix("Hero | tenon ui — TenonUI  ")).toBe("Hero");
+    expect(stripBrandSuffix("Kinetic Split Hero")).toBe("Kinetic Split Hero");
+  });
+
+  it("builds root, component, and category metadata with canonical URLs and googleBot robots", () => {
     const root = buildRootMetadata();
     expect(root.alternates?.canonical).toBe(SITE_URL);
     expect(root.openGraph?.siteName).toBe(SITE_NAME);
+    expect(root.applicationName).toBe(SITE_NAME);
+    expect(root.robots).toEqual({
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    });
 
     const comp = buildComponentMetadata(SAMPLE_HERO as ComponentMeta);
-    expect(comp.title).toBe(SAMPLE_HERO.seo.title);
+    const expectedCompTitle = stripBrandSuffix(SAMPLE_HERO.seo.title);
+    expect(comp.title).toBe(expectedCompTitle);
     expect(comp.alternates?.canonical).toBe(`${SITE_URL}/components/${SAMPLE_HERO.slug}`);
-    expect(comp.openGraph?.title).toBe(SAMPLE_HERO.seo.title);
+    expect(comp.openGraph?.title).toBe(`${expectedCompTitle} | ${SITE_NAME}`);
+    expect(comp.twitter?.title).toBe(`${expectedCompTitle} | ${SITE_NAME}`);
+
+    const brandedComp = buildComponentMetadata({
+      ...SAMPLE_HERO,
+      seo: { ...SAMPLE_HERO.seo, title: "Kinetic Split Hero | Tenon UI" },
+    } as ComponentMeta);
+    expect(brandedComp.title).toBe("Kinetic Split Hero");
+    expect(brandedComp.openGraph?.title).toBe(`Kinetic Split Hero | ${SITE_NAME}`);
 
     const cat = buildCategoryMetadata(SAMPLE_CATEGORY, 12);
+    expect(cat.title).toBe("Free React & Tailwind CSS Hero Sections");
     expect(cat.alternates?.canonical).toBe(`${SITE_URL}/categories/hero-sections`);
+    expect(cat.openGraph?.title).toBe(`Free React & Tailwind CSS Hero Sections | ${SITE_NAME}`);
+    expect(cat.twitter?.title).toBe(`Free React & Tailwind CSS Hero Sections | ${SITE_NAME}`);
     expect(cat.description).toContain("12");
   });
 
-  it("builds website JSON-LD with SearchAction", () => {
+  it("builds website JSON-LD graph with Organization, WebSite, and SoftwareApplication entity signals", () => {
     const jsonLd = buildWebsiteJsonLd();
-    expect(jsonLd["@type"]).toBe("WebSite");
-    expect(jsonLd.potentialAction["@type"]).toBe("SearchAction");
+    const graph = jsonLd["@graph"] as Array<Record<string, unknown>>;
+
+    const orgNode = graph.find((node) => node["@type"] === "Organization");
+    const websiteNode = graph.find((node) => node["@type"] === "WebSite");
+    const appNode = graph.find((node) => node["@type"] === "SoftwareApplication");
+
+    expect(orgNode).toBeDefined();
+    expect(orgNode?.["@id"]).toBe(`${SITE_URL}/#organization`);
+    expect(orgNode?.alternateName).toEqual([...SITE_ALTERNATE_NAMES]);
+    expect(orgNode?.sameAs).toEqual([GITHUB_URL]);
+
+    expect(websiteNode).toBeDefined();
+    expect(websiteNode?.["@id"]).toBe(`${SITE_URL}/#website`);
+    expect(websiteNode?.alternateName).toEqual([...SITE_ALTERNATE_NAMES]);
+    const potentialAction = websiteNode?.potentialAction as Record<string, unknown>;
+    expect(potentialAction["@type"]).toBe("SearchAction");
+
+    expect(appNode).toBeDefined();
+    expect(appNode?.codeRepository).toBe(GITHUB_URL);
+    expect(appNode?.license).toBe("https://opensource.org/licenses/MIT");
   });
 
-  it("builds component JSON-LD with MIT license and BreadcrumbList", () => {
+  it("builds collection JSON-LD with normalized route paths and breadcrumbs", () => {
+    const jsonLd = buildCollectionJsonLd(
+      "All Components | Tenon UI",
+      "Browse all components.",
+      "components/"
+    );
+    const graph = jsonLd["@graph"] as Array<Record<string, unknown>>;
+    const collectionNode = graph.find((node) => node["@type"] === "CollectionPage");
+    const breadcrumbNode = graph.find((node) => node["@type"] === "BreadcrumbList");
+
+    expect(collectionNode).toBeDefined();
+    expect(collectionNode?.name).toBe("All Components");
+    expect(collectionNode?.url).toBe(`${SITE_URL}/components`);
+
+    const crumbs = breadcrumbNode?.itemListElement as Array<Record<string, unknown>>;
+    expect(crumbs.length).toBe(2);
+    expect(crumbs[0].item).toBe(SITE_URL);
+    expect(crumbs[1].name).toBe("All Components");
+    expect(crumbs[1].item).toBe(`${SITE_URL}/components`);
+  });
+
+  it("builds component JSON-LD with MIT license, repository, author, and BreadcrumbList", () => {
     const jsonLd = buildComponentJsonLd(SAMPLE_HERO);
     const graph = jsonLd["@graph"] as Array<Record<string, unknown>>;
     const sourceNode = graph.find((node) => node["@type"] === "SoftwareSourceCode");
@@ -429,6 +516,8 @@ describe("seo helpers", () => {
 
     expect(sourceNode).toBeDefined();
     expect(sourceNode?.license).toBe("https://opensource.org/licenses/MIT");
+    expect(sourceNode?.codeRepository).toBe(GITHUB_URL);
+    expect(sourceNode?.author).toEqual({ "@id": `${SITE_URL}/#organization` });
     expect(sourceNode?.programmingLanguage).toBe("TypeScript");
     expect(sourceNode?.runtimePlatform).toBe("React / Next.js");
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { CATEGORIES } from "@/registry/categories";
 import { Badge } from "@/components/ui/badge";
+import { GITHUB_URL } from "@/lib/seo";
 
 const TOP_CATEGORY_SLUGS = [
   "hero-sections",
@@ -106,7 +107,18 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Tenon UI. Open source under the MIT License.</p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-5">
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-foreground"
+            >
+              GitHub
+            </a>
+            <Link href="/llms.txt" className="hover:text-foreground">
+              llms.txt
+            </Link>
             <Link href="/sitemap.xml" className="hover:text-foreground">
               Sitemap
             </Link>

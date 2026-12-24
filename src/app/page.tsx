@@ -98,9 +98,9 @@ export default function HomePage() {
             </h1>
 
             <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Architectural React, Next.js, and Tailwind CSS v4 sections with light/dark
-              tokens, standalone TSX source, and structured AI prompts you can paste into
-              any editor or stack.
+              Tenon UI gives you architectural React, Next.js, and Tailwind CSS v4 sections
+              with light/dark tokens, standalone TSX source, and structured AI prompts you
+              can paste into any editor or stack.
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
