@@ -13,6 +13,7 @@ import { CATEGORIES } from "@/registry/categories";
 import { REGISTRY_INDEX } from "@/registry/index.generated";
 import { ComponentCard } from "@/components/explorer/ComponentCard";
 import { SearchTriggerButton } from "@/components/site/CommandSearch";
+import { CopyButton } from "@/components/detail/CopyButton";
 import { Badge } from "@/components/ui/badge";
 import { buttonClassName } from "@/components/ui/button";
 
@@ -93,7 +94,7 @@ export default function HomePage() {
     {
       question: "Do I need to install a Tenon npm package?",
       answer:
-        "No. Each component is a single standalone TSX file you copy directly into your project with zero lock-in. Just install the lightweight peer dependency listed on the page (such as lucide-react or framer-motion) and paste the shared globals.css tokens.",
+        "No runtime npm library is required — every component is editable standalone TSX with zero lock-in. For faster setup, you can optionally run our zero-dependency CLI (`npx tenon-ui init`, `npx tenon-ui add <slug>`, or `npx tenon-ui prompt <slug>`) or install via `npx shadcn@latest add`, copying clean source files and local assets straight into your project.",
     },
   ];
 
@@ -165,7 +166,27 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="mt-7 flex justify-center">
+            <div className="mt-7 flex flex-col items-center justify-center gap-3">
+              <div className="inline-flex max-w-full items-center gap-3 rounded-lg border border-border bg-card px-3.5 py-2 shadow-xs">
+                <span className="font-mono text-[11px] font-medium text-brand select-none">
+                  $
+                </span>
+                <code className="overflow-x-auto font-mono text-xs text-foreground whitespace-nowrap">
+                  npx tenon-ui init
+                </code>
+                <CopyButton text="npx tenon-ui init" label="Copy" />
+                <span className="hidden text-border sm:inline" aria-hidden="true">
+                  |
+                </span>
+                <a
+                  href="https://www.npmjs.com/package/tenon-ui"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden shrink-0 font-mono text-[11px] text-muted-foreground transition-colors hover:text-foreground sm:inline"
+                >
+                  npm: tenon-ui
+                </a>
+              </div>
               <SearchTriggerButton />
             </div>
           </div>
@@ -388,11 +409,14 @@ export default function HomePage() {
                 <Code2 className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="mt-4 text-base font-semibold text-foreground">
-                Standalone TSX
+                Standalone TSX & CLI
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Zero lock-in or bloated npm wrapper packages. Every module compiles cleanly
-                with React 19, TypeScript strict mode, and Tailwind CSS v4 tokens.
+                Zero lock-in or bloated runtime wrapper packages. Copy files directly, or run{" "}
+                <code className="rounded bg-muted px-1 py-0.5 font-mono text-[11px] text-foreground">
+                  npx tenon-ui add
+                </code>{" "}
+                to install TSX, local assets, and peer deps in one step.
               </p>
             </div>
 

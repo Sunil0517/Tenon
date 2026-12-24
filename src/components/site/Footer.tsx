@@ -32,9 +32,18 @@ export function Footer() {
               Modular, open-source UI components built with Next.js, React, and Tailwind CSS v4.
               Copy standalone TSX or generate structured AI prompts for any stack.
             </p>
-            <div className="mt-5 flex items-center gap-2">
+            <div className="mt-5 flex flex-wrap items-center gap-2">
               <Badge variant="mono">MIT License</Badge>
               <Badge variant="mono">Tailwind v4</Badge>
+              <a
+                href="https://www.npmjs.com/package/tenon-ui"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Badge variant="brand" className="font-mono hover:opacity-90">
+                  npm: tenon-ui
+                </Badge>
+              </a>
             </div>
           </div>
 
@@ -106,8 +115,27 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Tenon UI. Open source under the MIT License.</p>
+          <p>
+            © {new Date().getFullYear()} Tenon UI by{" "}
+            <a
+              href="https://github.com/Sunil0517"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-foreground hover:underline"
+            >
+              Sunil0517
+            </a>
+            . Open source under the MIT License.
+          </p>
           <div className="flex flex-wrap items-center gap-5">
+            <a
+              href="https://www.npmjs.com/package/tenon-ui"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-foreground"
+            >
+              npm
+            </a>
             <a
               href={GITHUB_URL}
               target="_blank"

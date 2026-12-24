@@ -24,11 +24,22 @@ export function GET() {
 - **Name:** ${SITE_NAME} (also known as TenonUI)
 - **Website:** ${SITE_URL}
 - **GitHub Repository:** ${GITHUB_URL}
+- **Author:** Sunil0517 (https://github.com/Sunil0517)
+- **npm CLI Package:** https://www.npmjs.com/package/tenon-ui (\`tenon-ui\`)
 - **License:** MIT (free for personal and commercial projects)
 - **Total Components:** ${REGISTRY_INDEX.length}
 - **Categories:** ${CATEGORIES.length}
 - **Stack:** React 19, Next.js 16 (App Router), Tailwind CSS v4, TypeScript (strict), Framer Motion, Lucide React
 - **Theme Support:** Light & dark mode plus 40+ Tailwind v4 presets and live tweakcn community theme importing
+
+## CLI Installation
+
+- Initialize project tokens: \`npx tenon-ui init\`
+- Add any component (+ assets & peer deps): \`npx tenon-ui add <slug>\`
+- Print structured AI prompt: \`npx tenon-ui prompt <slug>\`
+- List/search catalog: \`npx tenon-ui list\` / \`npx tenon-ui search <query>\`
+- Shadcn CLI compatible: \`npx shadcn@latest add ${SITE_URL}/r/<slug>.json\`
+- Registry index JSON: ${SITE_URL}/r/registry.json
 
 ## Direct Answers
 

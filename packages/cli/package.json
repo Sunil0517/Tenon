@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "type": "module",
   "license": "MIT",
+  "author": {
+    "name": "Sunil0517",
+    "url": "https://github.com/Sunil0517"
+  },
   "description": "CLI to add editable Tenon UI React, Next.js & Tailwind CSS v4 components, local assets, theme tokens, and AI prompts.",
   "bin": {
     "tenon-ui": "./dist/index.js"

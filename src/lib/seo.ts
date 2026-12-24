@@ -64,6 +64,7 @@ export function buildRootMetadata(): Metadata {
     keywords: [
       "Tenon UI",
       "TenonUI",
+      "tenon-ui CLI",
       "React components",
       "Next.js UI library",
       "Tailwind CSS v4",
@@ -187,7 +188,7 @@ export function buildWebsiteJsonLd() {
         alternateName: [...SITE_ALTERNATE_NAMES],
         url: SITE_URL,
         logo: `${SITE_URL}/icon`,
-        sameAs: [GITHUB_URL],
+        sameAs: [GITHUB_URL, "https://www.npmjs.com/package/tenon-ui"],
       },
       {
         "@type": "WebSite",
