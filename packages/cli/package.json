@@ -9,7 +9,7 @@
   },
   "description": "CLI to add editable Tenon UI React, Next.js & Tailwind CSS v4 components, local assets, theme tokens, and AI prompts.",
   "bin": {
-    "tenon-ui": "./dist/index.js"
+    "tenon-ui": "dist/index.js"
   },
   "files": [
     "dist",
