@@ -47,7 +47,9 @@ const DEFAULT_DESCRIPTION =
   "Free, open-source React, Next.js, and Tailwind CSS v4 component library with live previews, light/dark themes, and structured AI prompts.";
 
 export function buildRootMetadata(): Metadata {
-  const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+  const googleVerification =
+    process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() ||
+    "d0b4qiSvK42c4FqNV14ZMitGXYVU5cE02iTAjMwfO9U";
 
   return {
     metadataBase: new URL(SITE_URL),
