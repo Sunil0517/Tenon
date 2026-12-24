@@ -72,6 +72,27 @@ function PreviewInner() {
     Record<string, unknown>
   > | null>(null);
   const [notFoundState, setNotFoundState] = React.useState(false);
+  const measureRef = React.useRef<HTMLDivElement | null>(null);
+
+  React.useEffect(() => {
+    const node = measureRef.current;
+    if (!node || typeof window === "undefined" || window.parent === window) return;
+
+    const postHeight = () => {
+      const height = Math.ceil(node.getBoundingClientRect().height);
+      if (height > 0) {
+        window.parent.postMessage(
+          { type: "tenon-preview-height", slug, height },
+          window.location.origin
+        );
+      }
+    };
+
+    postHeight();
+    const obs = new ResizeObserver(postHeight);
+    obs.observe(node);
+    return () => obs.disconnect();
+  }, [slug, LoadedComp]);
 
   React.useEffect(() => {
     const root = document.documentElement;
@@ -175,13 +196,7 @@ function PreviewInner() {
   }
 
   return (
-    <div
-      className={
-        themeParam === "dark"
-          ? "dark min-h-screen w-full bg-background text-foreground"
-          : "min-h-screen w-full bg-background text-foreground"
-      }
-    >
+    <div ref={measureRef} className="min-h-screen w-full bg-background text-foreground">
       <PreviewCatchBoundary>
         <LoadedComp />
       </PreviewCatchBoundary>

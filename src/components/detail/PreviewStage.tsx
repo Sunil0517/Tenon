@@ -12,42 +12,11 @@ import {
   Tablet,
 } from "lucide-react";
 import type { RegistryIndexEntry } from "@/registry/types";
-import { COMPONENT_LOADERS } from "@/registry/loaders";
 import { useTheme } from "@/components/site/ThemeProvider";
 import { cn } from "@/lib/utils";
 
 type ViewportMode = "desktop" | "tablet" | "mobile";
 type PreviewTheme = "light" | "dark";
-
-class StageErrorBoundary extends React.Component<
-  { children: React.ReactNode; title: string },
-  { hasError: boolean; message: string }
-> {
-  constructor(props: { children: React.ReactNode; title: string }) {
-    super(props);
-    this.state = { hasError: false, message: "" };
-  }
-
-  static getDerivedStateFromError(error: Error) {
-    return { hasError: true, message: error?.message ?? "Preview render error" };
-  }
-
-  render() {
-    if (this.state.hasError) {
-      return (
-        <div className="flex min-h-[320px] flex-col items-center justify-center p-8 text-center">
-          <p className="text-sm font-medium text-foreground">
-            Unable to render {this.props.title} inline
-          </p>
-          <p className="mt-1 max-w-md text-xs text-muted-foreground">
-            {this.state.message}
-          </p>
-        </div>
-      );
-    }
-    return this.props.children;
-  }
-}
 
 interface PreviewStageProps {
   entry: RegistryIndexEntry;
@@ -60,15 +29,20 @@ const HEIGHT_CLASS_MAP: Record<NonNullable<RegistryIndexEntry["previewHeight"]>,
   full: "min-h-[700px]",
 };
 
+const HEIGHT_MAP: Record<NonNullable<RegistryIndexEntry["previewHeight"]>, number> = {
+  sm: 360,
+  md: 500,
+  lg: 640,
+  full: 760,
+};
+
 export function PreviewStage({ entry }: PreviewStageProps) {
   const { preset, customTheme } = useTheme();
   const [viewport, setViewport] = React.useState<ViewportMode>("desktop");
   const [themeOverride, setThemeOverride] = React.useState<PreviewTheme | null>(null);
   const [replayKey, setReplayKey] = React.useState(0);
-  const [LoadedComp, setLoadedComp] = React.useState<React.ComponentType<
-    Record<string, unknown>
-  > | null>(null);
-  const [loadFailed, setLoadFailed] = React.useState(false);
+  const [reportedHeight, setReportedHeight] = React.useState<number | null>(null);
+  const [iframeLoadedKey, setIframeLoadedKey] = React.useState<string>("");
 
   const docTheme = React.useSyncExternalStore<PreviewTheme>(
     (cb) => {
@@ -81,26 +55,8 @@ export function PreviewStage({ entry }: PreviewStageProps) {
     () => "light"
   );
   const previewTheme: PreviewTheme = themeOverride ?? docTheme;
-  const loader = COMPONENT_LOADERS[entry.slug];
-  const loadError = loadFailed || !loader;
 
-  React.useEffect(() => {
-    if (!loader) return;
-    let cancelled = false;
-    loader()
-      .then((mod) => {
-        if (!cancelled && mod?.default) {
-          setLoadedComp(() => mod.default);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) setLoadFailed(true);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [loader]);
-
+  const baseHeight = HEIGHT_MAP[entry.previewHeight ?? "md"];
   const minHeightClass = HEIGHT_CLASS_MAP[entry.previewHeight ?? "md"];
   const encodedPreset = encodeURIComponent(preset);
   const iframeSrc = `/preview/${entry.slug}?theme=${previewTheme}&preset=${encodedPreset}&r=${replayKey}`;
@@ -108,6 +64,34 @@ export function PreviewStage({ entry }: PreviewStageProps) {
     () => (preset === "custom" && customTheme ? JSON.stringify(customTheme) : ""),
     [preset, customTheme]
   );
+  const iframeKey = `${viewport}-${previewTheme}-${preset}-${customThemeKey}-${replayKey}`;
+  const isIframeLoaded = iframeLoadedKey === iframeKey;
+
+  React.useEffect(() => {
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return;
+      const data = event.data as {
+        type?: unknown;
+        slug?: unknown;
+        height?: unknown;
+      } | null;
+      if (
+        data?.type === "tenon-preview-height" &&
+        data.slug === entry.slug &&
+        typeof data.height === "number" &&
+        Number.isFinite(data.height)
+      ) {
+        const clamped = Math.max(240, Math.min(1800, Math.ceil(data.height)));
+        setReportedHeight(clamped);
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [entry.slug]);
+
+  const resolvedDesktopHeight = reportedHeight
+    ? Math.max(baseHeight, reportedHeight)
+    : baseHeight;
 
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
@@ -192,29 +176,22 @@ export function PreviewStage({ entry }: PreviewStageProps) {
       >
         {viewport === "desktop" ? (
           <div
-            key={`${previewTheme}-${replayKey}`}
-            className={cn(
-              "w-full overflow-hidden bg-background text-foreground transition-colors",
-              minHeightClass,
-              previewTheme === "dark" && "dark"
-            )}
+            className={cn("relative w-full overflow-hidden bg-background", minHeightClass)}
+            style={{ height: resolvedDesktopHeight }}
           >
-            {loadError ? (
-              <div className="flex min-h-[320px] flex-col items-center justify-center p-8 text-center">
-                <p className="text-sm font-medium text-foreground">
-                  Preview loader unavailable for {entry.title}
-                </p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  Inspect the TSX source code or open the standalone preview route.
-                </p>
-              </div>
-            ) : LoadedComp ? (
-              <StageErrorBoundary title={entry.title}>
-                <LoadedComp />
-              </StageErrorBoundary>
-            ) : (
-              <div className={cn("w-full tenon-skeleton", minHeightClass)} />
-            )}
+            {!isIframeLoaded ? (
+              <div className="pointer-events-none absolute inset-0 tenon-skeleton" />
+            ) : null}
+            <iframe
+              key={iframeKey}
+              src={iframeSrc}
+              onLoad={() => setIframeLoadedKey(iframeKey)}
+              title={`${entry.title} desktop preview`}
+              className={cn(
+                "block h-full w-full border-0 bg-background transition-opacity duration-200",
+                isIframeLoaded ? "opacity-100" : "opacity-0"
+              )}
+            />
           </div>
         ) : (
           <div
@@ -226,7 +203,7 @@ export function PreviewStage({ entry }: PreviewStageProps) {
               <span>{previewTheme}</span>
             </div>
             <iframe
-              key={`${viewport}-${previewTheme}-${preset}-${customThemeKey}-${replayKey}`}
+              key={iframeKey}
               src={iframeSrc}
               title={`${entry.title} ${viewport} preview`}
               className={cn("block w-full border-0 bg-background", minHeightClass, "h-[640px]")}

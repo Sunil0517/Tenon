@@ -176,12 +176,16 @@ function subscribeToThemeStore(cb: () => void) {
   storeListeners.add(cb);
 
   const onStorage = (e: StorageEvent) => {
+    const isIsolatedPreview = window.location.pathname.startsWith("/preview/");
+    const params = isIsolatedPreview ? new URLSearchParams(window.location.search) : null;
     if (e.key === STORAGE_KEY) {
+      if (params?.has("theme")) return;
       if (e.newValue === "light" || e.newValue === "dark") {
         applyThemeClass(e.newValue);
       }
       cb();
     } else if (e.key === PRESET_STORAGE_KEY) {
+      if (params?.has("preset")) return;
       if (e.newValue === "custom") {
         const payload = parseCustomThemePayload(readCustomThemeRaw());
         if (payload) {
@@ -195,6 +199,7 @@ function subscribeToThemeStore(cb: () => void) {
       }
       cb();
     } else if (e.key === CUSTOM_THEME_STORAGE_KEY) {
+      if (params?.has("preset") && params.get("preset") !== "custom") return;
       const payload = parseCustomThemePayload(e.newValue);
       if (payload) {
         injectCustomThemeStyle(payload);
