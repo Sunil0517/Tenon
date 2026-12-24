@@ -118,7 +118,18 @@ export interface MediaAssetEntry {
   semanticTags: string[];
 }
 
+export interface ShadcnRegistryFile {
+  path: string;
+  target: string;
+  type: "registry:component";
+  content: string;
+}
+
 export interface CompiledRegistryPayload extends ComponentMeta {
+  $schema: string;
+  name: string;
+  type: "registry:block";
+  files: ShadcnRegistryFile[];
   sourceCode: string;
   installDependencies: string[];
 }

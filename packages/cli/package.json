@@ -1,0 +1,43 @@
+{
+  "name": "tenon-ui",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "CLI to add editable Tenon UI React, Next.js & Tailwind CSS v4 components, local assets, theme tokens, and AI prompts.",
+  "bin": {
+    "tenon-ui": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "bun test src/cli.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {},
+  "keywords": [
+    "tenon-ui",
+    "react",
+    "nextjs",
+    "tailwindcss",
+    "components",
+    "cli",
+    "shadcn",
+    "ai-prompts"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sunil0517/Tenon.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://tenon-rho.vercel.app",
+  "bugs": {
+    "url": "https://github.com/Sunil0517/Tenon/issues"
+  }
+}

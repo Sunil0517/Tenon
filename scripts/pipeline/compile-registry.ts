@@ -1,10 +1,27 @@
 import fs from "node:fs";
 import path from "node:path";
+import { TENON_GLOBALS_CSS_SNIPPET } from "../../src/lib/theme-tokens";
 import type {
   CompiledRegistryPayload,
   ComponentMeta,
   RegistryIndexEntry,
 } from "../../src/registry/types";
+
+function parseCssVarsBlock(css: string, selector: ":root" | ".dark"): Record<string, string> {
+  const escapedSelector = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const blockMatch = css.match(new RegExp(`${escapedSelector}\\s*\\{([^}]*)\\}`));
+  if (!blockMatch) {
+    return {};
+  }
+
+  const vars: Record<string, string> = {};
+  const declRegex = /(--[a-zA-Z0-9_-]+)\s*:\s*([^;{}]+);/g;
+  let match: RegExpExecArray | null;
+  while ((match = declRegex.exec(blockMatch[1])) !== null) {
+    vars[match[1]] = match[2].trim();
+  }
+  return vars;
+}
 
 function renderIndexFile(entries: RegistryIndexEntry[]): string {
   const serializedEntries = JSON.stringify(entries, null, 2);
@@ -98,10 +115,22 @@ export function compileRegistry(repoRoot: string): { count: number } {
     "utf8"
   );
 
-  const activeJsonFiles = new Set<string>();
+  const activeJsonFiles = new Set<string>(["registry.json", "theme.json"]);
   for (const { meta, sourceCode } of records) {
+    const fileTarget = `components/tenon/${meta.slug}.tsx`;
     const payload: CompiledRegistryPayload = {
       ...meta,
+      $schema: "https://ui.shadcn.com/schema/registry-item.json",
+      name: meta.slug,
+      type: "registry:block",
+      files: [
+        {
+          path: fileTarget,
+          target: fileTarget,
+          type: "registry:component",
+          content: sourceCode,
+        },
+      ],
       sourceCode,
       installDependencies: [...meta.dependencies],
     };
@@ -113,6 +142,52 @@ export function compileRegistry(repoRoot: string): { count: number } {
       "utf8"
     );
   }
+
+  const registryManifest = {
+    $schema: "https://ui.shadcn.com/schema/registry.json",
+    name: "tenon-ui",
+    homepage: (
+      process.env.NEXT_PUBLIC_SITE_URL || "https://tenon-rho.vercel.app"
+    ).replace(/\/+$/, ""),
+    items: records.map(({ meta }) => ({
+      name: meta.slug,
+      slug: meta.slug,
+      title: meta.title,
+      description: meta.description,
+      type: "registry:block" as const,
+      category: meta.category,
+      family: meta.family,
+      tags: meta.tags,
+      motionLevel: meta.motionLevel,
+      dependencies: meta.dependencies,
+      supportsDarkMode: meta.supportsDarkMode,
+      assets: meta.assets,
+    })),
+  };
+  fs.writeFileSync(
+    path.join(publicRegistryDir, "registry.json"),
+    JSON.stringify(registryManifest, null, 2) + "\n",
+    "utf8"
+  );
+
+  const themePayload = {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: "tenon-theme",
+    title: "Tenon Default Theme",
+    description:
+      "Default Tailwind CSS v4 semantic light and dark tokens for Tenon UI.",
+    type: "registry:style" as const,
+    css: TENON_GLOBALS_CSS_SNIPPET,
+    cssVars: {
+      light: parseCssVarsBlock(TENON_GLOBALS_CSS_SNIPPET, ":root"),
+      dark: parseCssVarsBlock(TENON_GLOBALS_CSS_SNIPPET, ".dark"),
+    },
+  };
+  fs.writeFileSync(
+    path.join(publicRegistryDir, "theme.json"),
+    JSON.stringify(themePayload, null, 2) + "\n",
+    "utf8"
+  );
 
   // Remove stale compiled payload JSON files
   for (const existing of fs.readdirSync(publicRegistryDir)) {

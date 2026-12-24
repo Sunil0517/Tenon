@@ -12,6 +12,7 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "public/r/**",
+    "packages/cli/dist/**",
     "src/registry/index.generated.ts",
     "src/registry/loaders.ts",
   ]),

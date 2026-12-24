@@ -1,0 +1,6211 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "tenon-ui",
+  "homepage": "https://tenon-rho.vercel.app",
+  "items": [
+    {
+      "name": "article-author-related",
+      "slug": "article-author-related",
+      "title": "Article Author Bio & Related Grid",
+      "description": "Post-article editorial footer combining an author biography card with a three-column related reading grid and metadata.",
+      "type": "registry:block",
+      "category": "articles-case-studies",
+      "family": "Dynamic & Media",
+      "tags": [
+        "article",
+        "author",
+        "bio",
+        "related-posts",
+        "blog",
+        "editorial"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/avatars/avatar-04.webp",
+        "/media/articles/article-02.webp",
+        "/media/articles/article-03.webp",
+        "/media/articles/article-04.webp"
+      ]
+    },
+    {
+      "name": "article-cover-story",
+      "slug": "article-cover-story",
+      "title": "Split Editorial Cover Story",
+      "description": "Magazine-style 7/5 split lead article card featuring edge-to-edge photography, issue pill, author byline, and action button.",
+      "type": "registry:block",
+      "category": "articles-case-studies",
+      "family": "Dynamic & Media",
+      "tags": [
+        "article",
+        "cover-story",
+        "editorial",
+        "magazine",
+        "featured",
+        "blog"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/articles/article-01.webp",
+        "/media/avatars/avatar-02.webp"
+      ]
+    },
+    {
+      "name": "article-event-cards",
+      "slug": "article-event-cards",
+      "title": "Filterable Event & Workshop Cards",
+      "description": "Upcoming events grid with client-side format tabs, floating date badges, location metadata, and crisp RSVP links.",
+      "type": "registry:block",
+      "category": "articles-case-studies",
+      "family": "Dynamic & Media",
+      "tags": [
+        "events",
+        "workshops",
+        "calendar",
+        "filterable",
+        "cards",
+        "meetups"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/articles/article-05.webp",
+        "/media/articles/article-06.webp",
+        "/media/articles/article-07.webp"
+      ]
+    },
+    {
+      "name": "article-featured-grid",
+      "slug": "article-featured-grid",
+      "title": "Asymmetric Featured Articles Grid",
+      "description": "Two-column editorial journal grid pairing one large lead essay with three stacked compact article cards on the right.",
+      "type": "registry:block",
+      "category": "articles-case-studies",
+      "family": "Dynamic & Media",
+      "tags": [
+        "blog",
+        "articles",
+        "journal",
+        "featured-grid",
+        "editorial",
+        "magazine"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/articles/article-08.webp",
+        "/media/articles/article-02.webp",
+        "/media/articles/article-03.webp",
+        "/media/articles/article-04.webp"
+      ]
+    },
+    {
+      "name": "beams-background",
+      "slug": "beams-background",
+      "title": "Beams Background",
+      "description": "Volumetric diagonal light beams background rendered with an OGL GLSL fragment shader, smooth fBM streaks, anti-banding dither, and automatic light/dark palette adaptation.",
+      "type": "registry:block",
+      "category": "background-effects",
+      "family": "Effects & Primitives",
+      "tags": [
+        "webgl",
+        "ogl",
+        "shader",
+        "beams",
+        "hero-background",
+        "dark-mode",
+        "volumetric"
+      ],
+      "motionLevel": "webgl",
+      "dependencies": [
+        "ogl"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "bento-grid-default",
+      "slug": "bento-grid-default",
+      "title": "Asymmetric Bento Grid",
+      "description": "Balanced 3-column asymmetric bento layout combining a wide analytics plate, compact uptime metric sparkline, release feed, integration tiles, and a high-contrast statement card.",
+      "type": "registry:block",
+      "category": "bento-grids",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "bento",
+        "grid",
+        "analytics",
+        "feed",
+        "integrations",
+        "saas",
+        "server-component"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/analytics-dashboard.svg"
+      ]
+    },
+    {
+      "name": "bento-motion-lab",
+      "slug": "bento-motion-lab",
+      "title": "Interactive Motion Lab Bento",
+      "description": "Animated 3-column interactive bento where every tile offers a live micro-interaction: hover spring card stack, layout toggle switches, pulsing status radar, animated metric sweep, and tactile keycaps.",
+      "type": "registry:block",
+      "category": "bento-grids",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "bento",
+        "interactive",
+        "framer-motion",
+        "spring",
+        "toggles",
+        "radar",
+        "micro-interactions"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "bento-photo-wheel",
+      "slug": "bento-photo-wheel",
+      "title": "Editorial Photo Wheel Bento",
+      "description": "Visual storytelling bento pairing editorial copy and studio notes with an interactive AnimatePresence photo deck, prev/next controls, keyboard navigation, and clickable thumbnail rail.",
+      "type": "registry:block",
+      "category": "bento-grids",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "bento",
+        "gallery",
+        "photo-deck",
+        "animate-presence",
+        "framer-motion",
+        "editorial",
+        "interactive"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/heroes/hero-studio-monolith.jpg",
+        "/media/portfolios/portfolio-01.webp",
+        "/media/portfolios/portfolio-04.webp",
+        "/media/portfolios/portfolio-05.webp",
+        "/media/portfolios/portfolio-06.webp"
+      ]
+    },
+    {
+      "name": "bento-two-row",
+      "slug": "bento-two-row",
+      "title": "Two-Row Architectural Bento",
+      "description": "Crisp two-row asymmetric bento grid pairing 2/3 + 1/3 top orchestration cards with inverted 1/3 + 2/3 bottom observability cards for structured product storytelling.",
+      "type": "registry:block",
+      "category": "bento-grids",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "bento",
+        "two-row",
+        "workflow",
+        "observability",
+        "architecture",
+        "static",
+        "server-component"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/workflow-canvas.svg",
+        "/media/features/api-metrics.svg"
+      ]
+    },
+    {
+      "name": "bento-two-row-three-column",
+      "slug": "bento-two-row-three-column",
+      "title": "Hairline 3×2 Capability Bento",
+      "description": "Structured 3-column by 2-row capability grid separated by single-pixel hairline borders, monospace numbered labels, and compact inline JSX UI diagrams.",
+      "type": "registry:block",
+      "category": "bento-grids",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "bento",
+        "hairline-grid",
+        "capabilities",
+        "monospace",
+        "diagrams",
+        "static",
+        "server-component"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "case-study-detail",
+      "slug": "case-study-detail",
+      "title": "Customer Case Study Detail Block",
+      "description": "Structured customer story section with client logo, KPI summary row, challenge and approach columns, checklist outcomes, and executive quote.",
+      "type": "registry:block",
+      "category": "articles-case-studies",
+      "family": "Dynamic & Media",
+      "tags": [
+        "case-study",
+        "customer-story",
+        "metrics",
+        "quote",
+        "enterprise",
+        "editorial"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/logos/ledgerly.svg",
+        "/media/portfolios/portfolio-05.webp",
+        "/media/avatars/avatar-06.webp"
+      ]
+    },
+    {
+      "name": "case-study-grid",
+      "slug": "case-study-grid",
+      "title": "Customer Case Study Metric Grid",
+      "description": "Two-column portfolio and customer story grid pairing 16:9 visuals, floating outcome badges, monochrome logos, and sector pills.",
+      "type": "registry:block",
+      "category": "articles-case-studies",
+      "family": "Dynamic & Media",
+      "tags": [
+        "case-studies",
+        "customers",
+        "grid",
+        "metrics",
+        "logos",
+        "b2b"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/logos/northwind.svg",
+        "/media/logos/quarry.svg",
+        "/media/logos/halcyon.svg",
+        "/media/logos/harbor.svg",
+        "/media/portfolios/portfolio-01.webp",
+        "/media/portfolios/portfolio-02.webp",
+        "/media/portfolios/portfolio-03.webp",
+        "/media/portfolios/portfolio-04.webp"
+      ]
+    },
+    {
+      "name": "content-about-three-column",
+      "slug": "content-about-three-column",
+      "title": "Three-Column Mission & About",
+      "description": "Balanced studio mission section with three equal hairline-topped columns for Principles, Craft, and Impact plus staggered reveals.",
+      "type": "registry:block",
+      "category": "content-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "about",
+        "mission",
+        "three-column",
+        "editorial",
+        "framer-motion",
+        "values"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "content-agenda-tabs",
+      "slug": "content-agenda-tabs",
+      "title": "Multi-Day Conference Agenda Tabs",
+      "description": "Interactive multi-day conference schedule with animated tab indicator, track badges, speaker rows, and keyboard arrow navigation.",
+      "type": "registry:block",
+      "category": "content-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "agenda",
+        "schedule",
+        "tabs",
+        "event",
+        "conference",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "content-animated-split",
+      "slug": "content-animated-split",
+      "title": "Masked Editorial Animated Split",
+      "description": "Two-column editorial split pairing staggered copy, KPI stats, and CTA with a clip-path masked studio image reveal.",
+      "type": "registry:block",
+      "category": "content-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "split",
+        "editorial",
+        "clip-path",
+        "reveal",
+        "framer-motion",
+        "storytelling"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/feature-01.webp"
+      ]
+    },
+    {
+      "name": "content-category-filter",
+      "slug": "content-category-filter",
+      "title": "Searchable Category Filter Grid",
+      "description": "Client-side filterable article and resource grid with category pills, live keyword search, animated transitions, and empty-state reset.",
+      "type": "registry:block",
+      "category": "content-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "filter",
+        "search",
+        "articles",
+        "grid",
+        "interactive",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/articles/article-01.webp",
+        "/media/articles/article-02.webp",
+        "/media/articles/article-03.webp",
+        "/media/articles/article-04.webp",
+        "/media/articles/article-05.webp",
+        "/media/articles/article-06.webp"
+      ]
+    },
+    {
+      "name": "content-changelog-roadmap",
+      "slug": "content-changelog-roadmap",
+      "title": "Filterable Changelog & Roadmap",
+      "description": "Developer changelog and product roadmap timeline with version tags, Shipped/In Progress/Planned filter pills, and release notes.",
+      "type": "registry:block",
+      "category": "content-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "changelog",
+        "roadmap",
+        "timeline",
+        "filter",
+        "developer",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "content-depth-journey",
+      "slug": "content-depth-journey",
+      "title": "Perspective Depth Scroll Journey",
+      "description": "Sticky narrative intro paired with layered scroll-linked chapter cards tilting cleanly forward with subtle perspective depth.",
+      "type": "registry:block",
+      "category": "content-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "scroll-linked",
+        "perspective",
+        "storytelling",
+        "sticky",
+        "framer-motion",
+        "chapters"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/heroes/hero-01.webp",
+        "/media/portfolios/portfolio-01.webp",
+        "/media/features/feature-02.webp",
+        "/media/articles/article-07.webp"
+      ]
+    },
+    {
+      "name": "content-focus-statement",
+      "slug": "content-focus-statement",
+      "title": "Scroll-Lit Manifesto Statement",
+      "description": "Bold centered manifesto block progressively illuminating each word from muted ink to crisp full contrast as you scroll through.",
+      "type": "registry:block",
+      "category": "content-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "manifesto",
+        "scroll-reveal",
+        "typography",
+        "statement",
+        "framer-motion",
+        "useScroll"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "content-form-centered",
+      "slug": "content-form-centered",
+      "title": "Centered Contact Card Form",
+      "description": "Focused single-column contact card with full validation, topic selector, accessible error alerts, and instant confirmation feedback.",
+      "type": "registry:block",
+      "category": "forms-newsletters",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "form",
+        "contact",
+        "centered",
+        "validation",
+        "accessible",
+        "dark-mode"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "content-form-contact-details",
+      "slug": "content-form-contact-details",
+      "title": "Contact Details & Inquiry Form",
+      "description": "Two-column contact page combining email, phone, office address, and hours metadata beside a clean validated inquiry form card.",
+      "type": "registry:block",
+      "category": "forms-newsletters",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "form",
+        "contact",
+        "details",
+        "split",
+        "business",
+        "dark-mode"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "content-form-dark-cinematic",
+      "slug": "content-form-dark-cinematic",
+      "title": "Dark Cinematic Glass Contact Form",
+      "description": "Atmospheric always-dark contact showcase pairing a local moody backdrop scrim with a translucent glassmorphism inquiry form card.",
+      "type": "registry:block",
+      "category": "forms-newsletters",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "form",
+        "dark",
+        "cinematic",
+        "glass",
+        "agency",
+        "contact"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/heroes/hero-dark-04.webp"
+      ]
+    },
+    {
+      "name": "content-form-light-minimal",
+      "slug": "content-form-light-minimal",
+      "title": "Minimal Underline Editorial Form",
+      "description": "Ultra-minimal open-canvas contact form using bottom-hairline underline inputs and refined typographic submit link without box chrome.",
+      "type": "registry:block",
+      "category": "forms-newsletters",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "form",
+        "minimal",
+        "editorial",
+        "underline",
+        "contact",
+        "light-dark"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "content-form-split",
+      "slug": "content-form-split",
+      "title": "Split Media Demo Request Form",
+      "description": "Balanced 50/50 split card pairing a concise B2B demo request form on the left with crisp full-bleed studio photography on the right.",
+      "type": "registry:block",
+      "category": "forms-newsletters",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "form",
+        "split",
+        "demo-request",
+        "sales",
+        "image",
+        "contact"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/feature-03.webp"
+      ]
+    },
+    {
+      "name": "content-globe-network",
+      "slug": "content-globe-network",
+      "title": "Dotted Canvas Globe Network Section",
+      "description": "Zero-dependency rotating Canvas2D dotted sphere with glowing indigo mesh arcs paired beside edge latency KPI cards.",
+      "type": "registry:block",
+      "category": "utility-pages",
+      "family": "Navigation",
+      "tags": [
+        "globe",
+        "network",
+        "canvas",
+        "map",
+        "latency",
+        "edge"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "content-guided-finder",
+      "slug": "content-guided-finder",
+      "title": "Interactive Three-Step Guided Finder",
+      "description": "Interactive three-step decision helper and setup quiz guiding visitors smoothly to a tailored workflow or plan recommendation.",
+      "type": "registry:block",
+      "category": "content-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "quiz",
+        "wizard",
+        "finder",
+        "interactive",
+        "onboarding",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "content-legal-toc",
+      "slug": "content-legal-toc",
+      "title": "Legal Policy with Sticky TOC",
+      "description": "Clean privacy policy and documentation layout with sticky left table of contents, numbered prose sections, and retention table.",
+      "type": "registry:block",
+      "category": "content-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "legal",
+        "privacy",
+        "toc",
+        "documentation",
+        "static",
+        "server-component"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "content-map-location",
+      "slug": "content-map-location",
+      "title": "Interactive Studio Map & Locations",
+      "description": "Global office switcher pairing city selector cards with a crisp inline SVG coordinate grid map and animated detail panel.",
+      "type": "registry:block",
+      "category": "content-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "locations",
+        "map",
+        "offices",
+        "svg",
+        "interactive",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "content-marquee-ticker",
+      "slug": "content-marquee-ticker",
+      "title": "Dual-Row Editorial Marquee Ticker",
+      "description": "Continuous infinite horizontal editorial ticker pairing high-impact statements, monospace indices, and geometric Lucide icon separators.",
+      "type": "registry:block",
+      "category": "content-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "marquee",
+        "ticker",
+        "editorial",
+        "animated",
+        "framer-motion",
+        "typography"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "content-photo-marquee",
+      "slug": "content-photo-marquee",
+      "title": "Dual-Speed Photo Gallery Marquee",
+      "description": "Opposing dual-row studio photography marquee with varied editorial aspect ratios, edge fades, and smooth hover/manual pause controls.",
+      "type": "registry:block",
+      "category": "content-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "marquee",
+        "gallery",
+        "photography",
+        "dual-row",
+        "framer-motion",
+        "animated"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/portfolios/portfolio-05.webp",
+        "/media/portfolios/portfolio-06.webp",
+        "/media/portfolios/portfolio-07.webp",
+        "/media/portfolios/portfolio-08.webp",
+        "/media/portfolios/portfolio-09.webp",
+        "/media/portfolios/portfolio-10.webp",
+        "/media/portfolios/portfolio-11.webp",
+        "/media/portfolios/portfolio-12.webp"
+      ]
+    },
+    {
+      "name": "content-scroll-media-stack",
+      "slug": "content-scroll-media-stack",
+      "title": "Scroll-Linked Peeling Media Stack",
+      "description": "Scroll-choreographed card stack where layered visual plates peel upward smoothly with slight rotation alongside narrative prose.",
+      "type": "registry:block",
+      "category": "content-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "scroll-linked",
+        "media-stack",
+        "sticky",
+        "peel",
+        "framer-motion",
+        "storytelling"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/feature-07.webp",
+        "/media/features/feature-08.webp",
+        "/media/features/feature-09.webp",
+        "/media/features/feature-10.webp"
+      ]
+    },
+    {
+      "name": "content-scroll-scenes",
+      "slug": "content-scroll-scenes",
+      "title": "Scroll-Synced Crossfade Scenes",
+      "description": "Multi-scene editorial storytelling band crossfading full-bleed rounded media frames as accompanying narrative copy scrolls past.",
+      "type": "registry:block",
+      "category": "content-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "scroll-scenes",
+        "crossfade",
+        "storytelling",
+        "sticky",
+        "framer-motion",
+        "tabs"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/heroes/hero-05.webp",
+        "/media/heroes/hero-07.webp",
+        "/media/heroes/hero-08.webp",
+        "/media/heroes/hero-dark-03.webp"
+      ]
+    },
+    {
+      "name": "content-scroll-story",
+      "slug": "content-scroll-story",
+      "title": "Long-Form Chaptered Scroll Story",
+      "description": "Long-form editorial narrative combining a sticky chapter jump bar, horizontal reading progress indicator, callout metrics, and photography.",
+      "type": "registry:block",
+      "category": "content-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "scroll-story",
+        "editorial",
+        "long-form",
+        "chapters",
+        "framer-motion",
+        "reading-progress"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/articles/article-01.webp",
+        "/media/articles/article-02.webp",
+        "/media/articles/article-03.webp",
+        "/media/articles/article-04.webp"
+      ]
+    },
+    {
+      "name": "content-slat-gallery",
+      "slug": "content-slat-gallery",
+      "title": "Expandable Vertical Slat Gallery",
+      "description": "Architectural vertical slatted photo strip expanding smoothly on hover, click, or arrow-key focus to reveal captions and tags.",
+      "type": "registry:block",
+      "category": "content-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "gallery",
+        "slats",
+        "accordion",
+        "interactive",
+        "keyboard",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/articles/article-05.webp",
+        "/media/articles/article-06.webp",
+        "/media/articles/article-07.webp",
+        "/media/articles/article-08.webp",
+        "/media/portfolios/portfolio-05.webp",
+        "/media/portfolios/portfolio-09.webp"
+      ]
+    },
+    {
+      "name": "content-statement-reveal",
+      "slug": "content-statement-reveal",
+      "title": "Line-by-Line Scroll Statement Reveal",
+      "description": "High-contrast editorial pull-statement illuminating line by line on scroll with attribution metadata and default or inverted variants.",
+      "type": "registry:block",
+      "category": "content-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "statement",
+        "scroll-reveal",
+        "editorial",
+        "blockquote",
+        "framer-motion",
+        "contrast"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "content-sticky-default",
+      "slug": "content-sticky-default",
+      "title": "Sticky Narrative & Stacked Cards",
+      "description": "Classic two-column Server Component pairing a sticky left narrative introduction with cleanly stacked editorial cards on the right.",
+      "type": "registry:block",
+      "category": "content-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "sticky",
+        "editorial",
+        "server-component",
+        "cards",
+        "static",
+        "two-column"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/feature-07.webp",
+        "/media/features/feature-08.webp",
+        "/media/portfolios/portfolio-06.webp"
+      ]
+    },
+    {
+      "name": "content-video-theater",
+      "slug": "content-video-theater",
+      "title": "Chaptered Cinema Video Theater",
+      "description": "Cinema-framed showcase player using local poster photography, optional videoSrc prop, chapter selector strip, and Escape-dismissible modal.",
+      "type": "registry:block",
+      "category": "content-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "video",
+        "theater",
+        "modal",
+        "chapters",
+        "cinema",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/heroes/hero-dark-03.webp",
+        "/media/heroes/hero-05.webp",
+        "/media/heroes/hero-07.webp",
+        "/media/heroes/hero-08.webp"
+      ]
+    },
+    {
+      "name": "content-weekly-timetable",
+      "slug": "content-weekly-timetable",
+      "title": "Interactive Weekly Schedule Timetable",
+      "description": "Clean Mon–Fri weekly timetable grid with category filter pills, session capacity badges, host metadata, and mobile day selector.",
+      "type": "registry:block",
+      "category": "content-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "timetable",
+        "schedule",
+        "weekly",
+        "calendar",
+        "filter",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "content-world-map",
+      "slug": "content-world-map",
+      "title": "Interactive Edge World Map",
+      "description": "Stylized inline SVG world map with clickable city hubs, dynamic radiating route arcs, and live latency readout card.",
+      "type": "registry:block",
+      "category": "utility-pages",
+      "family": "Navigation",
+      "tags": [
+        "world-map",
+        "svg",
+        "edge",
+        "regions",
+        "interactive",
+        "arcs"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "cookie-consent-card",
+      "slug": "cookie-consent-card",
+      "title": "Floating Corner Cookie Consent Card",
+      "description": "Compact bottom-left cookie consent card with cookie icon badge, privacy policy link, equal accept/reject actions, and reopen chip.",
+      "type": "registry:block",
+      "category": "utility-pages",
+      "family": "Navigation",
+      "tags": [
+        "cookie",
+        "consent",
+        "gdpr",
+        "privacy",
+        "banner",
+        "card"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "cookie-consent-classic",
+      "slug": "cookie-consent-classic",
+      "title": "Full-Width Classic Cookie Banner",
+      "description": "Straightforward edge-to-edge bottom cookie consent bar with shield icon, inline policy link, and balanced Decline/Accept buttons.",
+      "type": "registry:block",
+      "category": "utility-pages",
+      "family": "Navigation",
+      "tags": [
+        "cookie",
+        "banner",
+        "classic",
+        "full-width",
+        "gdpr",
+        "privacy"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "cookie-consent-pill",
+      "slug": "cookie-consent-pill",
+      "title": "Floating Cookie Consent Pill Bar",
+      "description": "Ultra-minimal frosted pill cookie prompt designed for indie apps and developer sites that want polite, unobtrusive consent.",
+      "type": "registry:block",
+      "category": "utility-pages",
+      "family": "Navigation",
+      "tags": [
+        "cookie",
+        "pill",
+        "compact",
+        "minimal",
+        "floating",
+        "privacy"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "cookie-consent-privacy-center",
+      "slug": "cookie-consent-privacy-center",
+      "title": "Granular Privacy Preferences Center",
+      "description": "Full GDPR preference panel with locked essential toggle, accessible switch controls, save feedback, and Accept/Reject bulk actions.",
+      "type": "registry:block",
+      "category": "utility-pages",
+      "family": "Navigation",
+      "tags": [
+        "privacy",
+        "cookie",
+        "preferences",
+        "gdpr",
+        "toggles",
+        "settings"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "cta-aurora-beam",
+      "slug": "cta-aurora-beam",
+      "title": "Aurora Beam Dark CTA",
+      "description": "Atmospheric dark-capable centered CTA panel featuring slow-drifting indigo aurora light beams, faint architectural grid lines, crisp display copy, and dual action buttons.",
+      "type": "registry:block",
+      "category": "cta-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "cta",
+        "aurora",
+        "dark-mode",
+        "framer-motion",
+        "centered",
+        "indigo",
+        "conversion"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "cta-builder-stage",
+      "slug": "cta-builder-stage",
+      "title": "Developer Builder Stage CTA",
+      "description": "Developer-focused framed CTA stage featuring a radial dot-grid backdrop, registration corner marks, interlocking geometric joinery SVG motif, dual CTAs, and copyable quickstart command pill.",
+      "type": "registry:block",
+      "category": "cta-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "cta",
+        "developer",
+        "cli",
+        "copy-command",
+        "dot-grid",
+        "framer-motion",
+        "geometric"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "cta-countdown",
+      "slug": "cta-countdown",
+      "title": "Launch Countdown Waitlist CTA",
+      "description": "Early-access launch CTA with SSR-safe live tabular-nums ticking days, hours, minutes, and seconds built on useSyncExternalStore plus a validated waitlist email form and seat progress bar.",
+      "type": "registry:block",
+      "category": "cta-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "cta",
+        "countdown",
+        "timer",
+        "waitlist",
+        "hydration-safe",
+        "interactive",
+        "launch"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "cta-image-tiles",
+      "slug": "cta-image-tiles",
+      "title": "Staggered Image Tiles CTA",
+      "description": "High-impact conversion CTA pairing concise copy, dual action buttons, and proof metrics with a staggered 2×2 mosaic of rounded studio plates with subtle hover lift.",
+      "type": "registry:block",
+      "category": "cta-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "cta",
+        "image-tiles",
+        "mosaic",
+        "framer-motion",
+        "portfolio",
+        "staggered",
+        "conversion"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/feature-06.webp",
+        "/media/features/feature-08.webp",
+        "/media/portfolios/portfolio-02.webp",
+        "/media/heroes/hero-05.webp"
+      ]
+    },
+    {
+      "name": "cta-lead-magnet",
+      "slug": "cta-lead-magnet",
+      "title": "Playbook Lead Magnet CTA",
+      "description": "Playbook download CTA featuring a styled tilted document preview card with chapter stack alongside an email capture form with client-side validation and confirmation state.",
+      "type": "registry:block",
+      "category": "cta-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "cta",
+        "lead-magnet",
+        "ebook",
+        "email-capture",
+        "form",
+        "validation",
+        "interactive"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "cta-split-image",
+      "slug": "cta-split-image",
+      "title": "Split Studio Image CTA",
+      "description": "Balanced two-column conversion card pairing concise editorial copy, proof checkmarks, and dual action buttons on the left with a crisp rounded studio image on the right.",
+      "type": "registry:block",
+      "category": "cta-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "cta",
+        "split",
+        "image",
+        "studio",
+        "static",
+        "server-component",
+        "conversion"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/feature-05.webp"
+      ]
+    },
+    {
+      "name": "curved-integration-flow",
+      "slug": "curved-integration-flow",
+      "title": "Curved Integration Flow",
+      "description": "Hub-and-spoke curved SVG beam integration showcase connecting six Lucide tool nodes into a central core node with animated traveling signal pulses and interactive route inspection.",
+      "type": "registry:block",
+      "category": "interactive-ui",
+      "family": "Effects & Primitives",
+      "tags": [
+        "integrations",
+        "svg-beams",
+        "flow-diagram",
+        "framer-motion",
+        "hub-and-spoke",
+        "interactive"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "dotted-world-map",
+      "slug": "dotted-world-map",
+      "title": "Dotted World Map",
+      "description": "Responsive SVG dotted world map with animated arched Bezier routes, traveling signal pulses, pulsing hub markers, and hover latency tooltips across global regions.",
+      "type": "registry:block",
+      "category": "interactive-ui",
+      "family": "Effects & Primitives",
+      "tags": [
+        "world-map",
+        "svg",
+        "dotted-map",
+        "framer-motion",
+        "arcs",
+        "latency",
+        "interactive"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "faq-accordion-centered",
+      "slug": "faq-accordion-centered",
+      "title": "Centered FAQ Accordion",
+      "description": "Calm single-column accessible FAQ accordion with smooth height animation, rotating plus trigger, and crisp hairline dividers.",
+      "type": "registry:block",
+      "category": "faq-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "faq",
+        "accordion",
+        "centered",
+        "accessible",
+        "framer-motion",
+        "dark-mode"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "faq-display-accordion",
+      "slug": "faq-display-accordion",
+      "title": "Numbered Display FAQ Accordion",
+      "description": "Bold oversized typographic FAQ accordion with zero-padded monospace indices, optional category tags, and crisp hairline dividers.",
+      "type": "registry:block",
+      "category": "faq-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "faq",
+        "accordion",
+        "editorial",
+        "numbered",
+        "typography",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "faq-ink-fill",
+      "slug": "faq-ink-fill",
+      "title": "Ink Fill Hover FAQ Accordion",
+      "description": "High-contrast editorial FAQ where hovering or expanding any row smoothly inverts the surface fill using semantic primary ink tokens.",
+      "type": "registry:block",
+      "category": "faq-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "faq",
+        "accordion",
+        "hover-effect",
+        "contrast",
+        "editorial",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "faq-list-default",
+      "slug": "faq-list-default",
+      "title": "Two-Column Open FAQ Grid",
+      "description": "Clean static two-column FAQ grid displaying every question and answer visibly with zero client JavaScript for instant crawlability.",
+      "type": "registry:block",
+      "category": "faq-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "faq",
+        "static",
+        "grid",
+        "two-column",
+        "server-component",
+        "seo"
+      ],
+      "motionLevel": "static",
+      "dependencies": [],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "faq-problem-solution-image-accordion",
+      "slug": "faq-problem-solution-image-accordion",
+      "title": "Split Image FAQ Accordion",
+      "description": "Problem-and-solution FAQ accordion on the left synchronized with an animated product illustration preview frame on the right.",
+      "type": "registry:block",
+      "category": "faq-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "faq",
+        "accordion",
+        "split-layout",
+        "image-preview",
+        "interactive",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/analytics-dashboard.svg",
+        "/media/features/workflow-canvas.svg",
+        "/media/features/design-tokens.svg"
+      ]
+    },
+    {
+      "name": "faq-side-by-side",
+      "slug": "faq-side-by-side",
+      "title": "Sticky Side-by-Side FAQ",
+      "description": "Classic 2-column FAQ pairing a sticky left intro and support contact card with expandable hairline accordion items on the right.",
+      "type": "registry:block",
+      "category": "faq-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "faq",
+        "accordion",
+        "side-by-side",
+        "sticky",
+        "support-card",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "feature-before-after-split-cards",
+      "slug": "feature-before-after-split-cards",
+      "title": "Before vs. After Split Cards",
+      "description": "Side-by-side transformation cards contrasting manual legacy friction against automated outcomes with delta KPI strip below.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "comparison",
+        "before-after",
+        "split-cards",
+        "server-component",
+        "conversion",
+        "outcomes",
+        "saas"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "feature-capability-dial",
+      "slug": "feature-capability-dial",
+      "title": "Capability Dial",
+      "description": "Interactive radial circular dial where clicking capability nodes spins the active indicator arc and smoothly updates the detail panel.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "dial",
+        "radial",
+        "interactive",
+        "capabilities",
+        "architecture",
+        "tabs"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "feature-capability-matrix",
+      "slug": "feature-capability-matrix",
+      "title": "Structured Capability Matrix",
+      "description": "Grouped platform capability comparison matrix across three tiers with checkmarks, badge pills, sticky first column, and horizontal scroll.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "matrix",
+        "comparison",
+        "table",
+        "tiers",
+        "server-component",
+        "enterprise",
+        "checklist"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "feature-capability-rail",
+      "slug": "feature-capability-rail",
+      "title": "Interactive Capability Rail",
+      "description": "Vertical interactive tab rail with layoutId indicator and progress bar driving an AnimatePresence visual plate switcher on the right.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "tabs",
+        "rail",
+        "interactive",
+        "switcher",
+        "progress-bar",
+        "framer-motion",
+        "product-tour"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/analytics-dashboard.svg",
+        "/media/features/api-metrics.svg",
+        "/media/features/global-latency.svg",
+        "/media/features/mobile-app-shell.svg"
+      ]
+    },
+    {
+      "name": "feature-card-carousel",
+      "slug": "feature-card-carousel",
+      "title": "Feature Card Carousel",
+      "description": "Horizontal snap-scrolling feature card carousel with prev/next buttons, keyboard support, image frames, and a live scroll progress bar.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "carousel",
+        "horizontal-scroll",
+        "snap",
+        "cards",
+        "progress-bar",
+        "responsive"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/feature-01.webp",
+        "/media/features/feature-02.webp",
+        "/media/features/feature-03.webp",
+        "/media/features/feature-04.webp",
+        "/media/features/feature-05.webp"
+      ]
+    },
+    {
+      "name": "feature-centered-grid",
+      "slug": "feature-centered-grid",
+      "title": "Centered Feature Grid",
+      "description": "A zero-client-JS 3×2 hairline feature grid with centered editorial header, Lucide icon badges, and monospace metric tags.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "features",
+        "grid",
+        "hairline",
+        "server-component",
+        "saas",
+        "icons",
+        "minimal"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "feature-curved-integration",
+      "slug": "feature-curved-integration",
+      "title": "Curved Integration Diagram",
+      "description": "Feature showcase pairing headline and checklist with a curved SVG spoke diagram connecting five tool icons into a central core hub.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "integrations",
+        "svg",
+        "diagram",
+        "hub",
+        "animated",
+        "checklist"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "feature-dot-navigation-scroll",
+      "slug": "feature-dot-navigation-scroll",
+      "title": "Dot Navigation Scroll Chapters",
+      "description": "Vertical feature chapters paired with a sticky left dot-index navigation rail that tracks the active chapter smoothly on scroll.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "scroll-spy",
+        "sticky-nav",
+        "dot-index",
+        "chapters",
+        "narrative",
+        "illustrations"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/workflow-canvas.svg",
+        "/media/features/api-metrics.svg",
+        "/media/features/design-tokens.svg",
+        "/media/features/global-latency.svg"
+      ]
+    },
+    {
+      "name": "feature-expanding-panels",
+      "slug": "feature-expanding-panels",
+      "title": "Expanding Accordion Photo Panels",
+      "description": "Horizontal expanding photo accordion panels on desktop and vertical stack on mobile with smooth flex transitions and high-contrast overlays.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "accordion",
+        "panels",
+        "interactive",
+        "photography",
+        "framer-motion",
+        "expanding",
+        "editorial"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/feature-05.webp",
+        "/media/features/feature-06.webp",
+        "/media/features/feature-08.webp",
+        "/media/heroes/hero-03.webp"
+      ]
+    },
+    {
+      "name": "feature-glow-card-grid",
+      "slug": "feature-glow-card-grid",
+      "title": "Spotlight Glow Card Grid",
+      "description": "Cursor-tracking radial spotlight border glow card grid using local CSS variables, Lucide icons, and staggered entrance motion.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "features",
+        "spotlight",
+        "glow",
+        "interactive",
+        "framer-motion",
+        "cursor-tracking",
+        "cards"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "feature-horizontal-chapters",
+      "slug": "feature-horizontal-chapters",
+      "title": "Horizontal Chapters Switcher",
+      "description": "Interactive chapter switcher stepping horizontally through four numbered product chapters with animated directional slide transitions.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "chapters",
+        "tabs",
+        "horizontal",
+        "animated",
+        "slide-transition",
+        "showcase"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/analytics-dashboard.svg",
+        "/media/features/workflow-canvas.svg",
+        "/media/features/design-tokens.svg",
+        "/media/features/api-metrics.svg"
+      ]
+    },
+    {
+      "name": "feature-hotspot-explorer",
+      "slug": "feature-hotspot-explorer",
+      "title": "Hotspot Explorer",
+      "description": "Interactive annotated product preview with pulsing hotspot pins that reveal contextual callout cards on click, focus, or hover.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "hotspots",
+        "annotated-preview",
+        "interactive",
+        "dashboard",
+        "pins",
+        "tour"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/analytics-dashboard.svg"
+      ]
+    },
+    {
+      "name": "feature-hover-reveal-bento",
+      "slug": "feature-hover-reveal-bento",
+      "title": "Hover-Reveal Feature Bento",
+      "description": "Asymmetric six-tile bento grid featuring inline SVG micro-charts, latency bars, photography, and smooth hover-reveal detail cues.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "bento",
+        "hover-reveal",
+        "interactive",
+        "micro-charts",
+        "asymmetric",
+        "framer-motion",
+        "grid"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/portfolios/portfolio-07.webp",
+        "/media/portfolios/portfolio-11.webp",
+        "/media/features/global-latency.svg"
+      ]
+    },
+    {
+      "name": "feature-integration-stack",
+      "slug": "feature-integration-stack",
+      "title": "Integration Layer Stack",
+      "description": "Stacked integration layer diagram showing SDK, API, Webhooks, and Edge Sync cards peeling cleanly apart with hover depth and live details.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "stack",
+        "layers",
+        "sdk",
+        "api",
+        "webhooks",
+        "edge-sync",
+        "interactive"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "feature-interactive-timeline",
+      "slug": "feature-interactive-timeline",
+      "title": "Interactive Milestone Timeline",
+      "description": "Clickable milestone timeline with an animated progress rail switching feature summary cards, metrics, and local illustrations smoothly.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "timeline",
+        "milestones",
+        "roadmap",
+        "animate-presence",
+        "interactive",
+        "progress"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/design-tokens.svg",
+        "/media/features/workflow-canvas.svg",
+        "/media/features/feature-06.webp",
+        "/media/features/global-latency.svg"
+      ]
+    },
+    {
+      "name": "feature-marketplace-basic",
+      "slug": "feature-marketplace-basic",
+      "title": "App Marketplace Grid",
+      "description": "Filterable app and plugin card grid with category pills, crisp Lucide icons, install status badges, live search, and empty-state reset.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "marketplace",
+        "integrations",
+        "filter",
+        "search",
+        "grid",
+        "badges"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "feature-offset-checklist",
+      "slug": "feature-offset-checklist",
+      "title": "Offset Sticky Checklist",
+      "description": "Asymmetric Server Component pairing a sticky left intro headline against a generous right-hand hairline checklist with crisp icons.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "checklist",
+        "server-component",
+        "static",
+        "sticky",
+        "asymmetric",
+        "hairline"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "feature-order-constellation",
+      "slug": "feature-order-constellation",
+      "title": "Order Constellation Map",
+      "description": "Interactive circular constellation map positioning six app module pills around a central core with hover highlights and live detail card.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "constellation",
+        "radial",
+        "modules",
+        "interactive",
+        "svg-lines",
+        "diagram"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "feature-phone-use-cases",
+      "slug": "feature-phone-use-cases",
+      "title": "Phone Use-Cases Showcase",
+      "description": "Mobile product showcase pairing interactive use-case cards on left and right with a centered phone frame swapping live preview screens.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "mobile",
+        "phone-mockup",
+        "use-cases",
+        "interactive",
+        "preview",
+        "device"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/mobile-app-shell.svg",
+        "/media/features/feature-07.webp",
+        "/media/features/feature-08.webp",
+        "/media/features/feature-09.webp"
+      ]
+    },
+    {
+      "name": "feature-pinned-chapters",
+      "slug": "feature-pinned-chapters",
+      "title": "Pinned Scroll Chapters",
+      "description": "Scroll-linked chapter storytelling layout with a sticky right-side preview frame that swaps visuals as numbered chapters enter view.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "sticky",
+        "scroll",
+        "chapters",
+        "storytelling",
+        "framer-motion",
+        "editorial",
+        "product-tour"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/design-tokens.svg",
+        "/media/features/workflow-canvas.svg",
+        "/media/features/analytics-dashboard.svg",
+        "/media/features/feature-02.webp"
+      ]
+    },
+    {
+      "name": "feature-premium-saas-showcase",
+      "slug": "feature-premium-saas-showcase",
+      "title": "Tabbed Premium SaaS Showcase",
+      "description": "High-craft tabbed SaaS product showcase switching copy, checklist bullets, KPI metrics, and 3:2 visual plates with spring pill motion.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "features",
+        "saas",
+        "tabs",
+        "showcase",
+        "interactive",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/workflow-canvas.svg",
+        "/media/features/analytics-dashboard.svg",
+        "/media/features/design-tokens.svg"
+      ]
+    },
+    {
+      "name": "feature-prism-3d",
+      "slug": "feature-prism-3d",
+      "title": "Interactive 3D Prism Feature Cube",
+      "description": "Rotating CSS 3D four-face prism card showcase revealing architecture pillars smoothly as visitors click quadrant selector tabs.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "features",
+        "3d",
+        "prism",
+        "cube",
+        "interactive",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "feature-service-detail",
+      "slug": "feature-service-detail",
+      "title": "Interactive Service Detail Panel",
+      "description": "Selectable capability rail pairing scope cards on the left with a detailed deliverable, timeline, and visual preview panel on the right.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "features",
+        "services",
+        "deliverables",
+        "tabs",
+        "interactive",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/design-tokens.svg",
+        "/media/features/api-metrics.svg",
+        "/media/features/analytics-dashboard.svg"
+      ]
+    },
+    {
+      "name": "feature-showcase-bridge",
+      "slug": "feature-showcase-bridge",
+      "title": "Animated Pipeline Bridge Diagram",
+      "description": "Balanced input-to-output bridge diagram illustrating how design source tokens compile into standalone code with an animated signal pulse.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "features",
+        "bridge",
+        "pipeline",
+        "diagram",
+        "animated",
+        "framer-motion"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "feature-signal-flow",
+      "slug": "feature-signal-flow",
+      "title": "Animated Signal Flow Pipeline",
+      "description": "Four-stage telemetry signal flow cards connected by an animated light beam pulse illustrating latency budgets from ingest to audit log.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "features",
+        "signal-flow",
+        "telemetry",
+        "pipeline",
+        "animated",
+        "framer-motion"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "feature-simple",
+      "slug": "feature-simple",
+      "title": "Minimal Four-Column Feature Row",
+      "description": "Ultra-clean static four-column feature row pairing icon chips, concise titles, and tight descriptions with zero client JavaScript.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "features",
+        "minimal",
+        "four-column",
+        "static",
+        "server-component"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "feature-split-default",
+      "slug": "feature-split-default",
+      "title": "Alternating Split Features",
+      "description": "Alternating two-column feature showcase pairing numbered editorial copy, check bullets, and metric callouts with framed visual plates.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "features",
+        "split",
+        "alternating",
+        "two-column",
+        "server-component",
+        "checklist",
+        "showcase"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/analytics-dashboard.svg",
+        "/media/features/workflow-canvas.svg",
+        "/media/features/design-tokens.svg"
+      ]
+    },
+    {
+      "name": "feature-split-statement-cards",
+      "slug": "feature-split-statement-cards",
+      "title": "Split Statement & Trust Cards",
+      "description": "Sticky left editorial statement paired with a 2×2 grid of enterprise trust and security cards featuring metric badges.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "features",
+        "trust",
+        "security",
+        "split",
+        "cards",
+        "framer-motion"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "feature-stacked-card-spread",
+      "slug": "feature-stacked-card-spread",
+      "title": "Interactive Stacked Card Spread",
+      "description": "Layered fan of product module cards that smoothly springs apart into a balanced horizontal row on hover or button toggle.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "features",
+        "card-spread",
+        "fan",
+        "interactive",
+        "spring",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/api-metrics.svg",
+        "/media/features/analytics-dashboard.svg",
+        "/media/features/workflow-canvas.svg",
+        "/media/features/design-tokens.svg"
+      ]
+    },
+    {
+      "name": "feature-story-timeline",
+      "slug": "feature-story-timeline",
+      "title": "Editorial Story Timeline",
+      "description": "Vertical editorial product story timeline with scroll-linked animated progress rail, milestone dates, and alternating visual plates.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "timeline",
+        "story",
+        "scroll-linked",
+        "editorial",
+        "milestones",
+        "framer-motion",
+        "alternating"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/feature-01.webp",
+        "/media/features/feature-04.webp",
+        "/media/features/feature-09.webp",
+        "/media/heroes/hero-04.webp"
+      ]
+    },
+    {
+      "name": "feature-terminal-matrix",
+      "slug": "feature-terminal-matrix",
+      "title": "Interactive Developer Terminal",
+      "description": "Developer-focused feature section pairing highlight cards with a tabbed CLI/SDK terminal, copy-to-clipboard button, and output console.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "developer",
+        "terminal",
+        "cli",
+        "sdk",
+        "copy-code",
+        "interactive",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "feature-trust-cards",
+      "slug": "feature-trust-cards",
+      "title": "Enterprise Trust & Security Cards",
+      "description": "Four-column enterprise security and compliance strip featuring SOC 2, encryption, audit log, and uptime SLA cards with metric badges.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "trust",
+        "security",
+        "compliance",
+        "soc2",
+        "enterprise",
+        "framer-motion",
+        "sla"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "feature-us-vs-them",
+      "slug": "feature-us-vs-them",
+      "title": "Us vs. Them Comparison Cards",
+      "description": "High-contrast side-by-side comparison cards contrasting legacy workflow friction against your clean modern approach criterion by criterion.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "features",
+        "comparison",
+        "us-vs-them",
+        "conversion",
+        "framer-motion"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "feature-zoom-explorer",
+      "slug": "feature-zoom-explorer",
+      "title": "Interactive UI Zoom Explorer",
+      "description": "Click-to-zoom product inspection viewport smoothly panning and magnifying focused regions of an interface illustration with spring physics.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "features",
+        "zoom",
+        "inspector",
+        "interactive",
+        "product-tour",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/analytics-dashboard.svg"
+      ]
+    },
+    {
+      "name": "flowing-lines-background",
+      "slug": "flowing-lines-background",
+      "title": "Flowing Lines Background",
+      "description": "Shader-driven flowing topographic contour lines rendered with OGL that drift smoothly across the canvas and deflect softly around pointer movement.",
+      "type": "registry:block",
+      "category": "background-effects",
+      "family": "Effects & Primitives",
+      "tags": [
+        "webgl",
+        "ogl",
+        "topographic",
+        "wave-lines",
+        "interactive",
+        "shader",
+        "hero-background"
+      ],
+      "motionLevel": "webgl",
+      "dependencies": [
+        "ogl"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "footer-columns",
+      "slug": "footer-columns",
+      "title": "5-Column Sitemap Footer",
+      "description": "Classic five-column SaaS Server Component footer with brand blurb, animated system status indicator dot, four grouped sitemap columns, social buttons, and a crisp legal row.",
+      "type": "registry:block",
+      "category": "footers",
+      "family": "Navigation",
+      "tags": [
+        "footer",
+        "sitemap",
+        "multi-column",
+        "status-dot",
+        "saas",
+        "server-component"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "footer-curtain-reveal",
+      "slug": "footer-curtain-reveal",
+      "title": "Curtain Reveal Footer",
+      "description": "Editorial dark-capable reveal footer featuring an oversized interactive CTA link, quiet metadata strip, subtle radial brand aura, and staggered Framer Motion column entrances.",
+      "type": "registry:block",
+      "category": "footers",
+      "family": "Navigation",
+      "tags": [
+        "footer",
+        "editorial",
+        "reveal",
+        "dark",
+        "framer-motion",
+        "oversized-cta"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "footer-display-cta",
+      "slug": "footer-display-cta",
+      "title": "Display CTA Footer",
+      "description": "High-impact Server Component footer uniting a dramatic top conversion band ('Ready to build?') with dual CTAs, a multi-column directory, and a clean metadata strip.",
+      "type": "registry:block",
+      "category": "footers",
+      "family": "Navigation",
+      "tags": [
+        "footer",
+        "cta",
+        "conversion",
+        "display-type",
+        "multi-column",
+        "server-component"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "footer-halftone-wordmark",
+      "slug": "footer-halftone-wordmark",
+      "title": "Halftone Wordmark Footer",
+      "description": "Bold architectural footer featuring a crisp dotted halftone giant SVG wordmark anchored across the bottom edge.",
+      "type": "registry:block",
+      "category": "footers",
+      "family": "Navigation",
+      "tags": [
+        "footer",
+        "halftone",
+        "wordmark",
+        "svg",
+        "architectural",
+        "static",
+        "server-component"
+      ],
+      "motionLevel": "static",
+      "dependencies": [],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "footer-interactive-bento",
+      "slug": "footer-interactive-bento",
+      "title": "Interactive Bento Grid Footer",
+      "description": "Modular bento-grid footer with copyable email pill, live availability badge, social tiles, sitemap block, and crisp micro-interactions.",
+      "type": "registry:block",
+      "category": "footers",
+      "family": "Navigation",
+      "tags": [
+        "footer",
+        "bento",
+        "copy-email",
+        "interactive",
+        "status-badge",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "footer-luxury-editorial",
+      "slug": "footer-luxury-editorial",
+      "title": "Luxury Editorial Footer",
+      "description": "Restrained wide-tracking editorial footer with a serif-style display CTA, minimal hairline newsletter input, and calm column hierarchy.",
+      "type": "registry:block",
+      "category": "footers",
+      "family": "Navigation",
+      "tags": [
+        "footer",
+        "editorial",
+        "luxury",
+        "serif",
+        "newsletter",
+        "minimal",
+        "static"
+      ],
+      "motionLevel": "static",
+      "dependencies": [],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "footer-simple",
+      "slug": "footer-simple",
+      "title": "Simple Horizontal Footer",
+      "description": "Clean horizontal single-band Server Component footer with geometric brand mark, inline navigation links, social icons, and MIT/copyright metadata.",
+      "type": "registry:block",
+      "category": "footers",
+      "family": "Navigation",
+      "tags": [
+        "footer",
+        "minimal",
+        "single-band",
+        "server-component",
+        "static",
+        "social-links"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "footer-spotlight-grid",
+      "slug": "footer-spotlight-grid",
+      "title": "Spotlight Bento Footer",
+      "description": "Structured bento-style interactive footer organizing brand statement, sitemap, live status card, social links, and newsletter input into crisp bordered cells with pointer-tracking radial hover highlights.",
+      "type": "registry:block",
+      "category": "footers",
+      "family": "Navigation",
+      "tags": [
+        "footer",
+        "bento-grid",
+        "spotlight",
+        "interactive",
+        "status-card",
+        "newsletter"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "footer-wordmark-newsletter",
+      "slug": "footer-wordmark-newsletter",
+      "title": "Wordmark Newsletter Footer",
+      "description": "Interactive newsletter subscription footer with real email validation and success feedback above a clean sitemap grid and a monumental cropped display wordmark spanning the bottom edge.",
+      "type": "registry:block",
+      "category": "footers",
+      "family": "Navigation",
+      "tags": [
+        "footer",
+        "wordmark",
+        "newsletter",
+        "oversized-type",
+        "form-validation",
+        "editorial"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "footer-wordmark-settle",
+      "slug": "footer-wordmark-settle",
+      "title": "Scroll-Linked Wordmark Footer",
+      "description": "Scroll-linked reveal footer where an oversized brand wordmark subtly settles upward into crisp alignment along the bottom edge.",
+      "type": "registry:block",
+      "category": "footers",
+      "family": "Navigation",
+      "tags": [
+        "footer",
+        "scroll-reveal",
+        "wordmark",
+        "framer-motion",
+        "useScroll",
+        "oversized-type"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "gradient-line-reveal",
+      "slug": "gradient-line-reveal",
+      "title": "Gradient Line Reveal",
+      "description": "Scroll-linked architectural editorial reveal pairing a vertical cobalt-to-teal animated hairline with interactive milestone cards and a sticky analytics dashboard product plate.",
+      "type": "registry:block",
+      "category": "interactive-ui",
+      "family": "Effects & Primitives",
+      "tags": [
+        "scroll-reveal",
+        "framer-motion",
+        "timeline",
+        "editorial",
+        "gradient-line",
+        "interactive"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/analytics-dashboard.svg"
+      ]
+    },
+    {
+      "name": "header-aurora-glass",
+      "slug": "header-aurora-glass",
+      "title": "Aurora Glass Header",
+      "description": "Frosted glass navigation header featuring an ultra-subtle animated top-edge brand shimmer gradient, two-column icon dropdown preview panel, and polished mobile menu.",
+      "type": "registry:block",
+      "category": "navigation-headers",
+      "family": "Navigation",
+      "tags": [
+        "glassmorphism",
+        "aurora",
+        "dropdown",
+        "shimmer",
+        "framer-motion",
+        "header"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "header-capsule",
+      "slug": "header-capsule",
+      "title": "Capsule Floating Header",
+      "description": "Floating centered pill navbar with frosted glass backdrop blur, hairline border, Framer Motion layoutId active/hover pill indicator, and an animated mobile sheet.",
+      "type": "registry:block",
+      "category": "navigation-headers",
+      "family": "Navigation",
+      "tags": [
+        "floating",
+        "capsule",
+        "pill",
+        "glassmorphism",
+        "layoutId",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "header-cinematic-immersive",
+      "slug": "header-cinematic-immersive",
+      "title": "Cinematic Immersive Header",
+      "description": "Dark-capable full-width editorial header with an oversized hairline menu trigger, ambient backdrop panel, and smooth reveal overlay.",
+      "type": "registry:block",
+      "category": "navigation-headers",
+      "family": "Navigation",
+      "tags": [
+        "header",
+        "navigation",
+        "editorial",
+        "overlay",
+        "dark",
+        "framer-motion",
+        "menu"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "header-classic",
+      "slug": "header-classic",
+      "title": "Classic SaaS Header",
+      "description": "Balanced three-zone SaaS header with brand mark on the left, centered navigation links with active highlight, dual Sign In / Get Started actions on the right, and a smooth mobile drawer.",
+      "type": "registry:block",
+      "category": "navigation-headers",
+      "family": "Navigation",
+      "tags": [
+        "navbar",
+        "header",
+        "saas",
+        "centered-nav",
+        "dual-cta",
+        "mobile-menu"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "header-clock-strip",
+      "slug": "header-clock-strip",
+      "title": "Studio Clock Strip Header",
+      "description": "Studio header pairing an SSR-safe live multi-timezone clock strip with compact navigation links and an availability indicator.",
+      "type": "registry:block",
+      "category": "navigation-headers",
+      "family": "Navigation",
+      "tags": [
+        "header",
+        "clock",
+        "timezone",
+        "studio",
+        "navigation",
+        "ssr-safe",
+        "live"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "header-floating-trio",
+      "slug": "header-floating-trio",
+      "title": "Floating Trio Header",
+      "description": "Three distinct floating glass islands—brand pill left, navigation cluster center, and action pill right—that gain crisp elevation polish on scroll.",
+      "type": "registry:block",
+      "category": "navigation-headers",
+      "family": "Navigation",
+      "tags": [
+        "floating",
+        "islands",
+        "glassmorphism",
+        "scroll-aware",
+        "framer-motion",
+        "navbar"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "header-fullscreen-menu",
+      "slug": "header-fullscreen-menu",
+      "title": "Fullscreen Typographic Menu Header",
+      "description": "Minimal top bar opening a high-contrast typographic navigation menu with staggered link reveals and contact/social footer.",
+      "type": "registry:block",
+      "category": "navigation-headers",
+      "family": "Navigation",
+      "tags": [
+        "header",
+        "fullscreen-menu",
+        "typography",
+        "navigation",
+        "drawer",
+        "framer-motion"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "header-morph-island",
+      "slug": "header-morph-island",
+      "title": "Morphing Island Navbar",
+      "description": "Compact floating pill navbar that smoothly expands into a wider command and navigation island on hover or toggle.",
+      "type": "registry:block",
+      "category": "navigation-headers",
+      "family": "Navigation",
+      "tags": [
+        "header",
+        "island",
+        "pill",
+        "floating",
+        "command-bar",
+        "framer-motion",
+        "interactive"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "header-simple",
+      "slug": "header-simple",
+      "title": "Simple Header",
+      "description": "Ultra-clean single-row navigation header with geometric brand mark, concise links, single CTA button, and an accessible responsive mobile drawer.",
+      "type": "registry:block",
+      "category": "navigation-headers",
+      "family": "Navigation",
+      "tags": [
+        "navbar",
+        "header",
+        "minimal",
+        "single-row",
+        "mobile-menu",
+        "responsive"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "header-spotlight-mega",
+      "slug": "header-spotlight-mega",
+      "title": "Spotlight Mega-Menu Header",
+      "description": "Modern SaaS mega-menu header with animated AnimatePresence multi-column dropdown panels combining icon link rows with a highlighted feature preview card.",
+      "type": "registry:block",
+      "category": "navigation-headers",
+      "family": "Navigation",
+      "tags": [
+        "mega-menu",
+        "dropdown",
+        "spotlight",
+        "preview-card",
+        "framer-motion",
+        "saas"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/analytics-dashboard.svg",
+        "/media/features/workflow-canvas.svg"
+      ]
+    },
+    {
+      "name": "hero-3d-carousel",
+      "slug": "hero-3d-carousel",
+      "title": "3D Perspective Carousel Hero",
+      "description": "Interactive 3D rotating perspective card showcase hero with spring depth transitions, clickable flanking cards, indicator dots, and keyboard arrow controls.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "carousel",
+        "3d",
+        "perspective",
+        "portfolio",
+        "keyboard",
+        "interactive"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/portfolios/portfolio-01.webp",
+        "/media/portfolios/portfolio-02.webp",
+        "/media/portfolios/portfolio-03.webp",
+        "/media/portfolios/portfolio-04.webp",
+        "/media/portfolios/portfolio-05.webp"
+      ]
+    },
+    {
+      "name": "hero-automation-showcase",
+      "slug": "hero-automation-showcase",
+      "title": "Automation Workflow Showcase Hero",
+      "description": "Split SaaS hero pairing clear automation copy with a live animated workflow node card that cycles steps, highlights active latency, and previews step payloads.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "automation",
+        "workflow",
+        "saas",
+        "split",
+        "nodes",
+        "animated"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/workflow-canvas.svg"
+      ]
+    },
+    {
+      "name": "hero-background-image",
+      "slug": "hero-background-image",
+      "title": "Background Image Hero",
+      "description": "Full-bleed dark architectural photography hero with multi-stop scrim gradient, high-contrast centered headline, dual CTAs, and hairline footer rail.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "background-image",
+        "full-bleed",
+        "dark",
+        "scrim",
+        "architecture",
+        "server-component"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/heroes/hero-glass-prism.jpg"
+      ]
+    },
+    {
+      "name": "hero-editorial-collage",
+      "slug": "hero-editorial-collage",
+      "title": "Editorial Collage Hero",
+      "description": "Airy studio collage hero balancing a serif editorial headline and underlined secondary action with four staggered scroll-drifting photo plates.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "editorial",
+        "collage",
+        "serif",
+        "gallery",
+        "scroll",
+        "animated"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/portfolios/portfolio-04.webp",
+        "/media/portfolios/portfolio-05.webp",
+        "/media/portfolios/portfolio-01.webp",
+        "/media/heroes/hero-05.webp"
+      ]
+    },
+    {
+      "name": "hero-glass-cube",
+      "slug": "hero-glass-cube",
+      "title": "Glass Cube Developer Hero",
+      "description": "Technical developer hero pairing a rotating CSS 3D layered glass cube with a glowing brand core, CLI copy-to-clipboard snippet, and dual CTAs.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "3d",
+        "glass",
+        "cube",
+        "developer",
+        "cli",
+        "animated"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "hero-globe-showcase",
+      "slug": "hero-globe-showcase",
+      "title": "Dotted Globe Edge Hero",
+      "description": "Technical split hero pairing global-edge messaging and regional latency chips with an interactive Canvas2D dotted rotating globe and glowing routing arcs.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "globe",
+        "canvas",
+        "edge",
+        "infrastructure",
+        "technical",
+        "interactive"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "hero-gradient-default",
+      "slug": "hero-gradient-default",
+      "title": "Gradient SaaS Hero",
+      "description": "Calm centered SaaS hero featuring an announcement pill, subtle brand radial glow, architectural grid fade, dual CTAs, and framed dashboard preview.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "saas",
+        "centered",
+        "gradient",
+        "dashboard",
+        "badge",
+        "server-component"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/analytics-dashboard.svg"
+      ]
+    },
+    {
+      "name": "hero-gradient-line-reveal",
+      "slug": "hero-gradient-line-reveal",
+      "title": "Gradient Hairline Reveal Hero",
+      "description": "Crisp editorial hero framed by animated horizontal and vertical brand gradient hairlines that trace cleanly into place on mount.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "editorial",
+        "hairline",
+        "gradient",
+        "minimal",
+        "typography",
+        "animated"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "hero-growth-path",
+      "slug": "hero-growth-path",
+      "title": "Growth Trajectory Hero",
+      "description": "Metric-driven SaaS hero showcasing an animated SVG upward trajectory curve with interactive quarterly milestone dots and live KPI readout card.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "metrics",
+        "growth",
+        "svg",
+        "chart",
+        "fintech",
+        "interactive"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "hero-image-bottom",
+      "slug": "hero-image-bottom",
+      "title": "Scroll-Lift Showcase Hero",
+      "description": "Centered editorial SaaS hero over a rounded product showcase plate with scroll-linked lift, trust checklist, and bottom metric strip.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "showcase",
+        "scroll",
+        "metrics",
+        "fintech",
+        "dashboard",
+        "animated"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/analytics-dashboard.svg"
+      ]
+    },
+    {
+      "name": "hero-kinetic-matrix",
+      "slug": "hero-kinetic-matrix",
+      "title": "Kinetic Dot Matrix Hero",
+      "description": "Developer-focused centered hero set over an animated Canvas2D dot-matrix grid with shimmering wave highlights, pointer proximity glow, and copyable CLI command.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "matrix",
+        "canvas",
+        "developer",
+        "cli",
+        "dots",
+        "interactive"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "hero-kinetic-timeline",
+      "slug": "hero-kinetic-timeline",
+      "title": "Kinetic Release Timeline Hero",
+      "description": "Product release hero combining clean launch copy with a progressing horizontal timeline rail, clickable version chips, and animated release summary panel.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "timeline",
+        "changelog",
+        "releases",
+        "roadmap",
+        "tabs",
+        "animated"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "hero-kinetic-type",
+      "slug": "hero-kinetic-type",
+      "title": "Kinetic Typography Hero",
+      "description": "Expressive kinetic headline hero cycling product verbs with spring mask transitions, interactive verb selector pills, dot-grid backdrop, and stat strip.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "kinetic",
+        "typography",
+        "spring",
+        "masked",
+        "developer",
+        "animated"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "hero-object-showcase",
+      "slug": "hero-object-showcase",
+      "title": "Architectural Object Showcase Hero",
+      "description": "Luxury minimalist split hero framing a sculptural studio photograph on an architectural plinth with subtle floating depth and a refined specification ledger.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "minimalist",
+        "luxury",
+        "hardware",
+        "product",
+        "editorial",
+        "plinth"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/heroes/hero-studio-monolith.jpg"
+      ]
+    },
+    {
+      "name": "hero-parallax-gallery",
+      "slug": "hero-parallax-gallery",
+      "title": "Parallax Gallery Hero",
+      "description": "Centered value proposition hero over a dual-row horizontal scroll-linked parallax gallery displaying studio and architectural plates.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "parallax",
+        "gallery",
+        "scroll",
+        "portfolio",
+        "archive",
+        "animated"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/heroes/hero-01.webp",
+        "/media/heroes/hero-02.webp",
+        "/media/heroes/hero-04.webp",
+        "/media/heroes/hero-08.webp",
+        "/media/portfolios/portfolio-03.webp",
+        "/media/portfolios/portfolio-06.webp",
+        "/media/features/feature-01.webp",
+        "/media/heroes/hero-07.webp"
+      ]
+    },
+    {
+      "name": "hero-particle-morph",
+      "slug": "hero-particle-morph",
+      "title": "Particle Morph Field Hero",
+      "description": "Interactive Canvas2D particle drift hero whose subtle filaments and brand-tinted nodes smoothly coalesce around cursor movement behind centered headline copy.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "particles",
+        "canvas",
+        "cursor",
+        "interactive",
+        "ai",
+        "ambient"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "hero-product-carousel",
+      "slug": "hero-product-carousel",
+      "title": "Product Carousel Hero",
+      "description": "Split product launch hero featuring an interactive slide switcher cycling four showcase plates with layoutId pill tabs, arrows, and live specs.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "carousel",
+        "interactive",
+        "tabs",
+        "product",
+        "showcase",
+        "saas"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/workflow-canvas.svg",
+        "/media/features/api-metrics.svg",
+        "/media/features/design-tokens.svg",
+        "/media/features/global-latency.svg"
+      ]
+    },
+    {
+      "name": "hero-scroll-perspective",
+      "slug": "hero-scroll-perspective",
+      "title": "Scroll Perspective Hero",
+      "description": "High-craft perspective tilt hero where a framed product console smoothly rotates flat from a 3D angle and scales into place on scroll.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "perspective",
+        "3d",
+        "scroll",
+        "dashboard",
+        "product",
+        "animated"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/api-metrics.svg"
+      ]
+    },
+    {
+      "name": "hero-scroll-showcase",
+      "slug": "hero-scroll-showcase",
+      "title": "Pinned Scroll Showcase Hero",
+      "description": "Two-column scroll-linked hero pairing a sticky headline, CTAs, and progress rail with rising stacked visual preview cards driven by Framer Motion useScroll.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "scroll",
+        "sticky",
+        "showcase",
+        "split",
+        "cards",
+        "animated"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/heroes/hero-02.webp",
+        "/media/heroes/hero-04.webp",
+        "/media/heroes/hero-06.webp"
+      ]
+    },
+    {
+      "name": "hero-split-inset-review",
+      "slug": "hero-split-inset-review",
+      "title": "Split Inset Review Hero",
+      "description": "Asymmetric 12-column split hero pairing editorial copy, dual CTAs, and a customer rating card with an inset full-height photograph.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "split",
+        "testimonial",
+        "review",
+        "architecture",
+        "inset",
+        "animated"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/avatars/avatar-02.webp",
+        "/media/heroes/hero-03.webp"
+      ]
+    },
+    {
+      "name": "hero-staggered-wordmark",
+      "slug": "hero-staggered-wordmark",
+      "title": "Staggered Wordmark Hero",
+      "description": "Monumental split-line typographic hero revealing words with crisp spring mask clip transitions, hairline metadata bar, brand accent line, and replay button.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "wordmark",
+        "typography",
+        "stagger",
+        "mask",
+        "foundry",
+        "editorial"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "hero-tablet-scroll",
+      "slug": "hero-tablet-scroll",
+      "title": "Tablet Scroll Tilt Hero",
+      "description": "Centered analytics hero framing a sleek tablet hardware bezel that smoothly tilts flat and scales into view on scroll using Framer Motion useScroll.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "tablet",
+        "scroll",
+        "device",
+        "analytics",
+        "3d",
+        "animated"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/analytics-dashboard.svg"
+      ]
+    },
+    {
+      "name": "hero-thumbnail-slideshow",
+      "slug": "hero-thumbnail-slideshow",
+      "title": "Thumbnail Slideshow Hero",
+      "description": "Full-bleed visual stage hero with smooth crossfade transitions, bottom clickable thumbnail selector rail, timer progress bar, and pause toggle.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "slideshow",
+        "thumbnails",
+        "interactive",
+        "full-bleed",
+        "progress-bar",
+        "dark"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/heroes/hero-01.webp",
+        "/media/heroes/hero-08.webp",
+        "/media/heroes/hero-dark-01.webp",
+        "/media/heroes/hero-dark-02.webp"
+      ]
+    },
+    {
+      "name": "hero-type-window",
+      "slug": "hero-type-window",
+      "title": "Type Window Crossfade Hero",
+      "description": "Focused editorial hero framing rotating key value phrases inside a hairline rounded pill window with smooth blur-crossfade transitions and selectable tabs.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "editorial",
+        "typography",
+        "window",
+        "blur",
+        "rotating",
+        "minimal"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "hero-video-bg-cinematic",
+      "slug": "hero-video-bg-cinematic",
+      "title": "Cinematic Video Backdrop Hero",
+      "description": "Atmospheric dark hero backed by a local poster with subtle Ken Burns drift, optional videoSrc streaming prop, high-contrast scrims, and showreel modal.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "video",
+        "cinematic",
+        "dark",
+        "modal",
+        "ken-burns",
+        "film"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/heroes/hero-dark-01.webp"
+      ]
+    },
+    {
+      "name": "hero-video-scroll-scale",
+      "slug": "hero-video-scroll-scale",
+      "title": "Scroll-Scale Media Launch Hero",
+      "description": "Centered product launch hero where a rounded 16:9 media frame backed by a prism poster or optional videoSrc smoothly scales wider as the page scrolls.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "video",
+        "scroll",
+        "scale",
+        "launch",
+        "media",
+        "animated"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/heroes/hero-glass-prism.jpg"
+      ]
+    },
+    {
+      "name": "hero-wave-field",
+      "slug": "hero-wave-field",
+      "title": "Sine Wave Field Hero",
+      "description": "Atmospheric hero backed by a smooth lightweight Canvas2D sine-wave ribbon field that adapts automatically to light and dark themes with zero WebGL overhead.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "wave",
+        "canvas",
+        "audio",
+        "ambient",
+        "minimal",
+        "animated"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "hero-wordmark-stage",
+      "slug": "hero-wordmark-stage",
+      "title": "Wordmark Stage Hero",
+      "description": "Monumental editorial wordmark hero with staged vertical clip reveal, concise intro row, pill CTA, and full-width studio photography plate.",
+      "type": "registry:block",
+      "category": "hero-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "wordmark",
+        "editorial",
+        "minimal",
+        "studio",
+        "photography",
+        "animated"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/heroes/hero-studio-monolith.jpg"
+      ]
+    },
+    {
+      "name": "horizon-grid-panel",
+      "slug": "horizon-grid-panel",
+      "title": "Architectural Horizon Grid Panel",
+      "description": "Four-column hairline-joined feature panel set above a subtle CSS perspective horizon grid backdrop with staggered entrance reveals.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "features",
+        "horizon",
+        "grid",
+        "perspective",
+        "architectural",
+        "framer-motion"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "hover-ripple-field",
+      "slug": "hover-ripple-field",
+      "title": "Hover Ripple Field",
+      "description": "Interactive Canvas2D architectural dot grid where pointer glides and clicks launch smooth damped radial ripple waves displacing dot size, position, and cobalt tint.",
+      "type": "registry:block",
+      "category": "background-effects",
+      "family": "Effects & Primitives",
+      "tags": [
+        "canvas",
+        "dot-grid",
+        "ripple",
+        "interactive",
+        "zero-dependency",
+        "cursor-effect"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "integrations-grid",
+      "slug": "integrations-grid",
+      "title": "Integrations Grid",
+      "description": "Clean 4x2 hairline-bordered integration tile grid featuring Lucide icons, tool category tags, status badges, and hover arrow cues.",
+      "type": "registry:block",
+      "category": "logo-clouds",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "integrations",
+        "logo-cloud",
+        "grid",
+        "directory",
+        "server-component",
+        "badges"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "interactive-globe",
+      "slug": "interactive-globe",
+      "title": "Interactive Globe",
+      "description": "Interactive 3D dotted Canvas2D rotating globe featuring drag-to-spin inertia, recognizable stippled continents, elevated great-circle connection arcs, glowing city hub markers, and latency selector controls.",
+      "type": "registry:block",
+      "category": "interactive-ui",
+      "family": "Effects & Primitives",
+      "tags": [
+        "globe",
+        "3d-canvas",
+        "interactive",
+        "geolocation",
+        "network-map",
+        "edge",
+        "arcs"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "kinetic-features-panel",
+      "slug": "kinetic-features-panel",
+      "title": "Kinetic Interactive Features Panel",
+      "description": "Animated split feature panel with a shared layoutId vertical accent bar driving smooth horizontal content slides and ambient glow.",
+      "type": "registry:block",
+      "category": "feature-sections",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "features",
+        "kinetic",
+        "tabs",
+        "interactive",
+        "framer-motion",
+        "accent-bar"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "listing-amenity-grid",
+      "slug": "listing-amenity-grid",
+      "title": "Property & Space Amenity Grid",
+      "description": "Four-column listing amenity checklist pairing crisp Lucide icon tiles, concise descriptions, and Included vs. Add-on status pills.",
+      "type": "registry:block",
+      "category": "articles-case-studies",
+      "family": "Dynamic & Media",
+      "tags": [
+        "listing",
+        "amenities",
+        "property",
+        "coworking",
+        "icons",
+        "grid"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "listing-careers-board",
+      "slug": "listing-careers-board",
+      "title": "Searchable Careers Job Board",
+      "description": "Filterable open-roles directory with department tabs, live search input, compensation column, and clean empty-state recovery.",
+      "type": "registry:block",
+      "category": "articles-case-studies",
+      "family": "Dynamic & Media",
+      "tags": [
+        "careers",
+        "jobs",
+        "board",
+        "search",
+        "filter",
+        "directory"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "listing-detail",
+      "slug": "listing-detail",
+      "title": "Interactive Space Listing Detail",
+      "description": "Two-column property or venue detail view with clickable thumbnail gallery, rating chip, checklist highlights, and booking CTA panel.",
+      "type": "registry:block",
+      "category": "articles-case-studies",
+      "family": "Dynamic & Media",
+      "tags": [
+        "listing",
+        "detail",
+        "gallery",
+        "booking",
+        "venue",
+        "real-estate"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/heroes/hero-01.webp",
+        "/media/heroes/hero-02.webp",
+        "/media/heroes/hero-03.webp",
+        "/media/heroes/hero-08.webp"
+      ]
+    },
+    {
+      "name": "listing-grid",
+      "slug": "listing-grid",
+      "title": "Architectural Space Listing Grid",
+      "description": "Six-card responsive directory grid with 4:3 room photography, frosted category pills, ratings, city labels, and tabular pricing.",
+      "type": "registry:block",
+      "category": "articles-case-studies",
+      "family": "Dynamic & Media",
+      "tags": [
+        "listing",
+        "directory",
+        "grid",
+        "spaces",
+        "ratings",
+        "cards"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/heroes/hero-04.webp",
+        "/media/heroes/hero-05.webp",
+        "/media/heroes/hero-06.webp",
+        "/media/heroes/hero-07.webp",
+        "/media/heroes/hero-08.webp",
+        "/media/heroes/hero-01.webp"
+      ]
+    },
+    {
+      "name": "listing-product-collection",
+      "slug": "listing-product-collection",
+      "title": "Minimal E-Commerce Product Collection",
+      "description": "Four-column shop collection featuring 4:5 studio product cards, subtle status tags, live bag counter, and inline add-to-bag state.",
+      "type": "registry:block",
+      "category": "articles-case-studies",
+      "family": "Dynamic & Media",
+      "tags": [
+        "ecommerce",
+        "products",
+        "collection",
+        "shop",
+        "cart",
+        "listing"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/portfolios/portfolio-07.webp",
+        "/media/portfolios/portfolio-08.webp",
+        "/media/portfolios/portfolio-09.webp",
+        "/media/portfolios/portfolio-10.webp"
+      ]
+    },
+    {
+      "name": "logos-award-cabinet",
+      "slug": "logos-award-cabinet",
+      "title": "Award Cabinet",
+      "description": "Refined editorial awards and recognition strip featuring minimal laurel crest SVG badges, award titles, and year captions.",
+      "type": "registry:block",
+      "category": "logo-clouds",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "awards",
+        "laurel",
+        "recognition",
+        "logo-cloud",
+        "animated",
+        "editorial"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "logos-awards-press",
+      "slug": "logos-awards-press",
+      "title": "Press Mentions Strip",
+      "description": "As featured in press mention strip combining monochrome partner wordmarks with clickable pull-quote excerpts.",
+      "type": "registry:block",
+      "category": "logo-clouds",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "press",
+        "mentions",
+        "quotes",
+        "logo-cloud",
+        "server-component",
+        "editorial"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/logos/fieldnote.svg",
+        "/media/logos/meridian.svg",
+        "/media/logos/halcyon.svg",
+        "/media/logos/cairn.svg"
+      ]
+    },
+    {
+      "name": "logos-cloud-default",
+      "slug": "logos-cloud-default",
+      "title": "Logo Cloud Default",
+      "description": "Classic balanced centered logo strip displaying monochrome dark-aware local SVG wordmarks with subtle resting opacity.",
+      "type": "registry:block",
+      "category": "logo-clouds",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "logo-cloud",
+        "minimal",
+        "monochrome",
+        "server-component",
+        "social-proof"
+      ],
+      "motionLevel": "static",
+      "dependencies": [],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/logos/kestrel.svg",
+        "/media/logos/gridline.svg",
+        "/media/logos/northwind.svg",
+        "/media/logos/ledgerly.svg",
+        "/media/logos/trellis.svg",
+        "/media/logos/harbor.svg"
+      ]
+    },
+    {
+      "name": "logos-crossing-ribbons",
+      "slug": "logos-crossing-ribbons",
+      "title": "Crossing Logo Ribbons",
+      "description": "Dynamic dual angled crossing marquee ribbons scrolling monochrome SVG wordmarks smoothly in opposite directions with edge fades.",
+      "type": "registry:block",
+      "category": "logo-clouds",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "marquee",
+        "ribbons",
+        "logo-cloud",
+        "animated",
+        "framer-motion",
+        "kinetic"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/logos/kestrel.svg",
+        "/media/logos/fieldnote.svg",
+        "/media/logos/gridline.svg",
+        "/media/logos/northwind.svg",
+        "/media/logos/pebble.svg",
+        "/media/logos/halcyon.svg",
+        "/media/logos/bramble.svg",
+        "/media/logos/cairn.svg",
+        "/media/logos/ledgerly.svg",
+        "/media/logos/meridian.svg",
+        "/media/logos/trellis.svg",
+        "/media/logos/quarry.svg"
+      ]
+    },
+    {
+      "name": "logos-cycling-wall",
+      "slug": "logos-cycling-wall",
+      "title": "Cycling Logo Wall",
+      "description": "Structured 3x2 logo wall that periodically cross-fades between two curated groups of customer wordmarks with pause and tab controls.",
+      "type": "registry:block",
+      "category": "logo-clouds",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "logo-wall",
+        "cycling",
+        "cross-fade",
+        "interactive",
+        "framer-motion",
+        "logo-cloud"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/logos/kestrel.svg",
+        "/media/logos/fieldnote.svg",
+        "/media/logos/gridline.svg",
+        "/media/logos/northwind.svg",
+        "/media/logos/pebble.svg",
+        "/media/logos/halcyon.svg",
+        "/media/logos/bramble.svg",
+        "/media/logos/cairn.svg",
+        "/media/logos/ledgerly.svg",
+        "/media/logos/meridian.svg",
+        "/media/logos/trellis.svg",
+        "/media/logos/quarry.svg"
+      ]
+    },
+    {
+      "name": "logos-integration-tiles",
+      "slug": "logos-integration-tiles",
+      "title": "Integration Tiles",
+      "description": "Elevated interactive tile grid pairing local SVG brand marks with concise integration descriptions, category filters, and animated hover spotlight borders.",
+      "type": "registry:block",
+      "category": "logo-clouds",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "integrations",
+        "spotlight",
+        "filterable",
+        "interactive",
+        "framer-motion",
+        "logo-cloud"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/logos/kestrel.svg",
+        "/media/logos/ledgerly.svg",
+        "/media/logos/gridline.svg",
+        "/media/logos/quarry.svg",
+        "/media/logos/harbor.svg",
+        "/media/logos/anvil.svg"
+      ]
+    },
+    {
+      "name": "logos-split",
+      "slug": "logos-split",
+      "title": "Logos Split",
+      "description": "Asymmetric two-column strip with a concise social-proof headline on the left and a crisp 3x2 bordered monochrome logo grid on the right.",
+      "type": "registry:block",
+      "category": "logo-clouds",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "logo-cloud",
+        "split",
+        "asymmetric",
+        "monochrome",
+        "server-component",
+        "grid"
+      ],
+      "motionLevel": "static",
+      "dependencies": [],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/logos/lumen.svg",
+        "/media/logos/sable.svg",
+        "/media/logos/harbor.svg",
+        "/media/logos/anvil.svg",
+        "/media/logos/bramble.svg",
+        "/media/logos/cairn.svg"
+      ]
+    },
+    {
+      "name": "logos-tiered-board",
+      "slug": "logos-tiered-board",
+      "title": "Tiered Partner Board",
+      "description": "Structured partner board grouping Founding Partners, Technology Allies, and Community Sponsors into tiered rows with hairline rules.",
+      "type": "registry:block",
+      "category": "logo-clouds",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "partners",
+        "sponsors",
+        "tiered",
+        "logo-cloud",
+        "server-component",
+        "directory"
+      ],
+      "motionLevel": "static",
+      "dependencies": [],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/logos/meridian.svg",
+        "/media/logos/northwind.svg",
+        "/media/logos/halcyon.svg",
+        "/media/logos/kestrel.svg",
+        "/media/logos/gridline.svg",
+        "/media/logos/ledgerly.svg",
+        "/media/logos/quarry.svg",
+        "/media/logos/fieldnote.svg",
+        "/media/logos/trellis.svg",
+        "/media/logos/pebble.svg",
+        "/media/logos/bramble.svg",
+        "/media/logos/cairn.svg",
+        "/media/logos/lumen.svg",
+        "/media/logos/sable.svg",
+        "/media/logos/harbor.svg"
+      ]
+    },
+    {
+      "name": "map-location-finder",
+      "slug": "map-location-finder",
+      "title": "Searchable Store & Studio Locator",
+      "description": "Split location finder pairing a searchable city directory with interactive map pins and a floating address detail card.",
+      "type": "registry:block",
+      "category": "utility-pages",
+      "family": "Navigation",
+      "tags": [
+        "map",
+        "locator",
+        "stores",
+        "search",
+        "pins",
+        "directory"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "menu-split-overlap",
+      "slug": "menu-split-overlap",
+      "title": "Overlapping Editorial Dining Menu",
+      "description": "Hospitality menu layout overlapping a structured tasting-plate card gracefully over a tall 4:5 editorial photograph.",
+      "type": "registry:block",
+      "category": "utility-pages",
+      "family": "Navigation",
+      "tags": [
+        "menu",
+        "restaurant",
+        "overlap",
+        "editorial",
+        "dining",
+        "hospitality"
+      ],
+      "motionLevel": "static",
+      "dependencies": [],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/articles/article-03.webp"
+      ]
+    },
+    {
+      "name": "menu-two-column-bistro",
+      "slug": "menu-two-column-bistro",
+      "title": "Two-Column Dotted Leader Bistro Menu",
+      "description": "Classic print-inspired bistro menu card featuring dotted price leaders, dual columns, section hours, and allergen footer.",
+      "type": "registry:block",
+      "category": "utility-pages",
+      "family": "Navigation",
+      "tags": [
+        "menu",
+        "bistro",
+        "cafe",
+        "two-column",
+        "print",
+        "hospitality"
+      ],
+      "motionLevel": "static",
+      "dependencies": [],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "molten-metal-background",
+      "slug": "molten-metal-background",
+      "title": "Molten Metal Background",
+      "description": "Domain-warped liquid metallic fluid shader built with OGL featuring analytical surface normals, Blinn-Phong specular highlights, and Fresnel rim sheen across light and dark modes.",
+      "type": "registry:block",
+      "category": "background-effects",
+      "family": "Effects & Primitives",
+      "tags": [
+        "webgl",
+        "ogl",
+        "liquid-metal",
+        "shader",
+        "fbm",
+        "specular",
+        "hero-background"
+      ],
+      "motionLevel": "webgl",
+      "dependencies": [
+        "ogl"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "newsletter-centered-card",
+      "slug": "newsletter-centered-card",
+      "title": "Centered Dot-Grid Newsletter Card",
+      "description": "Centered newsletter signup card with dot-grid backdrop, email validation, accessible error message, and confirmation pill.",
+      "type": "registry:block",
+      "category": "forms-newsletters",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "newsletter",
+        "signup",
+        "centered",
+        "email",
+        "dot-grid",
+        "validation"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "newsletter-features-default",
+      "slug": "newsletter-features-default",
+      "title": "Newsletter Signup with Perks",
+      "description": "Horizontal newsletter band pairing an email capture form on the left with two concise subscriber value cards on the right.",
+      "type": "registry:block",
+      "category": "forms-newsletters",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "newsletter",
+        "signup",
+        "perks",
+        "split",
+        "email",
+        "dark-mode"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "newsletter-side-by-side",
+      "slug": "newsletter-side-by-side",
+      "title": "Side-by-Side Inline Newsletter Bar",
+      "description": "Compact horizontal newsletter bar placing heading and short copy on the left against a single-row brand-accent signup form on the right.",
+      "type": "registry:block",
+      "category": "forms-newsletters",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "newsletter",
+        "inline",
+        "compact",
+        "bar",
+        "side-by-side",
+        "dark-mode"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "not-found-cable-crew",
+      "slug": "not-found-cable-crew",
+      "title": "Interactive Patch Cable 404 Page",
+      "description": "Playful 404 error view with a clickable SVG patch cable that snaps together and turns emerald when reconnected.",
+      "type": "registry:block",
+      "category": "utility-pages",
+      "family": "Navigation",
+      "tags": [
+        "404",
+        "not-found",
+        "interactive",
+        "svg",
+        "cable",
+        "error-page"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "not-found-code-wheel",
+      "slug": "not-found-code-wheel",
+      "title": "Interactive 404 Combination Dial",
+      "description": "Tactile three-digit HTTP status wheel letting visitors spin tumblers from 404 to 200 with instant feedback and home link.",
+      "type": "registry:block",
+      "category": "utility-pages",
+      "family": "Navigation",
+      "tags": [
+        "404",
+        "dial",
+        "wheel",
+        "interactive",
+        "http",
+        "error-page"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "not-found-dot-vortex",
+      "slug": "not-found-dot-vortex",
+      "title": "Interactive Dot Vortex 404 Canvas",
+      "description": "Theme-aware Canvas2D dot lattice that swirls smoothly around the pointer behind a frosted 404 recovery card.",
+      "type": "registry:block",
+      "category": "utility-pages",
+      "family": "Navigation",
+      "tags": [
+        "404",
+        "canvas",
+        "dots",
+        "vortex",
+        "cursor",
+        "interactive"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "not-found-falling-cards",
+      "slug": "not-found-falling-cards",
+      "title": "Spring-Dropped Draggable 404 Cards",
+      "description": "Playful 404 stage where four draggable token cards tumble into place with Framer Motion springs and a replay button.",
+      "type": "registry:block",
+      "category": "utility-pages",
+      "family": "Navigation",
+      "tags": [
+        "404",
+        "draggable",
+        "framer-motion",
+        "spring",
+        "cards",
+        "interactive"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "not-found-isometric",
+      "slug": "not-found-isometric",
+      "title": "Isometric Blueprint 404 Page",
+      "description": "Split architectural 404 layout pairing concise recovery copy with a crisp inline SVG isometric block stack and dashed missing floor.",
+      "type": "registry:block",
+      "category": "utility-pages",
+      "family": "Navigation",
+      "tags": [
+        "404",
+        "isometric",
+        "blueprint",
+        "svg",
+        "architecture",
+        "split"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "not-found-lamp",
+      "slug": "not-found-lamp",
+      "title": "Toggleable Spotlight Lamp 404 Page",
+      "description": "Atmospheric dark-stage 404 page featuring an overhead pendant lamp casting a toggleable indigo volumetric cone.",
+      "type": "registry:block",
+      "category": "utility-pages",
+      "family": "Navigation",
+      "tags": [
+        "404",
+        "lamp",
+        "spotlight",
+        "dark",
+        "toggle",
+        "atmospheric"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "not-found-marquee",
+      "slug": "not-found-marquee",
+      "title": "Dual Kinetic Marquee 404 Page",
+      "description": "High-impact editorial 404 view framed by two opposing infinite Framer Motion typography ribbons and clean recovery CTAs.",
+      "type": "registry:block",
+      "category": "utility-pages",
+      "family": "Navigation",
+      "tags": [
+        "404",
+        "marquee",
+        "kinetic",
+        "typography",
+        "framer-motion",
+        "ticker"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "not-found-maze",
+      "slug": "not-found-maze",
+      "title": "Playable Mini Maze 404 Page",
+      "description": "Two-column interactive 404 page featuring a clickable 5×5 CSS grid maze with highlighted adjacent steps and a win state.",
+      "type": "registry:block",
+      "category": "utility-pages",
+      "family": "Navigation",
+      "tags": [
+        "404",
+        "maze",
+        "game",
+        "interactive",
+        "grid",
+        "mini-game"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "not-found-newton-cradle",
+      "slug": "not-found-newton-cradle",
+      "title": "Newton's Cradle Kinetic 404 Page",
+      "description": "Hypnotic 404 screen featuring a pure CSS/Framer Motion swinging Newton's cradle with brand-accented outer pendulums.",
+      "type": "registry:block",
+      "category": "utility-pages",
+      "family": "Navigation",
+      "tags": [
+        "404",
+        "physics",
+        "pendulum",
+        "newton-cradle",
+        "framer-motion",
+        "minimal"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "not-found-simple",
+      "slug": "not-found-simple",
+      "title": "Minimal Centered 404 Page",
+      "description": "Zero-JavaScript centered 404 error view with monospace code label, crisp headline, reassuring copy, and dual pill recovery buttons.",
+      "type": "registry:block",
+      "category": "utility-pages",
+      "family": "Navigation",
+      "tags": [
+        "404",
+        "simple",
+        "minimal",
+        "centered",
+        "ssr",
+        "error-page"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "not-found-split-links",
+      "slug": "not-found-split-links",
+      "title": "Split Directory Recovery 404 Page",
+      "description": "High-utility 404 page pairing concise left-aligned messaging with a four-row bordered directory of helpful destinations.",
+      "type": "registry:block",
+      "category": "utility-pages",
+      "family": "Navigation",
+      "tags": [
+        "404",
+        "split",
+        "directory",
+        "links",
+        "navigation",
+        "ssr"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "not-found-unplugged",
+      "slug": "not-found-unplugged",
+      "title": "Unplugged Dashed Card 404 State",
+      "description": "Contained dashed-border 404 recovery panel with power-off icon chip, amber status pill, and clean return/reload buttons.",
+      "type": "registry:block",
+      "category": "utility-pages",
+      "family": "Navigation",
+      "tags": [
+        "404",
+        "unplugged",
+        "offline",
+        "card",
+        "empty-state",
+        "minimal"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "portfolio-before-after",
+      "slug": "portfolio-before-after",
+      "title": "Before & After Comparison Slider",
+      "description": "Interactive draggable split-handle Before/After comparison slider with keyboard arrow accessibility and selectable study tabs.",
+      "type": "registry:block",
+      "category": "portfolios-galleries",
+      "family": "Dynamic & Media",
+      "tags": [
+        "portfolio",
+        "before-after",
+        "comparison",
+        "slider",
+        "interactive",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/portfolios/portfolio-01.webp",
+        "/media/portfolios/portfolio-02.webp",
+        "/media/heroes/hero-studio-monolith.jpg",
+        "/media/heroes/hero-glass-prism.jpg",
+        "/media/portfolios/portfolio-05.webp",
+        "/media/portfolios/portfolio-06.webp"
+      ]
+    },
+    {
+      "name": "portfolio-cylinder-gallery",
+      "slug": "portfolio-cylinder-gallery",
+      "title": "3D Cylinder Project Gallery",
+      "description": "CSS 3D cylindrical rotating project gallery with pointer dragging, prev/next buttons, and synchronized active project metadata.",
+      "type": "registry:block",
+      "category": "portfolios-galleries",
+      "family": "Dynamic & Media",
+      "tags": [
+        "portfolio",
+        "3d",
+        "cylinder",
+        "carousel",
+        "interactive",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/portfolios/portfolio-01.webp",
+        "/media/portfolios/portfolio-02.webp",
+        "/media/portfolios/portfolio-03.webp",
+        "/media/portfolios/portfolio-04.webp",
+        "/media/portfolios/portfolio-05.webp",
+        "/media/portfolios/portfolio-06.webp"
+      ]
+    },
+    {
+      "name": "portfolio-drag-canvas",
+      "slug": "portfolio-drag-canvas",
+      "title": "Draggable Moodboard Canvas",
+      "description": "Interactive free-drag portfolio moodboard canvas arranging scattered project plates inside a bounded table with z-stacking and reset.",
+      "type": "registry:block",
+      "category": "portfolios-galleries",
+      "family": "Dynamic & Media",
+      "tags": [
+        "portfolio",
+        "drag",
+        "moodboard",
+        "canvas",
+        "interactive",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/portfolios/portfolio-07.webp",
+        "/media/portfolios/portfolio-08.webp",
+        "/media/portfolios/portfolio-09.webp",
+        "/media/portfolios/portfolio-10.webp",
+        "/media/portfolios/portfolio-11.webp",
+        "/media/portfolios/portfolio-12.webp"
+      ]
+    },
+    {
+      "name": "portfolio-featured-project",
+      "slug": "portfolio-featured-project",
+      "title": "Featured Project Monograph Spotlight",
+      "description": "High-impact editorial monograph spotlight pairing a full-bleed architectural plate with a Swiss metadata ledger and detail diptych.",
+      "type": "registry:block",
+      "category": "portfolios-galleries",
+      "family": "Dynamic & Media",
+      "tags": [
+        "portfolio",
+        "featured",
+        "monograph",
+        "case-study",
+        "editorial",
+        "framer-motion"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/heroes/hero-studio-monolith.jpg",
+        "/media/portfolios/portfolio-03.webp",
+        "/media/portfolios/portfolio-04.webp"
+      ]
+    },
+    {
+      "name": "portfolio-focus-reel",
+      "slug": "portfolio-focus-reel",
+      "title": "Horizontal Focus Portfolio Reel",
+      "description": "Interactive horizontal spotlight reel scaling the active center plate sharply while subtly dimming adjacent works with drag and keyboard controls.",
+      "type": "registry:block",
+      "category": "portfolios-galleries",
+      "family": "Dynamic & Media",
+      "tags": [
+        "portfolio",
+        "reel",
+        "carousel",
+        "spotlight",
+        "interactive",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/portfolios/portfolio-02.webp",
+        "/media/portfolios/portfolio-04.webp",
+        "/media/portfolios/portfolio-06.webp",
+        "/media/portfolios/portfolio-08.webp",
+        "/media/portfolios/portfolio-10.webp",
+        "/media/heroes/hero-01.webp"
+      ]
+    },
+    {
+      "name": "portfolio-interactive-index",
+      "slug": "portfolio-interactive-index",
+      "title": "Swiss Interactive Project Index",
+      "description": "Clean Swiss-style ledger table where hovering any project row smoothly glides a spring-physics floating preview plate beside the cursor.",
+      "type": "registry:block",
+      "category": "portfolios-galleries",
+      "family": "Dynamic & Media",
+      "tags": [
+        "portfolio",
+        "index",
+        "hover-preview",
+        "swiss",
+        "interactive",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/portfolios/portfolio-01.webp",
+        "/media/portfolios/portfolio-03.webp",
+        "/media/portfolios/portfolio-05.webp",
+        "/media/portfolios/portfolio-07.webp",
+        "/media/portfolios/portfolio-09.webp",
+        "/media/portfolios/portfolio-11.webp",
+        "/media/heroes/hero-02.webp"
+      ]
+    },
+    {
+      "name": "portfolio-item-shelf",
+      "slug": "portfolio-item-shelf",
+      "title": "Angled Case Study Item Shelf",
+      "description": "Horizontal scrollable shelf of case-study cards with prev/next buttons, subtle hover leveling, and an Escape-dismissible quick-inspect drawer.",
+      "type": "registry:block",
+      "category": "portfolios-galleries",
+      "family": "Dynamic & Media",
+      "tags": [
+        "portfolio",
+        "shelf",
+        "horizontal-scroll",
+        "modal",
+        "interactive",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/portfolios/portfolio-02.webp",
+        "/media/portfolios/portfolio-05.webp",
+        "/media/portfolios/portfolio-08.webp",
+        "/media/portfolios/portfolio-11.webp",
+        "/media/articles/article-01.webp",
+        "/media/articles/article-02.webp"
+      ]
+    },
+    {
+      "name": "portfolio-masonry-lightbox",
+      "slug": "portfolio-masonry-lightbox",
+      "title": "Masonry Gallery with Lightbox",
+      "description": "Multi-column editorial masonry gallery opening a keyboard-accessible Escape/arrow lightbox modal with focus restoration.",
+      "type": "registry:block",
+      "category": "portfolios-galleries",
+      "family": "Dynamic & Media",
+      "tags": [
+        "portfolio",
+        "masonry",
+        "lightbox",
+        "gallery",
+        "accessible",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/portfolios/portfolio-01.webp",
+        "/media/portfolios/portfolio-02.webp",
+        "/media/portfolios/portfolio-04.webp",
+        "/media/portfolios/portfolio-06.webp",
+        "/media/portfolios/portfolio-07.webp",
+        "/media/portfolios/portfolio-09.webp",
+        "/media/portfolios/portfolio-10.webp",
+        "/media/portfolios/portfolio-12.webp",
+        "/media/heroes/hero-03.webp"
+      ]
+    },
+    {
+      "name": "portfolio-project-showcase",
+      "slug": "portfolio-project-showcase",
+      "title": "Filterable Case Study Showcase",
+      "description": "Structured alternating case-study showcase with discipline filter chips, quantified outcome metrics, and crisp framed plates.",
+      "type": "registry:block",
+      "category": "portfolios-galleries",
+      "family": "Dynamic & Media",
+      "tags": [
+        "portfolio",
+        "case-study",
+        "filter",
+        "metrics",
+        "showcase",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/portfolios/portfolio-03.webp",
+        "/media/portfolios/portfolio-06.webp",
+        "/media/portfolios/portfolio-09.webp",
+        "/media/portfolios/portfolio-12.webp",
+        "/media/articles/article-03.webp",
+        "/media/heroes/hero-04.webp"
+      ]
+    },
+    {
+      "name": "portfolio-staggered-works",
+      "slug": "portfolio-staggered-works",
+      "title": "Parallax Staggered Works Grid",
+      "description": "Offset editorial two-column staggered portfolio grid where alternating columns drift gently with opposing scroll-linked parallax.",
+      "type": "registry:block",
+      "category": "portfolios-galleries",
+      "family": "Dynamic & Media",
+      "tags": [
+        "portfolio",
+        "staggered",
+        "parallax",
+        "editorial",
+        "scroll-linked",
+        "framer-motion"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/portfolios/portfolio-01.webp",
+        "/media/portfolios/portfolio-04.webp",
+        "/media/portfolios/portfolio-07.webp",
+        "/media/portfolios/portfolio-08.webp",
+        "/media/portfolios/portfolio-11.webp",
+        "/media/articles/article-04.webp"
+      ]
+    },
+    {
+      "name": "pricing-billing-toggle",
+      "slug": "pricing-billing-toggle",
+      "title": "Pricing with Animated Billing Toggle",
+      "description": "Interactive three-tier SaaS pricing section with a spring-animated Monthly/Annual segmented switcher, Save 20% badge, and smooth AnimatePresence price transitions.",
+      "type": "registry:block",
+      "category": "pricing-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "pricing",
+        "billing-toggle",
+        "framer-motion",
+        "interactive",
+        "annual-discount",
+        "saas"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "pricing-classic",
+      "slug": "pricing-classic",
+      "title": "Classic Three-Tier Pricing",
+      "description": "A crisp three-tier SaaS pricing grid featuring Starter, a highlighted Pro plan with a brand ring and Recommended badge, and Enterprise with aligned check-icon feature lists.",
+      "type": "registry:block",
+      "category": "pricing-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "pricing",
+        "saas",
+        "three-tier",
+        "cards",
+        "server-component",
+        "static"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "pricing-comparison-table",
+      "slug": "pricing-comparison-table",
+      "title": "Feature Comparison Pricing Matrix",
+      "description": "Structured pricing comparison matrix grouped into Core Platform, Collaboration, and Security & Compliance with crisp check/dash states, sticky plan headers, and mobile horizontal scroll.",
+      "type": "registry:block",
+      "category": "pricing-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "pricing",
+        "comparison-table",
+        "matrix",
+        "sticky-header",
+        "server-component",
+        "enterprise"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "pricing-deck",
+      "slug": "pricing-deck",
+      "title": "Interactive Layered Pricing Deck",
+      "description": "Interactive layered plan deck where selecting Starter, Growth, or Scale brings that tier card smoothly forward with spring motion, capacity specs, and a clean mobile stack.",
+      "type": "registry:block",
+      "category": "pricing-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "pricing",
+        "card-deck",
+        "framer-motion",
+        "interactive",
+        "spring",
+        "tabs"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "pricing-package-builder",
+      "slug": "pricing-package-builder",
+      "title": "Interactive Pricing Package Builder",
+      "description": "Interactive usage and add-on pricing calculator with a team seat slider, preset chips, toggleable governance add-ons, automatic volume discounts, and live tabular-nums estimate breakdown.",
+      "type": "registry:block",
+      "category": "pricing-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "pricing",
+        "calculator",
+        "estimator",
+        "slider",
+        "add-ons",
+        "framer-motion",
+        "interactive"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "pricing-premium-overlay",
+      "slug": "pricing-premium-overlay",
+      "title": "Architectural Dark Pricing Centerpiece",
+      "description": "Calm dark-surface enterprise pricing centerpiece backed by a local sculptural ribbon image scrim, transparent seat-based pricing, and included security guarantees.",
+      "type": "registry:block",
+      "category": "pricing-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "pricing",
+        "enterprise",
+        "dark-surface",
+        "image-overlay",
+        "glass",
+        "subtle-motion"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/heroes/hero-dark-02.webp"
+      ]
+    },
+    {
+      "name": "pricing-two-tone",
+      "slug": "pricing-two-tone",
+      "title": "Two-Tone Split Pricing",
+      "description": "Editorial two-tier split pairing a light, transparent Open-Source/Community card against a high-contrast inverted Pro Team card for immediate visual decision clarity.",
+      "type": "registry:block",
+      "category": "pricing-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "pricing",
+        "two-tier",
+        "editorial",
+        "open-source",
+        "high-contrast",
+        "server-component"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "process-accordion-showcase",
+      "slug": "process-accordion-showcase",
+      "title": "Process Accordion Visual Showcase",
+      "description": "Interactive numbered workflow accordion on the left driving a smooth animated visual stage and metric footer on the right.",
+      "type": "registry:block",
+      "category": "process-timelines",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "process",
+        "accordion",
+        "timeline",
+        "interactive",
+        "workflow",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/workflow-canvas.svg",
+        "/media/features/design-tokens.svg",
+        "/media/features/api-metrics.svg",
+        "/media/features/analytics-dashboard.svg"
+      ]
+    },
+    {
+      "name": "process-journey-rail",
+      "slug": "process-journey-rail",
+      "title": "Horizontal Process Journey Rail",
+      "description": "Sleek horizontal step rail with an animated progress fill bar stepping interactively through Discovery, Design, Build, and Launch.",
+      "type": "registry:block",
+      "category": "process-timelines",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "process",
+        "journey",
+        "stepper",
+        "progress-rail",
+        "interactive",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "process-photo-step-loop",
+      "slug": "process-photo-step-loop",
+      "title": "Auto-Cycling Process Photo Loop",
+      "description": "Auto-advancing editorial workflow showcase cycling local studio photos with play/pause control and animated step progress bars.",
+      "type": "registry:block",
+      "category": "process-timelines",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "process",
+        "slideshow",
+        "autoplay",
+        "photos",
+        "progress-bar",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/feature-01.webp",
+        "/media/features/feature-02.webp",
+        "/media/features/feature-03.webp",
+        "/media/features/feature-04.webp"
+      ]
+    },
+    {
+      "name": "process-rising-steps",
+      "slug": "process-rising-steps",
+      "title": "Rising Stepped Process Cards",
+      "description": "Staggered ascending 4-column stepped process cards visualizing compounding momentum with dashed guide line and scroll reveal.",
+      "type": "registry:block",
+      "category": "process-timelines",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "process",
+        "steps",
+        "ascending",
+        "cards",
+        "scroll-reveal",
+        "framer-motion"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "process-steps",
+      "slug": "process-steps",
+      "title": "Classic Four-Step Workflow Grid",
+      "description": "Clean static horizontal 4-step workflow grid with numbered monospace badges, dashed connectors, and icons as a Server Component.",
+      "type": "registry:block",
+      "category": "process-timelines",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "process",
+        "steps",
+        "static",
+        "grid",
+        "workflow",
+        "server-component"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "process-sticky-progress",
+      "slug": "process-sticky-progress",
+      "title": "Sticky Progress Process Narrative",
+      "description": "Vertical storytelling workflow pairing a sticky left scroll-linked progress track and jump links with numbered right-side step cards.",
+      "type": "registry:block",
+      "category": "process-timelines",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "process",
+        "sticky",
+        "scroll-progress",
+        "narrative",
+        "framer-motion",
+        "timeline"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "process-trajectory-journey",
+      "slug": "process-trajectory-journey",
+      "title": "Curved Trajectory Milestone Map",
+      "description": "Architectural curved SVG path connecting five clickable milestone nodes with animated stroke drawing and contextual detail popovers.",
+      "type": "registry:block",
+      "category": "process-timelines",
+      "family": "Marketing & Narrative",
+      "tags": [
+        "process",
+        "svg-path",
+        "trajectory",
+        "milestones",
+        "popover",
+        "framer-motion"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "ripple-background",
+      "slug": "ripple-background",
+      "title": "Ripple Background",
+      "description": "Ultra-lightweight pure CSS concentric geometric ring pulse background featuring alternating solid and dashed circles, a radial edge mask, and a soft central cobalt glow.",
+      "type": "registry:block",
+      "category": "background-effects",
+      "family": "Effects & Primitives",
+      "tags": [
+        "css",
+        "ripple",
+        "rings",
+        "zero-dependency",
+        "lightweight",
+        "animated",
+        "geometric"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "services-editorial-trio",
+      "slug": "services-editorial-trio",
+      "title": "Editorial Three-Column Services Trio",
+      "description": "Numbered three-column agency services section pairing crisp hairline headers, 4:3 photography, deliverable chips, and hover links.",
+      "type": "registry:block",
+      "category": "articles-case-studies",
+      "family": "Dynamic & Media",
+      "tags": [
+        "services",
+        "agency",
+        "editorial",
+        "trio",
+        "deliverables",
+        "cards"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/feature-01.webp",
+        "/media/features/feature-02.webp",
+        "/media/features/feature-03.webp"
+      ]
+    },
+    {
+      "name": "services-module-grid",
+      "slug": "services-module-grid",
+      "title": "Modular Services Offering Grid",
+      "description": "Six-card responsive services catalog displaying icons, category pills, concise scope summaries, and typical turnaround durations.",
+      "type": "registry:block",
+      "category": "articles-case-studies",
+      "family": "Dynamic & Media",
+      "tags": [
+        "services",
+        "modules",
+        "catalog",
+        "grid",
+        "agency",
+        "icons"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "services-numbered-rows",
+      "slug": "services-numbered-rows",
+      "title": "Interactive Numbered Services Index",
+      "description": "Full-width typographic services ledger with mono index numbers, hover-or-click expansion, and rounded arrow buttons.",
+      "type": "registry:block",
+      "category": "articles-case-studies",
+      "family": "Dynamic & Media",
+      "tags": [
+        "services",
+        "numbered",
+        "rows",
+        "accordion",
+        "editorial",
+        "index"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "services-process-editorial",
+      "slug": "services-process-editorial",
+      "title": "Alternating Editorial Process Stages",
+      "description": "Alternating split editorial workflow section pairing numbered stage pills, timeline durations, narrative copy, and 16:10 photography.",
+      "type": "registry:block",
+      "category": "articles-case-studies",
+      "family": "Dynamic & Media",
+      "tags": [
+        "process",
+        "services",
+        "alternating",
+        "editorial",
+        "workflow",
+        "agency"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/features/feature-04.webp",
+        "/media/features/feature-05.webp",
+        "/media/features/feature-06.webp"
+      ]
+    },
+    {
+      "name": "sidebar-header",
+      "slug": "sidebar-header",
+      "title": "Responsive Sidebar & Docs Header",
+      "description": "Modern documentation and dashboard shell combining a collapsible desktop sidebar with a compact mobile top bar and breadcrumb header.",
+      "type": "registry:block",
+      "category": "navigation-headers",
+      "family": "Navigation",
+      "tags": [
+        "sidebar",
+        "header",
+        "docs",
+        "dashboard",
+        "responsive",
+        "drawer",
+        "navigation"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "soft-aurora-background",
+      "slug": "soft-aurora-background",
+      "title": "Soft Aurora Background",
+      "description": "Calm diffused atmospheric aurora shader rendered via OGL blending deep slate, cobalt indigo, muted violet, and soft teal ribbons with smooth fBM drift and anti-banding dither.",
+      "type": "registry:block",
+      "category": "background-effects",
+      "family": "Effects & Primitives",
+      "tags": [
+        "webgl",
+        "ogl",
+        "aurora",
+        "gradient",
+        "shader",
+        "atmospheric",
+        "hero-background"
+      ],
+      "motionLevel": "webgl",
+      "dependencies": [
+        "ogl"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "sparkles-background",
+      "slug": "sparkles-background",
+      "title": "Sparkles Background",
+      "description": "Lightweight Canvas2D floating micro-starfield and particle drift background with soft depth halos, gentle pointer parallax, and automatic light/dark palette adaptation.",
+      "type": "registry:block",
+      "category": "background-effects",
+      "family": "Effects & Primitives",
+      "tags": [
+        "canvas",
+        "sparkles",
+        "particles",
+        "starfield",
+        "zero-dependency",
+        "animated"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "stats-interactive-chart",
+      "slug": "stats-interactive-chart",
+      "title": "Interactive Area Chart",
+      "description": "Pure SVG interactive revenue and performance area chart with animated 7D/30D/90D/1Y period switching, dashed prior-period baseline, hover crosshair tooltip, and tabular-nums KPI header.",
+      "type": "registry:block",
+      "category": "stats-metrics",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "chart",
+        "svg",
+        "interactive",
+        "revenue",
+        "kpi",
+        "tooltip",
+        "dark-mode"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "stats-kinetic-story",
+      "slug": "stats-kinetic-story",
+      "title": "Kinetic Metric Story",
+      "description": "Scroll-linked editorial metric narrative pairing oversized tabular KPI numerals with subtle parallax, a vertical progress rail, and concise context paragraphs.",
+      "type": "registry:block",
+      "category": "stats-metrics",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "scroll-linked",
+        "editorial",
+        "parallax",
+        "narrative",
+        "kpi",
+        "framer-motion",
+        "dark-mode"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "stats-odometer-rows",
+      "slug": "stats-odometer-rows",
+      "title": "Odometer KPI Rows",
+      "description": "Clean hairline-separated horizontal KPI rows featuring genuine per-digit vertical odometer rolling animations, tabular numerals, and compact growth delta pills.",
+      "type": "registry:block",
+      "category": "stats-metrics",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "odometer",
+        "counter",
+        "kpi-rows",
+        "tabular-nums",
+        "animated",
+        "framer-motion",
+        "dark-mode"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "stats-progress-rings",
+      "slug": "stats-progress-rings",
+      "title": "Animated Progress Rings",
+      "description": "Four animated circular SVG progress gauges displaying SLA, edge cache hit rate, team adoption, and first-pass resolution with crisp center count-up numerals.",
+      "type": "registry:block",
+      "category": "stats-metrics",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "progress-ring",
+        "gauge",
+        "svg",
+        "sla",
+        "animated",
+        "framer-motion",
+        "dark-mode"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "stats-savings-calculator",
+      "slug": "stats-savings-calculator",
+      "title": "ROI Savings Calculator",
+      "description": "Interactive engineering ROI and cost savings calculator with accessible range sliders, team presets, live annual savings, payback days, and visual license-to-value bar.",
+      "type": "registry:block",
+      "category": "stats-metrics",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "calculator",
+        "roi",
+        "interactive",
+        "sliders",
+        "pricing-helper",
+        "saas",
+        "dark-mode"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "stats-signal-board",
+      "slug": "stats-signal-board",
+      "title": "Operational Signal Board",
+      "description": "Compact server-rendered operational metrics board with live-style status indicator, p50/p95/p99 latency percentiles, inline SVG sparklines, and a 42-day uptime bar.",
+      "type": "registry:block",
+      "category": "stats-metrics",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "status-page",
+        "latency",
+        "sparkline",
+        "uptime",
+        "observability",
+        "server-component",
+        "dark-mode"
+      ],
+      "motionLevel": "subtle",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "stats-simple-grid",
+      "slug": "stats-simple-grid",
+      "title": "Simple Metrics Grid",
+      "description": "Balanced four-column SaaS metrics grid rendered as a zero-JS Server Component with gap-px hairline dividers, tabular numerals, concise delta pills, and captions.",
+      "type": "registry:block",
+      "category": "stats-metrics",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "kpi-grid",
+        "four-column",
+        "minimal",
+        "hairline",
+        "server-component",
+        "tabular-nums",
+        "dark-mode"
+      ],
+      "motionLevel": "static",
+      "dependencies": [],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "stats-three-column",
+      "slug": "stats-three-column",
+      "title": "Three-Column Outcome Strip",
+      "description": "Bold architectural three-column outcome strip featuring oversized display numerals, crisp top border rules with hover accent bars, and tight supporting copy.",
+      "type": "registry:block",
+      "category": "stats-metrics",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "three-column",
+        "oversized-type",
+        "editorial",
+        "minimal",
+        "server-component",
+        "tabular-nums",
+        "dark-mode"
+      ],
+      "motionLevel": "static",
+      "dependencies": [],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "stats-timeline",
+      "slug": "stats-timeline",
+      "title": "Growth Milestone Timeline",
+      "description": "Growth milestone stats timeline charting platform scale from Launch to Series B with horizontal node markers, proportional bar meters, and secondary adoption metrics.",
+      "type": "registry:block",
+      "category": "stats-metrics",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "timeline",
+        "milestones",
+        "growth",
+        "bar-chart",
+        "server-component",
+        "tabular-nums",
+        "dark-mode"
+      ],
+      "motionLevel": "static",
+      "dependencies": [],
+      "supportsDarkMode": true,
+      "assets": []
+    },
+    {
+      "name": "team-agent-cards",
+      "slug": "team-agent-cards",
+      "title": "Leadership & Specialist Team Cards",
+      "description": "Crisp 3-column team portrait cards featuring role badges, short bios, location tags, and contact links as a Server Component.",
+      "type": "registry:block",
+      "category": "team-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "team",
+        "cards",
+        "portraits",
+        "leadership",
+        "static",
+        "server-component"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/avatars/avatar-01.webp",
+        "/media/avatars/avatar-02.webp",
+        "/media/avatars/avatar-03.webp",
+        "/media/avatars/avatar-04.webp",
+        "/media/avatars/avatar-05.webp",
+        "/media/avatars/avatar-06.webp"
+      ]
+    },
+    {
+      "name": "team-full-width-vertical",
+      "slug": "team-full-width-vertical",
+      "title": "Editorial Team Directory List",
+      "description": "Full-width hairline-ruled team directory listing numbered portraits, roles, focus-area pills, tenure metadata, and quick contact links.",
+      "type": "registry:block",
+      "category": "team-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "team",
+        "directory",
+        "list",
+        "editorial",
+        "static",
+        "server-component"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/avatars/avatar-07.webp",
+        "/media/avatars/avatar-08.webp",
+        "/media/avatars/avatar-09.webp",
+        "/media/avatars/avatar-10.webp",
+        "/media/avatars/avatar-11.webp",
+        "/media/avatars/avatar-12.webp"
+      ]
+    },
+    {
+      "name": "team-grid-default",
+      "slug": "team-grid-default",
+      "title": "Four-Column Portrait Team Grid",
+      "description": "Balanced 4-column team portrait grid featuring square rounded photos, subtle hover zoom, roles, and department metadata.",
+      "type": "registry:block",
+      "category": "team-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "team",
+        "grid",
+        "portraits",
+        "four-column",
+        "static",
+        "server-component"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/avatars/avatar-01.webp",
+        "/media/avatars/avatar-02.webp",
+        "/media/avatars/avatar-03.webp",
+        "/media/avatars/avatar-04.webp",
+        "/media/avatars/avatar-05.webp",
+        "/media/avatars/avatar-06.webp",
+        "/media/avatars/avatar-07.webp",
+        "/media/avatars/avatar-08.webp"
+      ]
+    },
+    {
+      "name": "team-portrait-marquee",
+      "slug": "team-portrait-marquee",
+      "title": "Continuous Team Portrait Marquee",
+      "description": "Edge-faded infinite horizontal marquee strip framing diverse team portrait cards with role captions and smooth hover-to-pause behavior.",
+      "type": "registry:block",
+      "category": "team-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "team",
+        "marquee",
+        "portraits",
+        "animated",
+        "framer-motion",
+        "carousel"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/avatars/avatar-01.webp",
+        "/media/avatars/avatar-02.webp",
+        "/media/avatars/avatar-03.webp",
+        "/media/avatars/avatar-04.webp",
+        "/media/avatars/avatar-05.webp",
+        "/media/avatars/avatar-06.webp",
+        "/media/avatars/avatar-07.webp",
+        "/media/avatars/avatar-08.webp"
+      ]
+    },
+    {
+      "name": "team-round-grid",
+      "slug": "team-round-grid",
+      "title": "Centered Round Avatar Team Grid",
+      "description": "Approachable centered circular avatar grid showcasing advisors, maintainers, or contributors as a zero-JavaScript Server Component.",
+      "type": "registry:block",
+      "category": "team-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "team",
+        "avatars",
+        "circular",
+        "grid",
+        "contributors",
+        "server-component"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/avatars/avatar-09.webp",
+        "/media/avatars/avatar-10.webp",
+        "/media/avatars/avatar-11.webp",
+        "/media/avatars/avatar-12.webp",
+        "/media/avatars/avatar-13.webp",
+        "/media/avatars/avatar-14.webp",
+        "/media/avatars/avatar-15.webp",
+        "/media/avatars/avatar-16.webp"
+      ]
+    },
+    {
+      "name": "team-spotlight-grid",
+      "slug": "team-spotlight-grid",
+      "title": "Interactive Team Spotlight Grid",
+      "description": "Interactive leadership showcase where selecting any portrait card smoothly highlights that member in a spacious editorial spotlight panel.",
+      "type": "registry:block",
+      "category": "team-sections",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "team",
+        "spotlight",
+        "interactive",
+        "leadership",
+        "framer-motion",
+        "tabs"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/avatars/avatar-01.webp",
+        "/media/avatars/avatar-02.webp",
+        "/media/avatars/avatar-03.webp",
+        "/media/avatars/avatar-04.webp"
+      ]
+    },
+    {
+      "name": "testimonial-3d-marquee-wall",
+      "slug": "testimonial-3d-marquee-wall",
+      "title": "3D Marquee Testimonial Wall",
+      "description": "Tilted 3D perspective multi-column infinite scrolling review wall with smooth vertical mask fade edges, hover-to-pause columns, and reduced-motion support.",
+      "type": "registry:block",
+      "category": "testimonials",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "testimonials",
+        "marquee",
+        "3d-wall",
+        "social-proof",
+        "infinite-scroll",
+        "dark-mode",
+        "animated"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/avatars/avatar-01.webp",
+        "/media/avatars/avatar-02.webp",
+        "/media/avatars/avatar-03.webp",
+        "/media/avatars/avatar-04.webp",
+        "/media/avatars/avatar-05.webp",
+        "/media/avatars/avatar-06.webp",
+        "/media/avatars/avatar-07.webp",
+        "/media/avatars/avatar-08.webp",
+        "/media/avatars/avatar-09.webp"
+      ]
+    },
+    {
+      "name": "testimonial-centered",
+      "slug": "testimonial-centered",
+      "title": "Centered Editorial Testimonial",
+      "description": "Calm single featured editorial quote rendered as a zero-JS Server Component with an oversized quotation mark, centered avatar attribution, and minimal monochrome logo.",
+      "type": "registry:block",
+      "category": "testimonials",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "testimonials",
+        "editorial",
+        "centered",
+        "server-component",
+        "minimal",
+        "quote",
+        "dark-mode"
+      ],
+      "motionLevel": "static",
+      "dependencies": [],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/avatars/avatar-10.webp",
+        "/media/logos/kestrel.svg"
+      ]
+    },
+    {
+      "name": "testimonial-community-bento",
+      "slug": "testimonial-community-bento",
+      "title": "Community Bento Testimonials",
+      "description": "Asymmetric Server Component bento wall combining a two-column featured hero quote, a high-contrast rating metric tile, and crisp tweet-style customer notes.",
+      "type": "registry:block",
+      "category": "testimonials",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "testimonials",
+        "bento-grid",
+        "social-proof",
+        "server-component",
+        "metrics",
+        "community",
+        "dark-mode"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/avatars/avatar-02.webp",
+        "/media/avatars/avatar-05.webp",
+        "/media/avatars/avatar-08.webp",
+        "/media/avatars/avatar-11.webp",
+        "/media/avatars/avatar-14.webp",
+        "/media/logos/fieldnote.svg"
+      ]
+    },
+    {
+      "name": "testimonial-dual-marquee",
+      "slug": "testimonial-dual-marquee",
+      "title": "Dual Row Marquee Testimonials",
+      "description": "Two opposing horizontal infinite-scrolling testimonial marquee rows with soft side mask fades, hover-to-pause control, star ratings, and reduced-motion support.",
+      "type": "registry:block",
+      "category": "testimonials",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "testimonials",
+        "marquee",
+        "horizontal-scroll",
+        "dual-row",
+        "animated",
+        "social-proof",
+        "dark-mode"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/avatars/avatar-01.webp",
+        "/media/avatars/avatar-03.webp",
+        "/media/avatars/avatar-06.webp",
+        "/media/avatars/avatar-09.webp",
+        "/media/avatars/avatar-12.webp",
+        "/media/avatars/avatar-13.webp",
+        "/media/avatars/avatar-15.webp",
+        "/media/avatars/avatar-16.webp"
+      ]
+    },
+    {
+      "name": "testimonial-grid",
+      "slug": "testimonial-grid",
+      "title": "Testimonial Card Grid (3x2)",
+      "description": "Crisp 3-column by 2-row customer review card grid joined by shared 1px hairline borders, featuring star ratings, balanced avatars, and zero client JavaScript.",
+      "type": "registry:block",
+      "category": "testimonials",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "testimonials",
+        "grid",
+        "3x2",
+        "hairline",
+        "server-component",
+        "ratings",
+        "dark-mode"
+      ],
+      "motionLevel": "static",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/avatars/avatar-04.webp",
+        "/media/avatars/avatar-07.webp",
+        "/media/avatars/avatar-10.webp",
+        "/media/avatars/avatar-12.webp",
+        "/media/avatars/avatar-14.webp",
+        "/media/avatars/avatar-16.webp"
+      ]
+    },
+    {
+      "name": "testimonial-image-slider",
+      "slug": "testimonial-image-slider",
+      "title": "Split Image Testimonial Slider",
+      "description": "Interactive split quote slider pairing editorial portrait photography with animated customer stories, monochrome logos, impact metrics, and expanding dot controls.",
+      "type": "registry:block",
+      "category": "testimonials",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "testimonials",
+        "slider",
+        "carousel",
+        "framer-motion",
+        "interactive",
+        "portrait",
+        "dark-mode"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/avatars/avatar-03.webp",
+        "/media/avatars/avatar-07.webp",
+        "/media/avatars/avatar-11.webp",
+        "/media/avatars/avatar-15.webp",
+        "/media/logos/meridian.svg",
+        "/media/logos/gridline.svg",
+        "/media/logos/northwind.svg",
+        "/media/logos/halcyon.svg"
+      ]
+    },
+    {
+      "name": "testimonial-portrait-slider",
+      "slug": "testimonial-portrait-slider",
+      "title": "Portrait Strip Testimonial Slider",
+      "description": "Horizontal portrait strip where clicking any leader smoothly animates a shared active ring and spotlights their full quote, company logo, and measurable impact.",
+      "type": "registry:block",
+      "category": "testimonials",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "testimonials",
+        "portrait-strip",
+        "interactive",
+        "framer-motion",
+        "layout-id",
+        "impact-metrics",
+        "dark-mode"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/avatars/avatar-01.webp",
+        "/media/avatars/avatar-04.webp",
+        "/media/avatars/avatar-06.webp",
+        "/media/avatars/avatar-09.webp",
+        "/media/avatars/avatar-13.webp",
+        "/media/avatars/avatar-16.webp",
+        "/media/logos/cairn.svg",
+        "/media/logos/pebble.svg",
+        "/media/logos/trellis.svg",
+        "/media/logos/quarry.svg",
+        "/media/logos/kestrel.svg",
+        "/media/logos/northwind.svg"
+      ]
+    },
+    {
+      "name": "testimonial-review-marquee",
+      "slug": "testimonial-review-marquee",
+      "title": "Review Ticker Marquee",
+      "description": "Single sleek continuous review ticker bar displaying compact verified rating pills, crisp short quotes, star icons, smooth edge fades, and hover-to-pause control.",
+      "type": "registry:block",
+      "category": "testimonials",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "testimonials",
+        "ticker",
+        "marquee",
+        "rating-pills",
+        "compact",
+        "animated",
+        "dark-mode"
+      ],
+      "motionLevel": "animated",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/avatars/avatar-02.webp",
+        "/media/avatars/avatar-04.webp",
+        "/media/avatars/avatar-05.webp",
+        "/media/avatars/avatar-07.webp",
+        "/media/avatars/avatar-08.webp",
+        "/media/avatars/avatar-10.webp",
+        "/media/avatars/avatar-11.webp",
+        "/media/avatars/avatar-14.webp"
+      ]
+    },
+    {
+      "name": "testimonial-side-by-side",
+      "slug": "testimonial-side-by-side",
+      "title": "Side-by-Side Executive Testimonials",
+      "description": "Classic two-column executive quote pair separated by a clean vertical hairline divider with monochrome SVG wordmarks, avatars, and zero client JavaScript.",
+      "type": "registry:block",
+      "category": "testimonials",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "testimonials",
+        "two-column",
+        "executive",
+        "hairline",
+        "server-component",
+        "minimal",
+        "dark-mode"
+      ],
+      "motionLevel": "static",
+      "dependencies": [],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/avatars/avatar-05.webp",
+        "/media/avatars/avatar-12.webp",
+        "/media/logos/trellis.svg",
+        "/media/logos/quarry.svg"
+      ]
+    },
+    {
+      "name": "testimonial-spotlight-reel",
+      "slug": "testimonial-spotlight-reel",
+      "title": "Spotlight Reel Testimonials",
+      "description": "Featured customer spotlight card that cycles through stories with an interactive play/pause button, animated progress indicator bar, and thumbnail jump rail.",
+      "type": "registry:block",
+      "category": "testimonials",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "testimonials",
+        "spotlight",
+        "reel",
+        "autoplay",
+        "progress-bar",
+        "framer-motion",
+        "interactive"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/avatars/avatar-03.webp",
+        "/media/avatars/avatar-08.webp",
+        "/media/avatars/avatar-12.webp",
+        "/media/avatars/avatar-15.webp",
+        "/media/logos/halcyon.svg",
+        "/media/logos/fieldnote.svg",
+        "/media/logos/gridline.svg",
+        "/media/logos/cairn.svg"
+      ]
+    },
+    {
+      "name": "testimonial-story-deck",
+      "slug": "testimonial-story-deck",
+      "title": "Stacked Story Deck Testimonials",
+      "description": "Draggable and clickable stacked quote card deck fanning smoothly with spring physics, peeking background cards, prev/next buttons, and a tabular counter.",
+      "type": "registry:block",
+      "category": "testimonials",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "testimonials",
+        "card-deck",
+        "draggable",
+        "framer-motion",
+        "spring-physics",
+        "interactive",
+        "dark-mode"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/avatars/avatar-01.webp",
+        "/media/avatars/avatar-06.webp",
+        "/media/avatars/avatar-09.webp",
+        "/media/avatars/avatar-13.webp",
+        "/media/avatars/avatar-16.webp",
+        "/media/logos/meridian.svg",
+        "/media/logos/pebble.svg",
+        "/media/logos/kestrel.svg",
+        "/media/logos/northwind.svg",
+        "/media/logos/trellis.svg"
+      ]
+    },
+    {
+      "name": "testimonial-subtle-grid",
+      "slug": "testimonial-subtle-grid",
+      "title": "Subtle Borderless Quote Grid",
+      "description": "Ultra-minimal borderless masonry-feel testimonial grid rendered as a Server Component with quiet typography, top hairline ticks, and generous editorial whitespace.",
+      "type": "registry:block",
+      "category": "testimonials",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "testimonials",
+        "minimal",
+        "borderless",
+        "masonry",
+        "editorial",
+        "server-component",
+        "dark-mode"
+      ],
+      "motionLevel": "static",
+      "dependencies": [],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/avatars/avatar-02.webp",
+        "/media/avatars/avatar-05.webp",
+        "/media/avatars/avatar-07.webp",
+        "/media/avatars/avatar-10.webp",
+        "/media/avatars/avatar-13.webp",
+        "/media/avatars/avatar-14.webp"
+      ]
+    },
+    {
+      "name": "testimonial-video-grid",
+      "slug": "testimonial-video-grid",
+      "title": "Video Testimonial Grid & Modal",
+      "description": "Three-column video testimonial grid pairing local editorial poster imagery, frosted play triggers, and duration badges with an accessible story preview modal.",
+      "type": "registry:block",
+      "category": "testimonials",
+      "family": "Social Proof & Conversion",
+      "tags": [
+        "testimonials",
+        "video-grid",
+        "modal",
+        "accessible",
+        "interactive",
+        "framer-motion",
+        "dark-mode"
+      ],
+      "motionLevel": "interactive",
+      "dependencies": [
+        "framer-motion",
+        "lucide-react"
+      ],
+      "supportsDarkMode": true,
+      "assets": [
+        "/media/articles/article-01.webp",
+        "/media/articles/article-02.webp",
+        "/media/articles/article-03.webp",
+        "/media/avatars/avatar-04.webp",
+        "/media/avatars/avatar-09.webp",
+        "/media/avatars/avatar-15.webp",
+        "/media/logos/quarry.svg",
+        "/media/logos/halcyon.svg",
+        "/media/logos/meridian.svg"
+      ]
+    }
+  ]
+}

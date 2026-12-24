@@ -317,8 +317,114 @@ describe("compile-registry", () => {
     const payloadPath = path.join(repo, "public/r/signal-hero.json");
     expect(fs.existsSync(payloadPath)).toBe(true);
     const payload = JSON.parse(fs.readFileSync(payloadPath, "utf8")) as CompiledRegistryPayload;
+    expect(payload.$schema).toBe("https://ui.shadcn.com/schema/registry-item.json");
+    expect(payload.name).toBe("signal-hero");
     expect(payload.slug).toBe("signal-hero");
+    expect(payload.type).toBe("registry:block");
+    expect(payload.files).toEqual([
+      {
+        path: "components/tenon/signal-hero.tsx",
+        target: "components/tenon/signal-hero.tsx",
+        type: "registry:component",
+        content: VALID_SOURCE,
+      },
+    ]);
     expect(payload.sourceCode).toBe(VALID_SOURCE);
     expect(payload.installDependencies).toEqual(["lucide-react"]);
+
+    const registryIndexPath = path.join(repo, "public/r/registry.json");
+    expect(fs.existsSync(registryIndexPath)).toBe(true);
+    const registryIndex = JSON.parse(fs.readFileSync(registryIndexPath, "utf8")) as {
+      $schema: string;
+      name: string;
+      homepage: string;
+      items: Array<{
+        name: string;
+        slug: string;
+        type: string;
+      }>;
+    };
+    expect(registryIndex.$schema).toBe("https://ui.shadcn.com/schema/registry.json");
+    expect(registryIndex.name).toBe("tenon-ui");
+    expect(registryIndex.items).toHaveLength(1);
+    expect(registryIndex.items[0]?.name).toBe("signal-hero");
+    expect(registryIndex.items[0]?.slug).toBe("signal-hero");
+    expect(registryIndex.items[0]?.type).toBe("registry:block");
+
+    const themePath = path.join(repo, "public/r/theme.json");
+    expect(fs.existsSync(themePath)).toBe(true);
+    const theme = JSON.parse(fs.readFileSync(themePath, "utf8")) as {
+      $schema: string;
+      name: string;
+      type: string;
+      css: string;
+      cssVars: {
+        light: Record<string, string>;
+        dark: Record<string, string>;
+      };
+    };
+    expect(theme.$schema).toBe("https://ui.shadcn.com/schema/registry-item.json");
+    expect(theme.name).toBe("tenon-theme");
+    expect(theme.type).toBe("registry:style");
+    expect(theme.cssVars.light["--background"]).toBeTruthy();
+    expect(theme.cssVars.light["--brand"]).toBeTruthy();
+    expect(theme.cssVars.light["--primary"]).toBeTruthy();
+    expect(theme.cssVars.dark["--background"]).toBeTruthy();
+    expect(theme.cssVars.dark["--brand"]).toBeTruthy();
+    expect(theme.cssVars.dark["--primary"]).toBeTruthy();
+  });
+
+  it("writes sorted items in registry.json, preserves registry.json and theme.json, and removes stale JSON entries", () => {
+    const repo = makeTempRepo();
+    fs.writeFileSync(path.join(repo, "public/media/heroes/sample.png"), "png-bytes");
+
+    const zeta = makeMeta({
+      slug: "zeta-hero",
+      seo: {
+        title: "Zeta Hero | Tenon UI",
+        description: "Zeta hero description.",
+        keywords: ["hero"],
+      },
+    });
+    const alpha = makeMeta({
+      slug: "alpha-hero",
+      seo: {
+        title: "Alpha Hero | Tenon UI",
+        description: "Alpha hero description.",
+        keywords: ["hero"],
+      },
+    });
+    writeComponent(repo, zeta, VALID_SOURCE);
+    writeComponent(repo, alpha, VALID_SOURCE);
+
+    const publicRegistryDir = path.join(repo, "public/r");
+    fs.mkdirSync(publicRegistryDir, { recursive: true });
+    fs.writeFileSync(path.join(publicRegistryDir, "stale-component.json"), "{}\n", "utf8");
+
+    compileRegistry(repo);
+
+    expect(fs.existsSync(path.join(publicRegistryDir, "stale-component.json"))).toBe(false);
+    expect(fs.existsSync(path.join(publicRegistryDir, "registry.json"))).toBe(true);
+    expect(fs.existsSync(path.join(publicRegistryDir, "theme.json"))).toBe(true);
+
+    const firstRegistry = JSON.parse(
+      fs.readFileSync(path.join(publicRegistryDir, "registry.json"), "utf8")
+    ) as { items: Array<{ slug: string }> };
+    expect(firstRegistry.items.map((item) => item.slug)).toEqual(["alpha-hero", "zeta-hero"]);
+
+    // Remove zeta-hero and re-compile to confirm stale entry removal
+    fs.unlinkSync(path.join(repo, "src/registry/metadata/zeta-hero.json"));
+    fs.unlinkSync(path.join(repo, "src/registry/components/zeta-hero.tsx"));
+
+    compileRegistry(repo);
+
+    expect(fs.existsSync(path.join(publicRegistryDir, "zeta-hero.json"))).toBe(false);
+    expect(fs.existsSync(path.join(publicRegistryDir, "registry.json"))).toBe(true);
+    expect(fs.existsSync(path.join(publicRegistryDir, "theme.json"))).toBe(true);
+
+    const secondRegistry = JSON.parse(
+      fs.readFileSync(path.join(publicRegistryDir, "registry.json"), "utf8")
+    ) as { items: Array<{ slug: string }> };
+    expect(secondRegistry.items.map((item) => item.slug)).toEqual(["alpha-hero"]);
   });
 });

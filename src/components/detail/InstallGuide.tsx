@@ -1,6 +1,7 @@
 import { CheckCircle2, Image as ImageIcon, Terminal, Wrench } from "lucide-react";
 import type { RegistryIndexEntry } from "@/registry/types";
 import { TENON_GLOBALS_CSS_SNIPPET, TENON_UTILS_SNIPPET } from "@/lib/theme-tokens";
+import { CliCommandBar } from "./CliCommandBar";
 import { CopyButton } from "./CopyButton";
 
 interface InstallGuideProps {
@@ -13,6 +14,16 @@ export function InstallGuide({ entry }: InstallGuideProps) {
 
   return (
     <div className="space-y-6">
+      <CliCommandBar slug={entry.slug} />
+
+      <div className="relative flex items-center py-1">
+        <div className="flex-1 border-t border-border" />
+        <span className="px-3 text-xs font-medium text-muted-foreground">
+          Or install manually
+        </span>
+        <div className="flex-1 border-t border-border" />
+      </div>
+
       <div className="rounded-xl border border-border bg-card p-5 sm:p-6">
         <div className="flex items-start gap-3">
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border bg-muted font-mono text-xs font-semibold text-foreground">
