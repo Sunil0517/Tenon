@@ -1,0 +1,89 @@
+{
+  "slug": "feature-simple",
+  "title": "Minimal Four-Column Feature Row",
+  "exportName": "FeatureSimple",
+  "description": "Ultra-clean static four-column feature row pairing icon chips, concise titles, and tight descriptions with zero client JavaScript.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "features",
+    "minimal",
+    "four-column",
+    "static",
+    "server-component"
+  ],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Essentials\"",
+      "description": "Uppercase eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Everything needed, nothing extra\"",
+      "description": "Section title."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"A calm four-column feature row...\"",
+      "description": "Short lead sentence."
+    },
+    {
+      "name": "features",
+      "type": "SimpleFeatureItem[]",
+      "defaultValue": "DEFAULT_FEATURES",
+      "description": "Array of four unboxed icon features."
+    }
+  ],
+  "usageSnippet": "import { FeatureSimple } from \"@/registry/components/feature-simple\";\n\nexport default function Demo() {\n  return <FeatureSimple />;\n}",
+  "seo": {
+    "title": "Minimal Four-Column Feature Row — Tenon UI",
+    "description": "Zero-JavaScript React and Tailwind v4 four-column feature strip with crisp Lucide icon chips, hairline top border, and semantic dark mode support.",
+    "keywords": [
+      "simple feature row",
+      "4 column features",
+      "minimal tailwind features",
+      "server component ui",
+      "clean feature grid"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-centered-grid",
+    "feature-offset-checklist",
+    "stats-simple-grid",
+    "process-steps"
+  ],
+  "promptSpec": {
+    "purpose": "Summarize four core product benefits cleanly right below a hero without heavy card boxes or animation overhead.",
+    "visualMood": "Quiet editorial simplicity separated by one top hairline rule and generous column spacing.",
+    "layoutStructure": "Max-w-6xl left header above a responsive 1/2/4-column unboxed row of icon chip + h3 + short description blocks.",
+    "typographyAndColor": "Semantic tokens with brand icon color, bordered square card chip, and muted body copy.",
+    "motionSpec": "Static Server Component with zero JavaScript or hydration cost.",
+    "responsiveBehavior": "Flows 1 → 2 → 4 columns cleanly across mobile, sm, and lg breakpoints.",
+    "adaptationNotes": "Ideal companion immediately under clean SaaS or open-source project heroes.",
+    "customizationHooks": [
+      "Center header for symmetric marketing pages",
+      "Add short anchor link below each description",
+      "Switch to 3 columns for trio highlights"
+    ]
+  },
+  "sourceCode": "import { Check, Layers, Shield, Zap } from \"lucide-react\";\n\nexport interface SimpleFeatureItem {\n  title: string;\n  description: string;\n  icon: \"zap\" | \"layers\" | \"shield\" | \"check\";\n}\n\nexport interface FeatureSimpleProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  features?: SimpleFeatureItem[];\n  className?: string;\n}\n\nconst DEFAULT_FEATURES: SimpleFeatureItem[] = [\n  {\n    title: \"Fast by default\",\n    description: \"Static markup renders immediately on the server with zero unnecessary hydration weight.\",\n    icon: \"zap\",\n  },\n  {\n    title: \"Modular structure\",\n    description: \"Every section stands alone in one clean file so you only copy the code you actually ship.\",\n    icon: \"layers\",\n  },\n  {\n    title: \"Accessible contrast\",\n    description: \"Tested semantic color roles hold crisp readability across light, dark, and high-contrast displays.\",\n    icon: \"shield\",\n  },\n  {\n    title: \"TypeScript ready\",\n    description: \"Strict prop interfaces and realistic defaults give immediate autocomplete inside any editor.\",\n    icon: \"check\",\n  },\n];\n\nfunction renderFeatureIcon(icon: SimpleFeatureItem[\"icon\"]) {\n  const cls = \"h-5 w-5 text-brand\";\n  switch (icon) {\n    case \"zap\":\n      return <Zap className={cls} aria-hidden=\"true\" />;\n    case \"layers\":\n      return <Layers className={cls} aria-hidden=\"true\" />;\n    case \"shield\":\n      return <Shield className={cls} aria-hidden=\"true\" />;\n    case \"check\":\n      return <Check className={cls} aria-hidden=\"true\" />;\n  }\n}\n\nexport function FeatureSimple({\n  eyebrow = \"Essentials\",\n  heading = \"Everything needed, nothing extra\",\n  description = \"A calm four-column feature row built as a zero-JavaScript Server Component for maximum speed and clarity.\",\n  features = DEFAULT_FEATURES,\n  className = \"\",\n}: FeatureSimpleProps) {\n  return (\n    <section className={`w-full bg-background py-20 text-foreground sm:py-24 ${className}`}>\n      <div className=\"mx-auto max-w-6xl px-6 sm:px-8\">\n        <div className=\"max-w-2xl\">\n          <p className=\"font-mono text-xs uppercase tracking-[0.18em] text-brand\">{eyebrow}</p>\n          <h2 className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\">\n            {heading}\n          </h2>\n          <p className=\"mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base\">\n            {description}\n          </p>\n        </div>\n\n        <div className=\"mt-12 grid gap-8 border-t border-border pt-10 sm:grid-cols-2 lg:grid-cols-4\">\n          {features.map((item) => (\n            <div key={item.title} className=\"flex flex-col\">\n              <span className=\"inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-card\">\n                {renderFeatureIcon(item.icon)}\n              </span>\n              <h3 className=\"mt-5 text-base font-semibold text-foreground\">{item.title}</h3>\n              <p className=\"mt-2 text-sm leading-relaxed text-muted-foreground\">\n                {item.description}\n              </p>\n            </div>\n          ))}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default FeatureSimple;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

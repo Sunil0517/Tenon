@@ -1,0 +1,90 @@
+{
+  "slug": "stats-timeline",
+  "title": "Growth Milestone Timeline",
+  "exportName": "StatsTimeline",
+  "description": "Growth milestone stats timeline charting platform scale from Launch to Series B with horizontal node markers, proportional bar meters, and secondary adoption metrics.",
+  "category": "stats-metrics",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "timeline",
+    "milestones",
+    "growth",
+    "bar-chart",
+    "server-component",
+    "tabular-nums",
+    "dark-mode"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Growth Trajectory\"",
+      "description": "Short uppercase label rendered above the heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Compounding scale from first commit to Series B\"",
+      "description": "Section title positioned on the left."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "Default description",
+      "description": "Right-aligned subtitle summarizing the milestone arc."
+    },
+    {
+      "name": "milestones",
+      "type": "TimelineMilestoneStat[]",
+      "defaultValue": "4 stages (Launch–Series B)",
+      "description": "Ordered timeline entries with stage badge, date, headline metric, secondary metric, description, and 0–100 scalePercent bar value."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { StatsTimeline } from \"@/components/stats-timeline\";\n\nexport function CompanyTrajectory() {\n  return <StatsTimeline eyebrow=\"Company History\" />;\n}",
+  "seo": {
+    "title": "Growth Milestone Stats Timeline | Tenon UI",
+    "description": "Horizontal growth milestone stats timeline tracking scale from Launch to Series B with node markers, proportional bars, and dark mode tokens.",
+    "keywords": [
+      "stats timeline react",
+      "growth milestones component",
+      "series a series b timeline",
+      "tailwind horizontal timeline",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "stats-three-column",
+    "stats-kinetic-story",
+    "stats-simple-grid"
+  ],
+  "promptSpec": {
+    "purpose": "Illustrate multi-year company traction, funding stages, or platform adoption growth on about, investor, and enterprise trust pages.",
+    "visualMood": "Structured, progressive, and executive-ready—clean horizontal rail connecting bordered stage cards with highlighted latest-stage brand accents.",
+    "layoutStructure": "Max-w-6xl section with split header above a 4-column timeline sharing a continuous horizontal hairline rail and circular node markers on desktop. Each card aligns stage badge, headline metric, proportional horizontal bar, summary, and footer metric.",
+    "typographyAndColor": "Highlights the final milestone node, badge, and bar fill with semantic brand cobalt while earlier stages sit cleanly in muted foreground tones across light and dark modes.",
+    "motionSpec": "Pure static Server Component with zero JavaScript overhead and deterministic CSS widths.",
+    "responsiveBehavior": "Stacks as 1 column on mobile with inline trailing rules beside each node, shifts to 2×2 on tablet, and aligns along one horizontal rail at lg desktop.",
+    "adaptationNotes": "Reuse for product release milestones, regional rollouts, or annual user growth by updating milestones and scalePercent values.",
+    "customizationHooks": [
+      "Normalize scalePercent relative to your largest milestone for accurate visual proportion.",
+      "Replace ARR values with active users, transactions processed, or deployed nodes.",
+      "Change grid-cols-4 to grid-cols-3 when presenting a three-stage company arc."
+    ]
+  }
+}

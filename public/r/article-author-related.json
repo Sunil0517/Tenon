@@ -1,0 +1,89 @@
+{
+  "slug": "article-author-related",
+  "title": "Article Author Bio & Related Grid",
+  "exportName": "ArticleAuthorRelated",
+  "description": "Post-article editorial footer combining an author biography card with a three-column related reading grid and metadata.",
+  "category": "articles-case-studies",
+  "family": "Dynamic & Media",
+  "tags": [
+    "article",
+    "author",
+    "bio",
+    "related-posts",
+    "blog",
+    "editorial"
+  ],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/avatars/avatar-04.webp",
+    "/media/articles/article-02.webp",
+    "/media/articles/article-03.webp",
+    "/media/articles/article-04.webp"
+  ],
+  "props": [
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Continue reading\"",
+      "description": "Heading above the related articles grid."
+    },
+    {
+      "name": "author",
+      "type": "ArticleAuthor",
+      "defaultValue": "DEFAULT_AUTHOR",
+      "description": "Author portrait, role, bio, and optional handle."
+    },
+    {
+      "name": "related",
+      "type": "RelatedArticleItem[]",
+      "defaultValue": "DEFAULT_RELATED",
+      "description": "List of related essay cards."
+    }
+  ],
+  "usageSnippet": "import { ArticleAuthorRelated } from \"@/registry/components/article-author-related\";\n\nexport default function Demo() {\n  return <ArticleAuthorRelated />;\n}",
+  "seo": {
+    "title": "Article Author Bio & Related Posts Grid — Tenon UI",
+    "description": "Editorial blog footer pairing a clean author bio card with a responsive three-column related articles grid built in React and Tailwind CSS v4.",
+    "keywords": [
+      "blog author bio",
+      "related articles grid",
+      "tailwind editorial section",
+      "article footer ui",
+      "nextjs blog component"
+    ]
+  },
+  "relatedSlugs": [
+    "article-cover-story",
+    "article-featured-grid",
+    "case-study-detail",
+    "team-spotlight-grid"
+  ],
+  "promptSpec": {
+    "purpose": "Close long-form essays and documentation posts with credible authorship and high-signal next reads.",
+    "visualMood": "Quiet editorial publishing layout with crisp hairline borders, generous whitespace, and restrained hover motion.",
+    "layoutStructure": "Horizontal author card above a bordered section header and a 3-column grid of 16:10 image article cards.",
+    "typographyAndColor": "Semantic card and background tokens with brand role accent and subtle muted category badges.",
+    "motionSpec": "CSS-only image scale and border color transitions on hover; zero client JS.",
+    "responsiveBehavior": "Author avatar stacks above text on mobile; related cards flow from 1 column to 3 columns at md+.",
+    "adaptationNotes": "Keep Server Component compatible so article pages render with zero hydration cost.",
+    "customizationHooks": [
+      "Swap href targets with Next.js Link",
+      "Add social profile icon links in author card",
+      "Show tag filter pills above related posts"
+    ]
+  },
+  "sourceCode": "import { ArrowUpRight, Clock, Calendar } from \"lucide-react\";\n\nexport interface ArticleAuthor {\n  name: string;\n  role: string;\n  bio: string;\n  avatar: string;\n  socialHandle?: string;\n}\n\nexport interface RelatedArticleItem {\n  title: string;\n  category: string;\n  date: string;\n  readTime: string;\n  image: string;\n  href: string;\n}\n\nexport interface ArticleAuthorRelatedProps {\n  heading?: string;\n  author?: ArticleAuthor;\n  related?: RelatedArticleItem[];\n}\n\nconst DEFAULT_AUTHOR: ArticleAuthor = {\n  name: \"Nadia Okafor\",\n  role: \"Principal Design Engineer\",\n  bio: \"Leads design systems architecture and token tooling for distributed product teams. Writes weekly field notes on CSS cascade layers, motion ergonomics, and resilient React APIs.\",\n  avatar: \"/media/avatars/avatar-04.webp\",\n  socialHandle: \"@nadiaokafor\",\n};\n\nconst DEFAULT_RELATED: RelatedArticleItem[] = [\n  {\n    title: \"Designing Accessible Focus Rings Across Layered Surfaces\",\n    category: \"Accessibility\",\n    date: \"Dec 12, 2026\",\n    readTime: \"6 min read\",\n    image: \"/media/articles/article-02.webp\",\n    href: \"#focus-rings\",\n  },\n  {\n    title: \"Why Semantic Spacing Scales Outlive Component Rewrites\",\n    category: \"Systems\",\n    date: \"Nov 28, 2026\",\n    readTime: \"8 min read\",\n    image: \"/media/articles/article-03.webp\",\n    href: \"#semantic-spacing\",\n  },\n  {\n    title: \"Zero-Runtime Theme Switching With Modern CSS Custom Properties\",\n    category: \"Engineering\",\n    date: \"Nov 10, 2026\",\n    readTime: \"5 min read\",\n    image: \"/media/articles/article-04.webp\",\n    href: \"#theme-switching\",\n  },\n];\n\nexport function ArticleAuthorRelated({\n  heading = \"Continue reading\",\n  author = DEFAULT_AUTHOR,\n  related = DEFAULT_RELATED,\n}: ArticleAuthorRelatedProps) {\n  return (\n    <section className=\"w-full bg-background py-16 text-foreground md:py-24\">\n      <div className=\"mx-auto max-w-6xl px-6\">\n        {/* Author bio card */}\n        <div className=\"flex flex-col gap-6 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:p-8\">\n          <img\n            src={author.avatar}\n            alt={author.name}\n            className=\"h-20 w-20 shrink-0 rounded-full border border-border object-cover sm:h-24 sm:w-24\"\n          />\n          <div className=\"min-w-0 flex-1 space-y-2\">\n            <div className=\"flex flex-wrap items-baseline justify-between gap-2\">\n              <div>\n                <p className=\"text-xs font-medium tracking-wider text-muted-foreground uppercase\">\n                  Written by\n                </p>\n                <h3 className=\"text-xl font-semibold tracking-tight text-card-foreground\">\n                  {author.name}\n                </h3>\n              </div>\n              {author.socialHandle ? (\n                <span className=\"rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-muted-foreground\">\n                  {author.socialHandle}\n                </span>\n              ) : null}\n            </div>\n            <p className=\"text-sm font-medium text-brand\">{author.role}</p>\n            <p className=\"max-w-2xl text-sm leading-relaxed text-muted-foreground\">\n              {author.bio}\n            </p>\n          </div>\n        </div>\n\n        {/* Related articles */}\n        <div className=\"mt-14\">\n          <div className=\"mb-8 flex items-end justify-between gap-4 border-b border-border pb-4\">\n            <h2 className=\"text-2xl font-semibold tracking-tight md:text-3xl\">\n              {heading}\n            </h2>\n            <a\n              href=\"#all-articles\"\n              className=\"inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground\"\n            >\n              All essays\n              <ArrowUpRight className=\"h-4 w-4\" aria-hidden=\"true\" />\n            </a>\n          </div>\n\n          <div className=\"grid gap-6 md:grid-cols-3\">\n            {related.map((item) => (\n              <a\n                key={item.title}\n                href={item.href}\n                className=\"group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-foreground/30\"\n              >\n                <div className=\"aspect-[16/10] w-full overflow-hidden bg-muted\">\n                  <img\n                    src={item.image}\n                    alt={item.title}\n                    className=\"h-full w-full object-cover transition-transform duration-500 group-hover:scale-105\"\n                  />\n                </div>\n                <div className=\"flex flex-1 flex-col p-5\">\n                  <span className=\"mb-2 inline-flex w-fit rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground\">\n                    {item.category}\n                  </span>\n                  <h3 className=\"text-base leading-snug font-semibold text-card-foreground transition-colors group-hover:text-brand\">\n                    {item.title}\n                  </h3>\n                  <div className=\"mt-auto flex items-center gap-4 pt-4 text-xs text-muted-foreground\">\n                    <span className=\"inline-flex items-center gap-1\">\n                      <Calendar className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                      {item.date}\n                    </span>\n                    <span className=\"inline-flex items-center gap-1\">\n                      <Clock className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                      {item.readTime}\n                    </span>\n                  </div>\n                </div>\n              </a>\n            ))}\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default ArticleAuthorRelated;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

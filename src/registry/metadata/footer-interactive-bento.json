@@ -1,0 +1,92 @@
+{
+  "slug": "footer-interactive-bento",
+  "title": "Interactive Bento Grid Footer",
+  "exportName": "FooterInteractiveBento",
+  "description": "Modular bento-grid footer with copyable email pill, live availability badge, social tiles, sitemap block, and crisp micro-interactions.",
+  "category": "footers",
+  "family": "Navigation",
+  "tags": ["footer", "bento", "copy-email", "interactive", "status-badge", "framer-motion"],
+  "featured": true,
+  "trending": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Bramwell\"",
+      "description": "Studio or product wordmark inside the primary bento card."
+    },
+    {
+      "name": "tagline",
+      "type": "string",
+      "defaultValue": "\"Design engineering studio crafting tactile interfaces...\"",
+      "description": "Concise positioning line beneath the brand name."
+    },
+    {
+      "name": "email",
+      "type": "string",
+      "defaultValue": "\"hello@bramwell.studio\"",
+      "description": "Email address copied to the clipboard when clicking the pill button."
+    },
+    {
+      "name": "statusText",
+      "type": "string",
+      "defaultValue": "\"Available for Q2\"",
+      "description": "Live availability label paired with a pulsing indicator."
+    },
+    {
+      "name": "timezoneNote",
+      "type": "string",
+      "defaultValue": "\"CET · Remote friendly\"",
+      "description": "Compact location and timezone label in the bottom bar."
+    },
+    {
+      "name": "socialTiles",
+      "type": "BentoSocialTile[]",
+      "defaultValue": "DEFAULT_SOCIAL_TILES",
+      "description": "Grid of interactive social cards displaying label and handle."
+    },
+    {
+      "name": "sitemapGroups",
+      "type": "BentoSitemapGroup[]",
+      "defaultValue": "DEFAULT_SITEMAP",
+      "description": "Two-column sitemap navigation inside the right-hand bento tile."
+    },
+    {
+      "name": "copyright",
+      "type": "string",
+      "defaultValue": "\"© 2026 Bramwell Studio\"",
+      "description": "Copyright note shown in the bottom meta bar."
+    }
+  ],
+  "usageSnippet": "import { FooterInteractiveBento } from \"@/registry/components/footer-interactive-bento\";\n\nexport default function Demo() {\n  return <FooterInteractiveBento brandName=\"Bramwell\" email=\"hello@bramwell.studio\" />;\n}",
+  "seo": {
+    "title": "Interactive Bento Grid Footer | Tenon UI",
+    "description": "Modular bento-grid footer with a copyable email pill, live studio availability badge, social tiles, sitemap block, and crisp Framer Motion hover details.",
+    "keywords": ["bento footer", "interactive footer", "copy email button", "studio footer", "tailwind bento grid"]
+  },
+  "relatedSlugs": ["footer-halftone-wordmark", "footer-wordmark-settle", "header-clock-strip"],
+  "promptSpec": {
+    "purpose": "Turn the bottom of a portfolio, agency, or indie SaaS page into a tactile conversion hub with one-click email copying and scannable social tiles.",
+    "visualMood": "Modular card-based workspace aesthetic with soft rounded geometry, calm muted framing, and tactile spring hover lift.",
+    "layoutStructure": "Twelve-column bento grid: 7-col brand/email card, 5-col sitemap card, full-width 4-tile social row, and compact bottom metadata bar.",
+    "typographyAndColor": "Card surfaces nested inside muted/40 container with monospace email and handles, emerald availability beacon, and accessible aria-live copy feedback.",
+    "motionSpec": "Subtle spring hover lift on social tiles and press scale feedback on the copy pill, all disabled gracefully when useReducedMotion is active.",
+    "responsiveBehavior": "Stacks into a clean single-column flow on mobile, a 2x2 social grid on small tablets, and full 12-column bento composition from md upward.",
+    "adaptationNotes": "The clipboard write includes a safe try/catch fallback so feedback still triggers cleanly inside restricted iframe previews.",
+    "customizationHooks": [
+      "Replace the pulsing green dot with a real-time booking API status",
+      "Swap socialTiles with RSS, changelog, or Discord community links",
+      "Add a compact newsletter form inside a 5th bento card",
+      "Tune border radius across outer shell and tiles to match your design system"
+    ]
+  }
+}

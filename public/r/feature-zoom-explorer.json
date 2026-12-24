@@ -1,0 +1,94 @@
+{
+  "slug": "feature-zoom-explorer",
+  "title": "Interactive UI Zoom Explorer",
+  "exportName": "FeatureZoomExplorer",
+  "description": "Click-to-zoom product inspection viewport smoothly panning and magnifying focused regions of an interface illustration with spring physics.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "features",
+    "zoom",
+    "inspector",
+    "interactive",
+    "product-tour",
+    "framer-motion"
+  ],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/analytics-dashboard.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Interactive Inspection\"",
+      "description": "Uppercase eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Inspect every pixel up close\"",
+      "description": "Main section heading."
+    },
+    {
+      "name": "imageSrc",
+      "type": "string",
+      "defaultValue": "\"/media/features/analytics-dashboard.svg\"",
+      "description": "High-resolution SVG or image plate to zoom into."
+    },
+    {
+      "name": "regions",
+      "type": "ZoomRegion[]",
+      "defaultValue": "DEFAULT_REGIONS",
+      "description": "Focusable regions defined by CSS transformOrigin and scale."
+    }
+  ],
+  "usageSnippet": "import { FeatureZoomExplorer } from \"@/registry/components/feature-zoom-explorer\";\n\nexport default function Demo() {\n  return <FeatureZoomExplorer />;\n}",
+  "seo": {
+    "title": "Interactive UI Zoom Explorer — Tenon UI",
+    "description": "Interactive React and Tailwind v4 zoom inspection viewer smoothly panning into product UI regions with Framer Motion springs and contextual notes.",
+    "keywords": [
+      "zoom explorer ui",
+      "product tour zoom",
+      "interactive screenshot zoom",
+      "framer motion scale",
+      "tailwind inspector"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-hotspot-explorer",
+    "feature-capability-rail",
+    "portfolio-before-after",
+    "feature-premium-saas-showcase"
+  ],
+  "promptSpec": {
+    "purpose": "Walk buyers through fine details inside a complex dashboard or editor screenshot without leaving one clean frame.",
+    "visualMood": "Precision camera inspection lens combining crisp pill controls, smooth zoom motion, and concise caption bar.",
+    "layoutStructure": "Max-w-6xl header with region pills above a rounded 3:2 viewport frame and contextual caption/reset footer.",
+    "typographyAndColor": "Semantic tokens with brand active pill and monospace zoom-factor indicator.",
+    "motionSpec": "Spring scale transform (stiffness 180, damping 26) pivoting around per-region transformOrigin; snaps cleanly under useReducedMotion.",
+    "responsiveBehavior": "Maintains crisp 3:2 aspect crop across mobile and desktop while wrapping pills cleanly.",
+    "adaptationNotes": "Vector SVG illustrations stay razor sharp at 2× zoom; for raster screenshots use 2× source resolution.",
+    "customizationHooks": [
+      "Allow direct click on the image canvas to zoom to cursor",
+      "Add keyboard Left/Right region stepping",
+      "Show subtle bounding box around active region"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState } from \"react\";\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport { ZoomIn, ZoomOut } from \"lucide-react\";\n\nexport interface ZoomRegion {\n  id: string;\n  label: string;\n  note: string;\n  origin: string;\n  scale: number;\n}\n\nexport interface FeatureZoomExplorerProps {\n  eyebrow?: string;\n  heading?: string;\n  imageSrc?: string;\n  imageAlt?: string;\n  regions?: ZoomRegion[];\n  className?: string;\n}\n\nconst DEFAULT_REGIONS: ZoomRegion[] = [\n  { id: \"overview\", label: \"Full View\", note: \"Complete dashboard layout showing balanced sidebar, KPI strip, and trend area.\", origin: \"50% 50%\", scale: 1 },\n  { id: \"kpis\", label: \"KPI Header\", note: \"Tabular-numeral headline metrics aligned with signed percentage deltas.\", origin: \"45% 22%\", scale: 1.85 },\n  { id: \"chart\", label: \"Signal Chart\", note: \"Smooth primary curve overlaid against soft grid hairlines for instant trend scanning.\", origin: \"55% 60%\", scale: 1.95 },\n  { id: \"sidebar\", label: \"Navigation\", note: \"Compact monochrome rail with clear active-state pill hierarchy.\", origin: \"12% 38%\", scale: 2.0 },\n];\n\nexport function FeatureZoomExplorer({\n  eyebrow = \"Interactive Inspection\",\n  heading = \"Inspect every pixel up close\",\n  imageSrc = \"/media/features/analytics-dashboard.svg\",\n  imageAlt = \"Detailed analytics dashboard plate for zoom inspection\",\n  regions = DEFAULT_REGIONS,\n  className = \"\",\n}: FeatureZoomExplorerProps) {\n  const [activeId, setActiveId] = useState(regions[0]?.id ?? \"\");\n  const prefersReduced = useReducedMotion() ?? false;\n  const active = regions.find((r) => r.id === activeId) ?? regions[0];\n\n  if (!active) return null;\n\n  return (\n    <section className={`w-full bg-background py-20 text-foreground sm:py-28 ${className}`}>\n      <div className=\"mx-auto max-w-6xl px-6 sm:px-8\">\n        <div className=\"flex flex-col gap-6 md:flex-row md:items-end md:justify-between\">\n          <div className=\"max-w-2xl\">\n            <p className=\"font-mono text-xs uppercase tracking-[0.18em] text-brand\">{eyebrow}</p>\n            <h2 className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\">\n              {heading}\n            </h2>\n          </div>\n\n          <div className=\"flex flex-wrap gap-2\" role=\"tablist\" aria-label=\"Zoom regions\">\n            {regions.map((region) => {\n              const selected = region.id === active.id;\n              return (\n                <button\n                  key={region.id}\n                  type=\"button\"\n                  role=\"tab\"\n                  aria-selected={selected}\n                  onClick={() => setActiveId(region.id)}\n                  className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${\n                    selected\n                      ? \"border-brand bg-brand text-brand-foreground\"\n                      : \"border-border bg-card text-muted-foreground hover:text-foreground\"\n                  }`}\n                >\n                  {region.scale > 1 ? (\n                    <ZoomIn className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                  ) : (\n                    <ZoomOut className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                  )}\n                  {region.label}\n                </button>\n              );\n            })}\n          </div>\n        </div>\n\n        <div className=\"mt-10 overflow-hidden rounded-2xl border border-border bg-card shadow-sm\">\n          <div className=\"relative aspect-[3/2] w-full overflow-hidden bg-muted/40\">\n            <motion.img\n              src={imageSrc}\n              alt={imageAlt}\n              animate={{ scale: active.scale }}\n              style={{ transformOrigin: active.origin }}\n              transition={\n                prefersReduced\n                  ? { duration: 0.01 }\n                  : { type: \"spring\", stiffness: 180, damping: 26 }\n              }\n              className=\"h-full w-full object-cover will-change-transform\"\n            />\n          </div>\n          <div className=\"flex flex-col gap-2 border-t border-border px-6 py-4 sm:flex-row sm:items-center sm:justify-between\">\n            <div>\n              <span className=\"font-mono text-[11px] uppercase tracking-[0.14em] text-brand\">\n                {active.label} · {active.scale.toFixed(1)}×\n              </span>\n              <p className=\"mt-0.5 text-sm text-muted-foreground\">{active.note}</p>\n            </div>\n            {active.scale > 1 && (\n              <button\n                type=\"button\"\n                onClick={() => setActiveId(regions[0]?.id ?? \"\")}\n                className=\"inline-flex w-fit shrink-0 items-center gap-1.5 rounded-md border border-border bg-muted px-3 py-1.5 text-xs font-medium text-foreground hover:bg-accent cursor-pointer\"\n              >\n                <ZoomOut className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                Reset zoom\n              </button>\n            )}\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default FeatureZoomExplorer;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

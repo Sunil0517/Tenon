@@ -1,0 +1,46 @@
+{
+  "slug": "process-sticky-progress",
+  "title": "Sticky Progress Process Narrative",
+  "exportName": "ProcessStickyProgress",
+  "description": "Vertical storytelling workflow pairing a sticky left scroll-linked progress track and jump links with numbered right-side step cards.",
+  "category": "process-timelines",
+  "family": "Marketing & Narrative",
+  "tags": ["process", "sticky", "scroll-progress", "narrative", "framer-motion", "timeline"],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"End-to-end playbook\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Follow every step as the progress track traces along\"", "description": "Sticky left-column heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"Built for long-form product walkthroughs...\"", "description": "Introductory paragraph." },
+    { "name": "steps", "type": "StickyProgressStep[]", "defaultValue": "DEFAULT_STEPS", "description": "Detailed process steps with owner, duration, description, and deliverable checklist." }
+  ],
+  "usageSnippet": "import { ProcessStickyProgress } from \"@/registry/components/process-sticky-progress\";\n\nexport default function Demo() {\n  return <ProcessStickyProgress />;\n}",
+  "seo": {
+    "title": "Sticky Progress Process Narrative — Tenon UI",
+    "description": "Scroll-linked React and Tailwind v4 process narrative with a sticky vertical progress bar, anchor jump menu, and rich deliverable cards.",
+    "keywords": ["sticky process timeline", "scroll progress bar", "useScroll workflow", "framer motion narrative", "tailwind timeline"]
+  },
+  "relatedSlugs": ["process-accordion-showcase", "content-scroll-story", "feature-pinned-chapters", "process-steps"],
+  "promptSpec": {
+    "purpose": "Present deep multi-phase methodologies with persistent reading orientation and direct section anchor links.",
+    "visualMood": "Calm editorial playbook balancing generous breathing room, crisp icons, and a thin animated brand progress rail.",
+    "layoutStructure": "Max-w-6xl 12-column split: 5 cols sticky intro + vertical scaleY bar + anchor links left, 7 cols stacked deliverable cards right.",
+    "typographyAndColor": "Semantic tokens with brand progress fill, subtle secondary clock badges, and crisp 3-column deliverable checklists inside each card.",
+    "motionSpec": "useScroll + useSpring driving scaleY on the left track bar alongside staggered whileInView card reveals; honors useReducedMotion.",
+    "responsiveBehavior": "Unsticks naturally to a vertical header + stacked cards below lg.",
+    "adaptationNotes": "Avoid overflow-hidden on ancestor wrappers so sticky positioning remains active during scroll.",
+    "customizationHooks": [
+      "Highlight the currently active anchor link using IntersectionObserver",
+      "Swap deliverable checklist for embedded code snippets or screenshots",
+      "Tighten scroll offset targets for shorter step counts"
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "slug": "stats-kinetic-story",
+  "title": "Kinetic Metric Story",
+  "exportName": "StatsKineticStory",
+  "description": "Scroll-linked editorial metric narrative pairing oversized tabular KPI numerals with subtle parallax, a vertical progress rail, and concise context paragraphs.",
+  "category": "stats-metrics",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "scroll-linked",
+    "editorial",
+    "parallax",
+    "narrative",
+    "kpi",
+    "framer-motion",
+    "dark-mode"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Impact Narrative\"",
+      "description": "Short uppercase label rendered above the main headline."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Scale measured in outcomes, not vanity counters\"",
+      "description": "Editorial section headline."
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "defaultValue": "Default narrative subtitle",
+      "description": "Concise lead paragraph introducing the benchmark chapters."
+    },
+    {
+      "name": "stories",
+      "type": "KineticStoryItem[]",
+      "defaultValue": "4 sample metric chapters",
+      "description": "List of metric chapters pairing an oversized numeral, unit, heading, body, and footnote."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { StatsKineticStory } from \"@/components/stats-kinetic-story\";\n\nexport function ImpactPage() {\n  return <StatsKineticStory eyebrow=\"Platform Scale\" />;\n}",
+  "seo": {
+    "title": "Kinetic Scroll Metric Narrative | Tenon UI",
+    "description": "Scroll-linked React & Tailwind metric narrative pairing oversized tabular KPI numerals with progress rail motion, dark mode, and clean copy.",
+    "keywords": [
+      "scroll linked stats react",
+      "editorial metrics section",
+      "framer motion kpi narrative",
+      "parallax stats tailwind",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "stats-three-column",
+    "stats-odometer-rows",
+    "stats-timeline"
+  ],
+  "promptSpec": {
+    "purpose": "Turn dry platform statistics into a paced, editorial scroll story suited for flagship landing pages, annual reports, and case studies.",
+    "visualMood": "Monumental, quiet, and journalistic—generous whitespace, razor-sharp hairlines, and massive tight-tracked numerals anchored by a cobalt progress rail.",
+    "layoutStructure": "Max-w-6xl section featuring a split header with chapter counter (01–04), a desktop vertical scroll progress rail on the left, and stacked 12-column hairline-separated rows pairing oversized numbers with context copy.",
+    "typographyAndColor": "Oversized display numerals (text-6xl to 6.25rem) with -0.045em tracking and tabular-nums in text-foreground, units highlighted in text-brand, and readable muted context copy across light and dark modes.",
+    "motionSpec": "Uses Framer Motion useScroll and useTransform to fill the vertical progress rail smoothly, drift each numeral subtly vertically on scroll, and modulate context copy opacity. Disabled cleanly under prefers-reduced-motion.",
+    "responsiveBehavior": "Stacks numeral above narrative copy on mobile and hides the left vertical rail below md; expands into an airy 7/5 split grid on desktop.",
+    "adaptationNotes": "Adjust the stories array to narrate customer ROI, security scale, sustainability goals, or engineering benchmarks with any unit symbol.",
+    "customizationHooks": [
+      "Customize chapter count and footnotes to match audited report windows.",
+      "Tune useTransform offset arrays for subtler or more pronounced parallax drift.",
+      "Swap unit accent color from text-brand to text-foreground for pure monochrome restraint."
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport React, { useRef } from \"react\";\nimport { motion, useReducedMotion, useScroll, useTransform } from \"framer-motion\";\n\nexport interface KineticStoryItem {\n  id: string;\n  index: string;\n  value: string;\n  unit?: string;\n  heading: string;\n  body: string;\n  footnote: string;\n}\n\nexport interface StatsKineticStoryProps {\n  eyebrow?: string;\n  title?: string;\n  subtitle?: string;\n  stories?: KineticStoryItem[];\n  className?: string;\n}\n\nconst DEFAULT_STORIES: KineticStoryItem[] = [\n  {\n    id: \"deploys\",\n    index: \"01\",\n    value: \"42M\",\n    unit: \"+\",\n    heading: \"Zero-downtime builds shipped annually\",\n    body: \"Engineering teams rely on deterministic pipelines that promote previews directly to global edge nodes without manual rollback scripts.\",\n    footnote: \"Trailing 12 months · All regions\",\n  },\n  {\n    id: \"latency\",\n    index: \"02\",\n    value: \"18\",\n    unit: \"ms\",\n    heading: \"Median time to first byte globally\",\n    body: \"State stays close to every user across 38 points of presence, cutting cold-start stalls from interactive product flows.\",\n    footnote: \"Measured p50 across 2.1B daily requests\",\n  },\n  {\n    id: \"efficiency\",\n    index: \"03\",\n    value: \"6.4\",\n    unit: \"x\",\n    heading: \"Faster release cadence after onboarding\",\n    body: \"Replacing brittle staging queues with ephemeral environments lets product squads ship small, verifiable increments every afternoon.\",\n    footnote: \"Median across 480 migrated orgs\",\n  },\n  {\n    id: \"reliability\",\n    index: \"04\",\n    value: \"99.99\",\n    unit: \"%\",\n    heading: \"Verified uptime across core control planes\",\n    body: \"Multi-region failover and automated canary scoring isolate faulty deployments before customer-facing traffic notices a blip.\",\n    footnote: \"Independently audited SLA window\",\n  },\n];\n\ninterface StoryRowProps {\n  item: KineticStoryItem;\n  prefersReducedMotion: boolean | null;\n}\n\nfunction StoryRow({ item, prefersReducedMotion }: StoryRowProps) {\n  const rowRef = useRef<HTMLElement>(null);\n  const { scrollYProgress } = useScroll({\n    target: rowRef,\n    offset: [\"start end\", \"end start\"],\n  });\n\n  const numeralY = useTransform(scrollYProgress, [0, 0.5, 1], [36, 0, -28]);\n  const copyOpacity = useTransform(scrollYProgress, [0.08, 0.35, 0.85, 1], [0.35, 1, 1, 0.45]);\n\n  return (\n    <article\n      ref={rowRef}\n      className=\"relative grid grid-cols-1 gap-6 border-t border-border py-14 sm:py-20 md:grid-cols-12 md:items-center md:gap-10\"\n    >\n      <div className=\"md:col-span-6 lg:col-span-7\">\n        <div className=\"mb-4 flex items-center gap-3\">\n          <span className=\"font-mono text-xs text-brand tabular-nums\">{item.index}</span>\n          <span className=\"h-px w-8 bg-border\" aria-hidden=\"true\" />\n          <span className=\"text-[11px] uppercase tracking-[0.14em] text-muted-foreground\">\n            {item.footnote}\n          </span>\n        </div>\n\n        <motion.div\n          style={prefersReducedMotion ? undefined : { y: numeralY }}\n          className=\"flex items-baseline gap-1 will-change-transform\"\n        >\n          <span className=\"text-6xl font-semibold leading-none tracking-[-0.045em] text-foreground tabular-nums sm:text-7xl lg:text-[6.25rem]\">\n            {item.value}\n          </span>\n          {item.unit && (\n            <span className=\"text-3xl font-medium tracking-tight text-brand tabular-nums sm:text-4xl lg:text-5xl\">\n              {item.unit}\n            </span>\n          )}\n        </motion.div>\n      </div>\n\n      <motion.div\n        style={prefersReducedMotion ? undefined : { opacity: copyOpacity }}\n        className=\"md:col-span-6 lg:col-span-5\"\n      >\n        <h3 className=\"text-xl font-semibold tracking-tight text-foreground sm:text-2xl\">\n          {item.heading}\n        </h3>\n        <p className=\"mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base\">\n          {item.body}\n        </p>\n      </motion.div>\n    </article>\n  );\n}\n\nexport function StatsKineticStory({\n  eyebrow = \"Impact Narrative\",\n  title = \"Scale measured in outcomes, not vanity counters\",\n  subtitle = \"Scroll through the operating benchmarks that compound as engineering teams standardize on a single delivery fabric.\",\n  stories = DEFAULT_STORIES,\n  className = \"\",\n}: StatsKineticStoryProps) {\n  const prefersReducedMotion = useReducedMotion();\n  const containerRef = useRef<HTMLElement>(null);\n  const { scrollYProgress } = useScroll({\n    target: containerRef,\n    offset: [\"start center\", \"end end\"],\n  });\n\n  const railScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);\n\n  return (\n    <section\n      ref={containerRef}\n      className={`w-full bg-background py-16 text-foreground sm:py-24 ${className}`.trim()}\n    >\n      <div className=\"mx-auto max-w-6xl px-6\">\n        <div className=\"mb-12 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between\">\n          <div className=\"max-w-2xl\">\n            <p className=\"text-xs font-medium uppercase tracking-[0.16em] text-brand\">\n              {eyebrow}\n            </p>\n            <h2 className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-5xl\">\n              {title}\n            </h2>\n            <p className=\"mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base\">\n              {subtitle}\n            </p>\n          </div>\n\n          <div className=\"flex items-center gap-2 font-mono text-xs text-muted-foreground tabular-nums\">\n            <span>01</span>\n            <span className=\"h-px w-6 bg-border\" aria-hidden=\"true\" />\n            <span>{String(stories.length).padStart(2, \"0\")}</span>\n          </div>\n        </div>\n\n        <div className=\"relative md:pl-10\">\n          {/* Vertical scroll-linked progress rail */}\n          <div\n            aria-hidden=\"true\"\n            className=\"absolute bottom-6 left-0 top-6 hidden w-px bg-border md:block\"\n          >\n            <motion.div\n              style={\n                prefersReducedMotion\n                  ? { scaleY: 1, originY: 0 }\n                  : { scaleY: railScaleY, originY: 0 }\n              }\n              className=\"h-full w-full bg-brand\"\n            />\n          </div>\n\n          <div className=\"border-b border-border\">\n            {stories.map((item) => (\n              <StoryRow\n                key={item.id}\n                item={item}\n                prefersReducedMotion={prefersReducedMotion}\n              />\n            ))}\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default StatsKineticStory;\n",
+  "installDependencies": [
+    "framer-motion"
+  ]
+}

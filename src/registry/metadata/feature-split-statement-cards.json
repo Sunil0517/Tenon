@@ -1,0 +1,42 @@
+{
+  "slug": "feature-split-statement-cards",
+  "title": "Split Statement & Trust Cards",
+  "exportName": "FeatureSplitStatementCards",
+  "description": "Sticky left editorial statement paired with a 2×2 grid of enterprise trust and security cards featuring metric badges.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["features", "trust", "security", "split", "cards", "framer-motion"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Trust Architecture\"", "description": "Uppercase eyebrow label." },
+    { "name": "statement", "type": "string", "defaultValue": "\"Security and speed...\"", "description": "Bold sticky left statement." },
+    { "name": "supporting", "type": "string", "defaultValue": "\"Every primitive is engineered...\"", "description": "Supporting paragraph." },
+    { "name": "cards", "type": "StatementTrustCard[]", "defaultValue": "DEFAULT_CARDS", "description": "Four trust/security cards with metric chips." }
+  ],
+  "usageSnippet": "import { FeatureSplitStatementCards } from \"@/registry/components/feature-split-statement-cards\";\n\nexport default function Demo() {\n  return <FeatureSplitStatementCards />;\n}",
+  "seo": {
+    "title": "Split Statement & Trust Cards — Tenon UI",
+    "description": "Enterprise-ready React and Tailwind v4 split feature section pairing a sticky statement with a 2×2 grid of security cards and compliance badges.",
+    "keywords": ["trust cards section", "security features ui", "split statement layout", "tailwind enterprise ui", "framer motion cards"]
+  },
+  "relatedSlugs": ["feature-trust-cards", "feature-offset-checklist", "content-sticky-default", "stats-simple-grid"],
+  "promptSpec": {
+    "purpose": "Communicate security, compliance, and reliability guarantees alongside an assertive brand promise.",
+    "visualMood": "Calm enterprise clarity pairing a bold sticky left statement with four compact metric-badged cards.",
+    "layoutStructure": "Max-w-6xl 12-column grid (5 cols sticky statement, 7 cols 2×2 card grid).",
+    "typographyAndColor": "Semantic tokens with brand icon accents, bordered secondary metric chips, and soft card surfaces.",
+    "motionSpec": "Staggered whileInView card reveals (y: 18→0, 60ms delay step) respecting useReducedMotion.",
+    "responsiveBehavior": "Unsticks statement cleanly above cards below lg breakpoint.",
+    "adaptationNotes": "Great placed immediately before Enterprise pricing tiers or procurement CTA blocks.",
+    "customizationHooks": ["Link compliance badges to a public trust portal", "Expand to 6 cards for larger security matrices", "Make static by removing motion wrappers"]
+  }
+}

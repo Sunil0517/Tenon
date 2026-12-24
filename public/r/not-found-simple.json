@@ -1,0 +1,90 @@
+{
+  "slug": "not-found-simple",
+  "title": "Minimal Centered 404 Page",
+  "exportName": "NotFoundSimple",
+  "description": "Zero-JavaScript centered 404 error view with monospace code label, crisp headline, reassuring copy, and dual pill recovery buttons.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": [
+    "404",
+    "simple",
+    "minimal",
+    "centered",
+    "ssr",
+    "error-page"
+  ],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    {
+      "name": "code",
+      "type": "string",
+      "defaultValue": "\"404\"",
+      "description": "Displayed status code."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Page not found\"",
+      "description": "Main heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Sorry, we couldn't find...\"",
+      "description": "Short explanation."
+    },
+    {
+      "name": "primaryHref",
+      "type": "string",
+      "defaultValue": "\"/\"",
+      "description": "Home action URL."
+    }
+  ],
+  "usageSnippet": "import { NotFoundSimple } from \"@/registry/components/not-found-simple\";\n\nexport default function NotFound() {\n  return <NotFoundSimple />;\n}",
+  "seo": {
+    "title": "Minimal Centered 404 Error Page — Tenon UI",
+    "description": "Clean Server Component 404 page with crisp typography, monospace status code, and dark-mode semantic tokens built in Tailwind CSS v4.",
+    "keywords": [
+      "simple 404 page",
+      "minimal not found react",
+      "tailwind error page",
+      "ssr 404 component",
+      "nextjs not-found"
+    ]
+  },
+  "relatedSlugs": [
+    "not-found-split-links",
+    "not-found-isometric",
+    "not-found-lamp",
+    "not-found-cable-crew"
+  ],
+  "promptSpec": {
+    "purpose": "Provide a timeless, zero-hydration 404 fallback that blends seamlessly into any SaaS or documentation site.",
+    "visualMood": "Quiet typographic minimalism with high legibility and balanced vertical breathing room.",
+    "layoutStructure": "Centered max-w-lg column containing mono code eyebrow, h1 headline, description, and wrapping pill button pair.",
+    "typographyAndColor": "Semantic tokens with brand-colored status code and high-contrast primary pill button.",
+    "motionSpec": "Static Server Component with subtle CSS hover transitions.",
+    "responsiveBehavior": "Buttons wrap gracefully on narrow viewports with consistent spacing.",
+    "adaptationNotes": "Swap anchor tags for next/link Link in Next.js App Router projects.",
+    "customizationHooks": [
+      "Add contact-support link beneath buttons",
+      "Reuse for 500 or maintenance pages by changing code prop",
+      "Overlay on subtle dot-grid background"
+    ]
+  },
+  "sourceCode": "import { Home, ArrowLeft } from \"lucide-react\";\n\nexport interface NotFoundSimpleProps {\n  code?: string;\n  heading?: string;\n  description?: string;\n  primaryLabel?: string;\n  primaryHref?: string;\n  secondaryLabel?: string;\n  secondaryHref?: string;\n}\n\nexport function NotFoundSimple({\n  code = \"404\",\n  heading = \"Page not found\",\n  description = \"Sorry, we couldn't find the page you're looking for. Double-check the URL or head back to the homepage.\",\n  primaryLabel = \"Go back home\",\n  primaryHref = \"/\",\n  secondaryLabel = \"Browse components\",\n  secondaryHref = \"/components\",\n}: NotFoundSimpleProps) {\n  return (\n    <section className=\"flex min-h-[480px] w-full items-center justify-center bg-background px-6 py-20 text-foreground\">\n      <div className=\"mx-auto max-w-lg text-center\">\n        <p className=\"font-mono text-sm font-semibold tracking-[0.2em] text-brand\">\n          {code}\n        </p>\n        <h1 className=\"mt-3 text-4xl font-semibold tracking-tight sm:text-5xl\">\n          {heading}\n        </h1>\n        <p className=\"mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base\">\n          {description}\n        </p>\n\n        <div className=\"mt-8 flex flex-wrap items-center justify-center gap-3\">\n          <a\n            href={primaryHref}\n            className=\"inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90\"\n          >\n            <Home className=\"h-4 w-4\" aria-hidden=\"true\" />\n            {primaryLabel}\n          </a>\n          <a\n            href={secondaryHref}\n            className=\"inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted\"\n          >\n            <ArrowLeft className=\"h-4 w-4\" aria-hidden=\"true\" />\n            {secondaryLabel}\n          </a>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default NotFoundSimple;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

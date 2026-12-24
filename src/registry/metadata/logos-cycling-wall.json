@@ -1,0 +1,92 @@
+{
+  "slug": "logos-cycling-wall",
+  "title": "Cycling Logo Wall",
+  "exportName": "LogosCyclingWall",
+  "description": "Structured 3x2 logo wall that periodically cross-fades between two curated groups of customer wordmarks with pause and tab controls.",
+  "category": "logo-clouds",
+  "family": "Social Proof & Conversion",
+  "tags": ["logo-wall", "cycling", "cross-fade", "interactive", "framer-motion", "logo-cloud"],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/logos/kestrel.svg",
+    "/media/logos/fieldnote.svg",
+    "/media/logos/gridline.svg",
+    "/media/logos/northwind.svg",
+    "/media/logos/pebble.svg",
+    "/media/logos/halcyon.svg",
+    "/media/logos/bramble.svg",
+    "/media/logos/cairn.svg",
+    "/media/logos/ledgerly.svg",
+    "/media/logos/meridian.svg",
+    "/media/logos/trellis.svg",
+    "/media/logos/quarry.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Customer wall\"",
+      "description": "Short uppercase label rendered above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Teams standardizing on clean foundations\"",
+      "description": "Main heading introducing the rotating customer cohorts."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Hover to pause or switch cohorts to browse teams across product and infrastructure.\"",
+      "description": "Helper copy explaining interactive controls."
+    },
+    {
+      "name": "groups",
+      "type": "LogoGroup[]",
+      "defaultValue": "2 cohorts of 6 SVG wordmarks each",
+      "description": "Ordered cohorts of logos cycled inside the 3x2 grid slots."
+    },
+    {
+      "name": "intervalMs",
+      "type": "number",
+      "defaultValue": "4200",
+      "description": "Auto-advance interval duration in milliseconds."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional extra Tailwind classes merged on the outer section."
+    }
+  ],
+  "usageSnippet": "import { LogosCyclingWall } from \"@/components/logos-cycling-wall\";\n\nexport default function Page() {\n  return <LogosCyclingWall intervalMs={4200} />;\n}",
+  "seo": {
+    "title": "Cycling Customer Logo Wall | Tenon UI",
+    "description": "Interactive 3x2 customer logo wall that cross-fades between curated wordmark cohorts with pause controls, progress bars, and full dark mode support.",
+    "keywords": ["cycling logo wall", "rotating logo grid", "interactive logo cloud", "framer motion logo swap"]
+  },
+  "relatedSlugs": ["logos-crossing-ribbons", "logos-split", "logos-cloud-default"],
+  "promptSpec": {
+    "purpose": "Present twelve or more customer logos in a calm, compact 3x2 footprint without overwhelming visitors or relying on a continuous ticker.",
+    "visualMood": "Poised, structured, precise, and quietly interactive with crisp hairline cell geometry.",
+    "layoutStructure": "Split header pairing title copy on the left with a segmented cohort tablist and pause/play button on the right, sitting above a bordered 3x2 gap-px grid.",
+    "typographyAndColor": "Semantic card and border tokens frame dark:invert monochrome SVG wordmarks; active tab displays a slim bg-brand progress bar synchronized to the rotation timer.",
+    "motionSpec": "Per-cell staggered AnimatePresence cross-fade with subtle y-shift and blur; auto-rotation pauses on hover, focus, manual pause toggle, or prefers-reduced-motion.",
+    "responsiveBehavior": "Reflows cleanly from 3 columns (md) to 2 columns on compact mobile widths while keeping the cohort switcher accessible and left-aligned.",
+    "adaptationNotes": "Add a third or fourth cohort to the groups array to cycle through regions, verticals, or product lines.",
+    "customizationHooks": [
+      "Adjust intervalMs to slow down or speed up automatic cohort transitions.",
+      "Remove blur from the AnimatePresence transition for a strictly planar fade.",
+      "Change grid columns or cohort array sizes for 4x2 or 2x2 walls.",
+      "Customize tablist labels to segment logos by Startup, Enterprise, or Global."
+    ]
+  }
+}

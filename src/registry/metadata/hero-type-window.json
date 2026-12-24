@@ -1,0 +1,54 @@
+{
+  "slug": "hero-type-window",
+  "title": "Type Window Crossfade Hero",
+  "exportName": "HeroTypeWindow",
+  "description": "Focused editorial hero framing rotating key value phrases inside a hairline rounded pill window with smooth blur-crossfade transitions and selectable tabs.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["editorial", "typography", "window", "blur", "rotating", "minimal"],
+  "featured": false,
+  "trending": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "subtle",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "badge", "type": "string", "defaultValue": "\"Quarry Research Studio\"", "description": "Icon pill displayed above the editorial headline." },
+    { "name": "leadText", "type": "string", "defaultValue": "\"Turn scattered\"", "description": "Static phrase leading into the animated window pill." },
+    { "name": "phrases", "type": "string[]", "defaultValue": "[4 research input phrases]", "description": "Array of value phrases cycled inside the rounded window pill." },
+    { "name": "trailText", "type": "string", "defaultValue": "\"into decisions teams trust.\"", "description": "Closing line following the animated window pill." },
+    { "name": "description", "type": "string", "defaultValue": "\"Cluster qualitative notes...\"", "description": "Supporting summary below the headline." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Start synthesizing\"", "description": "Primary pill button text." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#start\"", "description": "Primary button URL." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"Explore sample brief\"", "description": "Secondary outlined pill button text." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#sample\"", "description": "Secondary button URL." },
+    { "name": "intervalMs", "type": "number", "defaultValue": "2800", "description": "Auto-rotation duration in milliseconds between phrases." }
+  ],
+  "usageSnippet": "import HeroTypeWindow from \"@/registry/components/hero-type-window\";\n\nexport default function Page() {\n  return <HeroTypeWindow phrases={[\"raw metrics\", \"user feedback\", \"team notes\"]} />;\n}",
+  "seo": {
+    "title": "Type Window Crossfade Hero — Tenon UI",
+    "description": "Focused editorial React and Tailwind v4 hero framing rotating phrases inside a hairline rounded pill window with Framer Motion blur crossfade.",
+    "keywords": ["type window hero", "blur crossfade text", "rotating phrase hero", "editorial saas hero", "minimal pill headline"]
+  },
+  "relatedSlugs": ["hero-kinetic-type", "hero-staggered-wordmark", "hero-gradient-line-reveal"],
+  "promptSpec": {
+    "purpose": "Articulate multiple product inputs, audiences, or workflows inside one calm, instantly scannable editorial sentence.",
+    "visualMood": "Quiet, intelligent, refined software journalism with soft ambient warmth and tactile hairline pill framing.",
+    "layoutStructure": "Centered max-w-5xl single column pairing icon badge, multi-line headline with inline pill window, description, dual pill CTAs, and clickable phrase selector tabs.",
+    "typographyAndColor": "Medium-weight display sans with -0.035em tracking contrasted against a semibold brand-colored rotating phrase inside a crisp card-surface pill.",
+    "motionSpec": "AnimatePresence mode=\"wait\" crossfades opacity, subtle vertical offset (8px), and soft 6px blur over 0.34s; auto-cycles on intervalMs and freezes under prefers-reduced-motion.",
+    "responsiveBehavior": "Window pill wraps smoothly onto its own line when needed on compact 375px screens without clipping phrase text.",
+    "adaptationNotes": "Choose phrases of roughly equal length (2–3 words) so surrounding headline rhythm remains calm during transitions.",
+    "customizationHooks": [
+      "Tune intervalMs between 2200ms and 4500ms for preferred reading pace",
+      "Swap rounded-full on the window container for rounded-xl for a sharper technical feel",
+      "Replace the blur filter with a pure vertical slide for zero GPU filter cost",
+      "Add subtle icon prefixes inside each rotating phrase state"
+    ]
+  }
+}

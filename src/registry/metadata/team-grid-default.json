@@ -1,0 +1,51 @@
+{
+  "slug": "team-grid-default",
+  "title": "Four-Column Portrait Team Grid",
+  "exportName": "TeamGridDefault",
+  "description": "Balanced 4-column team portrait grid featuring square rounded photos, subtle hover zoom, roles, and department metadata.",
+  "category": "team-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["team", "grid", "portraits", "four-column", "static", "server-component"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/avatars/avatar-01.webp",
+    "/media/avatars/avatar-02.webp",
+    "/media/avatars/avatar-03.webp",
+    "/media/avatars/avatar-04.webp",
+    "/media/avatars/avatar-05.webp",
+    "/media/avatars/avatar-06.webp",
+    "/media/avatars/avatar-07.webp",
+    "/media/avatars/avatar-08.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Our team\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Meet the people shaping the platform\"", "description": "Centered section heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"Engineers, designers, and operators...\"", "description": "Short lead copy." },
+    { "name": "members", "type": "TeamGridMember[]", "defaultValue": "DEFAULT_MEMBERS", "description": "Array of team member portrait items." }
+  ],
+  "usageSnippet": "import { TeamGridDefault } from \"@/registry/components/team-grid-default\";\n\nexport default function Demo() {\n  return <TeamGridDefault />;\n}",
+  "seo": {
+    "title": "Four-Column Portrait Team Grid — Tenon UI",
+    "description": "Balanced React and Tailwind v4 four-column team grid with rounded square portraits, subtle hover zoom, brand-tinted roles, and department metadata.",
+    "keywords": ["4 column team grid", "portrait team section", "tailwind team grid", "company about page", "server component team"]
+  },
+  "relatedSlugs": ["team-agent-cards", "team-spotlight-grid", "team-portrait-marquee", "team-round-grid"],
+  "promptSpec": {
+    "purpose": "Present a clean, timeless company team section with zero clutter and consistent portrait framing.",
+    "visualMood": "Open gallery restraint letting high-craft square portraits carry the layout above quiet typographic captions.",
+    "layoutStructure": "Centered max-w-2xl header above a responsive 1/2/4-column grid of unboxed portrait cards with rounded-2xl aspect-square frames.",
+    "typographyAndColor": "Semantic tokens with brand role caption, muted department/city metadata, and subtle circular profile link icon.",
+    "motionSpec": "Static Server Component with smooth 500ms CSS image zoom on hover.",
+    "responsiveBehavior": "Flows smoothly from 1 column mobile to 2 columns sm and 4 columns lg with generous row gaps.",
+    "adaptationNotes": "Use object-top on every portrait to keep eye lines aligned horizontally across the grid.",
+    "customizationHooks": ["Toggle aspect-square to aspect-[4/5] for editorial portrait framing", "Add grayscale-to-color hover filter for studio uniformity", "Include LinkedIn or X links beneath department"]
+  }
+}

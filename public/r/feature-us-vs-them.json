@@ -1,0 +1,97 @@
+{
+  "slug": "feature-us-vs-them",
+  "title": "Us vs. Them Comparison Cards",
+  "exportName": "FeatureUsVsThem",
+  "description": "High-contrast side-by-side comparison cards contrasting legacy workflow friction against your clean modern approach criterion by criterion.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "features",
+    "comparison",
+    "us-vs-them",
+    "conversion",
+    "framer-motion"
+  ],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Why Teams Switch\"",
+      "description": "Centered eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Compare the old workflow...\"",
+      "description": "Main comparison heading."
+    },
+    {
+      "name": "themLabel",
+      "type": "string",
+      "defaultValue": "\"Legacy UI Kits\"",
+      "description": "Left card title."
+    },
+    {
+      "name": "usLabel",
+      "type": "string",
+      "defaultValue": "\"Tenon Approach\"",
+      "description": "Right highlighted card title."
+    },
+    {
+      "name": "points",
+      "type": "ComparisonPoint[]",
+      "defaultValue": "DEFAULT_POINTS",
+      "description": "Rows of criterion, legacy drawback, and modern advantage."
+    }
+  ],
+  "usageSnippet": "import { FeatureUsVsThem } from \"@/registry/components/feature-us-vs-them\";\n\nexport default function Demo() {\n  return <FeatureUsVsThem />;\n}",
+  "seo": {
+    "title": "Us vs. Them Comparison Cards — Tenon UI",
+    "description": "Clean side-by-side React and Tailwind v4 comparison section contrasting legacy drawbacks against your product strengths with brand highlights and checkmarks.",
+    "keywords": [
+      "us vs them section",
+      "comparison cards ui",
+      "product comparison tailwind",
+      "saas conversion block",
+      "framer motion comparison"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-before-after-split-cards",
+    "pricing-comparison-table",
+    "pricing-two-tone",
+    "feature-capability-matrix"
+  ],
+  "promptSpec": {
+    "purpose": "Frame buyer switching decisions unmistakably by pairing legacy friction directly alongside your product's clear advantages.",
+    "visualMood": "Subtle contrast hierarchy: recessed muted card on the left vs elevated brand-accented card on the right.",
+    "layoutStructure": "Centered header over a balanced 2-column grid matching criterion rows identically inside both cards.",
+    "typographyAndColor": "Semantic tokens with brand border, brand check circles, and muted X markers; zero harsh red/green clash.",
+    "motionSpec": "Gentle staggered whileInView fade-and-rise (80ms offset) honoring useReducedMotion.",
+    "responsiveBehavior": "Stacks left/right cards cleanly on mobile below md breakpoint.",
+    "adaptationNotes": "Convert seamlessly to a pure Server Component by dropping motion wrappers.",
+    "customizationHooks": [
+      "Place primary CTA button at bottom of the right card",
+      "Add subtle 'Save 12 hrs/week' pill header",
+      "Support 3-column 'DIY vs Legacy vs Us' view"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport { Check, X } from \"lucide-react\";\n\nexport interface ComparisonPoint {\n  criterion: string;\n  them: string;\n  us: string;\n}\n\nexport interface FeatureUsVsThemProps {\n  eyebrow?: string;\n  heading?: string;\n  themLabel?: string;\n  usLabel?: string;\n  points?: ComparisonPoint[];\n  className?: string;\n}\n\nconst DEFAULT_POINTS: ComparisonPoint[] = [\n  { criterion: \"Code ownership\", them: \"Locked behind private wrapper package\", us: \"Single clean standalone TSX file\" },\n  { criterion: \"Dark mode support\", them: \"Manual class overrides per block\", us: \"Automatic semantic CSS tokens\" },\n  { criterion: \"AI tool compatibility\", them: \"Screenshots yield generic approximations\", us: \"Tailored structured Markdown prompts\" },\n  { criterion: \"Media reliability\", them: \"Hotlinked external demo buckets\", us: \"Bundled local open-license assets\" },\n  { criterion: \"Server Component safety\", them: \"Forces client directive everywhere\", us: \"Zero-JS static markup when possible\" },\n];\n\nexport function FeatureUsVsThem({\n  eyebrow = \"Why Teams Switch\",\n  heading = \"Compare the old workflow against clean standalone code\",\n  themLabel = \"Legacy UI Kits\",\n  usLabel = \"Tenon Approach\",\n  points = DEFAULT_POINTS,\n  className = \"\",\n}: FeatureUsVsThemProps) {\n  const prefersReduced = useReducedMotion() ?? false;\n\n  return (\n    <section className={`w-full bg-background py-20 text-foreground sm:py-28 ${className}`}>\n      <div className=\"mx-auto max-w-5xl px-6 sm:px-8\">\n        <div className=\"mx-auto max-w-2xl text-center\">\n          <p className=\"font-mono text-xs uppercase tracking-[0.18em] text-brand\">{eyebrow}</p>\n          <h2 className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\">\n            {heading}\n          </h2>\n        </div>\n\n        <div className=\"mt-12 grid gap-6 md:grid-cols-2\">\n          <motion.div\n            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 16 }}\n            whileInView={{ opacity: 1, y: 0 }}\n            viewport={{ once: true, amount: 0.2 }}\n            transition={prefersReduced ? { duration: 0.01 } : { duration: 0.45 }}\n            className=\"rounded-2xl border border-border bg-muted/40 p-6 sm:p-8\"\n          >\n            <h3 className=\"text-lg font-semibold text-muted-foreground\">{themLabel}</h3>\n            <ul className=\"mt-6 space-y-5 divide-y divide-border/70\">\n              {points.map((pt) => (\n                <li key={pt.criterion} className=\"pt-5 first:pt-0\">\n                  <p className=\"font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground\">\n                    {pt.criterion}\n                  </p>\n                  <p className=\"mt-1.5 flex items-start gap-2.5 text-sm text-muted-foreground\">\n                    <span className=\"mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border bg-background\">\n                      <X className=\"h-3 w-3 text-muted-foreground\" aria-hidden=\"true\" />\n                    </span>\n                    {pt.them}\n                  </p>\n                </li>\n              ))}\n            </ul>\n          </motion.div>\n\n          <motion.div\n            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 16 }}\n            whileInView={{ opacity: 1, y: 0 }}\n            viewport={{ once: true, amount: 0.2 }}\n            transition={prefersReduced ? { duration: 0.01 } : { duration: 0.45, delay: 0.08 }}\n            className=\"rounded-2xl border border-brand/45 bg-card p-6 shadow-sm sm:p-8\"\n          >\n            <h3 className=\"flex items-center gap-2 text-lg font-semibold text-foreground\">\n              <span>{usLabel}</span>\n              <span className=\"rounded-full bg-brand/10 px-2 py-0.5 font-mono text-[10px] font-medium text-brand\">\n                Recommended\n              </span>\n            </h3>\n            <ul className=\"mt-6 space-y-5 divide-y divide-border\">\n              {points.map((pt) => (\n                <li key={pt.criterion} className=\"pt-5 first:pt-0\">\n                  <p className=\"font-mono text-[11px] uppercase tracking-[0.12em] text-brand\">\n                    {pt.criterion}\n                  </p>\n                  <p className=\"mt-1.5 flex items-start gap-2.5 text-sm font-medium text-foreground\">\n                    <span className=\"mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand text-brand-foreground\">\n                      <Check className=\"h-3 w-3\" aria-hidden=\"true\" />\n                    </span>\n                    {pt.us}\n                  </p>\n                </li>\n              ))}\n            </ul>\n          </motion.div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default FeatureUsVsThem;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

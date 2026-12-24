@@ -1,0 +1,90 @@
+{
+  "slug": "content-form-centered",
+  "title": "Centered Contact Card Form",
+  "exportName": "ContentFormCentered",
+  "description": "Focused single-column contact card with full validation, topic selector, accessible error alerts, and instant confirmation feedback.",
+  "category": "forms-newsletters",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "form",
+    "contact",
+    "centered",
+    "validation",
+    "accessible",
+    "dark-mode"
+  ],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Contact\"",
+      "description": "Uppercase eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Start a conversation\"",
+      "description": "Centered form heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Share a quick note...\"",
+      "description": "Supporting response-time hint."
+    },
+    {
+      "name": "submitLabel",
+      "type": "string",
+      "defaultValue": "\"Send message\"",
+      "description": "Primary submit button copy."
+    }
+  ],
+  "usageSnippet": "import { ContentFormCentered } from \"@/registry/components/content-form-centered\";\n\nexport default function Demo() {\n  return <ContentFormCentered />;\n}",
+  "seo": {
+    "title": "Centered Contact Card Form — Tenon UI",
+    "description": "Clean React and Tailwind v4 centered contact form featuring client-side validation, topic dropdown, accessible alerts, and confirmation state.",
+    "keywords": [
+      "contact form react",
+      "tailwind contact card",
+      "centered form ui",
+      "accessible form",
+      "nextjs contact form"
+    ]
+  },
+  "relatedSlugs": [
+    "content-form-split",
+    "content-form-contact-details",
+    "content-form-light-minimal",
+    "newsletter-centered-card"
+  ],
+  "promptSpec": {
+    "purpose": "Capture general inquiries or support requests quickly in a focused, distraction-free card.",
+    "visualMood": "Calm minimal utility pairing generous outer whitespace with crisp bordered form controls.",
+    "layoutStructure": "Centered max-w-xl header above a bordered rounded-2xl card containing 2-col name/email inputs, topic select, textarea, alert, and full-width submit.",
+    "typographyAndColor": "Semantic tokens with destructive validation feedback, ring focus indicators, and emerald confirmation icon.",
+    "motionSpec": "Subtle opacity hover transitions with zero animation library dependency.",
+    "responsiveBehavior": "Stacks name/email fields neatly below sm breakpoint with comfortable touch input height (h-10).",
+    "adaptationNotes": "Replace client-side confirmation toggle with a Server Action or POST fetch handler in production.",
+    "customizationHooks": [
+      "Add optional company/phone field",
+      "Connect to Resend or Formspree endpoint",
+      "Add rate-limit / honeypot hidden field"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState, type FormEvent } from \"react\";\nimport { CheckCircle2, Send } from \"lucide-react\";\n\nexport interface ContentFormCenteredProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  submitLabel?: string;\n  className?: string;\n}\n\nexport function ContentFormCentered({\n  eyebrow = \"Contact\",\n  heading = \"Start a conversation\",\n  description = \"Share a quick note about your timeline or technical question. We reply within one business day.\",\n  submitLabel = \"Send message\",\n  className = \"\",\n}: ContentFormCenteredProps) {\n  const [name, setName] = useState(\"\");\n  const [email, setEmail] = useState(\"\");\n  const [topic, setTopic] = useState(\"Product inquiry\");\n  const [message, setMessage] = useState(\"\");\n  const [error, setError] = useState(\"\");\n  const [submitted, setSubmitted] = useState(false);\n\n  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {\n    e.preventDefault();\n    if (!name.trim() || !email.includes(\"@\") || !message.trim()) {\n      setError(\"Please complete your name, a valid email address, and a short message.\");\n      return;\n    }\n    setError(\"\");\n    setSubmitted(true);\n  };\n\n  return (\n    <section className={`w-full bg-background py-20 text-foreground sm:py-28 ${className}`}>\n      <div className=\"mx-auto max-w-xl px-6 sm:px-8\">\n        <div className=\"text-center\">\n          <p className=\"font-mono text-xs uppercase tracking-[0.18em] text-brand\">{eyebrow}</p>\n          <h2 className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\">\n            {heading}\n          </h2>\n          <p className=\"mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base\">\n            {description}\n          </p>\n        </div>\n\n        <div className=\"mt-10 rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-8\">\n          {submitted ? (\n            <div className=\"py-8 text-center\">\n              <span className=\"mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400\">\n                <CheckCircle2 className=\"h-6 w-6\" aria-hidden=\"true\" />\n              </span>\n              <h3 className=\"mt-4 text-lg font-semibold text-card-foreground\">Message received</h3>\n              <p className=\"mt-2 text-sm text-muted-foreground\">\n                Thanks, {name}. We&apos;ll follow up at <span className=\"font-medium text-foreground\">{email}</span> shortly.\n              </p>\n              <button\n                type=\"button\"\n                onClick={() => {\n                  setSubmitted(false);\n                  setMessage(\"\");\n                }}\n                className=\"mt-6 rounded-md border border-border bg-muted px-4 py-2 text-xs font-medium text-foreground hover:bg-accent cursor-pointer\"\n              >\n                Send another message\n              </button>\n            </div>\n          ) : (\n            <form onSubmit={handleSubmit} noValidate className=\"space-y-5\">\n              <div className=\"grid gap-4 sm:grid-cols-2\">\n                <div>\n                  <label htmlFor=\"centered-name\" className=\"block text-xs font-medium text-foreground\">\n                    Full name\n                  </label>\n                  <input\n                    id=\"centered-name\"\n                    type=\"text\"\n                    required\n                    value={name}\n                    onChange={(e) => setName(e.target.value)}\n                    placeholder=\"Maya Patel\"\n                    className=\"mt-1.5 h-10 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20\"\n                  />\n                </div>\n                <div>\n                  <label htmlFor=\"centered-email\" className=\"block text-xs font-medium text-foreground\">\n                    Work email\n                  </label>\n                  <input\n                    id=\"centered-email\"\n                    type=\"email\"\n                    required\n                    value={email}\n                    onChange={(e) => setEmail(e.target.value)}\n                    placeholder=\"maya@company.com\"\n                    className=\"mt-1.5 h-10 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20\"\n                  />\n                </div>\n              </div>\n\n              <div>\n                <label htmlFor=\"centered-topic\" className=\"block text-xs font-medium text-foreground\">\n                  Topic\n                </label>\n                <select\n                  id=\"centered-topic\"\n                  value={topic}\n                  onChange={(e) => setTopic(e.target.value)}\n                  className=\"mt-1.5 h-10 w-full rounded-lg border border-input bg-background px-3 text-sm text-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20\"\n                >\n                  <option>Product inquiry</option>\n                  <option>Enterprise licensing</option>\n                  <option>Design partnership</option>\n                  <option>Technical support</option>\n                </select>\n              </div>\n\n              <div>\n                <label htmlFor=\"centered-message\" className=\"block text-xs font-medium text-foreground\">\n                  Message\n                </label>\n                <textarea\n                  id=\"centered-message\"\n                  rows={4}\n                  required\n                  value={message}\n                  onChange={(e) => setMessage(e.target.value)}\n                  placeholder=\"Tell us what you are building...\"\n                  className=\"mt-1.5 w-full resize-none rounded-lg border border-input bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20\"\n                />\n              </div>\n\n              {error ? (\n                <p role=\"alert\" className=\"text-xs font-medium text-destructive\">\n                  {error}\n                </p>\n              ) : null}\n\n              <button\n                type=\"submit\"\n                className=\"inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n              >\n                <Send className=\"h-4 w-4\" aria-hidden=\"true\" />\n                {submitLabel}\n              </button>\n            </form>\n          )}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default ContentFormCentered;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "slug": "footer-wordmark-settle",
+  "title": "Scroll-Linked Wordmark Footer",
+  "exportName": "FooterWordmarkSettle",
+  "description": "Scroll-linked reveal footer where an oversized brand wordmark subtly settles upward into crisp alignment along the bottom edge.",
+  "category": "footers",
+  "family": "Navigation",
+  "tags": ["footer", "scroll-reveal", "wordmark", "framer-motion", "useScroll", "oversized-type"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "wordmark",
+      "type": "string",
+      "defaultValue": "\"VERDANT\"",
+      "description": "Monumental brand wordmark animated upward as the footer enters view."
+    },
+    {
+      "name": "summary",
+      "type": "string",
+      "defaultValue": "\"Autonomous software that coordinates distributed clean energy assets...\"",
+      "description": "Concise positioning copy beside the link columns."
+    },
+    {
+      "name": "ctaLabel",
+      "type": "string",
+      "defaultValue": "\"Request briefing\"",
+      "description": "Action pill label above the wordmark."
+    },
+    {
+      "name": "ctaHref",
+      "type": "string",
+      "defaultValue": "\"#contact\"",
+      "description": "Target anchor or URL for the action pill."
+    },
+    {
+      "name": "groups",
+      "type": "WordmarkSettleLinkGroup[]",
+      "defaultValue": "DEFAULT_GROUPS",
+      "description": "Two concise sitemap link groups."
+    },
+    {
+      "name": "copyright",
+      "type": "string",
+      "defaultValue": "\"© 2026 Verdant Grid Inc.\"",
+      "description": "Legal copyright caption anchored in the bottom rail."
+    }
+  ],
+  "usageSnippet": "import { FooterWordmarkSettle } from \"@/registry/components/footer-wordmark-settle\";\n\nexport default function Demo() {\n  return <FooterWordmarkSettle wordmark=\"VERDANT\" />;\n}",
+  "seo": {
+    "title": "Scroll-Linked Wordmark Footer | Tenon UI",
+    "description": "Architectural reveal footer powered by Framer Motion scroll progress where an oversized brand wordmark subtly settles upward into crisp bottom alignment.",
+    "keywords": ["scroll wordmark footer", "reveal footer", "useScroll footer", "oversized typography footer", "framer motion footer"]
+  },
+  "relatedSlugs": ["footer-halftone-wordmark", "footer-interactive-bento", "footer-luxury-editorial"],
+  "promptSpec": {
+    "purpose": "Give marketing sites a calm, high-craft scroll payoff as users reach the bottom edge of the page.",
+    "visualMood": "Clean contemporary climate-tech and SaaS aesthetic dominated by tight grotesque display typography and quiet hairline dividers.",
+    "layoutStructure": "Upper flex band with brand summary, CTA pill, and link columns; central clipped wordmark stage; bottom muted copyright strip.",
+    "typographyAndColor": "Fluid clamp-sized font scaling with tight -0.06em tracking and semantic card/muted/primary tokens for light and dark themes.",
+    "motionSpec": "useScroll tracks the footer container from start-end to end-end, mapping scroll progress to a 56px-to-0px translateY settle and gentle opacity rise, skipped under reduced motion.",
+    "responsiveBehavior": "Stacks summary above link columns on compact screens while fluid clamp sizing prevents horizontal overflow across viewports.",
+    "adaptationNotes": "Inside fixed-height scrollable preview containers, the wordmark settles cleanly in place once mounted at the bottom of the scroll range.",
+    "customizationHooks": [
+      "Increase settleY range (e.g. [96, 0]) for a more dramatic reveal",
+      "Wrap wordmark in a subtle brand gradient text clip",
+      "Add a third column to groups for legal or developer docs links",
+      "Set scroll offset to ['start 0.95', 'end end'] to finish settling earlier"
+    ]
+  }
+}

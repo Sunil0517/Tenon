@@ -1,0 +1,41 @@
+{
+  "slug": "not-found-maze",
+  "title": "Playable Mini Maze 404 Page",
+  "exportName": "NotFoundMaze",
+  "description": "Two-column interactive 404 page featuring a clickable 5×5 CSS grid maze with highlighted adjacent steps and a win state.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": ["404", "maze", "game", "interactive", "grid", "mini-game"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "heading", "type": "string", "defaultValue": "\"Dead end in the maze\"", "description": "Default headline before solving." },
+    { "name": "description", "type": "string", "defaultValue": "\"Click any adjacent open tile...\"", "description": "Game instructions and recovery copy." },
+    { "name": "homeHref", "type": "string", "defaultValue": "\"/\"", "description": "Direct link back home." }
+  ],
+  "usageSnippet": "import { NotFoundMaze } from \"@/registry/components/not-found-maze\";\n\nexport default function NotFound() {\n  return <NotFoundMaze />;\n}",
+  "seo": {
+    "title": "Playable Mini Maze 404 Page — Tenon UI",
+    "description": "Interactive React and Tailwind CSS v4 404 error page with a playable 5×5 clickable tile maze and instant recovery actions.",
+    "keywords": ["playable 404 page", "maze error page react", "interactive grid game", "tailwind 404 game", "nextjs not found"]
+  },
+  "relatedSlugs": ["not-found-code-wheel", "not-found-falling-cards", "not-found-newton-cradle", "not-found-simple"],
+  "promptSpec": {
+    "purpose": "Delight curious visitors with a lightweight zero-dependency puzzle while keeping direct escape links prominent.",
+    "visualMood": "Minimal tactile board game aesthetic built solely from semantic bordered grid buttons and crisp emerald/brand states.",
+    "layoutStructure": "12-column split with status copy and buttons on the left and a 5×5 square tile grid inside a rounded card on the right.",
+    "typographyAndColor": "Semantic tokens, brand player dot, dashed/tinted adjacent move hints, emerald exit tile.",
+    "motionSpec": "Crisp CSS transitions on active tile movement and button hover.",
+    "responsiveBehavior": "Maze grid stacks cleanly beneath copy on narrow screens using compact h-12 tiles.",
+    "adaptationNotes": "Only orthogonally adjacent open cells are enabled, keeping keyboard tab navigation fast and intuitive.",
+    "customizationHooks": ["Add arrow-key listener for keyboard play", "Show move counter and best score", "Auto-navigate home after solving maze"]
+  }
+}

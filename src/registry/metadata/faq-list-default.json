@@ -1,0 +1,78 @@
+{
+  "slug": "faq-list-default",
+  "title": "Two-Column Open FAQ Grid",
+  "exportName": "FaqListDefault",
+  "description": "Clean static two-column FAQ grid displaying every question and answer visibly with zero client JavaScript for instant crawlability.",
+  "category": "faq-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["faq", "static", "grid", "two-column", "server-component", "seo"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"FAQ\"",
+      "description": "Small uppercase label above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Everything teams ask before switching\"",
+      "description": "Primary section heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Clear, scannable answers...\"",
+      "description": "Lead sentence introducing the open FAQ list."
+    },
+    {
+      "name": "items",
+      "type": "StaticFaqItem[]",
+      "defaultValue": "DEFAULT_ITEMS",
+      "description": "Questions and answers rendered semantically inside a <dl> grid."
+    },
+    {
+      "name": "contactLabel",
+      "type": "string",
+      "defaultValue": "\"Still have a question? Reach support\"",
+      "description": "Support anchor link text aligned to the right of the header."
+    },
+    {
+      "name": "contactHref",
+      "type": "string",
+      "defaultValue": "\"#contact\"",
+      "description": "Destination URL for the support link."
+    }
+  ],
+  "usageSnippet": "import { FaqListDefault } from \"@/registry/components/faq-list-default\";\n\nexport default function Demo() {\n  return <FaqListDefault />;\n}",
+  "seo": {
+    "title": "Two-Column Open FAQ Grid — Tenon UI",
+    "description": "Zero-JavaScript React and Tailwind v4 two-column FAQ grid using semantic description list markup for instant readability, accessibility, and SEO performance.",
+    "keywords": ["static faq grid", "two column faq", "server component faq", "tailwind faq list", "semantic dl faq"]
+  },
+  "relatedSlugs": ["faq-accordion-centered", "faq-side-by-side", "pricing-classic", "pricing-comparison-table"],
+  "promptSpec": {
+    "purpose": "Present billing, security, and onboarding questions immediately visible with zero click friction and zero client JavaScript.",
+    "visualMood": "Clean documentation clarity with generous horizontal gutters, thin top hairline rules, and effortless scan speed.",
+    "layoutStructure": "Max-w-6xl header bar (title left, support link right) above a responsive 2-column semantic <dl> grid (1 column mobile, 2 columns md+).",
+    "typographyAndColor": "Semantic tokens with brand-tinted eyebrow and support link. Bold question terms (<dt>) paired with muted relaxed definitions (<dd>).",
+    "motionSpec": "Static Server Component with zero animations or hydration cost.",
+    "responsiveBehavior": "Collapses smoothly from two balanced columns on md+ to a single spaced vertical list on mobile.",
+    "adaptationNotes": "Ideal right below pricing tables when buyers prefer scanning all policies at once without clicking individual accordion rows.",
+    "customizationHooks": [
+      "Switch to lg:grid-cols-3 for compact 9-item help grids",
+      "Add subtle category pills above each question term",
+      "Inject matching FAQPage JSON-LD in the parent page"
+    ]
+  }
+}

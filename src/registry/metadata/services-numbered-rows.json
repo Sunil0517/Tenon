@@ -1,0 +1,40 @@
+{
+  "slug": "services-numbered-rows",
+  "title": "Interactive Numbered Services Index",
+  "exportName": "ServicesNumberedRows",
+  "description": "Full-width typographic services ledger with mono index numbers, hover-or-click expansion, and rounded arrow buttons.",
+  "category": "articles-case-studies",
+  "family": "Dynamic & Media",
+  "tags": ["services", "numbered", "rows", "accordion", "editorial", "index"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "heading", "type": "string", "defaultValue": "\"What we build together\"", "description": "Header title above the ledger." },
+    { "name": "rows", "type": "NumberedServiceRow[]", "defaultValue": "DEFAULT_ROWS", "description": "Expandable numbered service entries." }
+  ],
+  "usageSnippet": "import { ServicesNumberedRows } from \"@/registry/components/services-numbered-rows\";\n\nexport default function Demo() {\n  return <ServicesNumberedRows />;\n}",
+  "seo": {
+    "title": "Interactive Numbered Services Index — Tenon UI",
+    "description": "Editorial numbered services list with hover/click row expansion, hairline dividers, and accessible aria-expanded controls in Tailwind CSS v4.",
+    "keywords": ["numbered services list", "interactive service rows", "editorial index ui", "tailwind studio ledger", "nextjs services"]
+  },
+  "relatedSlugs": ["services-editorial-trio", "services-process-editorial", "faq-list-default", "portfolio-interactive-index"],
+  "promptSpec": {
+    "purpose": "Display an agency or product studio's core capabilities with dramatic editorial restraint and progressive detail disclosure.",
+    "visualMood": "High-fashion Swiss index layout using crisp hairline dividers, monospace row counters, and subtle muted active highlight.",
+    "layoutStructure": "Bordered header over divided 12-column rows containing index number, large title, summary, and circular arrow button; active row reveals detail footer.",
+    "typographyAndColor": "Semantic tokens, monospace brand index numbers, active primary circular action badge.",
+    "motionSpec": "Crisp CSS background and button color transitions on hover/click.",
+    "responsiveBehavior": "Summary wraps cleanly under title on narrow mobile viewports while preserving left alignment with index.",
+    "adaptationNotes": "Use button elements with aria-expanded so keyboard users can toggle rows without a mouse.",
+    "customizationHooks": ["Pair active row with floating preview thumbnail", "Replace onMouseEnter with click-only for touch devices", "Wrap links in Next.js Link"]
+  }
+}

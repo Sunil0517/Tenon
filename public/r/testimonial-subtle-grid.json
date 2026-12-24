@@ -1,0 +1,93 @@
+{
+  "slug": "testimonial-subtle-grid",
+  "title": "Subtle Borderless Quote Grid",
+  "exportName": "TestimonialSubtleGrid",
+  "description": "Ultra-minimal borderless masonry-feel testimonial grid rendered as a Server Component with quiet typography, top hairline ticks, and generous editorial whitespace.",
+  "category": "testimonials",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "testimonials",
+    "minimal",
+    "borderless",
+    "masonry",
+    "editorial",
+    "server-component",
+    "dark-mode"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/avatars/avatar-02.webp",
+    "/media/avatars/avatar-05.webp",
+    "/media/avatars/avatar-07.webp",
+    "/media/avatars/avatar-10.webp",
+    "/media/avatars/avatar-13.webp",
+    "/media/avatars/avatar-14.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Kind words\"",
+      "description": "Quiet uppercase label rendered above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Quietly trusted by thoughtful teams\"",
+      "description": "Main editorial section heading."
+    },
+    {
+      "name": "quotes",
+      "type": "SubtleQuote[]",
+      "defaultValue": "6 varied-length quotes",
+      "description": "Array of quotes distributed naturally across CSS masonry columns."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional Tailwind classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { TestimonialSubtleGrid } from \"@/components/testimonial-subtle-grid\";\n\nexport function EditorialProof() {\n  return <TestimonialSubtleGrid eyebrow=\"Customer notes\" heading=\"Built for teams who value restraint\" />;\n}",
+  "seo": {
+    "title": "Subtle Borderless Quote Grid – React & Tailwind | Tenon UI",
+    "description": "Minimal borderless masonry-style testimonial grid featuring quiet typography, generous whitespace, varied quote lengths, and clean dark mode token support.",
+    "keywords": [
+      "minimal testimonial grid",
+      "borderless masonry quotes",
+      "editorial quote wall react",
+      "tailwind quiet testimonials",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "testimonial-centered",
+    "testimonial-side-by-side",
+    "testimonial-grid"
+  ],
+  "promptSpec": {
+    "purpose": "Display candid customer commentary with gallery-like restraint for design studios, developer tools, and calm editorial SaaS brands.",
+    "visualMood": "Airy, literary, and unhurried—zero card fills or drop shadows; single top hairline dividers create quiet structure across an organic masonry flow.",
+    "layoutStructure": "Left-aligned heading block above a CSS multi-column layout (columns-1 md:columns-2 lg:columns-3 gap-x-12). Each quote sits inside a break-inside-avoid figure with border-t and generous vertical rhythm.",
+    "typographyAndColor": "Uses bg-background, border-border, text-foreground/90, text-foreground, and text-muted-foreground. Intentionally monochrome with no loud accent icons.",
+    "motionSpec": "Static Server Component with zero client JavaScript and zero runtime dependencies.",
+    "responsiveBehavior": "Flows gracefully from 3 natural masonry columns on lg to 2 columns on md and a crisp single column stack on mobile without awkward empty gaps.",
+    "adaptationNotes": "Mix short 1-sentence remarks with longer 2–3 sentence reflections so column heights feel natural and editorial.",
+    "customizationHooks": [
+      "Add subtle text-brand hover accent on author names if linking to case studies.",
+      "Increase gap-x-12 to gap-x-16 for an even roomier broadsheet aesthetic.",
+      "Drop the avatar images for a pure typographic monograph look."
+    ]
+  },
+  "sourceCode": "export interface SubtleQuote {\n  id: string;\n  quote: string;\n  author: string;\n  role: string;\n  company: string;\n  avatar: string;\n}\n\nexport interface TestimonialSubtleGridProps {\n  eyebrow?: string;\n  heading?: string;\n  quotes?: SubtleQuote[];\n  className?: string;\n}\n\nconst DEFAULT_QUOTES: SubtleQuote[] = [\n  {\n    id: \"sg1\",\n    quote:\n      \"The quietest, best-proportioned component foundations we have ever brought into production. Nothing asks for attention until the content deserves it.\",\n    author: \"Miriam Okafor\",\n    role: \"Head of Design\",\n    company: \"Fieldnote\",\n    avatar: \"/media/avatars/avatar-02.webp\",\n  },\n  {\n    id: \"sg2\",\n    quote:\n      \"Our landing page copy finally reads cleanly across phones, tablets, and ultra-wide monitors without a single media-query hack. Even our legal and documentation pages picked up the same visual calm overnight, turning a patchwork site into one coherent product story.\",\n    author: \"Henrik Lind\",\n    role: \"Principal Engineer\",\n    company: \"Gridline\",\n    avatar: \"/media/avatars/avatar-05.webp\",\n  },\n  {\n    id: \"sg3\",\n    quote:\n      \"Zero wrapper fatigue. Paste the file, change two props, ship.\",\n    author: \"Sonia Patel\",\n    role: \"Frontend Lead\",\n    company: \"Kestrel\",\n    avatar: \"/media/avatars/avatar-07.webp\",\n  },\n  {\n    id: \"sg4\",\n    quote:\n      \"We used to maintain a massive internal Figma-to-React checklist for dark mode, focus rings, and font tracking. Having every default aligned to semantic Tailwind tokens cut onboarding time for new hires dramatically.\",\n    author: \"Pauline Mercier\",\n    role: \"Design Systems Architect\",\n    company: \"Cairn\",\n    avatar: \"/media/avatars/avatar-10.webp\",\n  },\n  {\n    id: \"sg5\",\n    quote:\n      \"Clean typography beats loud gradients every single time. Our enterprise prospects noticed the difference on the first call.\",\n    author: \"Tariq Al-Sayed\",\n    role: \"Co-founder\",\n    company: \"Meridian\",\n    avatar: \"/media/avatars/avatar-13.webp\",\n  },\n  {\n    id: \"sg6\",\n    quote:\n      \"Replaced four outdated marketing libraries in an afternoon and dropped 70 KB of client script from our home route.\",\n    author: \"Grace Kim\",\n    role: \"Staff Software Engineer\",\n    company: \"Northwind\",\n    avatar: \"/media/avatars/avatar-14.webp\",\n  },\n];\n\nexport function TestimonialSubtleGrid({\n  eyebrow = \"Kind words\",\n  heading = \"Quietly trusted by thoughtful teams\",\n  quotes = DEFAULT_QUOTES,\n  className = \"\",\n}: TestimonialSubtleGridProps) {\n  return (\n    <section\n      className={`bg-background py-24 sm:py-28 ${className}`}\n      aria-labelledby=\"subtle-grid-heading\"\n    >\n      <div className=\"mx-auto max-w-6xl px-6\">\n        <div className=\"max-w-lg\">\n          <p className=\"text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground\">\n            {eyebrow}\n          </p>\n          <h2\n            id=\"subtle-grid-heading\"\n            className=\"mt-3 text-3xl font-medium tracking-tight text-foreground sm:text-4xl\"\n          >\n            {heading}\n          </h2>\n        </div>\n\n        <div className=\"mt-16 columns-1 gap-x-12 md:columns-2 lg:columns-3\">\n          {quotes.map((item) => (\n            <figure\n              key={item.id}\n              className=\"mb-14 break-inside-avoid border-t border-border pt-7\"\n            >\n              <blockquote className=\"text-[0.975rem] leading-[1.7] text-foreground/90\">\n                &ldquo;{item.quote}&rdquo;\n              </blockquote>\n              <figcaption className=\"mt-6 flex items-center gap-3\">\n                <img\n                  src={item.avatar}\n                  alt={item.author}\n                  className=\"h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-border\"\n                />\n                <div className=\"min-w-0\">\n                  <div className=\"truncate text-sm font-medium text-foreground\">\n                    {item.author}\n                  </div>\n                  <div className=\"truncate text-xs text-muted-foreground\">\n                    {item.role}, {item.company}\n                  </div>\n                </div>\n              </figcaption>\n            </figure>\n          ))}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default TestimonialSubtleGrid;\n",
+  "installDependencies": []
+}

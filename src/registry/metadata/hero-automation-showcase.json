@@ -1,0 +1,56 @@
+{
+  "slug": "hero-automation-showcase",
+  "title": "Automation Workflow Showcase Hero",
+  "exportName": "HeroAutomationShowcase",
+  "description": "Split SaaS hero pairing clear automation copy with a live animated workflow node card that cycles steps, highlights active latency, and previews step payloads.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["automation", "workflow", "saas", "split", "nodes", "animated"],
+  "featured": true,
+  "trending": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": ["/media/features/workflow-canvas.svg"],
+  "props": [
+    { "name": "badge", "type": "string", "defaultValue": "\"Relaykit Automation\"", "description": "Leading pill label above the display headline." },
+    { "name": "headline", "type": "string", "defaultValue": "\"Turn fragile ops scripts into observable workflows.\"", "description": "Primary hero heading on the left column." },
+    { "name": "description", "type": "string", "defaultValue": "\"Compose branching triggers...\"", "description": "Supporting paragraph beneath the heading." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Start building free\"", "description": "Primary CTA button text." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#start\"", "description": "Primary CTA destination URL." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"Inspect live trace\"", "description": "Secondary outlined button text." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#trace\"", "description": "Secondary button URL." },
+    { "name": "workflowLabel", "type": "string", "defaultValue": "\"ap-invoice-triage.flow\"", "description": "Monospace filename shown in the workflow card header." },
+    { "name": "canvasPreviewSrc", "type": "string", "defaultValue": "\"/media/features/workflow-canvas.svg\"", "description": "Graphic strip displayed across the top of the workflow card." },
+    { "name": "canvasPreviewAlt", "type": "string", "defaultValue": "\"Relaykit visual node workflow canvas diagram\"", "description": "Accessible alternative text for the blueprint strip." },
+    { "name": "steps", "type": "AutomationStepItem[]", "defaultValue": "[4 workflow steps]", "description": "Ordered step nodes with icon key, latency tag, and JSON payload preview." },
+    { "name": "intervalMs", "type": "number", "defaultValue": "2600", "description": "Auto-advance interval in milliseconds when not paused." }
+  ],
+  "usageSnippet": "import HeroAutomationShowcase from \"@/registry/components/hero-automation-showcase\";\n\nexport default function Page() {\n  return <HeroAutomationShowcase workflowLabel=\"lead-routing.flow\" intervalMs={3000} />;\n}",
+  "seo": {
+    "title": "Automation Workflow Showcase Hero — Tenon UI",
+    "description": "Split SaaS hero for React and Tailwind CSS v4 with a live cycling workflow node preview, pause toggle, payload inspector, and Framer Motion highlights.",
+    "keywords": ["workflow hero section", "automation saas hero", "animated node card", "split saas hero", "framer motion hero"]
+  },
+  "relatedSlugs": ["hero-scroll-perspective", "hero-kinetic-type", "feature-terminal-matrix"],
+  "promptSpec": {
+    "purpose": "Explain an automation, ETL, or agent pipeline product visually inside the hero by letting visitors watch real execution steps and JSON payloads cycle cleanly.",
+    "visualMood": "Technical, calm, trustworthy SaaS engineering aesthetic with crisp hairline borders and subtle brand-tinted active surfaces.",
+    "layoutStructure": "12-column split layout placing headline, copy, dual CTAs, and proof checks in columns 1–6 and a framed interactive workflow card with header chrome, blueprint strip, step list, and payload drawer in columns 7–12.",
+    "typographyAndColor": "Display sans headline with tight negative tracking paired with monospace identifiers, durations, and payloads; semantic surface tokens adapt seamlessly to dark mode.",
+    "motionSpec": "Auto-advances on intervalMs with Framer Motion layoutId active rail indicator and AnimatePresence payload crossfade; includes a user pause/resume button and honors prefers-reduced-motion.",
+    "responsiveBehavior": "Stacks cleanly to a single column below lg with full-width workflow card and truncating payload code lines to prevent horizontal overflow.",
+    "adaptationNotes": "Replace the 4 default finance steps with your product's actual trigger, transform, decision, and destination nodes.",
+    "customizationHooks": [
+      "Pass custom steps arrays matching onboarding, CI, or webhook use cases",
+      "Swap canvasPreviewSrc with a bespoke node topology SVG",
+      "Adjust intervalMs or default paused state for calmer reading experiences",
+      "Add click handlers on payload rows to jump directly into trace logs"
+    ]
+  }
+}

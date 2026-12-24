@@ -1,0 +1,58 @@
+{
+  "slug": "hero-3d-carousel",
+  "title": "3D Perspective Carousel Hero",
+  "exportName": "Hero3DCarousel",
+  "description": "Interactive 3D rotating perspective card showcase hero with spring depth transitions, clickable flanking cards, indicator dots, and keyboard arrow controls.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["carousel", "3d", "perspective", "portfolio", "keyboard", "interactive"],
+  "featured": true,
+  "trending": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/portfolios/portfolio-01.webp",
+    "/media/portfolios/portfolio-02.webp",
+    "/media/portfolios/portfolio-03.webp",
+    "/media/portfolios/portfolio-04.webp",
+    "/media/portfolios/portfolio-05.webp"
+  ],
+  "props": [
+    { "name": "badge", "type": "string", "defaultValue": "\"Kestrel Archive\"", "description": "Icon pill displayed above the hero headline." },
+    { "name": "headline", "type": "string", "defaultValue": "\"Selected works staged in spatial depth.\"", "description": "Centered display heading above the 3D carousel stage." },
+    { "name": "description", "type": "string", "defaultValue": "\"Browse commissioned brand systems...\"", "description": "Supporting summary line below the headline." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Explore archive\"", "description": "Primary solid button text." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#archive\"", "description": "Primary button URL." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"Book a review\"", "description": "Secondary outlined button text." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#contact\"", "description": "Secondary button URL." },
+    { "name": "items", "type": "CarouselCardItem[]", "defaultValue": "[5 portfolio items]", "description": "Array of cards rendered along the circular 3D perspective rail." }
+  ],
+  "usageSnippet": "import Hero3DCarousel from \"@/registry/components/hero-3d-carousel\";\n\nexport default function Page() {\n  return <Hero3DCarousel badge=\"Selected Archive\" headline=\"Work framed in depth.\" />;\n}",
+  "seo": {
+    "title": "3D Perspective Carousel Hero — Tenon UI",
+    "description": "Interactive React and Tailwind CSS v4 3D carousel hero with perspective card depth, Framer Motion springs, keyboard arrow navigation, and dark mode.",
+    "keywords": ["3d carousel hero", "perspective card slider", "framer motion carousel", "portfolio hero section", "interactive hero"]
+  },
+  "relatedSlugs": ["hero-product-carousel", "hero-thumbnail-slideshow", "hero-scroll-perspective"],
+  "promptSpec": {
+    "purpose": "Present flagship visual work, launches, or editorial editions in an interactive 3D stack that rewards clicking and keyboard browsing without leaving the hero.",
+    "visualMood": "Curatorial, tactile, luminous, and gallery-grade with deep ambient card shadows and a soft top brand glow.",
+    "layoutStructure": "Centered header block with badge, display title, copy, and dual CTAs over a 1300px CSS perspective stage holding 5 layered cards, finished by a hairline control bar.",
+    "typographyAndColor": "Tight negative tracking on the display heading, crisp white gradient overlays on photography, monospace slide counter, and semantic Tailwind v4 tokens throughout.",
+    "motionSpec": "Framer Motion spring transforms interpolate x, z, rotateY, scale, and opacity by circular offset; flattens rotation and shortens timing under prefers-reduced-motion.",
+    "responsiveBehavior": "Cards resize from 240x300 on mobile to 300x370 on tablet+, and the control bar wraps gracefully below narrow viewports with zero horizontal overflow.",
+    "adaptationNotes": "Use 5 or more portrait or 4:5 images for balanced symmetry across both flanks of the active centerpiece.",
+    "customizationHooks": [
+      "Adjust translateX and rotateY multipliers for tighter or wider card fan spreads",
+      "Swap the bottom control bar for autoplay controls with pause-on-hover",
+      "Wrap card captions in links to route directly to individual case study pages",
+      "Change card aspect ratios to landscape by adjusting container width and height classes"
+    ]
+  }
+}

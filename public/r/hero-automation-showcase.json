@@ -1,0 +1,143 @@
+{
+  "slug": "hero-automation-showcase",
+  "title": "Automation Workflow Showcase Hero",
+  "exportName": "HeroAutomationShowcase",
+  "description": "Split SaaS hero pairing clear automation copy with a live animated workflow node card that cycles steps, highlights active latency, and previews step payloads.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "automation",
+    "workflow",
+    "saas",
+    "split",
+    "nodes",
+    "animated"
+  ],
+  "featured": true,
+  "trending": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/workflow-canvas.svg"
+  ],
+  "props": [
+    {
+      "name": "badge",
+      "type": "string",
+      "defaultValue": "\"Relaykit Automation\"",
+      "description": "Leading pill label above the display headline."
+    },
+    {
+      "name": "headline",
+      "type": "string",
+      "defaultValue": "\"Turn fragile ops scripts into observable workflows.\"",
+      "description": "Primary hero heading on the left column."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Compose branching triggers...\"",
+      "description": "Supporting paragraph beneath the heading."
+    },
+    {
+      "name": "primaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Start building free\"",
+      "description": "Primary CTA button text."
+    },
+    {
+      "name": "primaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#start\"",
+      "description": "Primary CTA destination URL."
+    },
+    {
+      "name": "secondaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Inspect live trace\"",
+      "description": "Secondary outlined button text."
+    },
+    {
+      "name": "secondaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#trace\"",
+      "description": "Secondary button URL."
+    },
+    {
+      "name": "workflowLabel",
+      "type": "string",
+      "defaultValue": "\"ap-invoice-triage.flow\"",
+      "description": "Monospace filename shown in the workflow card header."
+    },
+    {
+      "name": "canvasPreviewSrc",
+      "type": "string",
+      "defaultValue": "\"/media/features/workflow-canvas.svg\"",
+      "description": "Graphic strip displayed across the top of the workflow card."
+    },
+    {
+      "name": "canvasPreviewAlt",
+      "type": "string",
+      "defaultValue": "\"Relaykit visual node workflow canvas diagram\"",
+      "description": "Accessible alternative text for the blueprint strip."
+    },
+    {
+      "name": "steps",
+      "type": "AutomationStepItem[]",
+      "defaultValue": "[4 workflow steps]",
+      "description": "Ordered step nodes with icon key, latency tag, and JSON payload preview."
+    },
+    {
+      "name": "intervalMs",
+      "type": "number",
+      "defaultValue": "2600",
+      "description": "Auto-advance interval in milliseconds when not paused."
+    }
+  ],
+  "usageSnippet": "import HeroAutomationShowcase from \"@/registry/components/hero-automation-showcase\";\n\nexport default function Page() {\n  return <HeroAutomationShowcase workflowLabel=\"lead-routing.flow\" intervalMs={3000} />;\n}",
+  "seo": {
+    "title": "Automation Workflow Showcase Hero — Tenon UI",
+    "description": "Split SaaS hero for React and Tailwind CSS v4 with a live cycling workflow node preview, pause toggle, payload inspector, and Framer Motion highlights.",
+    "keywords": [
+      "workflow hero section",
+      "automation saas hero",
+      "animated node card",
+      "split saas hero",
+      "framer motion hero"
+    ]
+  },
+  "relatedSlugs": [
+    "hero-scroll-perspective",
+    "hero-kinetic-type",
+    "feature-terminal-matrix"
+  ],
+  "promptSpec": {
+    "purpose": "Explain an automation, ETL, or agent pipeline product visually inside the hero by letting visitors watch real execution steps and JSON payloads cycle cleanly.",
+    "visualMood": "Technical, calm, trustworthy SaaS engineering aesthetic with crisp hairline borders and subtle brand-tinted active surfaces.",
+    "layoutStructure": "12-column split layout placing headline, copy, dual CTAs, and proof checks in columns 1–6 and a framed interactive workflow card with header chrome, blueprint strip, step list, and payload drawer in columns 7–12.",
+    "typographyAndColor": "Display sans headline with tight negative tracking paired with monospace identifiers, durations, and payloads; semantic surface tokens adapt seamlessly to dark mode.",
+    "motionSpec": "Auto-advances on intervalMs with Framer Motion layoutId active rail indicator and AnimatePresence payload crossfade; includes a user pause/resume button and honors prefers-reduced-motion.",
+    "responsiveBehavior": "Stacks cleanly to a single column below lg with full-width workflow card and truncating payload code lines to prevent horizontal overflow.",
+    "adaptationNotes": "Replace the 4 default finance steps with your product's actual trigger, transform, decision, and destination nodes.",
+    "customizationHooks": [
+      "Pass custom steps arrays matching onboarding, CI, or webhook use cases",
+      "Swap canvasPreviewSrc with a bespoke node topology SVG",
+      "Adjust intervalMs or default paused state for calmer reading experiences",
+      "Add click handlers on payload rows to jump directly into trace logs"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport {\n  ArrowRight,\n  CheckCircle2,\n  GitBranch,\n  Pause,\n  Play,\n  Send,\n  Sparkles,\n  Webhook,\n  Workflow,\n} from \"lucide-react\";\n\nexport interface AutomationStepItem {\n  id: string;\n  title: string;\n  subtitle: string;\n  duration: string;\n  payload: string;\n  icon: \"webhook\" | \"sparkles\" | \"branch\" | \"send\";\n}\n\nexport interface HeroAutomationShowcaseProps {\n  badge?: string;\n  headline?: string;\n  description?: string;\n  primaryCtaLabel?: string;\n  primaryCtaHref?: string;\n  secondaryCtaLabel?: string;\n  secondaryCtaHref?: string;\n  workflowLabel?: string;\n  canvasPreviewSrc?: string;\n  canvasPreviewAlt?: string;\n  steps?: AutomationStepItem[];\n  intervalMs?: number;\n}\n\nconst DEFAULT_STEPS: AutomationStepItem[] = [\n  {\n    id: \"ingest\",\n    title: \"Inbound invoice received\",\n    subtitle: \"webhook.finance.capture\",\n    duration: \"18ms\",\n    payload: \"{ vendor: \\\"Kova Labs\\\", amount: 4200, currency: \\\"USD\\\" }\",\n    icon: \"webhook\",\n  },\n  {\n    id: \"enrich\",\n    title: \"Extract & classify line items\",\n    subtitle: \"model.extract.v3\",\n    duration: \"142ms\",\n    payload: \"{ gl_code: \\\"6140-CLOUD\\\", confidence: 0.994 }\",\n    icon: \"sparkles\",\n  },\n  {\n    id: \"route\",\n    title: \"Policy approval branch\",\n    subtitle: \"rule.threshold > 2500\",\n    duration: \"9ms\",\n    payload: \"{ approver: \\\"vp-finance\\\", sla_hours: 4 }\",\n    icon: \"branch\",\n  },\n  {\n    id: \"dispatch\",\n    title: \"Sync ledger & notify owner\",\n    subtitle: \"action.erp.commit\",\n    duration: \"64ms\",\n    payload: \"{ status: \\\"queued\\\", journal_id: \\\"JRN-20491\\\" }\",\n    icon: \"send\",\n  },\n];\n\nfunction StepIcon({ icon }: { icon: AutomationStepItem[\"icon\"] }) {\n  switch (icon) {\n    case \"webhook\":\n      return <Webhook className=\"h-4 w-4\" aria-hidden=\"true\" />;\n    case \"sparkles\":\n      return <Sparkles className=\"h-4 w-4\" aria-hidden=\"true\" />;\n    case \"branch\":\n      return <GitBranch className=\"h-4 w-4\" aria-hidden=\"true\" />;\n    case \"send\":\n      return <Send className=\"h-4 w-4\" aria-hidden=\"true\" />;\n  }\n}\n\nexport function HeroAutomationShowcase({\n  badge = \"Relaykit Automation\",\n  headline = \"Turn fragile ops scripts into observable workflows.\",\n  description = \"Compose branching triggers, human approvals, and verified retries inside a deterministic execution graph that teams can inspect step by step.\",\n  primaryCtaLabel = \"Start building free\",\n  primaryCtaHref = \"#start\",\n  secondaryCtaLabel = \"Inspect live trace\",\n  secondaryCtaHref = \"#trace\",\n  workflowLabel = \"ap-invoice-triage.flow\",\n  canvasPreviewSrc = \"/media/features/workflow-canvas.svg\",\n  canvasPreviewAlt = \"Relaykit visual node workflow canvas diagram\",\n  steps = DEFAULT_STEPS,\n  intervalMs = 2600,\n}: HeroAutomationShowcaseProps) {\n  const safeSteps = steps.length > 0 ? steps : DEFAULT_STEPS;\n  const [activeIndex, setActiveIndex] = useState(0);\n  const [paused, setPaused] = useState(false);\n  const prefersReducedMotion = useReducedMotion();\n\n  useEffect(() => {\n    if (prefersReducedMotion || paused || safeSteps.length <= 1) return;\n    const timer = window.setInterval(() => {\n      setActiveIndex((prev) => (prev + 1) % safeSteps.length);\n    }, intervalMs);\n    return () => window.clearInterval(timer);\n  }, [intervalMs, paused, prefersReducedMotion, safeSteps.length]);\n\n  const activeStep = safeSteps[activeIndex % safeSteps.length];\n\n  return (\n    <section className=\"relative w-full overflow-hidden bg-background text-foreground\">\n      <div\n        className=\"pointer-events-none absolute -top-24 right-0 h-[420px] w-[520px] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--brand)_12%,transparent),transparent_70%)]\"\n        aria-hidden=\"true\"\n      />\n\n      <div className=\"relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 py-16 sm:px-10 sm:py-24 lg:grid-cols-12 lg:gap-10 lg:px-12\">\n        {/* Left Copy */}\n        <div className=\"lg:col-span-6\">\n          <div className=\"inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground\">\n            <Workflow className=\"h-3.5 w-3.5 text-brand\" aria-hidden=\"true\" />\n            <span>{badge}</span>\n          </div>\n\n          <h1 className=\"mt-6 text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-foreground sm:text-5xl lg:text-[3.5rem]\">\n            {headline}\n          </h1>\n\n          <p className=\"mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg\">\n            {description}\n          </p>\n\n          <div className=\"mt-8 flex flex-wrap items-center gap-3.5\">\n            <a\n              href={primaryCtaHref}\n              className=\"group inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90\"\n            >\n              {primaryCtaLabel}\n              <ArrowRight\n                className=\"h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5\"\n                aria-hidden=\"true\"\n              />\n            </a>\n            <a\n              href={secondaryCtaHref}\n              className=\"inline-flex items-center rounded-lg border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted\"\n            >\n              {secondaryCtaLabel}\n            </a>\n          </div>\n\n          <div className=\"mt-9 flex flex-wrap items-center gap-6 border-t border-border pt-6 text-xs text-muted-foreground\">\n            <div className=\"flex items-center gap-2\">\n              <CheckCircle2 className=\"h-4 w-4 text-brand\" aria-hidden=\"true\" />\n              <span>Deterministic replay</span>\n            </div>\n            <div className=\"flex items-center gap-2\">\n              <CheckCircle2 className=\"h-4 w-4 text-brand\" aria-hidden=\"true\" />\n              <span>Zero dropped webhooks</span>\n            </div>\n          </div>\n        </div>\n\n        {/* Right Live Workflow Card */}\n        <div className=\"lg:col-span-6\">\n          <div className=\"relative overflow-hidden rounded-3xl border border-border bg-card shadow-[0_28px_80px_-34px_rgba(15,17,21,0.28)] dark:shadow-[0_28px_80px_-34px_rgba(0,0,0,0.85)]\">\n            {/* Chrome Header */}\n            <div className=\"flex items-center justify-between border-b border-border bg-muted/60 px-5 py-3\">\n              <div className=\"flex items-center gap-2.5\">\n                <span className=\"h-2 w-2 rounded-full bg-brand\" aria-hidden=\"true\" />\n                <span className=\"font-mono text-xs text-foreground\">{workflowLabel}</span>\n              </div>\n              <button\n                type=\"button\"\n                onClick={() => setPaused((prev) => !prev)}\n                aria-label={paused ? \"Resume workflow simulation\" : \"Pause workflow simulation\"}\n                className=\"inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 font-mono text-[10px] font-medium text-muted-foreground transition-colors hover:text-foreground\"\n              >\n                {paused ? (\n                  <>\n                    <Play className=\"h-3 w-3\" aria-hidden=\"true\" />\n                    Resume\n                  </>\n                ) : (\n                  <>\n                    <Pause className=\"h-3 w-3\" aria-hidden=\"true\" />\n                    Live\n                  </>\n                )}\n              </button>\n            </div>\n\n            {/* Subtle Workflow Blueprint Strip */}\n            <div className=\"relative h-24 w-full overflow-hidden border-b border-border bg-muted/30\">\n              <img\n                src={canvasPreviewSrc}\n                alt={canvasPreviewAlt}\n                className=\"h-full w-full object-cover opacity-80\"\n              />\n              <div\n                className=\"pointer-events-none absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent\"\n                aria-hidden=\"true\"\n              />\n            </div>\n\n            {/* Step Nodes */}\n            <div className=\"space-y-2.5 p-5\">\n              {safeSteps.map((step, idx) => {\n                const isActive = idx === activeIndex % safeSteps.length;\n                const isComplete = idx < activeIndex % safeSteps.length;\n\n                return (\n                  <button\n                    key={step.id}\n                    type=\"button\"\n                    onClick={() => setActiveIndex(idx)}\n                    className={`group relative flex w-full items-center gap-3.5 rounded-2xl border p-3.5 text-left transition-colors ${\n                      isActive\n                        ? \"border-brand/60 bg-accent\"\n                        : \"border-border bg-background/60 hover:bg-muted/60\"\n                    }`}\n                  >\n                    <div\n                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${\n                        isActive\n                          ? \"bg-brand text-brand-foreground\"\n                          : isComplete\n                            ? \"bg-brand/15 text-brand\"\n                            : \"bg-muted text-muted-foreground\"\n                      }`}\n                    >\n                      <StepIcon icon={step.icon} />\n                    </div>\n\n                    <div className=\"min-w-0 flex-1\">\n                      <p className=\"truncate text-sm font-medium text-foreground\">{step.title}</p>\n                      <p className=\"truncate font-mono text-[11px] text-muted-foreground\">\n                        {step.subtitle}\n                      </p>\n                    </div>\n\n                    <span\n                      className={`shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[11px] ${\n                        isActive\n                          ? \"bg-brand/15 text-brand\"\n                          : \"bg-muted text-muted-foreground\"\n                      }`}\n                    >\n                      {step.duration}\n                    </span>\n\n                    {isActive && !prefersReducedMotion && (\n                      <motion.span\n                        layoutId=\"automation-active-bar\"\n                        className=\"absolute inset-y-2 left-0 w-1 rounded-full bg-brand\"\n                        transition={{ type: \"spring\", stiffness: 360, damping: 32 }}\n                        aria-hidden=\"true\"\n                      />\n                    )}\n                  </button>\n                );\n              })}\n            </div>\n\n            {/* Active Payload Drawer */}\n            <div className=\"border-t border-border bg-muted/40 px-5 py-3.5\">\n              <div className=\"flex items-center justify-between text-[10px] font-medium uppercase tracking-wider text-muted-foreground\">\n                <span>Step payload</span>\n                <span className=\"font-mono text-brand\">200 OK</span>\n              </div>\n              <div className=\"mt-1.5 min-h-[1.75rem] overflow-hidden\">\n                <AnimatePresence mode=\"wait\" initial={false}>\n                  <motion.code\n                    key={activeStep.id}\n                    initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}\n                    animate={{ opacity: 1, y: 0 }}\n                    exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}\n                    transition={{ duration: 0.22 }}\n                    className=\"block truncate font-mono text-xs text-foreground\"\n                  >\n                    {activeStep.payload}\n                  </motion.code>\n                </AnimatePresence>\n              </div>\n            </div>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default HeroAutomationShowcase;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "slug": "process-steps",
+  "title": "Classic Four-Step Workflow Grid",
+  "exportName": "ProcessSteps",
+  "description": "Clean static horizontal 4-step workflow grid with numbered monospace badges, dashed connectors, and icons as a Server Component.",
+  "category": "process-timelines",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "process",
+    "steps",
+    "static",
+    "grid",
+    "workflow",
+    "server-component"
+  ],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Simple process\"",
+      "description": "Uppercase label above the centered heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Four crisp steps from idea to shipped product\"",
+      "description": "Primary section title."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"A predictable cadence built...\"",
+      "description": "Supporting lead sentence."
+    },
+    {
+      "name": "steps",
+      "type": "StaticProcessStep[]",
+      "defaultValue": "DEFAULT_STEPS",
+      "description": "Ordered array of numbered workflow steps with timeframe and Lucide icon key."
+    }
+  ],
+  "usageSnippet": "import { ProcessSteps } from \"@/registry/components/process-steps\";\n\nexport default function Demo() {\n  return <ProcessSteps />;\n}",
+  "seo": {
+    "title": "Classic Four-Step Workflow Grid — Tenon UI",
+    "description": "Zero-JavaScript React and Tailwind v4 four-step workflow grid featuring numbered badges, dashed horizontal connectors, timeframe pills, and semantic dark mode.",
+    "keywords": [
+      "4 step workflow",
+      "static process section",
+      "tailwind steps",
+      "server component steps",
+      "how it works grid"
+    ]
+  },
+  "relatedSlugs": [
+    "process-rising-steps",
+    "process-journey-rail",
+    "feature-centered-grid",
+    "faq-list-default"
+  ],
+  "promptSpec": {
+    "purpose": "Explain a simple 4-step 'How it works' workflow clearly with zero runtime JavaScript and immediate scannability.",
+    "visualMood": "Balanced minimal SaaS geometry with crisp rounded index chips, dashed connector rules, and uniform bordered cards.",
+    "layoutStructure": "Centered max-w-2xl header above an ordered 4-column grid (<ol>) linking numbered badges via dashed borders on lg+.",
+    "typographyAndColor": "Semantic tokens with brand-colored monospace index numerals, muted body copy, and secondary pill timeframe labels.",
+    "motionSpec": "Static Server Component with zero animation libraries; subtle CSS hover border highlight on cards.",
+    "responsiveBehavior": "Flows from 1 column mobile to 2 columns tablet (md) and 4 columns desktop (lg), hiding horizontal dashed connectors below lg.",
+    "adaptationNotes": "Ideal for fast-loading marketing pages, docs getting-started strips, and pricing companion blocks.",
+    "customizationHooks": [
+      "Adjust to 3 columns for concise onboarding flows",
+      "Replace dashed lines with solid arrow icons",
+      "Add optional CTA button inside each step card"
+    ]
+  },
+  "sourceCode": "import {\n  ClipboardList,\n  Compass,\n  Rocket,\n  ShieldCheck,\n  type LucideIcon,\n} from \"lucide-react\";\n\nexport type ProcessStepIconKey = \"clipboard\" | \"compass\" | \"shield\" | \"rocket\";\n\nconst ICON_MAP: Record<ProcessStepIconKey, LucideIcon> = {\n  clipboard: ClipboardList,\n  compass: Compass,\n  shield: ShieldCheck,\n  rocket: Rocket,\n};\n\nexport interface StaticProcessStep {\n  number: string;\n  title: string;\n  description: string;\n  timeframe: string;\n  icon: ProcessStepIconKey;\n}\n\nexport interface ProcessStepsProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  steps?: StaticProcessStep[];\n  className?: string;\n}\n\nconst DEFAULT_STEPS: StaticProcessStep[] = [\n  {\n    number: \"01\",\n    title: \"Define the brief\",\n    description:\n      \"Capture goals, target users, and hard constraints in a single one-page memo everyone signs off on.\",\n    timeframe: \"Day 1–2\",\n    icon: \"clipboard\",\n  },\n  {\n    number: \"02\",\n    title: \"Chart the architecture\",\n    description:\n      \"Select routes, data models, and reusable interface patterns before committing to visual polish.\",\n    timeframe: \"Day 3–7\",\n    icon: \"compass\",\n  },\n  {\n    number: \"03\",\n    title: \"Build & verify\",\n    description:\n      \"Implement features alongside accessibility audits, automated checks, and realistic edge-case tests.\",\n    timeframe: \"Week 2–3\",\n    icon: \"shield\",\n  },\n  {\n    number: \"04\",\n    title: \"Launch & hand off\",\n    description:\n      \"Deploy gradually, confirm live telemetry, and leave behind concise documentation for your team.\",\n    timeframe: \"Week 4\",\n    icon: \"rocket\",\n  },\n];\n\nexport function ProcessSteps({\n  eyebrow = \"Simple process\",\n  heading = \"Four crisp steps from idea to shipped product\",\n  description = \"A predictable cadence built for cross-functional teams that prefer clear milestones over endless status meetings.\",\n  steps = DEFAULT_STEPS,\n  className = \"\",\n}: ProcessStepsProps) {\n  return (\n    <section\n      className={`w-full bg-background py-16 sm:py-24 text-foreground ${className}`}\n      aria-labelledby=\"process-steps-heading\"\n    >\n      <div className=\"mx-auto max-w-6xl px-4 sm:px-6 lg:px-8\">\n        <div className=\"mx-auto max-w-2xl text-center\">\n          <p className=\"text-xs font-semibold uppercase tracking-[0.18em] text-brand\">\n            {eyebrow}\n          </p>\n          <h2\n            id=\"process-steps-heading\"\n            className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\"\n          >\n            {heading}\n          </h2>\n          <p className=\"mt-4 text-base leading-relaxed text-muted-foreground\">\n            {description}\n          </p>\n        </div>\n\n        <ol className=\"relative mt-14 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-6\">\n          {steps.map((step, index) => {\n            const Icon = ICON_MAP[step.icon];\n            const isLast = index === steps.length - 1;\n\n            return (\n              <li key={step.number} className=\"relative flex flex-col\">\n                <div className=\"flex items-center\">\n                  <span className=\"inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-card font-mono text-sm font-semibold tabular-nums text-brand shadow-sm\">\n                    {step.number}\n                  </span>\n                  {!isLast && (\n                    <span\n                      aria-hidden=\"true\"\n                      className=\"ml-3 hidden h-px flex-1 border-t border-dashed border-border lg:block\"\n                    />\n                  )}\n                </div>\n\n                <div className=\"mt-5 flex flex-1 flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-brand/35\">\n                  <div className=\"flex items-center justify-between gap-3\">\n                    <span className=\"inline-flex h-9 w-9 items-center justify-center rounded-lg bg-muted text-foreground\">\n                      <Icon aria-hidden=\"true\" className=\"h-4.5 w-4.5\" />\n                    </span>\n                    <span className=\"rounded-full bg-secondary px-2.5 py-0.5 font-mono text-[11px] font-medium text-secondary-foreground tabular-nums\">\n                      {step.timeframe}\n                    </span>\n                  </div>\n\n                  <h3 className=\"mt-5 text-lg font-semibold tracking-tight text-card-foreground\">\n                    {step.title}\n                  </h3>\n                  <p className=\"mt-2.5 text-sm leading-relaxed text-muted-foreground\">\n                    {step.description}\n                  </p>\n                </div>\n              </li>\n            );\n          })}\n        </ol>\n      </div>\n    </section>\n  );\n}\n\nexport default ProcessSteps;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

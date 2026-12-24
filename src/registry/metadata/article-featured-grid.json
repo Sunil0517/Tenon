@@ -1,0 +1,46 @@
+{
+  "slug": "article-featured-grid",
+  "title": "Asymmetric Featured Articles Grid",
+  "exportName": "ArticleFeaturedGrid",
+  "description": "Two-column editorial journal grid pairing one large lead essay with three stacked compact article cards on the right.",
+  "category": "articles-case-studies",
+  "family": "Dynamic & Media",
+  "tags": ["blog", "articles", "journal", "featured-grid", "editorial", "magazine"],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/articles/article-08.webp",
+    "/media/articles/article-02.webp",
+    "/media/articles/article-03.webp",
+    "/media/articles/article-04.webp"
+  ],
+  "props": [
+    { "name": "heading", "type": "string", "defaultValue": "\"Latest from the journal\"", "description": "Header title for the journal section." },
+    { "name": "lead", "type": "FeaturedArticleItem", "defaultValue": "DEFAULT_LEAD", "description": "Hero article rendered in the left 7-column panel." },
+    { "name": "secondary", "type": "FeaturedArticleItem[]", "defaultValue": "DEFAULT_SECONDARY", "description": "Stacked compact cards in the right 5-column panel." }
+  ],
+  "usageSnippet": "import { ArticleFeaturedGrid } from \"@/registry/components/article-featured-grid\";\n\nexport default function Demo() {\n  return <ArticleFeaturedGrid />;\n}",
+  "seo": {
+    "title": "Asymmetric Featured Articles Grid — Tenon UI",
+    "description": "Clean asymmetric React blog index pairing one prominent featured story with three compact stacked cards in Tailwind CSS v4.",
+    "keywords": ["featured blog grid", "asymmetric article layout", "tailwind journal ui", "news grid react", "nextjs blog section"]
+  },
+  "relatedSlugs": ["article-cover-story", "article-author-related", "article-event-cards", "case-study-grid"],
+  "promptSpec": {
+    "purpose": "Present a balanced editorial index highlighting one flagship post alongside recent secondary reads.",
+    "visualMood": "Modern publication layout with strong typographic contrast, subtle card framing, and crisp thumbnail squares.",
+    "layoutStructure": "12-column grid: 7-column vertical lead card with 16:10 hero photo, 5-column vertical stack of horizontal thumbnail cards.",
+    "typographyAndColor": "Semantic tokens, brand category pill on lead card, muted inline metadata across secondary stack.",
+    "motionSpec": "CSS-only image scale and headline color transition on hover; Server Component compatible.",
+    "responsiveBehavior": "Stacks lead article above compact cards below lg breakpoint; thumbnails shrink gracefully at sm.",
+    "adaptationNotes": "Use line-clamp-2 on secondary titles and excerpts to maintain consistent row height.",
+    "customizationHooks": ["Swap secondary list to 2x2 grid underneath", "Add RSS feed link beside Browse archive", "Wire category tags to filter routes"]
+  }
+}

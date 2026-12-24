@@ -1,0 +1,89 @@
+{
+  "slug": "feature-capability-dial",
+  "title": "Capability Dial",
+  "exportName": "FeatureCapabilityDial",
+  "description": "Interactive radial circular dial where clicking capability nodes spins the active indicator arc and smoothly updates the detail panel.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["dial", "radial", "interactive", "capabilities", "architecture", "tabs"],
+  "featured": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Core Architecture\"",
+      "description": "Small uppercase pill label displayed above the section heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Six pillars tuned to move as one\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Select any capability around the dial...\"",
+      "description": "Concise supporting paragraph introducing the interactive dial."
+    },
+    {
+      "name": "items",
+      "type": "CapabilityDialItem[]",
+      "defaultValue": "DEFAULT_ITEMS",
+      "description": "Array of capability objects with id, labels, metric, description, highlights, and Lucide icon."
+    },
+    {
+      "name": "defaultActiveId",
+      "type": "string",
+      "defaultValue": "undefined",
+      "description": "Optional id of the capability selected on initial render."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional CSS classes applied to the outer section element."
+    }
+  ],
+  "usageSnippet": "import { FeatureCapabilityDial } from \"@/registry/components/feature-capability-dial\";\n\nexport default function ArchitectureSection() {\n  return (\n    <FeatureCapabilityDial\n      eyebrow=\"Platform Pillars\"\n      heading=\"Engineered for predictable scale\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Interactive Capability Dial Feature Section",
+    "description": "Explore product capabilities with a radial interactive dial, smooth spring ring indicator, and animated detail panel built with Framer Motion.",
+    "keywords": [
+      "capability dial component",
+      "radial feature selector",
+      "interactive circle tabs react",
+      "framer motion feature section",
+      "tailwind v4 feature showcase"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-order-constellation",
+    "feature-curved-integration",
+    "feature-horizontal-chapters"
+  ],
+  "promptSpec": {
+    "purpose": "Present six core platform capabilities around a tactile radial dial so visitors can actively inspect metrics and technical highlights without leaving a single viewport.",
+    "visualMood": "Precision engineering console meets clean editorial SaaS: airy neutral surfaces, crisp hairline rings, disciplined indigo indicator arc, and high-legibility tabular metrics.",
+    "layoutStructure": "Centered eyebrow, headline, and subheading above a 12-column grid pairing the 6-column radial SVG dial (with prev/next controls underneath) and a 6-column rounded detail card with quick-selector pills.",
+    "typographyAndColor": "Uses semantic Tailwind v4 tokens (`bg-background`, `bg-card`, `border-border`, `text-foreground`, `text-muted-foreground`, `text-brand`, `bg-accent`) with monospace uppercase labels, tabular numeric metrics, and automatic `.dark` contrast support.",
+    "motionSpec": "A spring-animated SVG indicator arc rotates smoothly to the active node angle while the center hub and detail card crossfade via AnimatePresence. Respects `useReducedMotion()` by collapsing rotations and fades to instant transitions.",
+    "responsiveBehavior": "Stacks vertically on mobile and tablet with a compact 340px dial above the detail card; expands to a 400px dial beside the card at the `lg` breakpoint.",
+    "adaptationNotes": "Replace `DEFAULT_ITEMS` with domain pillars (up to 6–8 nodes work cleanly before pills crowd the ring). Keep `shortLabel` concise (1 word) so node buttons stay balanced on narrow viewports.",
+    "customizationHooks": [
+      "Swap node count and supply custom Lucide icons via the `items` prop",
+      "Adjust spring stiffness and damping on the rotating indicator ring",
+      "Pre-select a highlighted pillar with `defaultActiveId`",
+      "Override `--brand` and `--accent` tokens to re-theme the active arc and hub"
+    ]
+  }
+}

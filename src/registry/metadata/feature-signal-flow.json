@@ -1,0 +1,41 @@
+{
+  "slug": "feature-signal-flow",
+  "title": "Animated Signal Flow Pipeline",
+  "exportName": "FeatureSignalFlow",
+  "description": "Four-stage telemetry signal flow cards connected by an animated light beam pulse illustrating latency budgets from ingest to audit log.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["features", "signal-flow", "telemetry", "pipeline", "animated", "framer-motion"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Real-Time Signal Flow\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"From raw event to routed action...\"", "description": "Primary section title." },
+    { "name": "nodes", "type": "SignalNode[]", "defaultValue": "DEFAULT_NODES", "description": "Four pipeline stage cards with latency pills and details." }
+  ],
+  "usageSnippet": "import { FeatureSignalFlow } from \"@/registry/components/feature-signal-flow\";\n\nexport default function Demo() {\n  return <FeatureSignalFlow />;\n}",
+  "seo": {
+    "title": "Animated Signal Flow Pipeline — Tenon UI",
+    "description": "Observability-ready React and Tailwind v4 four-stage signal flow featuring latency badges, traveling gradient pulse beam, and dark mode tokens.",
+    "keywords": ["signal flow ui", "event pipeline cards", "telemetry architecture", "framer motion pulse beam", "tailwind pipeline"]
+  },
+  "relatedSlugs": ["feature-showcase-bridge", "stats-signal-board", "curved-integration-flow", "process-steps"],
+  "promptSpec": {
+    "purpose": "Illustrate low-latency event ingestion, processing, routing, and persistence visually for developer infrastructure tools.",
+    "visualMood": "Crisp observability console aesthetic with tabular latency badges and a glowing traveling pulse across hairline rails.",
+    "layoutStructure": "Split header with p50 total pill above a 4-column card grid tied together by an absolute horizontal signal line on lg+.",
+    "typographyAndColor": "Semantic tokens with brand icon chips, muted stage tags, and high-contrast latency chips.",
+    "motionSpec": "Infinite linear traveling beam (2.8s) plus staggered whileInView card entrances; honors useReducedMotion.",
+    "responsiveBehavior": "Adapts cleanly to 2×2 tablet and single-column mobile stack without horizontal line overflow.",
+    "adaptationNotes": "Pair nicely beneath developer hero sections or API reliability benchmarks.",
+    "customizationHooks": ["Click any stage card to reveal sample JSON event payload", "Sum latencies dynamically from nodes array", "Swap icon array for domain icons"]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "slug": "newsletter-side-by-side",
+  "title": "Side-by-Side Inline Newsletter Bar",
+  "exportName": "NewsletterSideBySide",
+  "description": "Compact horizontal newsletter bar placing heading and short copy on the left against a single-row brand-accent signup form on the right.",
+  "category": "forms-newsletters",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "newsletter",
+    "inline",
+    "compact",
+    "bar",
+    "side-by-side",
+    "dark-mode"
+  ],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Get product notes in your inbox\"",
+      "description": "Compact bar heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Short, high-signal updates...\"",
+      "description": "Supporting subcopy."
+    },
+    {
+      "name": "buttonLabel",
+      "type": "string",
+      "defaultValue": "\"Join list\"",
+      "description": "Accent submit button text."
+    },
+    {
+      "name": "privacyNote",
+      "type": "string",
+      "defaultValue": "\"No spam...\"",
+      "description": "Microcopy beneath the form."
+    }
+  ],
+  "usageSnippet": "import { NewsletterSideBySide } from \"@/registry/components/newsletter-side-by-side\";\n\nexport default function Demo() {\n  return <NewsletterSideBySide />;\n}",
+  "seo": {
+    "title": "Side-by-Side Inline Newsletter Bar — Tenon UI",
+    "description": "Compact React and Tailwind v4 horizontal newsletter signup strip featuring a side-by-side heading and brand-accent inline email form.",
+    "keywords": [
+      "inline newsletter bar",
+      "compact subscribe strip",
+      "side by side newsletter",
+      "tailwind email bar",
+      "nextjs subscribe"
+    ]
+  },
+  "relatedSlugs": [
+    "newsletter-centered-card",
+    "newsletter-features-default",
+    "footer-columns",
+    "footer-simple"
+  ],
+  "promptSpec": {
+    "purpose": "Capture email subscribers cleanly without taking vertical height away from main landing page or blog content.",
+    "visualMood": "Tight modern utility bar with crisp hairline card framing and a decisive signal-indigo button.",
+    "layoutStructure": "Max-w-6xl rounded-2xl bordered flex container placing title/copy left and max-w-md email+button right on lg+.",
+    "typographyAndColor": "Semantic tokens featuring bg-brand text-brand-foreground primary action button.",
+    "motionSpec": "Minimal CSS hover/focus transitions; zero animation library overhead.",
+    "responsiveBehavior": "Stacks heading above full-width form neatly on mobile/tablet.",
+    "adaptationNotes": "Great embedded inline midway through documentation or at the end of blog articles.",
+    "customizationHooks": [
+      "Toggle border to full-bleed strip without outer rounding",
+      "Wire submit handler to mailing list endpoint",
+      "Add optional first-name input"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState, type FormEvent } from \"react\";\nimport { CheckCircle2 } from \"lucide-react\";\n\nexport interface NewsletterSideBySideProps {\n  heading?: string;\n  description?: string;\n  buttonLabel?: string;\n  privacyNote?: string;\n  className?: string;\n}\n\nexport function NewsletterSideBySide({\n  heading = \"Get product notes in your inbox\",\n  description = \"Short, high-signal updates on new components, design tokens, and frontend craft.\",\n  buttonLabel = \"Join list\",\n  privacyNote = \"No spam. One-click unsubscribe anytime.\",\n  className = \"\",\n}: NewsletterSideBySideProps) {\n  const [email, setEmail] = useState(\"\");\n  const [done, setDone] = useState(false);\n\n  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {\n    e.preventDefault();\n    if (!email.includes(\"@\")) return;\n    setDone(true);\n  };\n\n  return (\n    <section className={`w-full bg-background py-16 text-foreground sm:py-20 ${className}`}>\n      <div className=\"mx-auto flex max-w-6xl flex-col gap-6 rounded-2xl border border-border bg-card px-6 py-8 sm:px-10 sm:py-10 lg:flex-row lg:items-center lg:justify-between\">\n        <div className=\"max-w-lg\">\n          <h2 className=\"text-xl font-semibold tracking-tight text-card-foreground sm:text-2xl\">\n            {heading}\n          </h2>\n          <p className=\"mt-1.5 text-sm text-muted-foreground\">{description}</p>\n        </div>\n\n        <div className=\"w-full lg:max-w-md\">\n          {done ? (\n            <p className=\"inline-flex items-center gap-2 text-sm font-medium text-emerald-600 dark:text-emerald-400\">\n              <CheckCircle2 className=\"h-4 w-4\" aria-hidden=\"true\" />\n              Subscribed — thanks for joining!\n            </p>\n          ) : (\n            <>\n              <form onSubmit={handleSubmit} className=\"flex flex-col gap-2.5 sm:flex-row\">\n                <label htmlFor=\"nl-sbs-email\" className=\"sr-only\">Email address</label>\n                <input\n                  id=\"nl-sbs-email\"\n                  type=\"email\"\n                  required\n                  value={email}\n                  onChange={(e) => setEmail(e.target.value)}\n                  placeholder=\"dev@company.com\"\n                  className=\"h-10 flex-1 rounded-lg border border-input bg-background px-3.5 text-sm text-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20\"\n                />\n                <button\n                  type=\"submit\"\n                  className=\"h-10 shrink-0 rounded-lg bg-brand px-5 text-sm font-medium text-brand-foreground transition-opacity hover:opacity-90 cursor-pointer\"\n                >\n                  {buttonLabel}\n                </button>\n              </form>\n              <p className=\"mt-2 text-xs text-muted-foreground\">{privacyNote}</p>\n            </>\n          )}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default NewsletterSideBySide;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

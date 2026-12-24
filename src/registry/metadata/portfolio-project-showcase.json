@@ -1,0 +1,48 @@
+{
+  "slug": "portfolio-project-showcase",
+  "title": "Filterable Case Study Showcase",
+  "exportName": "PortfolioProjectShowcase",
+  "description": "Structured alternating case-study showcase with discipline filter chips, quantified outcome metrics, and crisp framed plates.",
+  "category": "portfolios-galleries",
+  "family": "Dynamic & Media",
+  "tags": ["portfolio", "case-study", "filter", "metrics", "showcase", "framer-motion"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/portfolios/portfolio-03.webp",
+    "/media/portfolios/portfolio-06.webp",
+    "/media/portfolios/portfolio-09.webp",
+    "/media/portfolios/portfolio-12.webp",
+    "/media/articles/article-03.webp",
+    "/media/heroes/hero-04.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Selected Case Studies\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Measured outcomes across disciplines.\"", "description": "Primary section heading." },
+    { "name": "items", "type": "ShowcaseCaseStudy[]", "defaultValue": "DEFAULT_CASES", "description": "Case studies containing discipline, client, summary, image, and 2 outcome metrics." }
+  ],
+  "usageSnippet": "import { PortfolioProjectShowcase } from \"@/registry/components/portfolio-project-showcase\";\n\nexport default function Demo() {\n  return <PortfolioProjectShowcase />;\n}",
+  "seo": {
+    "title": "Filterable Case Study Showcase — Tenon UI",
+    "description": "Alternating React and Tailwind v4 case study showcase with discipline filter chips, outcome KPI pairs, crisp framed photography, and smooth transitions.",
+    "keywords": ["case study showcase", "filterable portfolio", "agency work section", "tailwind showcase", "framer motion filter"]
+  },
+  "relatedSlugs": ["portfolio-featured-project", "content-category-filter", "portfolio-before-after", "portfolio-staggered-works"],
+  "promptSpec": {
+    "purpose": "Present client work paired with concrete business metrics while letting prospects filter by discipline.",
+    "visualMood": "Executive studio showcase balancing generous image plates with crisp outcome numbers and calm editorial prose.",
+    "layoutStructure": "Max-w-6xl header with discipline pill tabs above alternating 2-column image/copy case-study bands with inline metric pairs.",
+    "typographyAndColor": "Semantic tokens with tabular-nums outcome metrics, active filter pill highlight, and subtle hairline dividers.",
+    "motionSpec": "AnimatePresence smooth filtering transitions plus shared active pill highlight; honors useReducedMotion.",
+    "responsiveBehavior": "Stacks image above copy cleanly on mobile while alternating left/right rhythm on lg+.",
+    "adaptationNotes": "Disciplines derive dynamically from the items prop so custom categories appear automatically.",
+    "customizationHooks": ["Link each case study heading to a dedicated slug route", "Add client logo beside the outcome metrics", "Limit default view to top 4 with a 'View all' button"]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "slug": "process-rising-steps",
+  "title": "Rising Stepped Process Cards",
+  "exportName": "ProcessRisingSteps",
+  "description": "Staggered ascending 4-column stepped process cards visualizing compounding momentum with dashed guide line and scroll reveal.",
+  "category": "process-timelines",
+  "family": "Marketing & Narrative",
+  "tags": ["process", "steps", "ascending", "cards", "scroll-reveal", "framer-motion"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Compounding momentum\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Each stage builds directly on the one before it\"", "description": "Main section heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"A stepped sequence designed...\"", "description": "Supporting lead copy." },
+    { "name": "steps", "type": "RisingProcessStep[]", "defaultValue": "DEFAULT_STEPS", "description": "Array of stepped cards with icon key, duration, description, and outcome pill." }
+  ],
+  "usageSnippet": "import { ProcessRisingSteps } from \"@/registry/components/process-rising-steps\";\n\nexport default function Demo() {\n  return <ProcessRisingSteps />;\n}",
+  "seo": {
+    "title": "Rising Stepped Process Cards — Tenon UI",
+    "description": "Ascending 4-column React and Tailwind v4 process card layout with staggered desktop elevation, dashed SVG guide line, and smooth Framer Motion reveals.",
+    "keywords": ["rising process steps", "staggered step cards", "ascending timeline", "tailwind process cards", "framer motion steps"]
+  },
+  "relatedSlugs": ["process-steps", "process-journey-rail", "stats-timeline", "process-trajectory-journey"],
+  "promptSpec": {
+    "purpose": "Visually reinforce compounding value and upward momentum across four sequential engagement or onboarding stages.",
+    "visualMood": "Geometric, crisp architectural staircase anchored by faint oversized numerals and a delicate dashed trajectory rule.",
+    "layoutStructure": "Max-w-6xl header above a 4-column grid applying stepped top margins on lg (mt-24, mt-16, mt-8, mt-0) over a background dashed diagonal SVG line.",
+    "typographyAndColor": "Semantic tokens with brand icon chips, muted/40 display index numerals, and secondary outcome badges.",
+    "motionSpec": "Staggered whileInView fade-and-rise (y: 28 to 0, 0.52s, 80ms stagger) respecting prefers-reduced-motion.",
+    "responsiveBehavior": "Flattens top margins cleanly to uniform 1-column mobile and 2×2 tablet card grids.",
+    "adaptationNotes": "Works seamlessly for SaaS maturity models, agency retainers, or engineering roadmaps.",
+    "customizationHooks": ["Flip offset order for descending funnel stages", "Add subtle connector dots along the dashed SVG line", "Convert cards to static Server Component markup"]
+  }
+}

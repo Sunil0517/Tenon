@@ -1,0 +1,105 @@
+{
+  "slug": "testimonial-portrait-slider",
+  "title": "Portrait Strip Testimonial Slider",
+  "exportName": "TestimonialPortraitSlider",
+  "description": "Horizontal portrait strip where clicking any leader smoothly animates a shared active ring and spotlights their full quote, company logo, and measurable impact.",
+  "category": "testimonials",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "testimonials",
+    "portrait-strip",
+    "interactive",
+    "framer-motion",
+    "layout-id",
+    "impact-metrics",
+    "dark-mode"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/avatars/avatar-01.webp",
+    "/media/avatars/avatar-04.webp",
+    "/media/avatars/avatar-06.webp",
+    "/media/avatars/avatar-09.webp",
+    "/media/avatars/avatar-13.webp",
+    "/media/avatars/avatar-16.webp",
+    "/media/logos/cairn.svg",
+    "/media/logos/pebble.svg",
+    "/media/logos/trellis.svg",
+    "/media/logos/quarry.svg",
+    "/media/logos/kestrel.svg",
+    "/media/logos/northwind.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Voices across our customers\"",
+      "description": "Short uppercase kicker label above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Click a leader to read their story\"",
+      "description": "Primary section heading."
+    },
+    {
+      "name": "customers",
+      "type": "PortraitCustomer[]",
+      "defaultValue": "6 customer leaders",
+      "description": "Selectable list of customer portraits, quotes, logos, and headline metrics."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional Tailwind classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { TestimonialPortraitSlider } from \"@/components/testimonial-portrait-slider\";\n\nexport function LeadershipVoices() {\n  return <TestimonialPortraitSlider heading=\"Meet the teams building with us\" />;\n}",
+  "seo": {
+    "title": "Portrait Strip Testimonial Slider – React UI | Tenon UI",
+    "description": "Interactive portrait strip where selecting a customer smoothly spotlights their full quote, company logo, and measurable impact using Framer Motion layouts.",
+    "keywords": [
+      "portrait strip testimonials",
+      "interactive avatar quote switcher",
+      "framer motion layoutId tabs",
+      "customer impact spotlight",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "testimonial-image-slider",
+    "testimonial-spotlight-reel",
+    "testimonial-story-deck"
+  ],
+  "promptSpec": {
+    "purpose": "Invite visitors to browse multiple customer leaders interactively without crowding the page with six full-length quote blocks at once.",
+    "visualMood": "Tactile, human, and editorial—muted monochrome portraits wake into crisp full color when spotlighted beneath a shared sliding outline.",
+    "layoutStructure": "Heading row above a 6-up accessible tablist portrait strip (scrollable horizontal snap strip on mobile). Directly below sits a 12-column rounded spotlight card pairing the quote and logo (8 cols) with a measured impact callout tile (4 cols).",
+    "typographyAndColor": "Uses semantic tokens (bg-card, bg-muted/40, border-border, border-foreground, text-foreground, text-muted-foreground, text-brand) with tabular numerals on metrics.",
+    "motionSpec": "Framer Motion layoutId animates the active frame smoothly between portrait tabs, while AnimatePresence mode='wait' transitions the quote and impact panel vertically. Honors useReducedMotion.",
+    "responsiveBehavior": "Converts the 6-column portrait strip into a horizontal snap-scrolling carousel on mobile screens and a 3x2 grid on small tablets while stacking the impact tile cleanly below the quote.",
+    "adaptationNotes": "Use consistent portrait crops with object-top so eyes sit along a balanced horizontal line. Pass 4–6 entries to preserve comfortable column widths on desktop.",
+    "customizationHooks": [
+      "Turn off grayscale filters on inactive portraits if vibrant team photography is preferred.",
+      "Swap the impact tile's ArrowUpRight icon into an interactive case-study link.",
+      "Customize border-2 border-foreground on layoutId ring to border-brand for branded focus."
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { ArrowUpRight } from \"lucide-react\";\nimport { useState } from \"react\";\n\nexport interface PortraitCustomer {\n  id: string;\n  name: string;\n  role: string;\n  company: string;\n  quote: string;\n  impactValue: string;\n  impactLabel: string;\n  avatar: string;\n  logo: string;\n}\n\nexport interface TestimonialPortraitSliderProps {\n  eyebrow?: string;\n  heading?: string;\n  customers?: PortraitCustomer[];\n  className?: string;\n}\n\nconst DEFAULT_CUSTOMERS: PortraitCustomer[] = [\n  {\n    id: \"c1\",\n    name: \"Maren Halvorsen\",\n    role: \"Chief Product Officer\",\n    company: \"Cairn\",\n    quote:\n      \"Having a single expressive baseline meant our researchers, designers, and engineers finally reviewed the exact same UI tokens during weekly demos.\",\n    impactValue: \"3.4×\",\n    impactLabel: \"Faster prototype-to-prod cycle\",\n    avatar: \"/media/avatars/avatar-01.webp\",\n    logo: \"/media/logos/cairn.svg\",\n  },\n  {\n    id: \"c2\",\n    name: \"Julian Park\",\n    role: \"Head of Engineering\",\n    company: \"Pebble\",\n    quote:\n      \"We cut custom CSS maintenance down to almost zero. Every screen handles dark mode and mobile spacing gracefully straight out of the box.\",\n    impactValue: \"-61%\",\n    impactLabel: \"Stylesheet maintenance hours\",\n    avatar: \"/media/avatars/avatar-04.webp\",\n    logo: \"/media/logos/pebble.svg\",\n  },\n  {\n    id: \"c3\",\n    name: \"Zoe Mensah\",\n    role: \"Director of Design Systems\",\n    company: \"Trellis\",\n    quote:\n      \"The restraint in typography and border weight made our technical dashboard feel inviting to non-technical executives on day one.\",\n    impactValue: \"96%\",\n    impactLabel: \"Internal team adoption score\",\n    avatar: \"/media/avatars/avatar-06.webp\",\n    logo: \"/media/logos/trellis.svg\",\n  },\n  {\n    id: \"c4\",\n    name: \"Victor Reyes\",\n    role: \"VP of Platform\",\n    company: \"Quarry\",\n    quote:\n      \"Instead of rebuilding modals and sliders for every quarterly launch, our squads compose tested building blocks and ship real features sooner.\",\n    impactValue: \"14 hrs\",\n    impactLabel: \"Saved per engineer each sprint\",\n    avatar: \"/media/avatars/avatar-09.webp\",\n    logo: \"/media/logos/quarry.svg\",\n  },\n  {\n    id: \"c5\",\n    name: \"Tessa Gallagher\",\n    role: \"Principal Designer\",\n    company: \"Kestrel\",\n    quote:\n      \"Subtle motion choreography gave our landing narrative warmth and clarity without ever slowing down first-load metrics or hurting focus states.\",\n    impactValue: \"99\",\n    impactLabel: \"Lighthouse performance score\",\n    avatar: \"/media/avatars/avatar-13.webp\",\n    logo: \"/media/logos/kestrel.svg\",\n  },\n  {\n    id: \"c6\",\n    name: \"Arjun Mehta\",\n    role: \"Co-founder & CTO\",\n    company: \"Northwind\",\n    quote:\n      \"Our marketing and docs sites now feel unmistakably like one cohesive product. Enterprise prospects mention the polish on nearly every intro call.\",\n    impactValue: \"+29%\",\n    impactLabel: \"Increase in qualified inbound\",\n    avatar: \"/media/avatars/avatar-16.webp\",\n    logo: \"/media/logos/northwind.svg\",\n  },\n];\n\nexport function TestimonialPortraitSlider({\n  eyebrow = \"Voices across our customers\",\n  heading = \"Click a leader to read their story\",\n  customers = DEFAULT_CUSTOMERS,\n  className = \"\",\n}: TestimonialPortraitSliderProps) {\n  const [selectedId, setSelectedId] = useState(customers[0]?.id ?? \"\");\n  const prefersReducedMotion = useReducedMotion();\n\n  const active =\n    customers.find((item) => item.id === selectedId) ?? customers[0];\n\n  if (!active) return null;\n\n  return (\n    <section\n      className={`bg-background py-20 sm:py-24 ${className}`}\n      aria-labelledby=\"portrait-slider-heading\"\n    >\n      <div className=\"mx-auto max-w-6xl px-6\">\n        <div className=\"flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between\">\n          <div className=\"max-w-xl\">\n            <p className=\"text-xs font-medium uppercase tracking-[0.18em] text-brand\">\n              {eyebrow}\n            </p>\n            <h2\n              id=\"portrait-slider-heading\"\n              className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\"\n            >\n              {heading}\n            </h2>\n          </div>\n          <p className=\"text-sm text-muted-foreground tabular-nums\">\n            {customers.length} featured leaders\n          </p>\n        </div>\n\n        {/* Horizontal Portrait Strip */}\n        <div\n          role=\"tablist\"\n          aria-label=\"Customer portraits\"\n          className=\"mt-10 flex gap-3 overflow-x-auto pb-3 snap-x snap-mandatory sm:grid sm:grid-cols-3 md:grid-cols-6 sm:overflow-visible sm:pb-0\"\n        >\n          {customers.map((customer) => {\n            const isActive = customer.id === active.id;\n            return (\n              <button\n                key={customer.id}\n                type=\"button\"\n                role=\"tab\"\n                aria-selected={isActive}\n                onClick={() => setSelectedId(customer.id)}\n                className=\"group relative flex w-28 shrink-0 cursor-pointer flex-col items-start rounded-2xl p-1.5 text-left snap-start focus:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:w-auto\"\n              >\n                {isActive && (\n                  <motion.span\n                    layoutId=\"portrait-active-ring\"\n                    transition={{ type: \"spring\", stiffness: 420, damping: 34 }}\n                    className=\"pointer-events-none absolute inset-0 rounded-2xl border-2 border-foreground bg-muted/40\"\n                    aria-hidden=\"true\"\n                  />\n                )}\n                <div className=\"relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-muted\">\n                  <img\n                    src={customer.avatar}\n                    alt={customer.name}\n                    className={`h-full w-full object-cover object-top transition-all duration-300 ${\n                      isActive\n                        ? \"scale-100 grayscale-0 opacity-100\"\n                        : \"grayscale opacity-65 group-hover:opacity-90 group-hover:grayscale-0\"\n                    }`}\n                  />\n                </div>\n                <div className=\"relative mt-2.5 w-full px-1\">\n                  <div\n                    className={`truncate text-xs font-semibold transition-colors ${\n                      isActive ? \"text-foreground\" : \"text-muted-foreground\"\n                    }`}\n                  >\n                    {customer.name}\n                  </div>\n                  <div className=\"truncate text-[11px] text-muted-foreground\">\n                    {customer.company}\n                  </div>\n                </div>\n              </button>\n            );\n          })}\n        </div>\n\n        {/* Active Spotlight Panel */}\n        <div\n          role=\"tabpanel\"\n          className=\"mt-8 rounded-3xl border border-border bg-card p-8 sm:p-12\"\n        >\n          <AnimatePresence mode=\"wait\">\n            <motion.div\n              key={active.id}\n              initial={\n                prefersReducedMotion\n                  ? { opacity: 1 }\n                  : { opacity: 0, y: 12 }\n              }\n              animate={{ opacity: 1, y: 0 }}\n              exit={\n                prefersReducedMotion\n                  ? { opacity: 0 }\n                  : { opacity: 0, y: -12 }\n              }\n              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}\n              className=\"grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end\"\n            >\n              <div className=\"lg:col-span-8\">\n                <img\n                  src={active.logo}\n                  alt={active.company}\n                  className=\"mb-7 h-6 w-auto opacity-85 dark:invert\"\n                />\n                <blockquote className=\"text-xl font-medium leading-[1.5] tracking-tight text-card-foreground sm:text-2xl\">\n                  &ldquo;{active.quote}&rdquo;\n                </blockquote>\n                <div className=\"mt-8 flex items-center gap-3.5\">\n                  <img\n                    src={active.avatar}\n                    alt={active.name}\n                    className=\"h-10 w-10 rounded-full object-cover ring-1 ring-border\"\n                  />\n                  <div>\n                    <div className=\"text-sm font-semibold text-foreground\">\n                      {active.name}\n                    </div>\n                    <div className=\"text-xs text-muted-foreground\">\n                      {active.role}, {active.company}\n                    </div>\n                  </div>\n                </div>\n              </div>\n\n              <div className=\"flex flex-col justify-between rounded-2xl border border-border bg-muted/40 p-6 lg:col-span-4\">\n                <div className=\"flex items-center justify-between text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground\">\n                  <span>Measured impact</span>\n                  <ArrowUpRight className=\"h-4 w-4 text-brand\" aria-hidden=\"true\" />\n                </div>\n                <div className=\"mt-6\">\n                  <div className=\"text-4xl font-semibold tracking-tight text-foreground tabular-nums sm:text-5xl\">\n                    {active.impactValue}\n                  </div>\n                  <p className=\"mt-2 text-sm text-muted-foreground\">\n                    {active.impactLabel}\n                  </p>\n                </div>\n              </div>\n            </motion.div>\n          </AnimatePresence>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default TestimonialPortraitSlider;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

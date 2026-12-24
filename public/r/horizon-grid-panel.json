@@ -1,0 +1,86 @@
+{
+  "slug": "horizon-grid-panel",
+  "title": "Architectural Horizon Grid Panel",
+  "exportName": "HorizonGridPanel",
+  "description": "Four-column hairline-joined feature panel set above a subtle CSS perspective horizon grid backdrop with staggered entrance reveals.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "features",
+    "horizon",
+    "grid",
+    "perspective",
+    "architectural",
+    "framer-motion"
+  ],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Horizon Grid\"",
+      "description": "Uppercase eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Engineered for speed across every layer\"",
+      "description": "Main section heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"A crisp architectural grid panel...\"",
+      "description": "Supporting paragraph."
+    }
+  ],
+  "usageSnippet": "import { HorizonGridPanel } from \"@/registry/components/horizon-grid-panel\";\n\nexport default function Demo() {\n  return <HorizonGridPanel />;\n}",
+  "seo": {
+    "title": "Architectural Horizon Grid Panel — Tenon UI",
+    "description": "Developer-focused React and Tailwind v4 feature panel with a subtle CSS 3D perspective horizon grid backdrop and hairline-joined metric cells.",
+    "keywords": [
+      "horizon grid panel",
+      "perspective grid css",
+      "hairline feature grid",
+      "tailwind developer ui",
+      "framer motion panel"
+    ]
+  },
+  "relatedSlugs": [
+    "stats-simple-grid",
+    "feature-centered-grid",
+    "feature-signal-flow",
+    "cta-builder-stage"
+  ],
+  "promptSpec": {
+    "purpose": "Frame four headline engineering metrics above an understated architectural depth floor.",
+    "visualMood": "Precision technical horizon using faint masked perspective grid lines and 1px gap-joined card cells.",
+    "layoutStructure": "Max-w-6xl header over a 4-column gap-px bg-border panel resting above a masked CSS rotateX(55deg) grid floor.",
+    "typographyAndColor": "Semantic tokens keeping the grid whisper-quiet across light and dark mode with brand icons and tabular values.",
+    "motionSpec": "Staggered whileInView fade-and-rise (60ms offset) honoring useReducedMotion.",
+    "responsiveBehavior": "Flows from 1 → 2 → 4 columns cleanly across mobile, sm, and lg breakpoints.",
+    "adaptationNotes": "Zero canvas or WebGL cost—perspective horizon uses pure CSS linear gradients and mask-image.",
+    "customizationHooks": [
+      "Accept items prop for dynamic KPI injection",
+      "Tint horizon lines subtly with --brand",
+      "Flip perspective origin to top for header bands"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport { Globe, Layers, Radar, Terminal } from \"lucide-react\";\n\nexport interface HorizonGridPanelProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  className?: string;\n}\n\nconst PANELS = [\n  { id: \"edge\", icon: Globe, label: \"Global Edge\", value: \"38 POPs\", desc: \"Static assets and previews cached close to every developer worldwide.\" },\n  { id: \"cli\", icon: Terminal, label: \"Instant Copy\", value: \"1 file\", desc: \"Self-contained TSX drops into any React 19 or Next.js route with zero bloat.\" },\n  { id: \"tokens\", icon: Layers, label: \"Theme Parity\", value: \"Light/Dark\", desc: \"Semantic variables align cleanly with Shadcn Tailwind v4 setups.\" },\n  { id: \"vitals\", icon: Radar, label: \"Observability\", value: \"< 50 ms\", desc: \"Lean bundles preserve snappy Core Web Vitals out of the box.\" },\n];\n\nexport function HorizonGridPanel({\n  eyebrow = \"Horizon Grid\",\n  heading = \"Engineered for speed across every layer\",\n  description = \"A crisp architectural grid panel pairing subtle vanishing-point perspective lines with four balanced system pillars.\",\n  className = \"\",\n}: HorizonGridPanelProps) {\n  const prefersReduced = useReducedMotion() ?? false;\n\n  return (\n    <section className={`relative w-full overflow-hidden bg-background py-20 text-foreground sm:py-28 ${className}`}>\n      {/* Subtle architectural perspective grid backdrop */}\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-x-0 bottom-0 h-64 opacity-40 [mask-image:linear-gradient(to_top,black,transparent)]\"\n      >\n        <div\n          className=\"h-full w-full\"\n          style={{\n            backgroundImage:\n              \"linear-gradient(to right, color-mix(in srgb, var(--border) 90%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--border) 90%, transparent) 1px, transparent 1px)\",\n            backgroundSize: \"40px 40px\",\n            transform: \"perspective(420px) rotateX(55deg)\",\n            transformOrigin: \"bottom center\",\n          }}\n        />\n      </div>\n\n      <div className=\"relative z-10 mx-auto max-w-6xl px-6 sm:px-8\">\n        <div className=\"max-w-2xl\">\n          <p className=\"font-mono text-xs uppercase tracking-[0.18em] text-brand\">{eyebrow}</p>\n          <h2 className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\">\n            {heading}\n          </h2>\n          <p className=\"mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base\">\n            {description}\n          </p>\n        </div>\n\n        <div className=\"mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4\">\n          {PANELS.map((panel, idx) => {\n            const Icon = panel.icon;\n            return (\n              <motion.article\n                key={panel.id}\n                initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}\n                whileInView={{ opacity: 1, y: 0 }}\n                viewport={{ once: true, amount: 0.25 }}\n                transition={prefersReduced ? { duration: 0.01 } : { duration: 0.4, delay: idx * 0.06 }}\n                className=\"flex flex-col justify-between bg-card/95 p-7 backdrop-blur-xs\"\n              >\n                <div className=\"flex items-center justify-between\">\n                  <Icon className=\"h-5 w-5 text-brand\" aria-hidden=\"true\" />\n                  <span className=\"font-mono text-xs font-medium text-muted-foreground\">\n                    0{idx + 1}\n                  </span>\n                </div>\n                <div className=\"mt-10\">\n                  <p className=\"text-2xl font-semibold tracking-tight tabular-nums text-foreground\">\n                    {panel.value}\n                  </p>\n                  <h3 className=\"mt-1 text-sm font-medium text-foreground\">{panel.label}</h3>\n                  <p className=\"mt-2 text-xs leading-relaxed text-muted-foreground\">\n                    {panel.desc}\n                  </p>\n                </div>\n              </motion.article>\n            );\n          })}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default HorizonGridPanel;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

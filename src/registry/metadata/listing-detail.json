@@ -1,0 +1,48 @@
+{
+  "slug": "listing-detail",
+  "title": "Interactive Space Listing Detail",
+  "exportName": "ListingDetail",
+  "description": "Two-column property or venue detail view with clickable thumbnail gallery, rating chip, checklist highlights, and booking CTA panel.",
+  "category": "articles-case-studies",
+  "family": "Dynamic & Media",
+  "tags": ["listing", "detail", "gallery", "booking", "venue", "real-estate"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/heroes/hero-01.webp",
+    "/media/heroes/hero-02.webp",
+    "/media/heroes/hero-03.webp",
+    "/media/heroes/hero-08.webp"
+  ],
+  "props": [
+    { "name": "title", "type": "string", "defaultValue": "\"Northlight Glass Studio...\"", "description": "Listing headline." },
+    { "name": "location", "type": "string", "defaultValue": "\"Copenhagen · Vesterbro...\"", "description": "City and neighborhood line." },
+    { "name": "pricePerDay", "type": "number", "defaultValue": "640", "description": "Daily booking rate." },
+    { "name": "images", "type": "string[]", "defaultValue": "DEFAULT_IMAGES", "description": "Gallery image URLs." },
+    { "name": "highlights", "type": "string[]", "defaultValue": "DEFAULT_HIGHLIGHTS", "description": "Checklist of space features." }
+  ],
+  "usageSnippet": "import { ListingDetail } from \"@/registry/components/listing-detail\";\n\nexport default function Demo() {\n  return <ListingDetail />;\n}",
+  "seo": {
+    "title": "Interactive Space Listing Detail — Tenon UI",
+    "description": "Split React venue and property detail page with thumbnail switcher, star rating, highlights checklist, and booking summary card in Tailwind CSS v4.",
+    "keywords": ["listing detail page", "property gallery ui", "venue booking card", "tailwind real estate", "nextjs listing"]
+  },
+  "relatedSlugs": ["listing-amenity-grid", "listing-grid", "portfolio-item-shelf", "listing-product-collection"],
+  "promptSpec": {
+    "purpose": "Convert browsers evaluating a studio, rental space, or venue with high-resolution gallery exploration and transparent pricing.",
+    "visualMood": "Minimal Scandinavian hospitality aesthetic combining airy architectural photography with a crisp structured booking card.",
+    "layoutStructure": "12-column grid: 7-column main photo + 4-up thumbnail switcher; 5-column card with rating, copy, checklist, rate, and full-width button.",
+    "typographyAndColor": "Semantic tokens, amber star icon, tabular daily price, emerald availability indicator.",
+    "motionSpec": "Instant state swap on gallery thumbnails with active ring highlight.",
+    "responsiveBehavior": "Stacks gallery cleanly above booking panel below lg breakpoint.",
+    "adaptationNotes": "Thumbnails carry aria-label and aria-pressed attributes for keyboard accessibility.",
+    "customizationHooks": ["Add date-range picker above booking button", "Open fullscreen lightbox on main photo click", "Show host profile chip below price"]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "cookie-consent-pill",
+  "title": "Floating Cookie Consent Pill Bar",
+  "exportName": "CookieConsentPill",
+  "description": "Ultra-minimal frosted pill cookie prompt designed for indie apps and developer sites that want polite, unobtrusive consent.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": ["cookie", "pill", "compact", "minimal", "floating", "privacy"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    { "name": "label", "type": "string", "defaultValue": "\"Cookies keep analytics anonymous.\"", "description": "Short inline message." },
+    { "name": "acceptLabel", "type": "string", "defaultValue": "\"Allow\"", "description": "Confirm button text." },
+    { "name": "declineLabel", "type": "string", "defaultValue": "\"Decline\"", "description": "Reject button text." }
+  ],
+  "usageSnippet": "import { CookieConsentPill } from \"@/registry/components/cookie-consent-pill\";\n\nexport default function Demo() {\n  return <CookieConsentPill />;\n}",
+  "seo": {
+    "title": "Floating Cookie Consent Pill Bar — Tenon UI",
+    "description": "Compact frosted floating pill cookie banner built in React and Tailwind CSS v4 with inline Undo feedback and dark mode.",
+    "keywords": ["cookie pill banner", "compact cookie prompt", "minimal gdpr ui", "tailwind floating pill", "nextjs privacy"]
+  },
+  "relatedSlugs": ["cookie-consent-card", "cookie-consent-classic", "cookie-consent-privacy-center", "header-capsule"],
+  "promptSpec": {
+    "purpose": "Present a tasteful, space-saving cookie consent control that avoids obscuring landing page heroes.",
+    "visualMood": "Modern translucent floating capsule matching capsule navbars and command bars.",
+    "layoutStructure": "Centered bottom rounded-full pill combining cookie icon, one-line copy, ghost Decline, and primary Allow buttons.",
+    "typographyAndColor": "Semantic frosted card tokens with subtle backdrop blur and emerald confirmation state.",
+    "motionSpec": "Crisp CSS hover states and instant inline status swap.",
+    "responsiveBehavior": "Wraps gracefully if label exceeds viewport width on small phones.",
+    "adaptationNotes": "Mount with fixed bottom-5 left-1/2 -translate-x-1/2 z-50 when integrating globally.",
+    "customizationHooks": ["Auto-dismiss pill 2 seconds after selection", "Add inline info link to privacy policy", "Sync state with localStorage"]
+  }
+}

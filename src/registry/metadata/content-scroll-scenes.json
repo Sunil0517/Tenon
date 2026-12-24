@@ -1,0 +1,46 @@
+{
+  "slug": "content-scroll-scenes",
+  "title": "Scroll-Synced Crossfade Scenes",
+  "exportName": "ContentScrollScenes",
+  "description": "Multi-scene editorial storytelling band crossfading full-bleed rounded media frames as accompanying narrative copy scrolls past.",
+  "category": "content-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["scroll-scenes", "crossfade", "storytelling", "sticky", "framer-motion", "tabs"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/heroes/hero-05.webp",
+    "/media/heroes/hero-07.webp",
+    "/media/heroes/hero-08.webp",
+    "/media/heroes/hero-dark-03.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Editorial Narrative\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Four scenes across a single visual rhythm\"", "description": "Main section heading." },
+    { "name": "scenes", "type": "ScrollSceneItem[]", "defaultValue": "DEFAULT_SCENES", "description": "Ordered scenes pairing narrative text with atmospheric full-bleed plates." }
+  ],
+  "usageSnippet": "import { ContentScrollScenes } from \"@/registry/components/content-scroll-scenes\";\n\nexport default function Demo() {\n  return <ContentScrollScenes />;\n}",
+  "seo": {
+    "title": "Scroll-Synced Crossfade Scenes — Tenon UI",
+    "description": "Multi-scene React and Tailwind v4 scroll storytelling section syncing clickable chapter tabs and narrative copy with crossfading rounded photography.",
+    "keywords": ["scroll crossfade scenes", "editorial scroll story", "framer motion scenes", "sticky image switcher", "tailwind narrative"]
+  },
+  "relatedSlugs": ["content-scroll-story", "content-scroll-media-stack", "feature-pinned-chapters", "content-depth-journey"],
+  "promptSpec": {
+    "purpose": "Present a calm, cinematic multi-chapter brand story where scrolling or clicking scene pills transitions a sticky visual canvas.",
+    "visualMood": "Atmospheric editorial filmstrip pairing crisp pill navigation, hairline header rules, and wide rounded photography.",
+    "layoutStructure": "Max-w-7xl header with scene tab pills above a scroll-tracked split syncing copy scenes with a sticky AnimatePresence image stage.",
+    "typographyAndColor": "Semantic tokens with inverted active tab pill (bg-foreground text-background) and subtle progress bar line.",
+    "motionSpec": "useMotionValueEvent maps scrollYProgress to activeIndex smoothly without IntersectionObserver jitter; honors useReducedMotion on scrollIntoView.",
+    "responsiveBehavior": "Stacks scene images cleanly inline on smaller mobile screens for effortless vertical reading.",
+    "adaptationNotes": "Use overflow-x-clip on outer section so sticky media stage stays anchored.",
+    "customizationHooks": ["Swap jump pills for numbered vertical rail", "Add subtle Ken Burns scale inside active frame", "Pair scenes with short captions or video posters"]
+  }
+}

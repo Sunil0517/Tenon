@@ -1,0 +1,42 @@
+{
+  "slug": "newsletter-side-by-side",
+  "title": "Side-by-Side Inline Newsletter Bar",
+  "exportName": "NewsletterSideBySide",
+  "description": "Compact horizontal newsletter bar placing heading and short copy on the left against a single-row brand-accent signup form on the right.",
+  "category": "forms-newsletters",
+  "family": "Social Proof & Conversion",
+  "tags": ["newsletter", "inline", "compact", "bar", "side-by-side", "dark-mode"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    { "name": "heading", "type": "string", "defaultValue": "\"Get product notes in your inbox\"", "description": "Compact bar heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"Short, high-signal updates...\"", "description": "Supporting subcopy." },
+    { "name": "buttonLabel", "type": "string", "defaultValue": "\"Join list\"", "description": "Accent submit button text." },
+    { "name": "privacyNote", "type": "string", "defaultValue": "\"No spam...\"", "description": "Microcopy beneath the form." }
+  ],
+  "usageSnippet": "import { NewsletterSideBySide } from \"@/registry/components/newsletter-side-by-side\";\n\nexport default function Demo() {\n  return <NewsletterSideBySide />;\n}",
+  "seo": {
+    "title": "Side-by-Side Inline Newsletter Bar — Tenon UI",
+    "description": "Compact React and Tailwind v4 horizontal newsletter signup strip featuring a side-by-side heading and brand-accent inline email form.",
+    "keywords": ["inline newsletter bar", "compact subscribe strip", "side by side newsletter", "tailwind email bar", "nextjs subscribe"]
+  },
+  "relatedSlugs": ["newsletter-centered-card", "newsletter-features-default", "footer-columns", "footer-simple"],
+  "promptSpec": {
+    "purpose": "Capture email subscribers cleanly without taking vertical height away from main landing page or blog content.",
+    "visualMood": "Tight modern utility bar with crisp hairline card framing and a decisive signal-indigo button.",
+    "layoutStructure": "Max-w-6xl rounded-2xl bordered flex container placing title/copy left and max-w-md email+button right on lg+.",
+    "typographyAndColor": "Semantic tokens featuring bg-brand text-brand-foreground primary action button.",
+    "motionSpec": "Minimal CSS hover/focus transitions; zero animation library overhead.",
+    "responsiveBehavior": "Stacks heading above full-width form neatly on mobile/tablet.",
+    "adaptationNotes": "Great embedded inline midway through documentation or at the end of blog articles.",
+    "customizationHooks": ["Toggle border to full-bleed strip without outer rounding", "Wire submit handler to mailing list endpoint", "Add optional first-name input"]
+  }
+}

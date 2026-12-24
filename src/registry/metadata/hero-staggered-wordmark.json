@@ -1,0 +1,52 @@
+{
+  "slug": "hero-staggered-wordmark",
+  "title": "Staggered Wordmark Hero",
+  "exportName": "HeroStaggeredWordmark",
+  "description": "Monumental split-line typographic hero revealing words with crisp spring mask clip transitions, hairline metadata bar, brand accent line, and replay button.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["wordmark", "typography", "stagger", "mask", "foundry", "editorial"],
+  "featured": true,
+  "trending": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"MARROW PRESS · FOUNDRY & ARCHIVE\"", "description": "Left metadata label in the top hairline rule." },
+    { "name": "lines", "type": "string[]", "defaultValue": "[\"TYPOGRAPHY\", \"SHAPED FOR\", \"PERMANENCE\"]", "description": "Array of display lines split and animated word by word." },
+    { "name": "description", "type": "string", "defaultValue": "\"Independent typefaces, architectural monographs...\"", "description": "Editorial summary anchored along the bottom divider." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"License typefaces\"", "description": "Primary pill button label." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#typefaces\"", "description": "Primary button link destination." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"View specimens\"", "description": "Secondary outlined pill button label." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#specimens\"", "description": "Secondary button link destination." },
+    { "name": "locationLabel", "type": "string", "defaultValue": "\"ZÜRICH · EST. 2019\"", "description": "Right metadata caption hidden on narrow viewports." }
+  ],
+  "usageSnippet": "import HeroStaggeredWordmark from \"@/registry/components/hero-staggered-wordmark\";\n\nexport default function Page() {\n  return <HeroStaggeredWordmark lines={[\"BUILT\", \"FOR MODERN\", \"SYSTEMS\"]} />;\n}",
+  "seo": {
+    "title": "Staggered Wordmark Hero — Tenon UI",
+    "description": "Monumental React and Tailwind CSS v4 split-line typographic hero with spring mask clip word reveals, brand accent line, replay toggle, and dark mode.",
+    "keywords": ["wordmark hero section", "staggered text reveal", "typographic hero", "spring mask animation", "foundry landing page"]
+  },
+  "relatedSlugs": ["hero-wordmark-stage", "hero-kinetic-type", "hero-gradient-line-reveal"],
+  "promptSpec": {
+    "purpose": "Make an unforgettable pure-type opening statement for creative studios, type foundries, architecture practices, or flagship product launches.",
+    "visualMood": "Bold Swiss editorial, architectural, poster-scale confidence with crisp hairline anchors.",
+    "layoutStructure": "Max-w-6xl frame bounded by top metadata rule and bottom copy/CTA rule, giving full visual dominance to the fluid clamp() three-line uppercase wordmark.",
+    "typographyAndColor": "Fluid clamp(2.8rem, 9.2vw, 7.4rem) bold uppercase type at -0.055em tracking and 0.9 line height; middle line highlights with --brand token.",
+    "motionSpec": "Each word rises from y: 108% inside an overflow-hidden mask via staggered Framer Motion springs (stiffness 260, damping 28); includes an interactive replay button and respects prefers-reduced-motion.",
+    "responsiveBehavior": "Fluid clamp sizing keeps all lines balanced from 375px phones to ultrawide monitors while bottom summary and CTAs stack gracefully below lg.",
+    "adaptationNotes": "Keep each line to 1–2 concise words for monumental poster density without excessive vertical height.",
+    "customizationHooks": [
+      "Switch accent targeting from line index 1 to any word or remove for pure monochrome",
+      "Swap uppercase for sentence-case tight sans for softer SaaS brand voices",
+      "Add subtle horizontal cursor parallax across individual lines",
+      "Replace the replay trigger with a live specimen theme toggle"
+    ]
+  }
+}

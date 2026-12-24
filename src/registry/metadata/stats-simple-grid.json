@@ -1,0 +1,96 @@
+{
+  "slug": "stats-simple-grid",
+  "title": "Simple Metrics Grid",
+  "exportName": "StatsSimpleGrid",
+  "description": "Balanced four-column SaaS metrics grid rendered as a zero-JS Server Component with gap-px hairline dividers, tabular numerals, concise delta pills, and captions.",
+  "category": "stats-metrics",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "kpi-grid",
+    "four-column",
+    "minimal",
+    "hairline",
+    "server-component",
+    "tabular-nums",
+    "dark-mode"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Platform Snapshot\"",
+      "description": "Short uppercase category label above the title."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Clear metrics across growth and reliability\"",
+      "description": "Section heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "Default subtitle",
+      "description": "Optional lead description below the heading."
+    },
+    {
+      "name": "stats",
+      "type": "SimpleStatItem[]",
+      "defaultValue": "4 sample SaaS metrics",
+      "description": "Array of metric items with label, value, optional signed delta pill, deltaPositive flag, and caption."
+    },
+    {
+      "name": "footnote",
+      "type": "string",
+      "defaultValue": "Default audited footnote",
+      "description": "Optional quiet footnote beneath the grid."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { StatsSimpleGrid } from \"@/components/stats-simple-grid\";\n\nexport function OverviewSection() {\n  return <StatsSimpleGrid eyebrow=\"Key Figures\" />;\n}",
+  "seo": {
+    "title": "Four-Column SaaS Metrics Grid | Tenon UI",
+    "description": "Zero-JS Server Component 4-column SaaS metrics grid with hairline borders, tabular numerals, signed delta pills, and full dark mode support.",
+    "keywords": [
+      "tailwind stats grid",
+      "4 column kpi section",
+      "react metrics server component",
+      "hairline divider stats",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "stats-three-column",
+    "stats-odometer-rows",
+    "stats-timeline"
+  ],
+  "promptSpec": {
+    "purpose": "Deliver fast-scanning headline SaaS KPIs anywhere on a landing page, pricing screen, or investor overview with zero client JavaScript.",
+    "visualMood": "Quiet, balanced, and utilitarian—architectural hairline dividers using the gap-px bg-border technique so inner rules never double.",
+    "layoutStructure": "Max-w-6xl section with left-aligned header, a rounded-2xl 1/2/4-column grid separated by single 1px hairlines, and an optional footnote row underneath.",
+    "typographyAndColor": "Uppercase tracked micro-labels, bold text-4xl tabular-nums values, emerald or destructive delta pills, and semantic card/background surfaces for seamless dark mode.",
+    "motionSpec": "Completely static Server Component with zero client JS and zero animation runtime.",
+    "responsiveBehavior": "Stacks 1-column on mobile, forms a crisp 2×2 matrix on sm/md with balanced inner borders, and expands to 4 even columns on lg desktop.",
+    "adaptationNotes": "Set deltaPositive: false for adverse changes (such as churn increases) while keeping true for favorable decreases (such as faster deploy times).",
+    "customizationHooks": [
+      "Override stats array with any 4 core product, revenue, or efficiency KPIs.",
+      "Remove footnote or description props for a tighter mid-page proof strip.",
+      "Change rounded-2xl to rounded-none for sharp brutalist editorial pages."
+    ]
+  }
+}

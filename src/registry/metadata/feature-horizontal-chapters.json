@@ -1,0 +1,82 @@
+{
+  "slug": "feature-horizontal-chapters",
+  "title": "Horizontal Chapters Switcher",
+  "exportName": "FeatureHorizontalChapters",
+  "description": "Interactive chapter switcher stepping horizontally through four numbered product chapters with animated directional slide transitions.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["chapters", "tabs", "horizontal", "animated", "slide-transition", "showcase"],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/analytics-dashboard.svg",
+    "/media/features/workflow-canvas.svg",
+    "/media/features/design-tokens.svg",
+    "/media/features/api-metrics.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"How It Flows\"",
+      "description": "Uppercase eyebrow label rendered above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Four chapters from signal to global scale\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "chapters",
+      "type": "HorizontalChapterItem[]",
+      "defaultValue": "DEFAULT_CHAPTERS",
+      "description": "Array of chapter items containing number, label, title, description, points, metric, and illustration path."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional CSS classes applied to the outer section element."
+    }
+  ],
+  "usageSnippet": "import { FeatureHorizontalChapters } from \"@/registry/components/feature-horizontal-chapters\";\n\nexport default function ChaptersSection() {\n  return (\n    <FeatureHorizontalChapters\n      eyebrow=\"Product Flow\"\n      heading=\"Move from insight to production\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Horizontal Product Chapters Feature Switcher",
+    "description": "Step horizontally through four numbered product chapters with animated directional slide transitions, arrow controls, and crisp mockups.",
+    "keywords": [
+      "horizontal chapters component",
+      "animated tab switcher react",
+      "numbered product tour section",
+      "framer motion directional slide",
+      "tailwind v4 feature tabs"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-dot-navigation-scroll",
+    "feature-interactive-timeline",
+    "feature-card-carousel"
+  ],
+  "promptSpec": {
+    "purpose": "Walk prospects through a sequential four-step product narrative inside a single interactive panel without forcing long vertical scrolling.",
+    "visualMood": "Clean editorial SaaS with crisp hairline tabs, numbered monospace indices, generous padding, and high-resolution vector UI frames.",
+    "layoutStructure": "Header pairs section title on the left with prev/next arrow buttons on the right. Below sits a 4-column underline tab bar with a sliding active rule, above a split 5/7 rounded card displaying copy + metric alongside a 3:2 visual.",
+    "typographyAndColor": "Semantic Tailwind v4 tokens (`bg-background`, `bg-card`, `bg-secondary`, `bg-muted/40`, `border-border`, `text-brand`) ensure balanced contrast in both light and dark modes.",
+    "motionSpec": "Directional slide transitions via `AnimatePresence` shift panels horizontally based on forward/backward navigation, paired with a spring `layoutId` underline bar. Disabled cleanly under `useReducedMotion()`.",
+    "responsiveBehavior": "Tab bar wraps neatly to 2 columns on mobile and 4 columns from `sm` upward; the split chapter panel stacks text above the illustration below `lg`.",
+    "adaptationNotes": "Maintain concise 1–2 word `label` strings so the 4-column tab bar stays aligned on single lines. Swap local SVG paths for matching 3:2 product imagery.",
+    "customizationHooks": [
+      "Replace `chapters` with custom steps, metrics, and local illustrations",
+      "Adjust directional slide distance (`x: 36`) or easing curve",
+      "Add auto-advance timer with pause-on-hover if desired",
+      "Customize tab indicator color via `--brand`"
+    ]
+  }
+}

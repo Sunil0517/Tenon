@@ -1,0 +1,50 @@
+{
+  "slug": "case-study-grid",
+  "title": "Customer Case Study Metric Grid",
+  "exportName": "CaseStudyGrid",
+  "description": "Two-column portfolio and customer story grid pairing 16:9 visuals, floating outcome badges, monochrome logos, and sector pills.",
+  "category": "articles-case-studies",
+  "family": "Dynamic & Media",
+  "tags": ["case-studies", "customers", "grid", "metrics", "logos", "b2b"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/logos/northwind.svg",
+    "/media/logos/quarry.svg",
+    "/media/logos/halcyon.svg",
+    "/media/logos/harbor.svg",
+    "/media/portfolios/portfolio-01.webp",
+    "/media/portfolios/portfolio-02.webp",
+    "/media/portfolios/portfolio-03.webp",
+    "/media/portfolios/portfolio-04.webp"
+  ],
+  "props": [
+    { "name": "heading", "type": "string", "defaultValue": "\"Selected customer stories\"", "description": "Primary section title." },
+    { "name": "subheading", "type": "string", "defaultValue": "\"Measurable results...\"", "description": "Supporting description." },
+    { "name": "studies", "type": "CaseStudyGridItem[]", "defaultValue": "DEFAULT_STUDIES", "description": "Array of customer study card items." }
+  ],
+  "usageSnippet": "import { CaseStudyGrid } from \"@/registry/components/case-study-grid\";\n\nexport default function Demo() {\n  return <CaseStudyGrid />;\n}",
+  "seo": {
+    "title": "Customer Case Study Metric Grid — Tenon UI",
+    "description": "Two-column B2B case study grid with floating metric badges, dark-mode-ready client SVG logos, and crisp hover states in Tailwind CSS v4.",
+    "keywords": ["case study grid", "customer results cards", "tailwind logo cards", "b2b showcase react", "nextjs portfolio grid"]
+  },
+  "relatedSlugs": ["case-study-detail", "portfolio-project-showcase", "logos-cloud-default", "stats-simple-grid"],
+  "promptSpec": {
+    "purpose": "Present multiple customer success stories in a scannable grid where quantitative impact pops immediately.",
+    "visualMood": "Structured B2B showcase blending studio photography with crisp glassmorphic KPI callouts and monochrome SVG marks.",
+    "layoutStructure": "Section header with right-aligned button above a 2x2 grid of rounded-2xl cards with 16:9 image, bottom-right metric chip, logo/sector row, and title.",
+    "typographyAndColor": "Tabular numerals on floating KPI pills, dark:invert on monochrome SVGs, brand color hover accent on titles.",
+    "motionSpec": "CSS-only image zoom and arrow diagonal shift on hover.",
+    "responsiveBehavior": "Single column on mobile expanding to 2 columns at md+.",
+    "adaptationNotes": "Use original monochrome SVG logos stored locally so light and dark themes stay sharp.",
+    "customizationHooks": ["Add sector filter bar above grid", "Swap first card to full-width featured span", "Replace floating metric badge with tag chips"]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "content-form-dark-cinematic",
+  "title": "Dark Cinematic Glass Contact Form",
+  "exportName": "ContentFormDarkCinematic",
+  "description": "Atmospheric always-dark contact showcase pairing a local moody backdrop scrim with a translucent glassmorphism inquiry form card.",
+  "category": "forms-newsletters",
+  "family": "Social Proof & Conversion",
+  "tags": ["form", "dark", "cinematic", "glass", "agency", "contact"],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": ["/media/heroes/hero-dark-04.webp"],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Private Inquiries\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Commission your next flagship release\"", "description": "High-contrast centered heading." },
+    { "name": "backdropSrc", "type": "string", "defaultValue": "\"/media/heroes/hero-dark-04.webp\"", "description": "Moody local background photograph." }
+  ],
+  "usageSnippet": "import { ContentFormDarkCinematic } from \"@/registry/components/content-form-dark-cinematic\";\n\nexport default function Demo() {\n  return <ContentFormDarkCinematic />;\n}",
+  "seo": {
+    "title": "Dark Cinematic Glass Contact Form — Tenon UI",
+    "description": "Atmospheric dark React and Tailwind v4 contact form over a subtle backdrop image with frosted glass inputs, crisp contrast, and confirmation state.",
+    "keywords": ["dark contact form", "glassmorphism form", "cinematic inquiry section", "tailwind dark form", "agency contact"]
+  },
+  "relatedSlugs": ["pricing-premium-overlay", "cta-aurora-beam", "content-form-centered", "content-form-light-minimal"],
+  "promptSpec": {
+    "purpose": "Close high-ticket agency, studio, or luxury product sites with an atmospheric, high-contrast inquiry band.",
+    "visualMood": "Deep carbon obsidian backdrop layered with dimmed moody photography and crisp frosted glass form chrome.",
+    "layoutStructure": "Full-bleed dark section with background scrim, centered max-w-4xl display heading, and translucent 2-column form card.",
+    "typographyAndColor": "Always-dark palette (#090a0c ground, white/5 glass card, white/15 borders, soft indigo #8ca6ff eyebrow, crisp white primary button).",
+    "motionSpec": "Subtle hover opacity transitions with zero JS animation dependency.",
+    "responsiveBehavior": "Stacks name/email inputs vertically on narrow screens while preserving generous padding.",
+    "adaptationNotes": "Use decorative empty alt + aria-hidden on the background photograph for clean accessibility.",
+    "customizationHooks": ["Add budget range selector chips", "Replace static photo with subtle WebGL BeamsBackground", "Wire submission to email API route"]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "slug": "faq-list-default",
+  "title": "Two-Column Open FAQ Grid",
+  "exportName": "FaqListDefault",
+  "description": "Clean static two-column FAQ grid displaying every question and answer visibly with zero client JavaScript for instant crawlability.",
+  "category": "faq-sections",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "faq",
+    "static",
+    "grid",
+    "two-column",
+    "server-component",
+    "seo"
+  ],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"FAQ\"",
+      "description": "Small uppercase label above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Everything teams ask before switching\"",
+      "description": "Primary section heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Clear, scannable answers...\"",
+      "description": "Lead sentence introducing the open FAQ list."
+    },
+    {
+      "name": "items",
+      "type": "StaticFaqItem[]",
+      "defaultValue": "DEFAULT_ITEMS",
+      "description": "Questions and answers rendered semantically inside a <dl> grid."
+    },
+    {
+      "name": "contactLabel",
+      "type": "string",
+      "defaultValue": "\"Still have a question? Reach support\"",
+      "description": "Support anchor link text aligned to the right of the header."
+    },
+    {
+      "name": "contactHref",
+      "type": "string",
+      "defaultValue": "\"#contact\"",
+      "description": "Destination URL for the support link."
+    }
+  ],
+  "usageSnippet": "import { FaqListDefault } from \"@/registry/components/faq-list-default\";\n\nexport default function Demo() {\n  return <FaqListDefault />;\n}",
+  "seo": {
+    "title": "Two-Column Open FAQ Grid — Tenon UI",
+    "description": "Zero-JavaScript React and Tailwind v4 two-column FAQ grid using semantic description list markup for instant readability, accessibility, and SEO performance.",
+    "keywords": [
+      "static faq grid",
+      "two column faq",
+      "server component faq",
+      "tailwind faq list",
+      "semantic dl faq"
+    ]
+  },
+  "relatedSlugs": [
+    "faq-accordion-centered",
+    "faq-side-by-side",
+    "pricing-classic",
+    "pricing-comparison-table"
+  ],
+  "promptSpec": {
+    "purpose": "Present billing, security, and onboarding questions immediately visible with zero click friction and zero client JavaScript.",
+    "visualMood": "Clean documentation clarity with generous horizontal gutters, thin top hairline rules, and effortless scan speed.",
+    "layoutStructure": "Max-w-6xl header bar (title left, support link right) above a responsive 2-column semantic <dl> grid (1 column mobile, 2 columns md+).",
+    "typographyAndColor": "Semantic tokens with brand-tinted eyebrow and support link. Bold question terms (<dt>) paired with muted relaxed definitions (<dd>).",
+    "motionSpec": "Static Server Component with zero animations or hydration cost.",
+    "responsiveBehavior": "Collapses smoothly from two balanced columns on md+ to a single spaced vertical list on mobile.",
+    "adaptationNotes": "Ideal right below pricing tables when buyers prefer scanning all policies at once without clicking individual accordion rows.",
+    "customizationHooks": [
+      "Switch to lg:grid-cols-3 for compact 9-item help grids",
+      "Add subtle category pills above each question term",
+      "Inject matching FAQPage JSON-LD in the parent page"
+    ]
+  },
+  "sourceCode": "export interface StaticFaqItem {\n  question: string;\n  answer: string;\n}\n\nexport interface FaqListDefaultProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  items?: StaticFaqItem[];\n  contactLabel?: string;\n  contactHref?: string;\n  className?: string;\n}\n\nconst DEFAULT_ITEMS: StaticFaqItem[] = [\n  {\n    question: \"How is billing calculated for growing teams?\",\n    answer:\n      \"You pay only for active editor seats. Viewers, reviewers, and stakeholder accounts are always free across every plan tier.\",\n  },\n  {\n    question: \"Can we switch between monthly and annual plans?\",\n    answer:\n      \"Yes. Upgrade, downgrade, or move to annual billing anytime directly from workspace settings. Any unused balance is prorated automatically.\",\n  },\n  {\n    question: \"Where is our workspace data stored?\",\n    answer:\n      \"Production data is encrypted at rest and hosted in regional clusters across the US and EU. Enterprise plans support dedicated single-tenant residency.\",\n  },\n  {\n    question: \"Do you offer open-source or educational discounts?\",\n    answer:\n      \"Qualifying open-source maintainers, non-profits, and university classrooms receive full Pro access at no cost after a quick verification review.\",\n  },\n  {\n    question: \"What happens if we export and cancel?\",\n    answer:\n      \"You can export all schemas, assets, and audit logs as clean JSON or Markdown anytime. Workspaces remain accessible in read-only mode through the billing cycle.\",\n  },\n  {\n    question: \"How responsive is technical support?\",\n    answer:\n      \"Standard plans include email support with next-business-day replies. Pro and Enterprise teams get prioritized channels and live engineering office hours.\",\n  },\n];\n\nexport function FaqListDefault({\n  eyebrow = \"FAQ\",\n  heading = \"Everything teams ask before switching\",\n  description = \"Clear, scannable answers with zero hidden toggles—built as a zero-JavaScript Server Component.\",\n  items = DEFAULT_ITEMS,\n  contactLabel = \"Still have a question? Reach support\",\n  contactHref = \"#contact\",\n  className = \"\",\n}: FaqListDefaultProps) {\n  return (\n    <section\n      className={`w-full bg-background py-20 text-foreground sm:py-28 ${className}`}\n      aria-labelledby=\"faq-list-heading\"\n    >\n      <div className=\"mx-auto max-w-6xl px-6 sm:px-8\">\n        <div className=\"flex flex-col gap-4 border-b border-border pb-10 sm:flex-row sm:items-end sm:justify-between\">\n          <div className=\"max-w-2xl\">\n            <p className=\"font-mono text-xs uppercase tracking-[0.16em] text-brand\">\n              {eyebrow}\n            </p>\n            <h2\n              id=\"faq-list-heading\"\n              className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\"\n            >\n              {heading}\n            </h2>\n            <p className=\"mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base\">\n              {description}\n            </p>\n          </div>\n          <a\n            href={contactHref}\n            className=\"inline-flex shrink-0 items-center text-sm font-medium text-brand underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm\"\n          >\n            {contactLabel}\n          </a>\n        </div>\n\n        <dl className=\"mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2\">\n          {items.map((item) => (\n            <div key={item.question} className=\"border-t border-border/70 pt-6\">\n              <dt className=\"text-base font-semibold leading-snug text-foreground\">\n                {item.question}\n              </dt>\n              <dd className=\"mt-2.5 text-sm leading-relaxed text-muted-foreground sm:text-[15px]\">\n                {item.answer}\n              </dd>\n            </div>\n          ))}\n        </dl>\n      </div>\n    </section>\n  );\n}\n\nexport default FaqListDefault;\n",
+  "installDependencies": []
+}

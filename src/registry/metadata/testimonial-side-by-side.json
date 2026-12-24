@@ -1,0 +1,83 @@
+{
+  "slug": "testimonial-side-by-side",
+  "title": "Side-by-Side Executive Testimonials",
+  "exportName": "TestimonialSideBySide",
+  "description": "Classic two-column executive quote pair separated by a clean vertical hairline divider with monochrome SVG wordmarks, avatars, and zero client JavaScript.",
+  "category": "testimonials",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "testimonials",
+    "two-column",
+    "executive",
+    "hairline",
+    "server-component",
+    "minimal",
+    "dark-mode"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/avatars/avatar-05.webp",
+    "/media/avatars/avatar-12.webp",
+    "/media/logos/trellis.svg",
+    "/media/logos/quarry.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "undefined",
+      "description": "Optional short uppercase label rendered above the quote pair."
+    },
+    {
+      "name": "quotes",
+      "type": "SideBySideQuote[]",
+      "defaultValue": "2 executive testimonials",
+      "description": "Pair of testimonials displayed side-by-side separated by a vertical hairline divider."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional Tailwind classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { TestimonialSideBySide } from \"@/components/testimonial-side-by-side\";\n\nexport function ExecutiveProof() {\n  return <TestimonialSideBySide eyebrow=\"Executive voices\" />;\n}",
+  "seo": {
+    "title": "Side-by-Side Executive Testimonials – React | Tenon UI",
+    "description": "Classic two-column executive quote section divided by a crisp vertical hairline rule with monochrome company logos, avatars, and refined dark mode support.",
+    "keywords": [
+      "side by side testimonials",
+      "two column quote section",
+      "executive testimonial react",
+      "vertical divider testimonials",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "testimonial-centered",
+    "testimonial-grid",
+    "testimonial-subtle-grid"
+  ],
+  "promptSpec": {
+    "purpose": "Pair two complementary buyer perspectives—such as engineering leadership and product strategy—in a timeless, high-credibility horizontal band.",
+    "visualMood": "Composed, institutional, and uncluttered—architectural hairline dividers echo print annual reports without a single box shadow or card fill.",
+    "layoutStructure": "Full-width border-y section containing a 2-column CSS grid using divide-y on mobile and md:divide-x on tablet/desktop. Each column stacks logo, blockquote, and bottom-aligned author lockup.",
+    "typographyAndColor": "Built strictly on bg-background, border-border, divide-border, text-foreground, text-muted-foreground, and optional text-brand eyebrow. Logos use dark:invert for crisp theme parity.",
+    "motionSpec": "Static Server Component shipping zero JavaScript and zero animation dependencies.",
+    "responsiveBehavior": "Stacks vertically below md with generous top/bottom padding and a horizontal rule between quotes, switching cleanly to a vertical hairline rule at md+.",
+    "adaptationNotes": "Use quotes of comparable length (28–40 words) so both columns maintain balanced baseline alignment for the avatars.",
+    "customizationHooks": [
+      "Pass the optional eyebrow prop to label the section for enterprise or agency pages.",
+      "Wrap each logo in an anchor pointing to its full customer story.",
+      "Remove border-y on the outer section when embedding inside a bordered bento layout."
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "slug": "testimonial-story-deck",
+  "title": "Stacked Story Deck Testimonials",
+  "exportName": "TestimonialStoryDeck",
+  "description": "Draggable and clickable stacked quote card deck fanning smoothly with spring physics, peeking background cards, prev/next buttons, and a tabular counter.",
+  "category": "testimonials",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "testimonials",
+    "card-deck",
+    "draggable",
+    "framer-motion",
+    "spring-physics",
+    "interactive",
+    "dark-mode"
+  ],
+  "featured": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/avatars/avatar-01.webp",
+    "/media/avatars/avatar-06.webp",
+    "/media/avatars/avatar-09.webp",
+    "/media/avatars/avatar-13.webp",
+    "/media/avatars/avatar-16.webp",
+    "/media/logos/meridian.svg",
+    "/media/logos/pebble.svg",
+    "/media/logos/kestrel.svg",
+    "/media/logos/northwind.svg",
+    "/media/logos/trellis.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Interactive deck\"",
+      "description": "Short uppercase kicker label above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Drag or click to flip through customer stories\"",
+      "description": "Primary section heading rendered in the left narrative column."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"A tactile card stack engineered with calm spring motion...\"",
+      "description": "Supporting paragraph explaining the interactive deck."
+    },
+    {
+      "name": "cards",
+      "type": "StoryDeckCard[]",
+      "defaultValue": "5 customer story cards",
+      "description": "Ordered stack of draggable testimonial cards."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional Tailwind classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { TestimonialStoryDeck } from \"@/components/testimonial-story-deck\";\n\nexport function InteractiveProof() {\n  return <TestimonialStoryDeck eyebrow=\"Customer deck\" />;\n}",
+  "seo": {
+    "title": "Stacked Story Deck Testimonials – React Motion | Tenon UI",
+    "description": "Draggable and clickable stacked testimonial card deck with spring fanning physics, prev/next controls, story counter, and swipe support for Framer Motion.",
+    "keywords": [
+      "draggable testimonial deck",
+      "stacked quote cards framer motion",
+      "swipeable review stack react",
+      "interactive testimonial cards",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "testimonial-image-slider",
+    "testimonial-portrait-slider",
+    "testimonial-spotlight-reel"
+  ],
+  "promptSpec": {
+    "purpose": "Turn multiple customer quotes into a memorable, hands-on editorial moment that invites visitors to swipe or tap through proof effortlessly.",
+    "visualMood": "Tactile, crisp, and architectural—like flipping through heavy cotton index cards resting softly on a matte desk.",
+    "layoutStructure": "Asymmetric 12-column split: 5 columns hold the eyebrow, heading, copy, circular prev/next buttons, and tabular 01 / 05 counter; 7 columns stage a 3-deep stacked card deck.",
+    "typographyAndColor": "Uses bg-background, bg-card, bg-primary, text-primary-foreground, border-border, text-foreground, text-muted-foreground, and text-brand. Subtle shadow adapts cleanly between light and dark modes.",
+    "motionSpec": "Framer Motion spring physics (stiffness 300, damping 26) fan the top 3 cards at staggered rotations, scales, and offsets. Horizontal drag gestures beyond 70px or 450px/s advance the deck. Honors useReducedMotion with crossfades.",
+    "responsiveBehavior": "Stacks narrative controls cleanly above the centered max-w-[440px] card stack below lg while maintaining full touch swipe support.",
+    "adaptationNotes": "Supply at least 3 cards so peeking layers always appear behind the active quote. Keep quotes under 30 words to fit cleanly inside the fixed card height.",
+    "customizationHooks": [
+      "Tune STACK_OFFSETS angles and horizontal spread for tighter or wider fanning.",
+      "Lower or raise drag threshold (info.offset.x) to match touch sensitivity preferences.",
+      "Increase card height (sm:h-[360px]) if displaying longer enterprise case quotes."
+    ]
+  }
+}

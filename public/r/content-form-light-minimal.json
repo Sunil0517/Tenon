@@ -1,0 +1,84 @@
+{
+  "slug": "content-form-light-minimal",
+  "title": "Minimal Underline Editorial Form",
+  "exportName": "ContentFormLightMinimal",
+  "description": "Ultra-minimal open-canvas contact form using bottom-hairline underline inputs and refined typographic submit link without box chrome.",
+  "category": "forms-newsletters",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "form",
+    "minimal",
+    "editorial",
+    "underline",
+    "contact",
+    "light-dark"
+  ],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Say Hello\"",
+      "description": "Uppercase eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Quiet, direct correspondence\"",
+      "description": "Left-column editorial heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"No bloated fields...\"",
+      "description": "Supporting paragraph."
+    }
+  ],
+  "usageSnippet": "import { ContentFormLightMinimal } from \"@/registry/components/content-form-light-minimal\";\n\nexport default function Demo() {\n  return <ContentFormLightMinimal />;\n}",
+  "seo": {
+    "title": "Minimal Underline Editorial Form — Tenon UI",
+    "description": "Ultra-clean React and Tailwind v4 editorial contact form built with bottom-hairline underline inputs, zero box clutter, and full light/dark token parity.",
+    "keywords": [
+      "minimal contact form",
+      "underline input form",
+      "editorial form ui",
+      "tailwind minimal form",
+      "studio contact"
+    ]
+  },
+  "relatedSlugs": [
+    "footer-luxury-editorial",
+    "content-form-centered",
+    "content-form-dark-cinematic",
+    "content-about-three-column"
+  ],
+  "promptSpec": {
+    "purpose": "Match serene editorial, architecture, or independent studio brands where heavy boxed inputs feel out of place.",
+    "visualMood": "Print-inspired stationery minimalism relying purely on bottom hairline rules, generous vertical spacing, and uppercase labels.",
+    "layoutStructure": "Max-w-5xl 12-column split (5 cols heading/note, 7 cols border-b stacked inputs and underlined submit link).",
+    "typographyAndColor": "Semantic tokens shifting bottom borders cleanly from border-border to border-foreground on focus.",
+    "motionSpec": "Subtle focus border shift and diagonal arrow nudge on hover.",
+    "responsiveBehavior": "Stacks left intro above underline form seamlessly below md.",
+    "adaptationNotes": "Great match for portfolio sites, boutique retail, and design advisories.",
+    "customizationHooks": [
+      "Pair with serif display font on heading",
+      "Add inline validation messages per underline field",
+      "Swap ArrowUpRight for pill button if higher conversion prominence is needed"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState, type FormEvent } from \"react\";\nimport { ArrowUpRight, CheckCircle2 } from \"lucide-react\";\n\nexport interface ContentFormLightMinimalProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  className?: string;\n}\n\nexport function ContentFormLightMinimal({\n  eyebrow = \"Say Hello\",\n  heading = \"Quiet, direct correspondence\",\n  description = \"No bloated fields or automated sales funnels—just send a plain note and hear back from a human.\",\n  className = \"\",\n}: ContentFormLightMinimalProps) {\n  const [sent, setSent] = useState(false);\n\n  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {\n    e.preventDefault();\n    setSent(true);\n  };\n\n  return (\n    <section className={`w-full border-y border-border bg-background py-20 text-foreground sm:py-28 ${className}`}>\n      <div className=\"mx-auto grid max-w-5xl gap-12 px-6 sm:px-8 md:grid-cols-12 md:gap-16\">\n        <div className=\"md:col-span-5\">\n          <p className=\"font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground\">\n            {eyebrow}\n          </p>\n          <h2 className=\"mt-4 text-3xl font-medium tracking-tight text-foreground sm:text-4xl\">\n            {heading}\n          </h2>\n          <p className=\"mt-4 text-sm leading-relaxed text-muted-foreground\">\n            {description}\n          </p>\n        </div>\n\n        <div className=\"md:col-span-7\">\n          {sent ? (\n            <div className=\"flex items-center gap-3 border-t border-border pt-8 text-sm\">\n              <CheckCircle2 className=\"h-5 w-5 text-emerald-600 dark:text-emerald-400\" aria-hidden=\"true\" />\n              <span>Thank you — your note has been received.</span>\n            </div>\n          ) : (\n            <form onSubmit={handleSubmit} className=\"space-y-8\">\n              <div className=\"border-b border-border pb-2 focus-within:border-foreground transition-colors\">\n                <label htmlFor=\"lm-name\" className=\"block font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground\">\n                  Your name\n                </label>\n                <input\n                  id=\"lm-name\"\n                  required\n                  type=\"text\"\n                  placeholder=\"Nora Lindqvist\"\n                  className=\"mt-2 w-full bg-transparent text-base text-foreground placeholder:text-muted-foreground/60 focus:outline-none\"\n                />\n              </div>\n              <div className=\"border-b border-border pb-2 focus-within:border-foreground transition-colors\">\n                <label htmlFor=\"lm-email\" className=\"block font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground\">\n                  Email address\n                </label>\n                <input\n                  id=\"lm-email\"\n                  required\n                  type=\"email\"\n                  placeholder=\"nora@studio.se\"\n                  className=\"mt-2 w-full bg-transparent text-base text-foreground placeholder:text-muted-foreground/60 focus:outline-none\"\n                />\n              </div>\n              <div className=\"border-b border-border pb-2 focus-within:border-foreground transition-colors\">\n                <label htmlFor=\"lm-note\" className=\"block font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground\">\n                  Note\n                </label>\n                <textarea\n                  id=\"lm-note\"\n                  required\n                  rows={3}\n                  placeholder=\"What are we exploring together?\"\n                  className=\"mt-2 w-full resize-none bg-transparent text-base text-foreground placeholder:text-muted-foreground/60 focus:outline-none\"\n                />\n              </div>\n              <button\n                type=\"submit\"\n                className=\"group inline-flex items-center gap-2 border-b border-foreground pb-1 text-sm font-medium text-foreground transition-opacity hover:opacity-70 cursor-pointer\"\n              >\n                Send correspondence\n                <ArrowUpRight className=\"h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5\" aria-hidden=\"true\" />\n              </button>\n            </form>\n          )}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default ContentFormLightMinimal;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

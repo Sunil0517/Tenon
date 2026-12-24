@@ -1,0 +1,52 @@
+{
+  "slug": "hero-globe-showcase",
+  "title": "Dotted Globe Edge Hero",
+  "exportName": "HeroGlobeShowcase",
+  "description": "Technical split hero pairing global-edge messaging and regional latency chips with an interactive Canvas2D dotted rotating globe and glowing routing arcs.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["globe", "canvas", "edge", "infrastructure", "technical", "interactive"],
+  "featured": true,
+  "trending": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    { "name": "badge", "type": "string", "defaultValue": "\"Edgeport Network\"", "description": "Icon pill displayed above the hero headline." },
+    { "name": "headline", "type": "string", "defaultValue": "\"Global edge routing measured in milliseconds.\"", "description": "Primary technical display headline." },
+    { "name": "description", "type": "string", "defaultValue": "\"Deploy stateless functions and read replicas...\"", "description": "Supporting paragraph describing infrastructure reach." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Deploy globally\"", "description": "Primary solid button label." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#deploy\"", "description": "Primary button link destination." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"View network map\"", "description": "Secondary outlined button label." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#network\"", "description": "Secondary button link destination." },
+    { "name": "regions", "type": "EdgeRegionMetric[]", "defaultValue": "[4 edge regions]", "description": "Latency cards displayed in a 2-column grid beneath the CTAs." }
+  ],
+  "usageSnippet": "import HeroGlobeShowcase from \"@/registry/components/hero-globe-showcase\";\n\nexport default function Page() {\n  return <HeroGlobeShowcase badge=\"Global Edge\" />;\n}",
+  "seo": {
+    "title": "Dotted Globe Edge Hero — Tenon UI",
+    "description": "Technical React and Tailwind v4 hero section featuring a drag-to-spin Canvas2D dotted rotating globe, edge routing arcs, and regional latency chips.",
+    "keywords": ["globe hero section", "canvas dotted globe", "edge network hero", "developer landing hero", "rotating globe react"]
+  },
+  "relatedSlugs": ["interactive-globe", "dotted-world-map", "hero-kinetic-type"],
+  "promptSpec": {
+    "purpose": "Signal worldwide infrastructure footprint, CDN distribution, or multi-region reliability immediately with zero heavy WebGL dependencies.",
+    "visualMood": "Precision systems engineering, minimal, crisp, high-contrast with calm geometric motion.",
+    "layoutStructure": "12-column split placing badge, headline, copy, CTAs, and 2x2 latency grid on the left opposite a responsive square Canvas2D globe container on the right.",
+    "typographyAndColor": "Clean display sans paired with monospace latency badges; Canvas2D dynamically reads CSS variables (--foreground, --brand, --border) and refreshes via MutationObserver on theme toggle.",
+    "motionSpec": "Continuous gentle yaw rotation inside requestAnimationFrame with pointer drag override; stops continuous looping cleanly under prefers-reduced-motion while preserving drag rendering.",
+    "responsiveBehavior": "Stacks vertically below lg with the globe centered cleanly inside a max-w-[440px] square frame.",
+    "adaptationNotes": "Customize NODE_COORDS latitude/longitude pairs (radians) to highlight your own data centers or customer markets.",
+    "customizationHooks": [
+      "Increase or decrease Fibonacci sphere dot count for denser or airier silhouettes",
+      "Swap regional latency chips for uptime SLA figures or active PoP counters",
+      "Adjust rotation speed or disable drag capture for purely ambient backgrounds",
+      "Tint arcs with an alternate brand accent via CSS custom properties"
+    ]
+  }
+}

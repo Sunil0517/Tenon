@@ -1,0 +1,99 @@
+{
+  "slug": "portfolio-before-after",
+  "title": "Before & After Comparison Slider",
+  "exportName": "PortfolioBeforeAfter",
+  "description": "Interactive draggable split-handle Before/After comparison slider with keyboard arrow accessibility and selectable study tabs.",
+  "category": "portfolios-galleries",
+  "family": "Dynamic & Media",
+  "tags": [
+    "portfolio",
+    "before-after",
+    "comparison",
+    "slider",
+    "interactive",
+    "framer-motion"
+  ],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/portfolios/portfolio-01.webp",
+    "/media/portfolios/portfolio-02.webp",
+    "/media/heroes/hero-studio-monolith.jpg",
+    "/media/heroes/hero-glass-prism.jpg",
+    "/media/portfolios/portfolio-05.webp",
+    "/media/portfolios/portfolio-06.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Visual Comparison\"",
+      "description": "Uppercase eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Transformation in sharp relief.\"",
+      "description": "Primary section title."
+    },
+    {
+      "name": "items",
+      "type": "BeforeAfterComparison[]",
+      "defaultValue": "DEFAULT_COMPARISONS",
+      "description": "Comparison studies pairing before and after plate URLs with labels and summaries."
+    },
+    {
+      "name": "initialPosition",
+      "type": "number",
+      "defaultValue": "50",
+      "description": "Starting horizontal divider percentage (0–100)."
+    }
+  ],
+  "usageSnippet": "import { PortfolioBeforeAfter } from \"@/registry/components/portfolio-before-after\";\n\nexport default function Demo() {\n  return <PortfolioBeforeAfter initialPosition={50} />;\n}",
+  "seo": {
+    "title": "Before & After Comparison Slider — Tenon UI",
+    "description": "Interactive React and Tailwind v4 before-and-after image comparison slider with pointer dragging, keyboard arrows, reset button, and study switcher tabs.",
+    "keywords": [
+      "before after slider",
+      "image comparison react",
+      "split slider tailwind",
+      "draggable divider",
+      "portfolio comparison"
+    ]
+  },
+  "relatedSlugs": [
+    "portfolio-featured-project",
+    "portfolio-masonry-lightbox",
+    "feature-before-after-split-cards",
+    "portfolio-project-showcase"
+  ],
+  "promptSpec": {
+    "purpose": "Demonstrate visual upgrades, retouching, architectural finishes, or redesigns side by side inside one tactile frame.",
+    "visualMood": "Precision studio inspection plate with sharp vertical hairline handle, subtle badge labels, and clean metadata bar.",
+    "layoutStructure": "Max-w-6xl header with study selector pills above a pointer-capture 16:10 comparison stage with clipped overlay and bottom client/year bar.",
+    "typographyAndColor": "Semantic tokens with high-contrast overlay badges and crisp circular drag handle with ArrowLeftRight icon.",
+    "motionSpec": "Direct pointer-capture drag + ArrowLeft/ArrowRight/Home/End stepping plus AnimatePresence crossfade when swapping studies; respects useReducedMotion.",
+    "responsiveBehavior": "Scales smoothly across touch and mouse viewports using pointer events and touch-none on the interactive divider.",
+    "adaptationNotes": "Set role=slider with aria-valuemin, aria-valuemax, and aria-valuenow for complete keyboard and screen-reader support.",
+    "customizationHooks": [
+      "Add vertical comparison orientation toggle",
+      "Label drag handle percentage readout",
+      "Link each study tab to a full case study URL"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport {\n  useState,\n  useRef,\n  useCallback,\n  type KeyboardEvent,\n  type PointerEvent,\n} from \"react\";\nimport { motion, useReducedMotion, AnimatePresence } from \"framer-motion\";\nimport { ArrowLeftRight, RotateCcw } from \"lucide-react\";\n\nexport interface BeforeAfterComparison {\n  id: string;\n  label: string;\n  title: string;\n  client: string;\n  year: string;\n  summary: string;\n  beforeLabel?: string;\n  afterLabel?: string;\n  beforeImage: string;\n  beforeAlt: string;\n  afterImage: string;\n  afterAlt: string;\n}\n\nexport interface PortfolioBeforeAfterProps {\n  eyebrow?: string;\n  heading?: string;\n  subheading?: string;\n  items?: BeforeAfterComparison[];\n  initialPosition?: number;\n  className?: string;\n}\n\nconst DEFAULT_COMPARISONS: BeforeAfterComparison[] = [\n  {\n    id: \"kanso-optical\",\n    label: \"Finish Study\",\n    title: \"Kanso Optical Pavilion\",\n    client: \"Kanso Optics\",\n    year: \"2026\",\n    summary:\n      \"Comparison between raw diffused concrete shell study and final calibrated warm-daylight surface treatment.\",\n    beforeLabel: \"Study\",\n    afterLabel: \"Final\",\n    beforeImage: \"/media/portfolios/portfolio-01.webp\",\n    beforeAlt: \"Kanso Optical Pavilion initial architectural surface study\",\n    afterImage: \"/media/portfolios/portfolio-02.webp\",\n    afterAlt: \"Kanso Optical Pavilion finished lighting and material plate\",\n  },\n  {\n    id: \"monolith-light\",\n    label: \"Lighting Grade\",\n    title: \"Studio Monolith Series\",\n    client: \"Bramwell Architecture\",\n    year: \"2025\",\n    summary:\n      \"Natural overcast exposure contrasted against the final refracted prism color grade used across exhibition prints.\",\n    beforeLabel: \"Monolith\",\n    afterLabel: \"Prism Grade\",\n    beforeImage: \"/media/heroes/hero-studio-monolith.jpg\",\n    beforeAlt: \"Studio Monolith raw architectural photography plate\",\n    afterImage: \"/media/heroes/hero-glass-prism.jpg\",\n    afterAlt: \"Studio Monolith final glass prism color-graded plate\",\n  },\n  {\n    id: \"marrow-edition\",\n    label: \"Art Direction\",\n    title: \"Marrow Vessel Archive\",\n    client: \"Marrow Ceramics\",\n    year: \"2025\",\n    summary:\n      \"Unstyled archive cataloging frame set against the composed editorial silhouette created for the seasonal monograph.\",\n    beforeLabel: \"Archive\",\n    afterLabel: \"Editorial\",\n    beforeImage: \"/media/portfolios/portfolio-05.webp\",\n    beforeAlt: \"Marrow Ceramics unstyled archive reference plate\",\n    afterImage: \"/media/portfolios/portfolio-06.webp\",\n    afterAlt: \"Marrow Ceramics final editorial monograph plate\",\n  },\n];\n\nconst EASE_OUT = [0.22, 1, 0.36, 1] as const;\n\nfunction clamp(value: number, min: number, max: number): number {\n  return Math.min(max, Math.max(min, value));\n}\n\nexport function PortfolioBeforeAfter({\n  eyebrow = \"Visual Comparison\",\n  heading = \"Transformation in sharp relief.\",\n  subheading = \"Drag the divider or use left and right arrow keys to inspect each study against its finished production plate.\",\n  items = DEFAULT_COMPARISONS,\n  initialPosition = 50,\n  className = \"\",\n}: PortfolioBeforeAfterProps) {\n  const shouldReduceMotion = useReducedMotion() ?? false;\n  const [activeIndex, setActiveIndex] = useState(0);\n  const [position, setPosition] = useState(() => clamp(initialPosition, 0, 100));\n  const [isDragging, setIsDragging] = useState(false);\n  const stageRef = useRef<HTMLDivElement>(null);\n\n  const safeIndex = activeIndex < items.length ? activeIndex : 0;\n  const activeItem = items[safeIndex];\n\n  const updateFromClientX = useCallback((clientX: number) => {\n    const rect = stageRef.current?.getBoundingClientRect();\n    if (!rect || rect.width <= 0) return;\n    const next = ((clientX - rect.left) / rect.width) * 100;\n    setPosition(clamp(next, 0, 100));\n  }, []);\n\n  const handlePointerDown = useCallback(\n    (event: PointerEvent<HTMLDivElement>) => {\n      event.currentTarget.setPointerCapture(event.pointerId);\n      setIsDragging(true);\n      updateFromClientX(event.clientX);\n    },\n    [updateFromClientX]\n  );\n\n  const handlePointerMove = useCallback(\n    (event: PointerEvent<HTMLDivElement>) => {\n      if (!isDragging) return;\n      updateFromClientX(event.clientX);\n    },\n    [isDragging, updateFromClientX]\n  );\n\n  const handlePointerUp = useCallback((event: PointerEvent<HTMLDivElement>) => {\n    if (event.currentTarget.hasPointerCapture(event.pointerId)) {\n      event.currentTarget.releasePointerCapture(event.pointerId);\n    }\n    setIsDragging(false);\n  }, []);\n\n  const handleKeyDown = useCallback((event: KeyboardEvent<HTMLDivElement>) => {\n    const step = event.shiftKey ? 10 : 2;\n    if (event.key === \"ArrowLeft\") {\n      event.preventDefault();\n      setPosition((prev) => clamp(prev - step, 0, 100));\n    } else if (event.key === \"ArrowRight\") {\n      event.preventDefault();\n      setPosition((prev) => clamp(prev + step, 0, 100));\n    } else if (event.key === \"Home\") {\n      event.preventDefault();\n      setPosition(0);\n    } else if (event.key === \"End\") {\n      event.preventDefault();\n      setPosition(100);\n    }\n  }, []);\n\n  if (!activeItem) return null;\n\n  const beforeText = activeItem.beforeLabel ?? \"Before\";\n  const afterText = activeItem.afterLabel ?? \"After\";\n  const roundedPos = Math.round(position);\n\n  return (\n    <section\n      className={`w-full bg-background text-foreground py-16 md:py-24 px-5 sm:px-8 lg:px-12 ${className}`}\n    >\n      <div className=\"mx-auto max-w-6xl\">\n        <div className=\"flex flex-col gap-6 md:flex-row md:items-end md:justify-between border-b border-border pb-8\">\n          <div className=\"max-w-2xl\">\n            <p className=\"text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground\">\n              {eyebrow}\n            </p>\n            <h2 className=\"mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-foreground\">\n              {heading}\n            </h2>\n            <p className=\"mt-3 text-sm sm:text-base leading-relaxed text-muted-foreground\">\n              {subheading}\n            </p>\n          </div>\n\n          {items.length > 1 && (\n            <div\n              className=\"flex flex-wrap gap-2\"\n              role=\"tablist\"\n              aria-label=\"Comparison studies\"\n            >\n              {items.map((item, idx) => {\n                const isActive = idx === safeIndex;\n                return (\n                  <button\n                    key={item.id}\n                    type=\"button\"\n                    role=\"tab\"\n                    aria-selected={isActive}\n                    onClick={() => {\n                      setActiveIndex(idx);\n                      setPosition(clamp(initialPosition, 0, 100));\n                    }}\n                    className={`relative rounded-full border px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${\n                      isActive\n                        ? \"border-foreground bg-foreground text-background\"\n                        : \"border-border bg-card text-muted-foreground hover:text-foreground hover:border-foreground/40\"\n                    }`}\n                  >\n                    {item.label}\n                  </button>\n                );\n              })}\n            </div>\n          )}\n        </div>\n\n        <motion.div\n          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}\n          whileInView={{ opacity: 1, y: 0 }}\n          viewport={{ once: true, amount: 0.2 }}\n          transition={{ duration: 0.55, ease: EASE_OUT }}\n          className=\"mt-8\"\n        >\n          <div\n            ref={stageRef}\n            onPointerDown={handlePointerDown}\n            onPointerMove={handlePointerMove}\n            onPointerUp={handlePointerUp}\n            onPointerCancel={handlePointerUp}\n            className=\"relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-muted select-none touch-none cursor-ew-resize\"\n          >\n            {/* After layer (full base) */}\n            <img\n              src={activeItem.afterImage}\n              alt={activeItem.afterAlt}\n              draggable={false}\n              className=\"absolute inset-0 h-full w-full object-cover\"\n            />\n\n            {/* Before layer clipped smoothly from the right */}\n            <div\n              className=\"absolute inset-0 h-full w-full overflow-hidden\"\n              style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}\n            >\n              <img\n                src={activeItem.beforeImage}\n                alt={activeItem.beforeAlt}\n                draggable={false}\n                className=\"absolute inset-0 h-full w-full object-cover\"\n              />\n            </div>\n\n            {/* Subtle top corner labels */}\n            <div className=\"pointer-events-none absolute top-4 left-4 right-4 flex items-center justify-between\">\n              <span className=\"rounded-full bg-black/55 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-md\">\n                {beforeText}\n              </span>\n              <span className=\"rounded-full bg-black/55 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-md\">\n                {afterText}\n              </span>\n            </div>\n\n            {/* Divider line */}\n            <div\n              className=\"pointer-events-none absolute inset-y-0 w-px bg-white/90 shadow-[0_0_12px_rgba(0,0,0,0.45)]\"\n              style={{ left: `${position}%` }}\n            />\n\n            {/* Accessible interactive handle */}\n            <div\n              role=\"slider\"\n              tabIndex={0}\n              aria-label={`Compare ${beforeText} and ${afterText} for ${activeItem.title}`}\n              aria-valuemin={0}\n              aria-valuemax={100}\n              aria-valuenow={roundedPos}\n              onKeyDown={handleKeyDown}\n              style={{ left: `${position}%` }}\n              className=\"absolute top-1/2 -translate-x-1/2 -translate-y-1/2 focus-visible:outline-none group\"\n            >\n              <motion.div\n                animate={{\n                  scale: isDragging && !shouldReduceMotion ? 1.08 : 1,\n                }}\n                transition={{ type: \"spring\", stiffness: 320, damping: 24 }}\n                className=\"flex h-11 w-11 items-center justify-center rounded-full border border-white/80 bg-background/90 text-foreground shadow-lg backdrop-blur-md group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2\"\n              >\n                <ArrowLeftRight className=\"h-4 w-4\" aria-hidden=\"true\" />\n              </motion.div>\n            </div>\n          </div>\n\n          {/* Caption & controls bar */}\n          <div className=\"mt-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between border-b border-border pb-6\">\n            <AnimatePresence mode=\"wait\">\n              <motion.div\n                key={activeItem.id}\n                initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}\n                animate={{ opacity: 1, y: 0 }}\n                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4 }}\n                transition={{ duration: 0.25, ease: EASE_OUT }}\n                className=\"max-w-xl\"\n              >\n                <div className=\"flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground tabular-nums\">\n                  <span className=\"font-medium text-foreground\">\n                    {activeItem.title}\n                  </span>\n                  <span aria-hidden=\"true\">·</span>\n                  <span>{activeItem.client}</span>\n                  <span aria-hidden=\"true\">·</span>\n                  <span>{activeItem.year}</span>\n                </div>\n                <p className=\"mt-1.5 text-sm leading-relaxed text-muted-foreground\">\n                  {activeItem.summary}\n                </p>\n              </motion.div>\n            </AnimatePresence>\n\n            <div className=\"flex items-center gap-2 shrink-0\">\n              {[15, 50, 85].map((preset) => (\n                <button\n                  key={preset}\n                  type=\"button\"\n                  onClick={() => setPosition(preset)}\n                  className={`rounded-md border px-2.5 py-1 text-xs font-medium tabular-nums transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${\n                    Math.abs(position - preset) < 3\n                      ? \"border-foreground/40 bg-accent text-accent-foreground\"\n                      : \"border-border bg-card text-muted-foreground hover:text-foreground\"\n                  }`}\n                >\n                  {preset}%\n                </button>\n              ))}\n              <button\n                type=\"button\"\n                onClick={() => setPosition(clamp(initialPosition, 0, 100))}\n                aria-label=\"Reset comparison split\"\n                className=\"inline-flex h-7 w-7 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n              >\n                <RotateCcw className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n              </button>\n            </div>\n          </div>\n        </motion.div>\n      </div>\n    </section>\n  );\n}\n\nexport default PortfolioBeforeAfter;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

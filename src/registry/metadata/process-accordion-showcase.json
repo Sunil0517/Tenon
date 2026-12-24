@@ -1,0 +1,48 @@
+{
+  "slug": "process-accordion-showcase",
+  "title": "Process Accordion Visual Showcase",
+  "exportName": "ProcessAccordionShowcase",
+  "description": "Interactive numbered workflow accordion on the left driving a smooth animated visual stage and metric footer on the right.",
+  "category": "process-timelines",
+  "family": "Marketing & Narrative",
+  "tags": ["process", "accordion", "timeline", "interactive", "workflow", "framer-motion"],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/workflow-canvas.svg",
+    "/media/features/design-tokens.svg",
+    "/media/features/api-metrics.svg",
+    "/media/features/analytics-dashboard.svg"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"How we work\"", "description": "Uppercase label above the heading." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Four deliberate stages...\"", "description": "Primary section heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"Inspect each phase...\"", "description": "Short lead sentence below the heading." },
+    { "name": "steps", "type": "ProcessAccordionStep[]", "defaultValue": "DEFAULT_STEPS", "description": "Array of numbered workflow steps with deliverables, metrics, and preview images." },
+    { "name": "defaultActiveId", "type": "string", "defaultValue": "first step id", "description": "Initial expanded step ID." }
+  ],
+  "usageSnippet": "import { ProcessAccordionShowcase } from \"@/registry/components/process-accordion-showcase\";\n\nexport default function Demo() {\n  return <ProcessAccordionShowcase />;\n}",
+  "seo": {
+    "title": "Process Accordion Visual Showcase — Tenon UI",
+    "description": "Interactive React and Tailwind v4 workflow accordion syncing numbered process stages with an animated Framer Motion preview frame and deliverable badges.",
+    "keywords": ["process accordion", "workflow showcase", "interactive timeline", "framer motion process", "tailwind process"]
+  },
+  "relatedSlugs": ["process-journey-rail", "process-photo-step-loop", "faq-problem-solution-image-accordion", "feature-capability-rail"],
+  "promptSpec": {
+    "purpose": "Walk buyers through a multi-stage methodology with tangible deliverables and synced product previews.",
+    "visualMood": "Structured studio precision with hairline cards, active vertical accent bar, and framed 16:10 visual stage.",
+    "layoutStructure": "Max-w-6xl 12-column grid: 5 cols numbered accordion stack left with layoutId accent line, 7 cols chrome-framed preview card right with header bar, media stage, and metric footer.",
+    "typographyAndColor": "Semantic tokens with brand-tinted active indicator bar, monospace tabular numerals, and secondary pill duration tags.",
+    "motionSpec": "layoutId spring accent bar, AnimatePresence accordion height collapse (0.32s), and mode=wait image stage transition (0.36s); honors useReducedMotion.",
+    "responsiveBehavior": "Stacks vertically below lg with accordion above preview stage.",
+    "adaptationNotes": "Great for agencies, consultancies, and B2B onboarding walkthroughs.",
+    "customizationHooks": ["Swap SVG plates for real screenshots", "Add prev/next footer buttons for guided tours", "Enable keyboard Up/Down arrow stepping"]
+  }
+}

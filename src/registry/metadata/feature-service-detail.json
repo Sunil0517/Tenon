@@ -1,0 +1,47 @@
+{
+  "slug": "feature-service-detail",
+  "title": "Interactive Service Detail Panel",
+  "exportName": "FeatureServiceDetail",
+  "description": "Selectable capability rail pairing scope cards on the left with a detailed deliverable, timeline, and visual preview panel on the right.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["features", "services", "deliverables", "tabs", "interactive", "framer-motion"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/design-tokens.svg",
+    "/media/features/api-metrics.svg",
+    "/media/features/analytics-dashboard.svg"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Capabilities\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Focused engagements built to ship cleanly\"", "description": "Main heading." },
+    { "name": "services", "type": "ServiceDetailItem[]", "defaultValue": "DEFAULT_SERVICES", "description": "Engagement cards with duration, deliverables, idealFor, and visual plate." },
+    { "name": "ctaLabel", "type": "string", "defaultValue": "\"Book a scoping call\"", "description": "Primary action button text." },
+    { "name": "ctaHref", "type": "string", "defaultValue": "\"#contact\"", "description": "Primary CTA link destination." }
+  ],
+  "usageSnippet": "import { FeatureServiceDetail } from \"@/registry/components/feature-service-detail\";\n\nexport default function Demo() {\n  return <FeatureServiceDetail />;\n}",
+  "seo": {
+    "title": "Interactive Service Detail Panel — Tenon UI",
+    "description": "Interactive React and Tailwind v4 service detail showcase pairing selectable scope cards with deliverables, timelines, visual previews, and CTA button.",
+    "keywords": ["service detail ui", "agency capabilities section", "deliverables tabs", "framer motion services", "tailwind capabilities"]
+  },
+  "relatedSlugs": ["feature-capability-rail", "process-accordion-showcase", "services-editorial-trio", "services-module-grid"],
+  "promptSpec": {
+    "purpose": "Present productized agency or consulting services with crystal-clear deliverables, pacing, and buyer fit.",
+    "visualMood": "Calm executive specification layout pairing compact indexed selector buttons with a generous visual detail sheet.",
+    "layoutStructure": "Max-w-6xl 12-column grid (4 cols stacked service selector buttons, 8 cols framed detail card with 21:10 image, badges, deliverable grid, and CTA).",
+    "typographyAndColor": "Semantic tokens with brand active borders, checkmarks, and icons; monospace duration tags.",
+    "motionSpec": "AnimatePresence mode=wait fade/y transition (0.25s) on detail card switch respecting useReducedMotion.",
+    "responsiveBehavior": "Stacks selector cards neatly above detail panel below lg.",
+    "adaptationNotes": "Great companion to pricing or contact sections on studio and B2B consultancy websites.",
+    "customizationHooks": ["Add starting price badge per engagement", "Swap visual banner for real client outcome screenshot", "Wire CTA to Cal.com or inline drawer"]
+  }
+}

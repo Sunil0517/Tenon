@@ -1,0 +1,97 @@
+{
+  "slug": "team-spotlight-grid",
+  "title": "Interactive Team Spotlight Grid",
+  "exportName": "TeamSpotlightGrid",
+  "description": "Interactive leadership showcase where selecting any portrait card smoothly highlights that member in a spacious editorial spotlight panel.",
+  "category": "team-sections",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "team",
+    "spotlight",
+    "interactive",
+    "leadership",
+    "framer-motion",
+    "tabs"
+  ],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/avatars/avatar-01.webp",
+    "/media/avatars/avatar-02.webp",
+    "/media/avatars/avatar-03.webp",
+    "/media/avatars/avatar-04.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Leadership\"",
+      "description": "Small uppercase label above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Meet the people shaping the product\"",
+      "description": "Primary section title."
+    },
+    {
+      "name": "members",
+      "type": "TeamSpotlightMember[]",
+      "defaultValue": "DEFAULT_MEMBERS",
+      "description": "Leadership profiles rendered in the spotlight panel and selector tabs."
+    },
+    {
+      "name": "defaultMemberId",
+      "type": "string",
+      "defaultValue": "\"sp-1\"",
+      "description": "Initially spotlighted member ID."
+    }
+  ],
+  "usageSnippet": "import { TeamSpotlightGrid } from \"@/registry/components/team-spotlight-grid\";\n\nexport default function Demo() {\n  return <TeamSpotlightGrid />;\n}",
+  "seo": {
+    "title": "Interactive Team Spotlight Grid — Tenon UI",
+    "description": "Interactive React and Tailwind v4 leadership team showcase with animated spotlight panel, member quotes, focus tags, and selectable portrait selector tabs.",
+    "keywords": [
+      "team spotlight",
+      "interactive team grid",
+      "leadership showcase",
+      "framer motion tabs",
+      "tailwind team"
+    ]
+  },
+  "relatedSlugs": [
+    "team-grid-default",
+    "team-agent-cards",
+    "team-portrait-marquee",
+    "testimonial-portrait-slider"
+  ],
+  "promptSpec": {
+    "purpose": "Give key leadership profiles editorial depth with a large quote, biography, and focus tags without rendering a wall of dense text cards.",
+    "visualMood": "Refined executive showcase combining a calm bordered spotlight frame with compact interactive thumbnail tabs below.",
+    "layoutStructure": "Max-w-6xl top 12-column spotlight card (4 cols 4:5 portrait, 8 cols role/location/quote/bio/tags) above a 2/4-column tablist selector row.",
+    "typographyAndColor": "Semantic tokens with brand-tinted active border, left-bordered blockquote rule, and monospace focus area pills.",
+    "motionSpec": "AnimatePresence mode=wait fade/y transition (0.25s ease-out) swapping spotlight member details; honors prefers-reduced-motion.",
+    "responsiveBehavior": "Stacks portrait above copy on mobile and renders selector tabs in a 2×2 grid below sm breakpoint.",
+    "adaptationNotes": "Use empty alt on thumbnail selector images when the adjacent name text already identifies the person to keep screen readers concise.",
+    "customizationHooks": [
+      "Add keyboard Left/Right navigation on the role=tablist selector bar",
+      "Include LinkedIn or X link icons beside the Full profile link",
+      "Auto-cycle spotlight members with pause-on-interaction"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { ArrowUpRight, MapPin } from \"lucide-react\";\n\nexport interface TeamSpotlightMember {\n  id: string;\n  name: string;\n  role: string;\n  location: string;\n  quote: string;\n  bio: string;\n  focus: string[];\n  avatarSrc: string;\n  avatarAlt: string;\n  profileHref?: string;\n}\n\nexport interface TeamSpotlightGridProps {\n  eyebrow?: string;\n  heading?: string;\n  members?: TeamSpotlightMember[];\n  defaultMemberId?: string;\n  className?: string;\n}\n\nconst DEFAULT_MEMBERS: TeamSpotlightMember[] = [\n  {\n    id: \"sp-1\",\n    name: \"Farah Mansour\",\n    role: \"Co-Founder & CEO\",\n    location: \"Toronto, CA\",\n    quote: \"Good tooling disappears so teams can focus on the craft they care about.\",\n    bio: \"Leads product direction and customer research after a decade shipping developer platforms and collaborative publishing tools.\",\n    focus: [\"Product Strategy\", \"Customer Research\", \"Partnerships\"],\n    avatarSrc: \"/media/avatars/avatar-01.webp\",\n    avatarAlt: \"Portrait of Farah Mansour\",\n    profileHref: \"#farah-mansour\",\n  },\n  {\n    id: \"sp-2\",\n    name: \"Diego Alvarez\",\n    role: \"Co-Founder & CTO\",\n    location: \"Bogota, CO\",\n    quote: \"Simple, well-typed primitives outperform clever abstractions every time.\",\n    bio: \"Architects the runtime compiler, static analysis pipeline, and zero-lock-in component packaging across the platform.\",\n    focus: [\"Systems Architecture\", \"Compilers\", \"Performance\"],\n    avatarSrc: \"/media/avatars/avatar-02.webp\",\n    avatarAlt: \"Portrait of Diego Alvarez\",\n    profileHref: \"#diego-alvarez\",\n  },\n  {\n    id: \"sp-3\",\n    name: \"Hannah Bergstrom\",\n    role: \"Head of Design\",\n    location: \"Malmo, SE\",\n    quote: \"Light and dark modes deserve equal typographic care, never a quick invert.\",\n    bio: \"Oversees visual systems, semantic token choreography, and interactive motion standards across web and documentation.\",\n    focus: [\"Design Systems\", \"Typography\", \"Motion\"],\n    avatarSrc: \"/media/avatars/avatar-03.webp\",\n    avatarAlt: \"Portrait of Hannah Bergstrom\",\n    profileHref: \"#hannah-bergstrom\",\n  },\n  {\n    id: \"sp-4\",\n    name: \"Tariq Al-Rashid\",\n    role: \"Staff Infrastructure Engineer\",\n    location: \"Dubai, AE\",\n    quote: \"Fast global previews depend on boring, predictable edge caching.\",\n    bio: \"Runs multi-region deployment reliability, observability dashboards, and automated Core Web Vitals regression checks.\",\n    focus: [\"Edge Networks\", \"Observability\", \"Security\"],\n    avatarSrc: \"/media/avatars/avatar-04.webp\",\n    avatarAlt: \"Portrait of Tariq Al-Rashid\",\n    profileHref: \"#tariq-al-rashid\",\n  },\n];\n\nconst EASE_OUT = [0.22, 1, 0.36, 1] as const;\n\nexport function TeamSpotlightGrid({\n  eyebrow = \"Leadership\",\n  heading = \"Meet the people shaping the product\",\n  members = DEFAULT_MEMBERS,\n  defaultMemberId = \"sp-1\",\n  className = \"\",\n}: TeamSpotlightGridProps) {\n  const [selectedId, setSelectedId] = useState<string>(defaultMemberId);\n  const prefersReduced = useReducedMotion() ?? false;\n  const active = members.find((m) => m.id === selectedId) ?? members[0];\n\n  return (\n    <section\n      className={`w-full bg-background py-20 text-foreground sm:py-28 ${className}`}\n      aria-labelledby=\"team-spotlight-heading\"\n    >\n      <div className=\"mx-auto max-w-6xl px-6 sm:px-8\">\n        <div className=\"max-w-2xl\">\n          <p className=\"font-mono text-xs uppercase tracking-[0.16em] text-brand\">\n            {eyebrow}\n          </p>\n          <h2\n            id=\"team-spotlight-heading\"\n            className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\"\n          >\n            {heading}\n          </h2>\n        </div>\n\n        <div className=\"mt-10 overflow-hidden rounded-2xl border border-border bg-card\">\n          <AnimatePresence mode=\"wait\">\n            {active ? (\n              <motion.div\n                key={active.id}\n                initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 8 }}\n                animate={{ opacity: 1, y: 0 }}\n                exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}\n                transition={prefersReduced ? { duration: 0.01 } : { duration: 0.25, ease: EASE_OUT }}\n                className=\"grid gap-8 p-6 sm:p-10 md:grid-cols-12 md:items-center md:gap-12\"\n              >\n                <div className=\"aspect-[4/5] w-full overflow-hidden rounded-xl bg-muted md:col-span-4\">\n                  <img\n                    src={active.avatarSrc}\n                    alt={active.avatarAlt}\n                    className=\"h-full w-full object-cover\"\n                  />\n                </div>\n                <div className=\"md:col-span-8\">\n                  <div className=\"flex flex-wrap items-center gap-3 text-xs text-muted-foreground\">\n                    <span className=\"rounded-full border border-brand/30 bg-brand/10 px-2.5 py-0.5 font-mono text-[11px] text-brand\">\n                      {active.role}\n                    </span>\n                    <span className=\"inline-flex items-center gap-1 font-mono\">\n                      <MapPin className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                      {active.location}\n                    </span>\n                  </div>\n                  <h3 className=\"mt-4 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl\">\n                    {active.name}\n                  </h3>\n                  <blockquote className=\"mt-4 border-l-2 border-brand/60 pl-4 text-base font-medium leading-relaxed text-foreground sm:text-lg\">\n                    &ldquo;{active.quote}&rdquo;\n                  </blockquote>\n                  <p className=\"mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]\">\n                    {active.bio}\n                  </p>\n                  <div className=\"mt-6 flex flex-wrap items-center justify-between gap-4\">\n                    <div className=\"flex flex-wrap gap-2\">\n                      {active.focus.map((tag) => (\n                        <span\n                          key={tag}\n                          className=\"rounded-md border border-border bg-muted px-2.5 py-1 font-mono text-[11px] text-muted-foreground\"\n                        >\n                          {tag}\n                        </span>\n                      ))}\n                    </div>\n                    {active.profileHref ? (\n                      <a\n                        href={active.profileHref}\n                        className=\"inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm\"\n                      >\n                        Full profile\n                        <ArrowUpRight className=\"h-4 w-4\" aria-hidden=\"true\" />\n                      </a>\n                    ) : null}\n                  </div>\n                </div>\n              </motion.div>\n            ) : null}\n          </AnimatePresence>\n        </div>\n\n        <div\n          className=\"mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4\"\n          role=\"tablist\"\n          aria-label=\"Select team member spotlight\"\n        >\n          {members.map((member) => {\n            const isSelected = member.id === active?.id;\n            return (\n              <button\n                key={member.id}\n                type=\"button\"\n                role=\"tab\"\n                aria-selected={isSelected}\n                onClick={() => setSelectedId(member.id)}\n                className={`group flex items-center gap-3 rounded-xl border p-3 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${\n                  isSelected\n                    ? \"border-brand/60 bg-accent\"\n                    : \"border-border bg-card hover:border-foreground/30 hover:bg-muted/40\"\n                }`}\n              >\n                <img\n                  src={member.avatarSrc}\n                  alt=\"\"\n                  loading=\"lazy\"\n                  className=\"h-11 w-11 shrink-0 rounded-lg object-cover\"\n                />\n                <span className=\"min-w-0\">\n                  <span className=\"block truncate text-sm font-medium text-foreground\">\n                    {member.name}\n                  </span>\n                  <span className=\"block truncate text-xs text-muted-foreground\">\n                    {member.role}\n                  </span>\n                </span>\n              </button>\n            );\n          })}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default TeamSpotlightGrid;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

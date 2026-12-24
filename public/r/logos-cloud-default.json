@@ -1,0 +1,97 @@
+{
+  "slug": "logos-cloud-default",
+  "title": "Logo Cloud Default",
+  "exportName": "LogosCloudDefault",
+  "description": "Classic balanced centered logo strip displaying monochrome dark-aware local SVG wordmarks with subtle resting opacity.",
+  "category": "logo-clouds",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "logo-cloud",
+    "minimal",
+    "monochrome",
+    "server-component",
+    "social-proof"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [
+    "/media/logos/kestrel.svg",
+    "/media/logos/gridline.svg",
+    "/media/logos/northwind.svg",
+    "/media/logos/ledgerly.svg",
+    "/media/logos/trellis.svg",
+    "/media/logos/harbor.svg"
+  ],
+  "props": [
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Trusted by engineering teams shipping reliable software\"",
+      "description": "Primary centered social-proof line above the logo row."
+    },
+    {
+      "name": "sublabel",
+      "type": "string",
+      "defaultValue": "\"Powering internal tools, design systems, and customer portals worldwide\"",
+      "description": "Optional muted secondary caption below the heading."
+    },
+    {
+      "name": "logos",
+      "type": "LogoItem[]",
+      "defaultValue": "6 default SVG wordmarks",
+      "description": "Array of logo items containing name, src path, and optional alt label."
+    },
+    {
+      "name": "bordered",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Toggles top and bottom hairline divider rules on the section."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional extra Tailwind classes merged on the outer section."
+    }
+  ],
+  "usageSnippet": "import { LogosCloudDefault } from \"@/components/logos-cloud-default\";\n\nexport default function Page() {\n  return <LogosCloudDefault />;\n}",
+  "seo": {
+    "title": "Centered Monochrome Logo Cloud | Tenon UI",
+    "description": "A balanced centered logo cloud displaying monochrome dark-aware SVG wordmarks inside a responsive hairline strip built for Next.js and Tailwind v4.",
+    "keywords": [
+      "logo cloud",
+      "trusted by logos",
+      "monochrome logo strip",
+      "react tailwind logos"
+    ]
+  },
+  "relatedSlugs": [
+    "logos-split",
+    "logos-cycling-wall",
+    "logos-crossing-ribbons"
+  ],
+  "promptSpec": {
+    "purpose": "Establish immediate customer trust beneath a hero section using a quiet, zero-dependency row of monochrome partner wordmarks.",
+    "visualMood": "Minimal, balanced, calm, and evergreen—designed to complement any landing page hero without competing for attention.",
+    "layoutStructure": "Centered text stack above a single 6-column horizontal logo row bounded by optional top and bottom hairline rules.",
+    "typographyAndColor": "Neutral background with muted caption text and dark:invert SVG marks resting at 65% opacity and brightening cleanly on hover.",
+    "motionSpec": "Static Server Component with zero dependencies; uses only a subtle CSS opacity transition on logo hover.",
+    "responsiveBehavior": "Reflows cleanly from 6 columns on desktop (lg) to 3 columns on tablet (sm) and 2 columns on mobile screens.",
+    "adaptationNotes": "Pass bordered={false} when nesting directly inside a hero band or colored surface wrapper.",
+    "customizationHooks": [
+      "Toggle bordered to add or remove top and bottom border-y dividers.",
+      "Swap lg:grid-cols-6 to lg:grid-cols-5 or lg:grid-cols-4 to match logo count.",
+      "Adjust h-7 on the img element to tune visual mark density.",
+      "Omit sublabel for an even tighter single-line hero companion strip."
+    ]
+  },
+  "sourceCode": "export interface LogoItem {\n  name: string;\n  src: string;\n  alt?: string;\n}\n\nexport interface LogosCloudDefaultProps {\n  heading?: string;\n  sublabel?: string;\n  logos?: LogoItem[];\n  bordered?: boolean;\n  className?: string;\n}\n\nconst DEFAULT_LOGOS: LogoItem[] = [\n  { name: \"Kestrel\", src: \"/media/logos/kestrel.svg\", alt: \"Kestrel\" },\n  { name: \"Gridline\", src: \"/media/logos/gridline.svg\", alt: \"Gridline\" },\n  { name: \"Northwind\", src: \"/media/logos/northwind.svg\", alt: \"Northwind\" },\n  { name: \"Ledgerly\", src: \"/media/logos/ledgerly.svg\", alt: \"Ledgerly\" },\n  { name: \"Trellis\", src: \"/media/logos/trellis.svg\", alt: \"Trellis\" },\n  { name: \"Harbor\", src: \"/media/logos/harbor.svg\", alt: \"Harbor\" },\n];\n\nexport function LogosCloudDefault({\n  heading = \"Trusted by engineering teams shipping reliable software\",\n  sublabel = \"Powering internal tools, design systems, and customer portals worldwide\",\n  logos = DEFAULT_LOGOS,\n  bordered = true,\n  className = \"\",\n}: LogosCloudDefaultProps) {\n  return (\n    <section\n      className={`w-full bg-background py-14 text-foreground md:py-20 ${\n        bordered ? \"border-y border-border\" : \"\"\n      } ${className}`.trim()}\n    >\n      <div className=\"mx-auto max-w-6xl px-6\">\n        <div className=\"mx-auto max-w-xl text-center\">\n          {heading ? (\n            <p className=\"text-sm font-medium tracking-tight text-foreground\">\n              {heading}\n            </p>\n          ) : null}\n          {sublabel ? (\n            <p className=\"mt-1.5 text-xs text-muted-foreground\">{sublabel}</p>\n          ) : null}\n        </div>\n\n        <ul className=\"mt-10 grid grid-cols-2 items-center justify-items-center gap-x-8 gap-y-8 sm:grid-cols-3 lg:grid-cols-6\">\n          {logos.map((logo) => (\n            <li\n              key={logo.name}\n              className=\"flex w-full items-center justify-center\"\n            >\n              <img\n                src={logo.src}\n                alt={logo.alt ?? logo.name}\n                width={140}\n                height={36}\n                className=\"h-7 w-auto opacity-65 transition-opacity duration-200 hover:opacity-100 dark:invert\"\n              />\n            </li>\n          ))}\n        </ul>\n      </div>\n    </section>\n  );\n}\n\nexport default LogosCloudDefault;\n",
+  "installDependencies": []
+}

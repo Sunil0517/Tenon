@@ -1,0 +1,47 @@
+{
+  "slug": "process-trajectory-journey",
+  "title": "Curved Trajectory Milestone Map",
+  "exportName": "ProcessTrajectoryJourney",
+  "description": "Architectural curved SVG path connecting five clickable milestone nodes with animated stroke drawing and contextual detail popovers.",
+  "category": "process-timelines",
+  "family": "Marketing & Narrative",
+  "tags": ["process", "svg-path", "trajectory", "milestones", "popover", "framer-motion"],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Milestone trajectory\"", "description": "Uppercase label above the heading." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Trace the arc from research to general release\"", "description": "Section display heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"Select any node along the trajectory...\"", "description": "Short guidance copy." },
+    { "name": "milestones", "type": "TrajectoryMilestone[]", "defaultValue": "DEFAULT_MILESTONES", "description": "Nodes positioned by percentage coordinates along the SVG curve." },
+    { "name": "defaultSelectedId", "type": "string", "defaultValue": "\"prototype\"", "description": "Milestone ID opened by default." }
+  ],
+  "usageSnippet": "import { ProcessTrajectoryJourney } from \"@/registry/components/process-trajectory-journey\";\n\nexport default function Demo() {\n  return <ProcessTrajectoryJourney />;\n}",
+  "seo": {
+    "title": "Curved Trajectory Milestone Map — Tenon UI",
+    "description": "Interactive React and Tailwind v4 SVG trajectory timeline animating a curved milestone path with clickable nodes, spring halos, and popover detail cards.",
+    "keywords": ["svg trajectory timeline", "curved roadmap", "interactive milestone map", "pathLength animation", "framer motion roadmap"]
+  },
+  "relatedSlugs": ["hero-growth-path", "process-journey-rail", "process-rising-steps", "stats-timeline"],
+  "promptSpec": {
+    "purpose": "Turn a linear product or project roadmap into an expressive, interactive visual arc that invites exploration.",
+    "visualMood": "Precision technical blueprint using dot-grid backdrop, dashed guide curve, solid brand trace, and crisp elevated popovers.",
+    "layoutStructure": "Desktop renders a 420px bordered dot-grid SVG canvas with 5 positioned milestone nodes and edge-aware popover dialogs; mobile falls back to a clean vertical <ol> timeline rail.",
+    "typographyAndColor": "Semantic tokens with brand curve stroke and selected node fill, popover surface elevation, and monospace sprint labels.",
+    "motionSpec": "pathLength draw-in on the curve (1.15s), spring layoutId active ring halo, and AnimatePresence popover fade/scale; reduced-motion compliant.",
+    "responsiveBehavior": "Switches cleanly from curved interactive SVG canvas on md+ to a vertical left-bordered expandable list on mobile.",
+    "adaptationNotes": "Popover alignment helper keeps left/right edge nodes inside the card canvas bounds.",
+    "customizationHooks": [
+      "Compute SVG cubic Bezier path dynamically from the milestones array",
+      "Add keyboard Escape dismissal for open milestone popovers",
+      "Replace sprint quarters with calendar dates for company history timelines"
+    ]
+  }
+}

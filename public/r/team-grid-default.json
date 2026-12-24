@@ -1,0 +1,99 @@
+{
+  "slug": "team-grid-default",
+  "title": "Four-Column Portrait Team Grid",
+  "exportName": "TeamGridDefault",
+  "description": "Balanced 4-column team portrait grid featuring square rounded photos, subtle hover zoom, roles, and department metadata.",
+  "category": "team-sections",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "team",
+    "grid",
+    "portraits",
+    "four-column",
+    "static",
+    "server-component"
+  ],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/avatars/avatar-01.webp",
+    "/media/avatars/avatar-02.webp",
+    "/media/avatars/avatar-03.webp",
+    "/media/avatars/avatar-04.webp",
+    "/media/avatars/avatar-05.webp",
+    "/media/avatars/avatar-06.webp",
+    "/media/avatars/avatar-07.webp",
+    "/media/avatars/avatar-08.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Our team\"",
+      "description": "Uppercase eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Meet the people shaping the platform\"",
+      "description": "Centered section heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Engineers, designers, and operators...\"",
+      "description": "Short lead copy."
+    },
+    {
+      "name": "members",
+      "type": "TeamGridMember[]",
+      "defaultValue": "DEFAULT_MEMBERS",
+      "description": "Array of team member portrait items."
+    }
+  ],
+  "usageSnippet": "import { TeamGridDefault } from \"@/registry/components/team-grid-default\";\n\nexport default function Demo() {\n  return <TeamGridDefault />;\n}",
+  "seo": {
+    "title": "Four-Column Portrait Team Grid — Tenon UI",
+    "description": "Balanced React and Tailwind v4 four-column team grid with rounded square portraits, subtle hover zoom, brand-tinted roles, and department metadata.",
+    "keywords": [
+      "4 column team grid",
+      "portrait team section",
+      "tailwind team grid",
+      "company about page",
+      "server component team"
+    ]
+  },
+  "relatedSlugs": [
+    "team-agent-cards",
+    "team-spotlight-grid",
+    "team-portrait-marquee",
+    "team-round-grid"
+  ],
+  "promptSpec": {
+    "purpose": "Present a clean, timeless company team section with zero clutter and consistent portrait framing.",
+    "visualMood": "Open gallery restraint letting high-craft square portraits carry the layout above quiet typographic captions.",
+    "layoutStructure": "Centered max-w-2xl header above a responsive 1/2/4-column grid of unboxed portrait cards with rounded-2xl aspect-square frames.",
+    "typographyAndColor": "Semantic tokens with brand role caption, muted department/city metadata, and subtle circular profile link icon.",
+    "motionSpec": "Static Server Component with smooth 500ms CSS image zoom on hover.",
+    "responsiveBehavior": "Flows smoothly from 1 column mobile to 2 columns sm and 4 columns lg with generous row gaps.",
+    "adaptationNotes": "Use object-top on every portrait to keep eye lines aligned horizontally across the grid.",
+    "customizationHooks": [
+      "Toggle aspect-square to aspect-[4/5] for editorial portrait framing",
+      "Add grayscale-to-color hover filter for studio uniformity",
+      "Include LinkedIn or X links beneath department"
+    ]
+  },
+  "sourceCode": "import { ArrowUpRight } from \"lucide-react\";\n\nexport interface TeamGridMember {\n  id: string;\n  name: string;\n  role: string;\n  department: string;\n  avatarSrc: string;\n  avatarAlt: string;\n  profileHref?: string;\n}\n\nexport interface TeamGridDefaultProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  members?: TeamGridMember[];\n  className?: string;\n}\n\nconst DEFAULT_MEMBERS: TeamGridMember[] = [\n  {\n    id: \"farah-mansour\",\n    name: \"Farah Mansour\",\n    role: \"Co-Founder & CEO\",\n    department: \"Executive · Toronto\",\n    avatarSrc: \"/media/avatars/avatar-01.webp\",\n    avatarAlt: \"Portrait of Farah Mansour, Co-Founder and CEO\",\n    profileHref: \"#farah-mansour\",\n  },\n  {\n    id: \"diego-alvarez\",\n    name: \"Diego Alvarez\",\n    role: \"Co-Founder & CTO\",\n    department: \"Architecture · Bogota\",\n    avatarSrc: \"/media/avatars/avatar-02.webp\",\n    avatarAlt: \"Portrait of Diego Alvarez, Co-Founder and CTO\",\n    profileHref: \"#diego-alvarez\",\n  },\n  {\n    id: \"hannah-bergstrom\",\n    name: \"Hannah Bergstrom\",\n    role: \"Head of Design\",\n    department: \"Product Design · Malmo\",\n    avatarSrc: \"/media/avatars/avatar-03.webp\",\n    avatarAlt: \"Portrait of Hannah Bergstrom, Head of Design\",\n    profileHref: \"#hannah-bergstrom\",\n  },\n  {\n    id: \"tariq-al-rashid\",\n    name: \"Tariq Al-Rashid\",\n    role: \"Staff Backend Engineer\",\n    department: \"Infrastructure · Dubai\",\n    avatarSrc: \"/media/avatars/avatar-04.webp\",\n    avatarAlt: \"Portrait of Tariq Al-Rashid, Staff Backend Engineer\",\n    profileHref: \"#tariq-al-rashid\",\n  },\n  {\n    id: \"yuna-watanabe\",\n    name: \"Yuna Watanabe\",\n    role: \"Product Designer\",\n    department: \"Design Systems · Fukuoka\",\n    avatarSrc: \"/media/avatars/avatar-05.webp\",\n    avatarAlt: \"Portrait of Yuna Watanabe, Product Designer\",\n    profileHref: \"#yuna-watanabe\",\n  },\n  {\n    id: \"benji-osei\",\n    name: \"Benji Osei\",\n    role: \"Growth Engineer\",\n    department: \"Web Platform · London\",\n    avatarSrc: \"/media/avatars/avatar-06.webp\",\n    avatarAlt: \"Portrait of Benji Osei, Growth Engineer\",\n    profileHref: \"#benji-osei\",\n  },\n  {\n    id: \"sofia-conti\",\n    name: \"Sofia Conti\",\n    role: \"Customer Advisory\",\n    department: \"Solutions · Milan\",\n    avatarSrc: \"/media/avatars/avatar-07.webp\",\n    avatarAlt: \"Portrait of Sofia Conti, Customer Advisory\",\n    profileHref: \"#sofia-conti\",\n  },\n  {\n    id: \"arjun-nair\",\n    name: \"Arjun Nair\",\n    role: \"Platform Reliability\",\n    department: \"Operations · Kochi\",\n    avatarSrc: \"/media/avatars/avatar-08.webp\",\n    avatarAlt: \"Portrait of Arjun Nair, Platform Reliability\",\n    profileHref: \"#arjun-nair\",\n  },\n];\n\nexport function TeamGridDefault({\n  eyebrow = \"Our team\",\n  heading = \"Meet the people shaping the platform\",\n  description = \"Engineers, designers, and operators working asynchronously with shared standards and direct customer ownership.\",\n  members = DEFAULT_MEMBERS,\n  className = \"\",\n}: TeamGridDefaultProps) {\n  return (\n    <section\n      className={`w-full bg-background py-16 sm:py-24 text-foreground ${className}`}\n      aria-labelledby=\"team-grid-default-heading\"\n    >\n      <div className=\"mx-auto max-w-6xl px-4 sm:px-6 lg:px-8\">\n        <div className=\"mx-auto max-w-2xl text-center\">\n          <p className=\"text-xs font-semibold uppercase tracking-[0.18em] text-brand\">\n            {eyebrow}\n          </p>\n          <h2\n            id=\"team-grid-default-heading\"\n            className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\"\n          >\n            {heading}\n          </h2>\n          <p className=\"mt-4 text-base leading-relaxed text-muted-foreground\">\n            {description}\n          </p>\n        </div>\n\n        <div className=\"mt-14 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4\">\n          {members.map((member) => (\n            <article key={member.id} className=\"group flex flex-col\">\n              <div className=\"relative aspect-square w-full overflow-hidden rounded-2xl border border-border bg-muted\">\n                <img\n                  src={member.avatarSrc}\n                  alt={member.avatarAlt}\n                  className=\"h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105\"\n                />\n              </div>\n\n              <div className=\"mt-4 flex items-start justify-between gap-2\">\n                <div className=\"min-w-0\">\n                  <h3 className=\"truncate text-base font-semibold tracking-tight text-foreground\">\n                    {member.name}\n                  </h3>\n                  <p className=\"mt-0.5 truncate text-sm text-brand\">\n                    {member.role}\n                  </p>\n                  <p className=\"mt-1 truncate text-xs text-muted-foreground\">\n                    {member.department}\n                  </p>\n                </div>\n\n                {member.profileHref && (\n                  <a\n                    href={member.profileHref}\n                    aria-label={`View profile for ${member.name}`}\n                    className=\"mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n                  >\n                    <ArrowUpRight aria-hidden=\"true\" className=\"h-4 w-4\" />\n                  </a>\n                )}\n              </div>\n            </article>\n          ))}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default TeamGridDefault;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

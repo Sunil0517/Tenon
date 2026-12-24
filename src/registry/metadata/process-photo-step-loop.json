@@ -1,0 +1,48 @@
+{
+  "slug": "process-photo-step-loop",
+  "title": "Auto-Cycling Process Photo Loop",
+  "exportName": "ProcessPhotoStepLoop",
+  "description": "Auto-advancing editorial workflow showcase cycling local studio photos with play/pause control and animated step progress bars.",
+  "category": "process-timelines",
+  "family": "Marketing & Narrative",
+  "tags": ["process", "slideshow", "autoplay", "photos", "progress-bar", "framer-motion"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/feature-01.webp",
+    "/media/features/feature-02.webp",
+    "/media/features/feature-03.webp",
+    "/media/features/feature-04.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Workflow reel\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"See every chapter of our studio cadence\"", "description": "Primary section title." },
+    { "name": "steps", "type": "PhotoLoopStep[]", "defaultValue": "DEFAULT_STEPS", "description": "Ordered steps with photo paths, captions, and summaries." },
+    { "name": "intervalMs", "type": "number", "defaultValue": "5200", "description": "Milliseconds per slide during auto-play." },
+    { "name": "autoPlay", "type": "boolean", "defaultValue": "true", "description": "Whether cycling starts automatically when motion is allowed." }
+  ],
+  "usageSnippet": "import { ProcessPhotoStepLoop } from \"@/registry/components/process-photo-step-loop\";\n\nexport default function Demo() {\n  return <ProcessPhotoStepLoop />;\n}",
+  "seo": {
+    "title": "Auto-Cycling Process Photo Loop — Tenon UI",
+    "description": "Editorial React and Tailwind v4 process showcase cycling workflow photography with an accessible pause/play toggle and linear step progress indicators.",
+    "keywords": ["process slideshow", "auto playing steps", "workflow gallery", "framer motion loop", "tailwind process"]
+  },
+  "relatedSlugs": ["process-accordion-showcase", "testimonial-spotlight-reel", "hero-thumbnail-slideshow", "process-sticky-progress"],
+  "promptSpec": {
+    "purpose": "Present a studio or manufacturing cadence cinematically through auto-cycling photographs and synchronized step cards.",
+    "visualMood": "Warm editorial storytelling with 16:11 dark-scrim photo stage beside quiet bordered selector cards.",
+    "layoutStructure": "Header row with play/pause pill button above a 12-column split (7 cols photo stage left, 5 cols stacked step buttons with bottom progress bars right).",
+    "typographyAndColor": "Semantic tokens with white caption overlay over subtle bottom gradient scrim on photos and brand progress bar fill.",
+    "motionSpec": "AnimatePresence scale/fade photo crossfade (0.55s) plus linear scaleX progress timer matched to intervalMs; pauses automatically under prefers-reduced-motion.",
+    "responsiveBehavior": "Stacks photo stage above step selector cards on viewports below lg.",
+    "adaptationNotes": "Pause cycling automatically on pointer hover or keyboard focus for improved accessibility.",
+    "customizationHooks": ["Adjust intervalMs for faster or slower cadence", "Add pause-on-hover wrapper", "Swap photos for portrait orientation plates"]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "slug": "integrations-grid",
+  "title": "Integrations Grid",
+  "exportName": "IntegrationsGrid",
+  "description": "Clean 4x2 hairline-bordered integration tile grid featuring Lucide icons, tool category tags, status badges, and hover arrow cues.",
+  "category": "logo-clouds",
+  "family": "Social Proof & Conversion",
+  "tags": ["integrations", "logo-cloud", "grid", "directory", "server-component", "badges"],
+  "featured": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Integrations\"",
+      "description": "Short uppercase label rendered above the main heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Connect the stack your team already runs\"",
+      "description": "Section title describing the integration ecosystem."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Drop-in connectors for CI pipelines, warehouses, identity providers, and billing systems with zero glue scripts.\"",
+      "description": "Concise supporting paragraph below the heading."
+    },
+    {
+      "name": "actionLabel",
+      "type": "string",
+      "defaultValue": "\"Browse directory\"",
+      "description": "Label for the top-right outlined action button."
+    },
+    {
+      "name": "actionHref",
+      "type": "string",
+      "defaultValue": "\"#directory\"",
+      "description": "Destination link for the top-right action button."
+    },
+    {
+      "name": "items",
+      "type": "IntegrationItem[]",
+      "defaultValue": "8 default connector items",
+      "description": "Array of integration objects with icon key, status badge, category tag, description, and optional href."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional extra Tailwind classes merged on the outer section."
+    }
+  ],
+  "usageSnippet": "import { IntegrationsGrid } from \"@/components/integrations-grid\";\n\nexport default function Page() {\n  return <IntegrationsGrid />;\n}",
+  "seo": {
+    "title": "Integrations Grid 4x2 Section | Tenon UI",
+    "description": "A hairline-bordered 4x2 integration directory grid with Lucide icons, status badges, category labels, and hover arrows for Next.js and Tailwind CSS v4.",
+    "keywords": ["integrations grid", "tailwind integration cards", "react logo cloud", "saas connector grid"]
+  },
+  "relatedSlugs": ["logos-integration-tiles", "logos-tiered-board", "logos-split"],
+  "promptSpec": {
+    "purpose": "Present eight core product integrations in a scannable, hairline-bordered directory grid that signals ecosystem breadth and maturity.",
+    "visualMood": "Crisp, technical, architectural, and understated with zero visual noise or drop-shadow clutter.",
+    "layoutStructure": "Centered max-w-6xl container with a split header (eyebrow, heading, description on the left; outlined directory button on the right) over a seamless 4x2 grid constructed with 1px gap-px border dividers.",
+    "typographyAndColor": "Uses semantic Tailwind v4 tokens (bg-background, bg-card, bg-border, text-foreground, text-muted-foreground) with mono uppercase micro-labels for categories and subtle brand-tinted pills for Native status badges.",
+    "motionSpec": "Static Server Component with no JS animation runtime; hover states use lightweight CSS background transitions and diagonal ArrowUpRight icon nudges.",
+    "responsiveBehavior": "Collapses cleanly from 4 columns on desktop (lg) to 2 columns on tablet (sm) and a single vertical stack on mobile viewports.",
+    "adaptationNotes": "Swap the items prop and ICON_MAP entries to showcase any connector catalog, API ecosystem, or partner module set.",
+    "customizationHooks": [
+      "Replace STATUS_CLASS_MAP to add custom status tiers like Enterprise or Deprecated.",
+      "Extend IntegrationIconName and ICON_MAP with additional Lucide icons.",
+      "Adjust lg:grid-cols-4 to lg:grid-cols-3 when displaying six or nine integrations.",
+      "Pass empty actionLabel to omit the top-right directory button."
+    ]
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "slug": "testimonial-community-bento",
+  "title": "Community Bento Testimonials",
+  "exportName": "TestimonialCommunityBento",
+  "description": "Asymmetric Server Component bento wall combining a two-column featured hero quote, a high-contrast rating metric tile, and crisp tweet-style customer notes.",
+  "category": "testimonials",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "testimonials",
+    "bento-grid",
+    "social-proof",
+    "server-component",
+    "metrics",
+    "community",
+    "dark-mode"
+  ],
+  "featured": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/avatars/avatar-02.webp",
+    "/media/avatars/avatar-05.webp",
+    "/media/avatars/avatar-08.webp",
+    "/media/avatars/avatar-11.webp",
+    "/media/avatars/avatar-14.webp",
+    "/media/logos/fieldnote.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"From the community\"",
+      "description": "Short uppercase label above the main heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Stories shared by designers and engineers\"",
+      "description": "Section display heading."
+    },
+    {
+      "name": "featuredQuote",
+      "type": "string",
+      "defaultValue": "\"Our entire product marketing refresh shipped...\"",
+      "description": "Longer editorial quote rendered inside the spanning hero card."
+    },
+    {
+      "name": "featuredAuthor",
+      "type": "string",
+      "defaultValue": "\"Owen Gallagher\"",
+      "description": "Name of the featured quote speaker."
+    },
+    {
+      "name": "featuredRole",
+      "type": "string",
+      "defaultValue": "\"Head of Brand Systems\"",
+      "description": "Title of the featured quote speaker."
+    },
+    {
+      "name": "featuredCompany",
+      "type": "string",
+      "defaultValue": "\"fieldnote\"",
+      "description": "Company name for the featured quote."
+    },
+    {
+      "name": "featuredAvatar",
+      "type": "string",
+      "defaultValue": "\"/media/avatars/avatar-11.webp\"",
+      "description": "Local avatar path for the featured quote."
+    },
+    {
+      "name": "featuredLogo",
+      "type": "string",
+      "defaultValue": "\"/media/logos/fieldnote.svg\"",
+      "description": "Local monochrome SVG wordmark displayed in the featured card."
+    },
+    {
+      "name": "metricValue",
+      "type": "string",
+      "defaultValue": "\"4.9\"",
+      "description": "Headline score shown in the high-contrast metric tile."
+    },
+    {
+      "name": "metricLabel",
+      "type": "string",
+      "defaultValue": "\"Average team rating\"",
+      "description": "Short label beneath the metric numeral."
+    },
+    {
+      "name": "metricFootnote",
+      "type": "string",
+      "defaultValue": "\"Across 1,840+ product and engineering teams\"",
+      "description": "Footnote describing the metric sample size."
+    },
+    {
+      "name": "posts",
+      "type": "CommunityPost[]",
+      "defaultValue": "4 social-style community posts",
+      "description": "Up to four compact customer posts; the fourth renders as a bottom horizontal ribbon."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional Tailwind classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { TestimonialCommunityBento } from \"@/components/testimonial-community-bento\";\n\nexport function CommunityProof() {\n  return <TestimonialCommunityBento metricValue=\"4.9\" metricLabel=\"Verified developer score\" />;\n}",
+  "seo": {
+    "title": "Community Bento Testimonials – React & Tailwind | Tenon UI",
+    "description": "Asymmetric bento testimonial grid blending tweet-style customer notes, a featured hero quote, and a compact metric tile for React, Next.js, and Tailwind CSS.",
+    "keywords": [
+      "testimonial bento grid",
+      "community proof section",
+      "tweet style testimonials react",
+      "tailwind social proof bento",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "testimonial-3d-marquee-wall",
+    "testimonial-grid",
+    "testimonial-subtle-grid"
+  ],
+  "promptSpec": {
+    "purpose": "Combine flagship executive proof, a scannable aggregate rating, and authentic community voices inside a single asymmetric showcase grid.",
+    "visualMood": "Structured, editorial, and grounded—clean hairline cards paired with one high-contrast primary metric block for instant visual hierarchy.",
+    "layoutStructure": "3-column CSS bento grid (2 on md, 1 on mobile). Row 1 pairs a 2-column featured hero quote with a 1-column dark/primary rating tile. Row 2 renders 3 compact social cards, anchored by a spanning horizontal quote strip.",
+    "typographyAndColor": "Uses bg-card, bg-primary, text-primary-foreground, bg-muted/40, border-border, and text-brand for verified badges. Tabular numerals align the 4.9 / 5 score crisply.",
+    "motionSpec": "Static Server Component with zero JavaScript overhead; subtle border-color hover states keep cards tactile.",
+    "responsiveBehavior": "Collapses from a 3-column bento matrix on lg to a 2-column grid on md and a clean vertical stack on mobile while keeping the bottom ribbon flexible via sm:flex-row.",
+    "adaptationNotes": "Plug in real review averages, NPS scores, or social mentions. Keep the fourth post concise so the horizontal ribbon remains single- or double-line on desktop.",
+    "customizationHooks": [
+      "Swap the metric tile background from bg-primary to bg-brand for a more vivid focal anchor.",
+      "Replace BadgeCheck with a platform badge or remove verified flags for internal surveys.",
+      "Omit the fourth post entry if you prefer a compact two-row bento footprint."
+    ]
+  }
+}

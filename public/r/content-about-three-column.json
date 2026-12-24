@@ -1,0 +1,104 @@
+{
+  "slug": "content-about-three-column",
+  "title": "Three-Column Mission & About",
+  "exportName": "ContentAboutThreeColumn",
+  "description": "Balanced studio mission section with three equal hairline-topped columns for Principles, Craft, and Impact plus staggered reveals.",
+  "category": "content-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "about",
+    "mission",
+    "three-column",
+    "editorial",
+    "framer-motion",
+    "values"
+  ],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Our Mission\"",
+      "description": "Uppercase monospace eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"We build calm, durable software...\"",
+      "description": "Primary mission statement headline."
+    },
+    {
+      "name": "intro",
+      "type": "string",
+      "defaultValue": "\"Founded in 2019, Meridian Studio...\"",
+      "description": "Supporting studio introduction paragraph."
+    },
+    {
+      "name": "columns",
+      "type": "AboutColumnItem[]",
+      "defaultValue": "DEFAULT_COLUMNS",
+      "description": "Three pillar columns with index, icon key, title, body, and metric."
+    },
+    {
+      "name": "footnoteLabel",
+      "type": "string",
+      "defaultValue": "\"Operating cadence\"",
+      "description": "Left footer strip caption."
+    },
+    {
+      "name": "footnoteValue",
+      "type": "string",
+      "defaultValue": "\"Independent studio...\"",
+      "description": "Right footer strip detail text."
+    }
+  ],
+  "usageSnippet": "import { ContentAboutThreeColumn } from \"@/registry/components/content-about-three-column\";\n\nexport default function Demo() {\n  return <ContentAboutThreeColumn />;\n}",
+  "seo": {
+    "title": "Three-Column Mission & About — Tenon UI",
+    "description": "Balanced React and Tailwind v4 studio mission section featuring three equal hairline-topped columns, icon chips, tabular indices, and smooth scroll reveals.",
+    "keywords": [
+      "about section",
+      "three column values",
+      "mission statement tailwind",
+      "company principles ui",
+      "framer motion about"
+    ]
+  },
+  "relatedSlugs": [
+    "content-sticky-default",
+    "stats-three-column",
+    "team-grid-default",
+    "content-statement-reveal"
+  ],
+  "promptSpec": {
+    "purpose": "Articulate company philosophy, principles, and operating standards in a calm, balanced three-column band.",
+    "visualMood": "Editorial restraint pairing wide typographic hierarchy, crisp top hairline rules, and quiet monospace indices.",
+    "layoutStructure": "Max-w-6xl 12-column intro row (7 cols title, 5 cols intro) above a 3-column article grid with bottom footnote strip.",
+    "typographyAndColor": "Semantic tokens with brand icon accents, tabular monospace indices, and subtle border-border/70 inner dividers.",
+    "motionSpec": "Staggered whileInView fade-and-rise (y: 18–22 to 0, 90ms stagger) respecting useReducedMotion.",
+    "responsiveBehavior": "Stacks intro and three columns gracefully on mobile before expanding to md:grid-cols-3.",
+    "adaptationNotes": "Great opening section for About, Manifesto, or Engineering Culture pages.",
+    "customizationHooks": [
+      "Swap the three Lucide icons for domain-specific symbols",
+      "Link each column metric to a public handbook page",
+      "Drop framer-motion for a pure Server Component"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport { Compass, Layers, Sparkles } from \"lucide-react\";\n\nexport interface AboutColumnItem {\n  id: string;\n  index: string;\n  label: string;\n  title: string;\n  description: string;\n  metric: string;\n  icon: \"principles\" | \"craft\" | \"impact\";\n}\n\nexport interface ContentAboutThreeColumnProps {\n  eyebrow?: string;\n  heading?: string;\n  intro?: string;\n  columns?: AboutColumnItem[];\n  footnoteLabel?: string;\n  footnoteValue?: string;\n  className?: string;\n}\n\nconst DEFAULT_COLUMNS: AboutColumnItem[] = [\n  {\n    id: \"principles\",\n    index: \"01\",\n    label: \"Principles\",\n    title: \"Clarity before decoration\",\n    description:\n      \"Every interface begins with plain language and unmistakable hierarchy. We remove ornament that slows comprehension so the work itself carries the screen.\",\n    metric: \"Zero clutter policy\",\n    icon: \"principles\",\n  },\n  {\n    id: \"craft\",\n    index: \"02\",\n    label: \"Craft\",\n    title: \"Built to hold up under scrutiny\",\n    description:\n      \"Spacing ratios, keyboard focus rings, motion curves, and dark-mode contrast are tuned together in code—never left behind as handoff notes.\",\n    metric: \"Sub-pixel type rhythm\",\n    icon: \"craft\",\n  },\n  {\n    id: \"impact\",\n    index: \"03\",\n    label: \"Impact\",\n    title: \"Measured in real adoption\",\n    description:\n      \"Design succeeds when teams ship faster and customers trust what they see. We track task completion, retention, and accessibility audits equally.\",\n    metric: \"WCAG AA baseline\",\n    icon: \"impact\",\n  },\n];\n\nconst EASE_OUT = [0.22, 1, 0.36, 1] as const;\n\nfunction ColumnIcon({ kind }: { kind: AboutColumnItem[\"icon\"] }) {\n  const iconClass = \"h-4 w-4 text-brand\";\n  if (kind === \"craft\") {\n    return <Layers className={iconClass} aria-hidden=\"true\" />;\n  }\n  if (kind === \"impact\") {\n    return <Sparkles className={iconClass} aria-hidden=\"true\" />;\n  }\n  return <Compass className={iconClass} aria-hidden=\"true\" />;\n}\n\nexport function ContentAboutThreeColumn({\n  eyebrow = \"Our Mission\",\n  heading = \"We build calm, durable software for teams that care how things feel.\",\n  intro = \"Founded in 2019, Meridian Studio partners with product leaders to turn complex workflows into interfaces that read effortlessly on the very first visit.\",\n  columns = DEFAULT_COLUMNS,\n  footnoteLabel = \"Operating cadence\",\n  footnoteValue = \"Independent studio · 18 designers & engineers across four time zones\",\n  className = \"\",\n}: ContentAboutThreeColumnProps) {\n  const prefersReduced = useReducedMotion() ?? false;\n\n  return (\n    <section\n      className={`w-full bg-background py-20 text-foreground sm:py-28 ${className}`}\n      aria-labelledby=\"about-three-col-heading\"\n    >\n      <div className=\"mx-auto max-w-6xl px-6 sm:px-8\">\n        <motion.div\n          initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 18 }}\n          whileInView={{ opacity: 1, y: 0 }}\n          viewport={{ once: true, amount: 0.25 }}\n          transition={{ duration: prefersReduced ? 0 : 0.6, ease: EASE_OUT }}\n          className=\"grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12\"\n        >\n          <div className=\"lg:col-span-7\">\n            <p className=\"font-mono text-xs uppercase tracking-[0.18em] text-brand\">\n              {eyebrow}\n            </p>\n            <h2\n              id=\"about-three-col-heading\"\n              className=\"mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]\"\n            >\n              {heading}\n            </h2>\n          </div>\n          <div className=\"lg:col-span-5\">\n            <p className=\"text-base leading-relaxed text-muted-foreground sm:text-[1.0625rem]\">\n              {intro}\n            </p>\n          </div>\n        </motion.div>\n\n        <div className=\"mt-14 grid gap-10 md:grid-cols-3 md:gap-8 lg:mt-20 lg:gap-10\">\n          {columns.map((item, idx) => (\n            <motion.article\n              key={item.id}\n              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 22 }}\n              whileInView={{ opacity: 1, y: 0 }}\n              viewport={{ once: true, amount: 0.2 }}\n              transition={{\n                duration: prefersReduced ? 0 : 0.55,\n                delay: prefersReduced ? 0 : idx * 0.09,\n                ease: EASE_OUT,\n              }}\n              className=\"flex flex-col border-t border-border pt-6\"\n            >\n              <div className=\"flex items-center justify-between\">\n                <div className=\"flex items-center gap-2.5\">\n                  <span className=\"inline-flex h-8 w-8 items-center justify-center rounded-md border border-border bg-card\">\n                    <ColumnIcon kind={item.icon} />\n                  </span>\n                  <span className=\"font-mono text-xs font-medium uppercase tracking-[0.14em] text-foreground\">\n                    {item.label}\n                  </span>\n                </div>\n                <span className=\"font-mono text-xs tabular-nums text-muted-foreground\">\n                  {item.index}\n                </span>\n              </div>\n\n              <h3 className=\"mt-7 text-xl font-semibold tracking-tight text-foreground\">\n                {item.title}\n              </h3>\n\n              <p className=\"mt-3 flex-1 text-sm leading-relaxed text-muted-foreground sm:text-[0.9375rem]\">\n                {item.description}\n              </p>\n\n              <div className=\"mt-8 border-t border-border/70 pt-4\">\n                <span className=\"font-mono text-xs text-muted-foreground\">\n                  {item.metric}\n                </span>\n              </div>\n            </motion.article>\n          ))}\n        </div>\n\n        {(footnoteLabel || footnoteValue) && (\n          <motion.div\n            initial={prefersReduced ? { opacity: 1 } : { opacity: 0 }}\n            whileInView={{ opacity: 1 }}\n            viewport={{ once: true, amount: 0.4 }}\n            transition={{\n              duration: prefersReduced ? 0 : 0.5,\n              delay: prefersReduced ? 0 : 0.2,\n            }}\n            className=\"mt-14 flex flex-col gap-2 border-t border-border pt-6 text-xs sm:flex-row sm:items-center sm:justify-between\"\n          >\n            <span className=\"font-mono uppercase tracking-[0.14em] text-muted-foreground\">\n              {footnoteLabel}\n            </span>\n            <span className=\"text-foreground/85\">{footnoteValue}</span>\n          </motion.div>\n        )}\n      </div>\n    </section>\n  );\n}\n\nexport default ContentAboutThreeColumn;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

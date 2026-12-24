@@ -1,0 +1,98 @@
+{
+  "slug": "content-agenda-tabs",
+  "title": "Multi-Day Conference Agenda Tabs",
+  "exportName": "ContentAgendaTabs",
+  "description": "Interactive multi-day conference schedule with animated tab indicator, track badges, speaker rows, and keyboard arrow navigation.",
+  "category": "content-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "agenda",
+    "schedule",
+    "tabs",
+    "event",
+    "conference",
+    "framer-motion"
+  ],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Conference Schedule\"",
+      "description": "Uppercase eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Three days of practical sessions\"",
+      "description": "Section display title."
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "defaultValue": "\"Switch between daily tracks...\"",
+      "description": "Short lead sentence."
+    },
+    {
+      "name": "days",
+      "type": "AgendaDay[]",
+      "defaultValue": "DEFAULT_DAYS",
+      "description": "Ordered days containing session time slots, tracks, speakers, and rooms."
+    },
+    {
+      "name": "defaultDayId",
+      "type": "string",
+      "defaultValue": "first day id",
+      "description": "Initial active schedule tab ID."
+    }
+  ],
+  "usageSnippet": "import { ContentAgendaTabs } from \"@/registry/components/content-agenda-tabs\";\n\nexport default function Demo() {\n  return <ContentAgendaTabs />;\n}",
+  "seo": {
+    "title": "Multi-Day Conference Agenda Tabs — Tenon UI",
+    "description": "Interactive React and Tailwind v4 event schedule featuring animated day tabs, track badges, speaker metadata, room icons, and full keyboard arrow support.",
+    "keywords": [
+      "conference agenda",
+      "event schedule tabs",
+      "tailwind timetable",
+      "framer motion tabs",
+      "speaker schedule"
+    ]
+  },
+  "relatedSlugs": [
+    "content-weekly-timetable",
+    "content-changelog-roadmap",
+    "feature-capability-rail",
+    "process-journey-rail"
+  ],
+  "promptSpec": {
+    "purpose": "Present multi-day event or summit schedules clearly with instant day switching and scannable session rows.",
+    "visualMood": "Structured editorial timetable with crisp time columns, subtle track pills, and smooth active tab choreography.",
+    "layoutStructure": "Header stack, accessible role=tablist day selector with shared layoutId indicator, and hairline-divided session rows.",
+    "typographyAndColor": "Semantic tokens with tabular-nums session times, brand active accents, and muted speaker/room metadata.",
+    "motionSpec": "layoutId spring tab indicator plus AnimatePresence day panel transitions; honors useReducedMotion.",
+    "responsiveBehavior": "Adapts multi-column desktop session rows into clean stacked cards on narrow mobile viewports.",
+    "adaptationNotes": "Supports keyboard arrow navigation across day tabs with scoped useId() IDs for safe multi-instance use.",
+    "customizationHooks": [
+      "Add track filter pills inside each day panel",
+      "Include Add-to-Calendar (.ics) download actions per row",
+      "Highlight live/current sessions dynamically"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { type KeyboardEvent, useId, useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { Clock, MapPin, User } from \"lucide-react\";\n\nexport interface AgendaSession {\n  id: string;\n  time: string;\n  duration: string;\n  track: string;\n  title: string;\n  speaker: string;\n  role: string;\n  room: string;\n}\n\nexport interface AgendaDay {\n  id: string;\n  label: string;\n  date: string;\n  theme: string;\n  sessions: AgendaSession[];\n}\n\nexport interface ContentAgendaTabsProps {\n  eyebrow?: string;\n  heading?: string;\n  subtitle?: string;\n  days?: AgendaDay[];\n  defaultDayId?: string;\n  className?: string;\n}\n\nconst DEFAULT_DAYS: AgendaDay[] = [\n  {\n    id: \"day-1\",\n    label: \"Day 01\",\n    date: \"May 14\",\n    theme: \"Foundations & Systems\",\n    sessions: [\n      {\n        id: \"d1-s1\",\n        time: \"09:30 – 10:15\",\n        duration: \"45 min\",\n        track: \"Keynote\",\n        title: \"Designing interfaces that survive five product pivots\",\n        speaker: \"Hannah Kowalski\",\n        role: \"VP of Design, Harborwork\",\n        room: \"Main Hall\",\n      },\n      {\n        id: \"d1-s2\",\n        time: \"10:45 – 11:30\",\n        duration: \"45 min\",\n        track: \"Architecture\",\n        title: \"Semantic token pipelines for multi-brand web apps\",\n        speaker: \"Devon Brooks\",\n        role: \"Staff Frontend Engineer, Northbeam\",\n        room: \"Stage B\",\n      },\n      {\n        id: \"d1-s3\",\n        time: \"13:15 – 14:00\",\n        duration: \"45 min\",\n        track: \"Typography\",\n        title: \"Optical sizing and variable axes in dense dashboards\",\n        speaker: \"Mei-Ling Tan\",\n        role: \"Type Director, Foundry Nine\",\n        room: \"Studio 2\",\n      },\n      {\n        id: \"d1-s4\",\n        time: \"15:00 – 16:00\",\n        duration: \"60 min\",\n        track: \"Workshop\",\n        title: \"Auditing motion curves for reduced-motion parity\",\n        speaker: \"Rafael Morales\",\n        role: \"Interaction Lead, Fieldnote\",\n        room: \"Lab A\",\n      },\n    ],\n  },\n  {\n    id: \"day-2\",\n    label: \"Day 02\",\n    date: \"May 15\",\n    theme: \"Performance & Engineering\",\n    sessions: [\n      {\n        id: \"d2-s1\",\n        time: \"09:30 – 10:15\",\n        duration: \"45 min\",\n        track: \"Keynote\",\n        title: \"Server-first layouts without giving up tactile craft\",\n        speaker: \"Priya Natarajan\",\n        role: \"Principal Engineer, Ledgerly\",\n        room: \"Main Hall\",\n      },\n      {\n        id: \"d2-s2\",\n        time: \"11:00 – 11:45\",\n        duration: \"45 min\",\n        track: \"Performance\",\n        title: \"Keeping scroll-linked choreography locked at 120fps\",\n        speaker: \"Jonas Lindholm\",\n        role: \"Graphics Engineer, CanvasKit\",\n        room: \"Stage B\",\n      },\n      {\n        id: \"d2-s3\",\n        time: \"13:30 – 14:15\",\n        duration: \"45 min\",\n        track: \"Testing\",\n        title: \"Snapshot strategies that catch real layout regressions\",\n        speaker: \"Claire Beaumont\",\n        role: \"QA Architect, Signalpath\",\n        room: \"Studio 2\",\n      },\n      {\n        id: \"d2-s4\",\n        time: \"15:15 – 16:00\",\n        duration: \"45 min\",\n        track: \"Panel\",\n        title: \"Bridging design reviews and pull request velocity\",\n        speaker: \"Omar Haddad & Panel\",\n        role: \"Product Engineering Collective\",\n        room: \"Main Hall\",\n      },\n    ],\n  },\n  {\n    id: \"day-3\",\n    label: \"Day 03\",\n    date: \"May 16\",\n    theme: \"Live Studio & Critiques\",\n    sessions: [\n      {\n        id: \"d3-s1\",\n        time: \"10:00 – 11:00\",\n        duration: \"60 min\",\n        track: \"Live Build\",\n        title: \"Rebuilding an onboarding flow from blank file to shipped PR\",\n        speaker: \"Tessa Gallagher\",\n        role: \"Design Engineer, Brightlane\",\n        room: \"Main Hall\",\n      },\n      {\n        id: \"d3-s2\",\n        time: \"11:30 – 12:30\",\n        duration: \"60 min\",\n        track: \"Critique\",\n        title: \"Open portfolio and component library clinic\",\n        speaker: \"Kenji Sato\",\n        role: \"Creative Director, Pine & Co\",\n        room: \"Studio 1\",\n      },\n      {\n        id: \"d3-s3\",\n        time: \"14:00 – 15:00\",\n        duration: \"60 min\",\n        track: \"Closing Talk\",\n        title: \"What enduring software tools have in common\",\n        speaker: \"Miriam Okafor\",\n        role: \"Founder, Meridian Studio\",\n        room: \"Main Hall\",\n      },\n    ],\n  },\n];\n\nconst EASE_OUT = [0.22, 1, 0.36, 1] as const;\n\nexport function ContentAgendaTabs({\n  eyebrow = \"Conference Schedule\",\n  heading = \"Three days of practical sessions\",\n  subtitle = \"Switch between daily tracks to explore keynotes, technical deep dives, and hands-on studio workshops.\",\n  days = DEFAULT_DAYS,\n  defaultDayId,\n  className = \"\",\n}: ContentAgendaTabsProps) {\n  const prefersReduced = useReducedMotion() ?? false;\n  const pillId = useId();\n  const initialId =\n    defaultDayId && days.some((d) => d.id === defaultDayId)\n      ? defaultDayId\n      : days[0]?.id ?? \"\";\n\n  const [activeDayId, setActiveDayId] = useState<string>(initialId);\n  const activeDay = days.find((d) => d.id === activeDayId) ?? days[0];\n\n  const handleKeyDown = (\n    event: KeyboardEvent<HTMLButtonElement>,\n    index: number\n  ) => {\n    if (event.key === \"ArrowRight\") {\n      event.preventDefault();\n      const next = days[(index + 1) % days.length];\n      if (next) setActiveDayId(next.id);\n    } else if (event.key === \"ArrowLeft\") {\n      event.preventDefault();\n      const prev = days[(index - 1 + days.length) % days.length];\n      if (prev) setActiveDayId(prev.id);\n    }\n  };\n\n  if (!activeDay) return null;\n\n  return (\n    <section\n      className={`w-full bg-background py-20 text-foreground sm:py-24 ${className}`}\n      aria-labelledby=\"agenda-tabs-heading\"\n    >\n      <div className=\"mx-auto max-w-5xl px-6 sm:px-8\">\n        <div className=\"flex flex-col gap-6 md:flex-row md:items-end md:justify-between\">\n          <div className=\"max-w-xl\">\n            <p className=\"font-mono text-xs uppercase tracking-[0.18em] text-brand\">\n              {eyebrow}\n            </p>\n            <h2\n              id=\"agenda-tabs-heading\"\n              className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\"\n            >\n              {heading}\n            </h2>\n            <p className=\"mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base\">\n              {subtitle}\n            </p>\n          </div>\n\n          <div\n            role=\"tablist\"\n            aria-label=\"Event days\"\n            className=\"inline-flex w-fit items-center gap-1 rounded-xl border border-border bg-muted/60 p-1\"\n          >\n            {days.map((day, idx) => {\n              const isActive = day.id === activeDay.id;\n              return (\n                <button\n                  key={day.id}\n                  id={`${pillId}-tab-${day.id}`}\n                  role=\"tab\"\n                  type=\"button\"\n                  aria-selected={isActive}\n                  aria-controls={`${pillId}-panel-${day.id}`}\n                  tabIndex={isActive ? 0 : -1}\n                  onClick={() => setActiveDayId(day.id)}\n                  onKeyDown={(e) => handleKeyDown(e, idx)}\n                  className={`relative rounded-lg px-3.5 py-2 text-left text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-4 sm:text-sm ${\n                    isActive\n                      ? \"text-foreground\"\n                      : \"text-muted-foreground hover:text-foreground\"\n                  }`}\n                >\n                  {isActive && (\n                    <motion.span\n                      layoutId={`${pillId}-active-pill`}\n                      transition={\n                        prefersReduced\n                          ? { duration: 0 }\n                          : { type: \"spring\", stiffness: 420, damping: 34 }\n                      }\n                      className=\"absolute inset-0 rounded-lg border border-border bg-card shadow-xs\"\n                    />\n                  )}\n                  <span className=\"relative z-10 flex items-center gap-1.5 whitespace-nowrap\">\n                    <span>{day.label}</span>\n                    <span className=\"hidden font-mono text-[11px] text-muted-foreground sm:inline\">\n                      {day.date}\n                    </span>\n                  </span>\n                </button>\n              );\n            })}\n          </div>\n        </div>\n\n        <div className=\"mt-10 flex items-center justify-between border-b border-border pb-4 text-xs sm:text-sm\">\n          <div className=\"flex items-center gap-2.5\">\n            <span className=\"font-mono uppercase tracking-[0.14em] text-muted-foreground\">\n              {activeDay.date}\n            </span>\n            <span className=\"text-border\" aria-hidden=\"true\">\n              /\n            </span>\n            <span className=\"font-medium text-foreground\">{activeDay.theme}</span>\n          </div>\n          <span className=\"font-mono tabular-nums text-muted-foreground\">\n            {activeDay.sessions.length} sessions\n          </span>\n        </div>\n\n        <AnimatePresence mode=\"wait\">\n          <motion.div\n            key={activeDay.id}\n            id={`${pillId}-panel-${activeDay.id}`}\n            role=\"tabpanel\"\n            aria-labelledby={`${pillId}-tab-${activeDay.id}`}\n            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 10 }}\n            animate={{ opacity: 1, y: 0 }}\n            exit={prefersReduced ? { opacity: 1 } : { opacity: 0, y: -8 }}\n            transition={{ duration: prefersReduced ? 0 : 0.28, ease: EASE_OUT }}\n            className=\"divide-y divide-border border-b border-border\"\n          >\n            {activeDay.sessions.map((session) => (\n              <div\n                key={session.id}\n                className=\"group grid gap-4 py-6 transition-colors hover:bg-muted/35 sm:grid-cols-12 sm:items-start sm:gap-6 sm:px-3\"\n              >\n                <div className=\"sm:col-span-3\">\n                  <p className=\"font-mono text-sm font-medium tabular-nums text-foreground\">\n                    {session.time}\n                  </p>\n                  <p className=\"mt-1 inline-flex items-center gap-1.5 text-xs text-muted-foreground\">\n                    <Clock className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                    {session.duration}\n                  </p>\n                </div>\n\n                <div className=\"sm:col-span-6\">\n                  <span className=\"inline-flex items-center rounded-full border border-border bg-secondary px-2.5 py-0.5 font-mono text-[11px] font-medium text-secondary-foreground\">\n                    {session.track}\n                  </span>\n                  <h3 className=\"mt-2.5 text-base font-semibold tracking-tight text-foreground sm:text-lg\">\n                    {session.title}\n                  </h3>\n                  <div className=\"mt-2 flex items-center gap-2 text-xs text-muted-foreground sm:text-sm\">\n                    <User className=\"h-3.5 w-3.5 shrink-0\" aria-hidden=\"true\" />\n                    <span className=\"font-medium text-foreground/90\">\n                      {session.speaker}\n                    </span>\n                    <span aria-hidden=\"true\">&middot;</span>\n                    <span>{session.role}</span>\n                  </div>\n                </div>\n\n                <div className=\"flex items-center sm:col-span-3 sm:justify-end sm:pt-1\">\n                  <span className=\"inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-xs text-muted-foreground\">\n                    <MapPin className=\"h-3.5 w-3.5 text-brand\" aria-hidden=\"true\" />\n                    {session.room}\n                  </span>\n                </div>\n              </div>\n            ))}\n          </motion.div>\n        </AnimatePresence>\n      </div>\n    </section>\n  );\n}\n\nexport default ContentAgendaTabs;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

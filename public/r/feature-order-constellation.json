@@ -1,0 +1,110 @@
+{
+  "slug": "feature-order-constellation",
+  "title": "Order Constellation Map",
+  "exportName": "FeatureOrderConstellation",
+  "description": "Interactive circular constellation map positioning six app module pills around a central core with hover highlights and live detail card.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "constellation",
+    "radial",
+    "modules",
+    "interactive",
+    "svg-lines",
+    "diagram"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Modular System\"",
+      "description": "Uppercase pill label rendered above the section heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Every module orbiting one source of truth\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Hover or select any module pill...\"",
+      "description": "Supporting paragraph explaining the interactive map."
+    },
+    {
+      "name": "coreLabel",
+      "type": "string",
+      "defaultValue": "\"Order Core\"",
+      "description": "Title inside the central hub node."
+    },
+    {
+      "name": "coreSublabel",
+      "type": "string",
+      "defaultValue": "\"Shared ledger\"",
+      "description": "Subtitle inside the central hub node."
+    },
+    {
+      "name": "modules",
+      "type": "ConstellationModule[]",
+      "defaultValue": "DEFAULT_MODULES",
+      "description": "Six module objects rendered around the orbital map with icons, tags, descriptions, and metrics."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional CSS classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { FeatureOrderConstellation } from \"@/registry/components/feature-order-constellation\";\n\nexport default function EcosystemSection() {\n  return (\n    <FeatureOrderConstellation\n      eyebrow=\"Platform Suite\"\n      coreLabel=\"Unified Core\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Interactive Module Constellation Map Section",
+    "description": "Map six connected app modules around a central core with hover connection highlights, animated SVG links, and a synchronized detail card.",
+    "keywords": [
+      "constellation map component",
+      "circular module diagram react",
+      "interactive radial hub ui",
+      "framer motion svg lines",
+      "saas suite overview section"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-capability-dial",
+    "feature-curved-integration",
+    "feature-integration-stack"
+  ],
+  "promptSpec": {
+    "purpose": "Illustrate how six tightly coupled operational modules connect to a single shared ledger or core platform engine.",
+    "visualMood": "Balanced geometric diagram with hairline dashed rings, crisp pill nodes, restrained indigo signal beams, and a calm summary card.",
+    "layoutStructure": "Centered section header sits above a 12-column grid pairing the square orbital constellation SVG/button map on the left with a synchronized description card and 3×2 module index grid on the right.",
+    "typographyAndColor": "Uses semantic Tailwind v4 tokens (`bg-background`, `bg-card`, `bg-accent`, `bg-brand`, `border-border`, `text-foreground`) with crisp mono badges and full `.dark` mode parity.",
+    "motionSpec": "Hovering, focusing, or clicking any module pill illuminates its SVG spoke with an animated flowing dash beam while the detail panel crossfades via `AnimatePresence`. Respects `useReducedMotion()` by disabling flowing dashes and transition motion.",
+    "responsiveBehavior": "Stacks vertically below `lg` with a centered fluid `max-w-[420px]` square constellation diagram above the description card.",
+    "adaptationNotes": "Pass up to 6 concise module names (`label`) so pill buttons sit comfortably around the 37% radius ring without overlapping on narrow screens.",
+    "customizationHooks": [
+      "Replace `modules` with domain workflows and static Lucide icons",
+      "Customize `coreLabel` and `coreSublabel` to match your product architecture",
+      "Adjust ring `radius` inside the position memo for tighter or wider rings",
+      "Re-theme highlighted beams via the `--brand` CSS variable"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport * as React from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport {\n  BarChart3,\n  Box,\n  Compass,\n  CreditCard,\n  Inbox,\n  Layers,\n  Truck,\n} from \"lucide-react\";\nimport type { LucideIcon } from \"lucide-react\";\n\nexport interface ConstellationModule {\n  id: string;\n  label: string;\n  tag: string;\n  title: string;\n  description: string;\n  metric: string;\n  icon: LucideIcon;\n}\n\nexport interface FeatureOrderConstellationProps {\n  eyebrow?: string;\n  heading?: string;\n  subheading?: string;\n  coreLabel?: string;\n  coreSublabel?: string;\n  modules?: ConstellationModule[];\n  className?: string;\n}\n\nconst DEFAULT_MODULES: ConstellationModule[] = [\n  {\n    id: \"intake\",\n    label: \"Intake\",\n    tag: \"Capture\",\n    title: \"Unified order & request intake\",\n    description:\n      \"Ingest storefront carts, partner portals, and EDI payloads into one normalized record with instant validation.\",\n    metric: \"120ms ingest\",\n    icon: Inbox,\n  },\n  {\n    id: \"routing\",\n    label: \"Routing\",\n    tag: \"Rules\",\n    title: \"Smart priority & warehouse routing\",\n    description:\n      \"Evaluate SLA tiers, stock proximity, and carrier cutoffs automatically before releasing batches to fulfillment.\",\n    metric: \"99.4% match\",\n    icon: Compass,\n  },\n  {\n    id: \"billing\",\n    label: \"Billing\",\n    tag: \"Ledger\",\n    title: \"Automated invoicing & settlement\",\n    description:\n      \"Calculate taxes, partial captures, and Net-30 terms in lockstep with fulfillment events to eliminate drift.\",\n    metric: \"Zero drift\",\n    icon: CreditCard,\n  },\n  {\n    id: \"fulfillment\",\n    label: \"Fulfillment\",\n    tag: \"Dispatch\",\n    title: \"Live pick, pack, and ship sync\",\n    description:\n      \"Keep warehouse operators, labels, and customer tracking links synchronized on every barcode scan.\",\n    metric: \"2.1× faster\",\n    icon: Truck,\n  },\n  {\n    id: \"inventory\",\n    label: \"Inventory\",\n    tag: \"Stock\",\n    title: \"Real-time multi-node reservations\",\n    description:\n      \"Reserve SKUs atomically across regions so concurrent checkouts never oversell scarce stock.\",\n    metric: \"Real-time\",\n    icon: Box,\n  },\n  {\n    id: \"analytics\",\n    label: \"Analytics\",\n    tag: \"Signals\",\n    title: \"Margin & cycle-time reporting\",\n    description:\n      \"Track order velocity, exception rates, and contribution margin without exporting manual spreadsheets.\",\n    metric: \"Live KPIs\",\n    icon: BarChart3,\n  },\n];\n\nconst EASE_OUT = [0.22, 1, 0.36, 1] as const;\n\nexport function FeatureOrderConstellation({\n  eyebrow = \"Modular System\",\n  heading = \"Every module orbiting one source of truth\",\n  subheading = \"Hover or select any module pill to highlight its connection to the core engine and inspect how state flows across the lifecycle.\",\n  coreLabel = \"Order Core\",\n  coreSublabel = \"Shared ledger\",\n  modules = DEFAULT_MODULES,\n  className = \"\",\n}: FeatureOrderConstellationProps) {\n  const prefersReducedMotion = useReducedMotion();\n  const safeModules = modules.length >= 3 ? modules.slice(0, 6) : DEFAULT_MODULES;\n  const [activeId, setActiveId] = React.useState<string>(safeModules[0]?.id ?? \"intake\");\n\n  const activeModule = safeModules.find((m) => m.id === activeId) ?? safeModules[0];\n  const ActiveIcon = activeModule.icon;\n\n  // Precompute symmetric positions on a circular ring (viewBox 0..100)\n  const positions = React.useMemo(() => {\n    const step = 360 / safeModules.length;\n    const radius = 37;\n    return safeModules.map((mod, idx) => {\n      const rad = ((idx * step - 90) * Math.PI) / 180;\n      return {\n        id: mod.id,\n        x: 50 + Math.cos(rad) * radius,\n        y: 50 + Math.sin(rad) * radius,\n      };\n    });\n  }, [safeModules]);\n\n  return (\n    <section\n      className={`w-full bg-background py-20 text-foreground md:py-28 ${className}`.trim()}\n      aria-label={heading}\n    >\n      <div className=\"mx-auto max-w-6xl px-6\">\n        <div className=\"mx-auto mb-14 max-w-2xl text-center\">\n          <p className=\"mb-3 font-mono text-xs font-medium tracking-wider text-brand uppercase\">\n            {eyebrow}\n          </p>\n          <h2 className=\"text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\">\n            {heading}\n          </h2>\n          <p className=\"mt-4 text-base leading-relaxed text-muted-foreground\">\n            {subheading}\n          </p>\n        </div>\n\n        <div className=\"grid items-center gap-12 lg:grid-cols-12\">\n          {/* Interactive Constellation Map */}\n          <div className=\"flex justify-center lg:col-span-6\">\n            <div className=\"relative aspect-square w-full max-w-[420px]\">\n              {/* Concentric Rings & Dynamic Connection Lines */}\n              <svg\n                viewBox=\"0 0 100 100\"\n                className=\"pointer-events-none absolute inset-0 h-full w-full\"\n                aria-hidden=\"true\"\n              >\n                <circle\n                  cx=\"50\"\n                  cy=\"50\"\n                  r=\"37\"\n                  fill=\"none\"\n                  stroke=\"var(--border)\"\n                  strokeWidth=\"0.4\"\n                  strokeDasharray=\"1.5 1.5\"\n                />\n                <circle\n                  cx=\"50\"\n                  cy=\"50\"\n                  r=\"23\"\n                  fill=\"none\"\n                  stroke=\"var(--border)\"\n                  strokeWidth=\"0.35\"\n                  opacity=\"0.7\"\n                />\n\n                {/* Spoke Lines */}\n                {positions.map((pos) => {\n                  const isActive = pos.id === activeId;\n                  return (\n                    <g key={pos.id}>\n                      <line\n                        x1=\"50\"\n                        y1=\"50\"\n                        x2={pos.x}\n                        y2={pos.y}\n                        stroke={isActive ? \"var(--brand)\" : \"var(--border)\"}\n                        strokeWidth={isActive ? 0.9 : 0.45}\n                        className=\"transition-colors duration-200\"\n                      />\n                      {isActive && !prefersReducedMotion && (\n                        <motion.line\n                          x1=\"50\"\n                          y1=\"50\"\n                          x2={pos.x}\n                          y2={pos.y}\n                          stroke=\"var(--brand)\"\n                          strokeWidth=\"1.1\"\n                          strokeDasharray=\"2 3\"\n                          initial={{ strokeDashoffset: 10 }}\n                          animate={{ strokeDashoffset: 0 }}\n                          transition={{\n                            duration: 1.2,\n                            repeat: Infinity,\n                            ease: \"linear\",\n                          }}\n                        />\n                      )}\n                    </g>\n                  );\n                })}\n              </svg>\n\n              {/* Central Core Node */}\n              <div\n                className=\"absolute z-10 flex h-24 w-24 flex-col items-center justify-center rounded-2xl border border-brand/40 bg-card text-center shadow-sm sm:h-28 sm:w-28\"\n                style={{ left: \"50%\", top: \"50%\", transform: \"translate(-50%, -50%)\" }}\n              >\n                <div className=\"mb-1.5 flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-brand-foreground\">\n                  <Layers className=\"h-4.5 w-4.5\" aria-hidden=\"true\" />\n                </div>\n                <span className=\"text-xs font-semibold text-foreground\">{coreLabel}</span>\n                <span className=\"text-[10px] text-muted-foreground\">{coreSublabel}</span>\n              </div>\n\n              {/* 6 Orbiting Module Pills */}\n              {safeModules.map((mod, idx) => {\n                const pos = positions[idx];\n                const Icon = mod.icon;\n                const isActive = mod.id === activeId;\n                return (\n                  <button\n                    key={mod.id}\n                    type=\"button\"\n                    onMouseEnter={() => setActiveId(mod.id)}\n                    onFocus={() => setActiveId(mod.id)}\n                    onClick={() => setActiveId(mod.id)}\n                    aria-pressed={isActive}\n                    style={{\n                      left: `${pos?.x ?? 50}%`,\n                      top: `${pos?.y ?? 50}%`,\n                      transform: \"translate(-50%, -50%)\",\n                    }}\n                    className={`absolute z-20 inline-flex items-center gap-2 rounded-full border px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-3.5 ${\n                      isActive\n                        ? \"border-brand bg-card text-foreground shadow-md\"\n                        : \"border-border bg-card/95 text-muted-foreground hover:border-foreground/30 hover:text-foreground\"\n                    }`}\n                  >\n                    <Icon\n                      className={`h-3.5 w-3.5 ${isActive ? \"text-brand\" : \"text-muted-foreground\"}`}\n                      aria-hidden=\"true\"\n                    />\n                    <span>{mod.label}</span>\n                  </button>\n                );\n              })}\n            </div>\n          </div>\n\n          {/* Synchronized Description Card */}\n          <div className=\"lg:col-span-6\">\n            <div className=\"rounded-2xl border border-border bg-card p-7 shadow-sm sm:p-9\">\n              <AnimatePresence mode=\"wait\">\n                <motion.div\n                  key={activeModule.id}\n                  initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}\n                  animate={{ opacity: 1, y: 0 }}\n                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}\n                  transition={\n                    prefersReducedMotion\n                      ? { duration: 0 }\n                      : { duration: 0.22, ease: EASE_OUT }\n                  }\n                >\n                  <div className=\"flex items-center justify-between gap-4 border-b border-border pb-5\">\n                    <div className=\"flex items-center gap-3\">\n                      <span className=\"flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-brand\">\n                        <ActiveIcon className=\"h-5 w-5\" aria-hidden=\"true\" />\n                      </span>\n                      <div>\n                        <p className=\"font-mono text-[10px] font-semibold tracking-wider text-muted-foreground uppercase\">\n                          {activeModule.tag}\n                        </p>\n                        <h3 className=\"text-xl font-semibold tracking-tight text-foreground\">\n                          {activeModule.label}\n                        </h3>\n                      </div>\n                    </div>\n                    <span className=\"rounded-full bg-accent px-3 py-1 font-mono text-xs font-semibold text-brand\">\n                      {activeModule.metric}\n                    </span>\n                  </div>\n\n                  <h4 className=\"mt-6 text-lg font-semibold text-foreground\">\n                    {activeModule.title}\n                  </h4>\n                  <p className=\"mt-2.5 text-sm leading-relaxed text-muted-foreground sm:text-base\">\n                    {activeModule.description}\n                  </p>\n                </motion.div>\n              </AnimatePresence>\n\n              {/* Module Index Matrix */}\n              <div className=\"mt-8 grid grid-cols-2 gap-2 border-t border-border pt-6 sm:grid-cols-3\">\n                {safeModules.map((mod) => {\n                  const isActive = mod.id === activeId;\n                  return (\n                    <button\n                      key={mod.id}\n                      type=\"button\"\n                      onClick={() => setActiveId(mod.id)}\n                      aria-pressed={isActive}\n                      className={`rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${\n                        isActive\n                          ? \"border-brand bg-accent text-brand\"\n                          : \"border-border bg-background text-muted-foreground hover:text-foreground\"\n                      }`}\n                    >\n                      {mod.label}\n                    </button>\n                  );\n                })}\n              </div>\n            </div>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default FeatureOrderConstellation;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

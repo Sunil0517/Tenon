@@ -1,0 +1,99 @@
+{
+  "slug": "team-round-grid",
+  "title": "Centered Round Avatar Team Grid",
+  "exportName": "TeamRoundGrid",
+  "description": "Approachable centered circular avatar grid showcasing advisors, maintainers, or contributors as a zero-JavaScript Server Component.",
+  "category": "team-sections",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "team",
+    "avatars",
+    "circular",
+    "grid",
+    "contributors",
+    "server-component"
+  ],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/avatars/avatar-09.webp",
+    "/media/avatars/avatar-10.webp",
+    "/media/avatars/avatar-11.webp",
+    "/media/avatars/avatar-12.webp",
+    "/media/avatars/avatar-13.webp",
+    "/media/avatars/avatar-14.webp",
+    "/media/avatars/avatar-15.webp",
+    "/media/avatars/avatar-16.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Contributors\"",
+      "description": "Small uppercase label above the title."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Advisors & core maintainers\"",
+      "description": "Centered section heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Built and reviewed in the open...\"",
+      "description": "Brief summary beneath the heading."
+    },
+    {
+      "name": "members",
+      "type": "TeamRoundMember[]",
+      "defaultValue": "DEFAULT_MEMBERS",
+      "description": "Array of contributor profiles with avatar path, role, and optional link."
+    }
+  ],
+  "usageSnippet": "import { TeamRoundGrid } from \"@/registry/components/team-round-grid\";\n\nexport default function Demo() {\n  return <TeamRoundGrid />;\n}",
+  "seo": {
+    "title": "Centered Round Avatar Team Grid — Tenon UI",
+    "description": "Clean static React and Tailwind v4 circular avatar grid for advisors, contributors, and community maintainers with subtle hover rings and dark mode support.",
+    "keywords": [
+      "round avatar team",
+      "contributors grid",
+      "tailwind team section",
+      "advisors grid",
+      "server component team"
+    ]
+  },
+  "relatedSlugs": [
+    "team-grid-default",
+    "team-agent-cards",
+    "team-full-width-vertical",
+    "team-portrait-marquee"
+  ],
+  "promptSpec": {
+    "purpose": "Present a warm, uncluttered roster of advisors, open-source maintainers, or community members without heavy card chrome.",
+    "visualMood": "Open, approachable, zero-clutter portrait grid with framed double-ring circular avatars.",
+    "layoutStructure": "Max-w-5xl centered header above a responsive 2/3/4-column semantic <ul> grid of centered circular avatars, names, and short roles.",
+    "typographyAndColor": "Semantic tokens with brand-accent hover border ring and quiet ArrowUpRight hover reveal on linked names.",
+    "motionSpec": "Static Server Component with lightweight CSS border-color and subtle image scale hover transitions.",
+    "responsiveBehavior": "Flows from 2 columns on mobile to 3 on tablet (sm) and 4 on desktop (lg) with comfortable gap spacing.",
+    "adaptationNotes": "Great companion below a larger executive grid to celebrate contributors without inflating page height.",
+    "customizationHooks": [
+      "Add subtle company affiliation pills below each role",
+      "Filter members dynamically by role group or chapter",
+      "Increase avatar size to h-32 w-32 for smaller 4-person teams"
+    ]
+  },
+  "sourceCode": "import { ArrowUpRight } from \"lucide-react\";\n\nexport interface TeamRoundMember {\n  id: string;\n  name: string;\n  role: string;\n  avatarSrc: string;\n  avatarAlt: string;\n  href?: string;\n}\n\nexport interface TeamRoundGridProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  members?: TeamRoundMember[];\n  className?: string;\n}\n\nconst DEFAULT_MEMBERS: TeamRoundMember[] = [\n  {\n    id: \"r-1\",\n    name: \"Elena Morales\",\n    role: \"Product Strategy\",\n    avatarSrc: \"/media/avatars/avatar-09.webp\",\n    avatarAlt: \"Portrait of Elena Morales\",\n    href: \"#elena-morales\",\n  },\n  {\n    id: \"r-2\",\n    name: \"David Osei\",\n    role: \"Frontend Systems\",\n    avatarSrc: \"/media/avatars/avatar-10.webp\",\n    avatarAlt: \"Portrait of David Osei\",\n    href: \"#david-osei\",\n  },\n  {\n    id: \"r-3\",\n    name: \"Mei-Ling Zhou\",\n    role: \"Design Advisor\",\n    avatarSrc: \"/media/avatars/avatar-11.webp\",\n    avatarAlt: \"Portrait of Mei-Ling Zhou\",\n    href: \"#mei-ling-zhou\",\n  },\n  {\n    id: \"r-4\",\n    name: \"Jonas Berg\",\n    role: \"Security Review\",\n    avatarSrc: \"/media/avatars/avatar-12.webp\",\n    avatarAlt: \"Portrait of Jonas Berg\",\n    href: \"#jonas-berg\",\n  },\n  {\n    id: \"r-5\",\n    name: \"Ananya Rao\",\n    role: \"Accessibility Lead\",\n    avatarSrc: \"/media/avatars/avatar-13.webp\",\n    avatarAlt: \"Portrait of Ananya Rao\",\n    href: \"#ananya-rao\",\n  },\n  {\n    id: \"r-6\",\n    name: \"Samir Patel\",\n    role: \"Developer Advocacy\",\n    avatarSrc: \"/media/avatars/avatar-14.webp\",\n    avatarAlt: \"Portrait of Samir Patel\",\n    href: \"#samir-patel\",\n  },\n  {\n    id: \"r-7\",\n    name: \"Freya Lind\",\n    role: \"Technical Writing\",\n    avatarSrc: \"/media/avatars/avatar-15.webp\",\n    avatarAlt: \"Portrait of Freya Lind\",\n    href: \"#freya-lind\",\n  },\n  {\n    id: \"r-8\",\n    name: \"Gabriel Costa\",\n    role: \"Open Source Maintainer\",\n    avatarSrc: \"/media/avatars/avatar-16.webp\",\n    avatarAlt: \"Portrait of Gabriel Costa\",\n    href: \"#gabriel-costa\",\n  },\n];\n\nexport function TeamRoundGrid({\n  eyebrow = \"Contributors\",\n  heading = \"Advisors & core maintainers\",\n  description = \"Built and reviewed in the open with help from engineers, writers, and accessibility specialists around the world.\",\n  members = DEFAULT_MEMBERS,\n  className = \"\",\n}: TeamRoundGridProps) {\n  return (\n    <section\n      className={`w-full bg-background py-20 text-foreground sm:py-28 ${className}`}\n      aria-labelledby=\"team-round-heading\"\n    >\n      <div className=\"mx-auto max-w-5xl px-6 text-center sm:px-8\">\n        <p className=\"font-mono text-xs uppercase tracking-[0.16em] text-brand\">\n          {eyebrow}\n        </p>\n        <h2\n          id=\"team-round-heading\"\n          className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\"\n        >\n          {heading}\n        </h2>\n        <p className=\"mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base\">\n          {description}\n        </p>\n\n        <ul className=\"mt-14 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4\">\n          {members.map((member) => (\n            <li key={member.id} className=\"group flex flex-col items-center\">\n              <div className=\"h-24 w-24 overflow-hidden rounded-full border border-border bg-muted p-1 transition-colors group-hover:border-brand/50 sm:h-28 sm:w-28\">\n                <img\n                  src={member.avatarSrc}\n                  alt={member.avatarAlt}\n                  loading=\"lazy\"\n                  className=\"h-full w-full rounded-full object-cover transition-transform duration-300 group-hover:scale-105\"\n                />\n              </div>\n              <h3 className=\"mt-4 text-sm font-semibold text-foreground\">\n                {member.href ? (\n                  <a\n                    href={member.href}\n                    className=\"inline-flex items-center gap-0.5 transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm\"\n                  >\n                    <span>{member.name}</span>\n                    <ArrowUpRight\n                      className=\"h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100\"\n                      aria-hidden=\"true\"\n                    />\n                  </a>\n                ) : (\n                  member.name\n                )}\n              </h3>\n              <p className=\"mt-0.5 text-xs text-muted-foreground\">{member.role}</p>\n            </li>\n          ))}\n        </ul>\n      </div>\n    </section>\n  );\n}\n\nexport default TeamRoundGrid;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

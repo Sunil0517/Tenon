@@ -1,0 +1,99 @@
+{
+  "slug": "testimonial-grid",
+  "title": "Testimonial Card Grid (3x2)",
+  "exportName": "TestimonialGrid",
+  "description": "Crisp 3-column by 2-row customer review card grid joined by shared 1px hairline borders, featuring star ratings, balanced avatars, and zero client JavaScript.",
+  "category": "testimonials",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "testimonials",
+    "grid",
+    "3x2",
+    "hairline",
+    "server-component",
+    "ratings",
+    "dark-mode"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/avatars/avatar-04.webp",
+    "/media/avatars/avatar-07.webp",
+    "/media/avatars/avatar-10.webp",
+    "/media/avatars/avatar-12.webp",
+    "/media/avatars/avatar-14.webp",
+    "/media/avatars/avatar-16.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Customer reviews\"",
+      "description": "Short uppercase kicker label rendered above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Consistently rated five stars by shipping teams\"",
+      "description": "Primary section heading."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Real feedback from engineering leaders...\"",
+      "description": "Concise supporting copy under the heading."
+    },
+    {
+      "name": "items",
+      "type": "GridTestimonial[]",
+      "defaultValue": "6 customer reviews",
+      "description": "Array of reviews laid out in a hairline-divided 3x2 grid on desktop."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional Tailwind classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { TestimonialGrid } from \"@/components/testimonial-grid\";\n\nexport function ReviewsSection() {\n  return <TestimonialGrid heading=\"Trusted by thousands of builders\" />;\n}",
+  "seo": {
+    "title": "Testimonial Card Grid (3x2) – React & Tailwind | Tenon UI",
+    "description": "Structured 3-column by 2-row customer review card grid with star ratings, author metadata, and crisp hairline borders for Next.js and Tailwind CSS v4 layouts.",
+    "keywords": [
+      "testimonial grid react",
+      "3x2 review card grid",
+      "hairline border testimonials",
+      "tailwind star rating grid",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "testimonial-subtle-grid",
+    "testimonial-community-bento",
+    "testimonial-side-by-side"
+  ],
+  "promptSpec": {
+    "purpose": "Present six verified customer testimonials with maximum scannability and architectural precision—ideal for SaaS marketing pages and pricing proof bands.",
+    "visualMood": "Clean, disciplined, and Swiss-grid inspired—shared 1px internal hairlines eliminate double-border clutter while keeping every quote anchored cleanly.",
+    "layoutStructure": "Centered header block above a rounded container using bg-border and gap-px to paint crisp hairline seams across 3 columns (2 on tablet, 1 on mobile).",
+    "typographyAndColor": "Built with bg-background, bg-card, hover:bg-muted/30, border-border, bg-border, text-foreground, text-muted-foreground, and text-brand stars.",
+    "motionSpec": "Static Server Component with zero client bundle; subtle background tint shifts on card hover.",
+    "responsiveBehavior": "Reflows cleanly from 3x2 on lg to 2x3 on md and a 6-card vertical stack on mobile with identical 1px dividers.",
+    "adaptationNotes": "Pass any multiple of 3 items (3, 6, 9) so the bottom row stays flush without empty hairline cells. Keep quotes between 18 and 32 words for tight row balance.",
+    "customizationHooks": [
+      "Switch from joined hairline cells (gap-px bg-border) to separated cards using gap-5 rounded-xl.",
+      "Replace star ratings with a subtle date stamp or company badge if reviews lack scores.",
+      "Adjust grid-cols to lg:grid-cols-2 for a wider editorial 2x2 testimonial matrix."
+    ]
+  }
+}

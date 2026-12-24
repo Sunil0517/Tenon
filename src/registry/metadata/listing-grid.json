@@ -1,0 +1,48 @@
+{
+  "slug": "listing-grid",
+  "title": "Architectural Space Listing Grid",
+  "exportName": "ListingGrid",
+  "description": "Six-card responsive directory grid with 4:3 room photography, frosted category pills, ratings, city labels, and tabular pricing.",
+  "category": "articles-case-studies",
+  "family": "Dynamic & Media",
+  "tags": ["listing", "directory", "grid", "spaces", "ratings", "cards"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/heroes/hero-04.webp",
+    "/media/heroes/hero-05.webp",
+    "/media/heroes/hero-06.webp",
+    "/media/heroes/hero-07.webp",
+    "/media/heroes/hero-08.webp",
+    "/media/heroes/hero-01.webp"
+  ],
+  "props": [
+    { "name": "heading", "type": "string", "defaultValue": "\"Featured spaces\"", "description": "Grid section headline." },
+    { "name": "subheading", "type": "string", "defaultValue": "\"Hand-picked architectural...\"", "description": "Intro description." },
+    { "name": "items", "type": "DirectoryListingItem[]", "defaultValue": "DEFAULT_ITEMS", "description": "Directory cards array." }
+  ],
+  "usageSnippet": "import { ListingGrid } from \"@/registry/components/listing-grid\";\n\nexport default function Demo() {\n  return <ListingGrid />;\n}",
+  "seo": {
+    "title": "Architectural Space Listing Grid — Tenon UI",
+    "description": "Three-column React marketplace listing grid with frosted category chips, star ratings, location pins, and daily rates in Tailwind CSS v4.",
+    "keywords": ["marketplace listing grid", "space rental cards", "tailwind directory ui", "property grid react", "nextjs listings"]
+  },
+  "relatedSlugs": ["listing-detail", "listing-amenity-grid", "listing-product-collection", "portfolio-project-showcase"],
+  "promptSpec": {
+    "purpose": "Present rentable spaces, properties, or curated directory entries cleanly for rapid browsing and comparison.",
+    "visualMood": "Editorial marketplace aesthetic pairing warm natural interior photography with crisp hairline card borders.",
+    "layoutStructure": "Split header above a 3-column grid of rounded-2xl cards: 4:3 photo with top-left frosted badge, title/rating row, city pin, price footer.",
+    "typographyAndColor": "Tabular price figures, amber star indicator, semantic dark-mode card tokens.",
+    "motionSpec": "CSS-only image scale and headline color transition on hover; Server Component compatible.",
+    "responsiveBehavior": "Flows 1 column (mobile) → 2 columns (sm) → 3 columns (lg).",
+    "adaptationNotes": "Use unique local photography across every card so the catalog feels authentically curated.",
+    "customizationHooks": ["Add heart/bookmark toggle button in top-right photo corner", "Wire city filter pills above grid", "Include pagination or load-more button"]
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "slug": "testimonial-3d-marquee-wall",
+  "title": "3D Marquee Testimonial Wall",
+  "exportName": "Testimonial3dMarqueeWall",
+  "description": "Tilted 3D perspective multi-column infinite scrolling review wall with smooth vertical mask fade edges, hover-to-pause columns, and reduced-motion support.",
+  "category": "testimonials",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "testimonials",
+    "marquee",
+    "3d-wall",
+    "social-proof",
+    "infinite-scroll",
+    "dark-mode",
+    "animated"
+  ],
+  "featured": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/avatars/avatar-01.webp",
+    "/media/avatars/avatar-02.webp",
+    "/media/avatars/avatar-03.webp",
+    "/media/avatars/avatar-04.webp",
+    "/media/avatars/avatar-05.webp",
+    "/media/avatars/avatar-06.webp",
+    "/media/avatars/avatar-07.webp",
+    "/media/avatars/avatar-08.webp",
+    "/media/avatars/avatar-09.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Customer proof\"",
+      "description": "Short uppercase label rendered above the section heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Trusted by product teams that sweat the craft\"",
+      "description": "Main display heading introducing the review wall."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"From seed-stage engineering leads to global platform orgs...\"",
+      "description": "Supporting paragraph displayed beneath the heading."
+    },
+    {
+      "name": "items",
+      "type": "MarqueeWallItem[]",
+      "defaultValue": "9 realistic customer reviews",
+      "description": "Array of testimonial items distributed across three vertical marquee columns."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { Testimonial3dMarqueeWall } from \"@/components/testimonial-3d-marquee-wall\";\n\nexport function SocialProofWall() {\n  return <Testimonial3dMarqueeWall eyebrow=\"Customer love\" heading=\"Built for teams that ship daily\" />;\n}",
+  "seo": {
+    "title": "3D Marquee Testimonial Wall – React & Tailwind | Tenon UI",
+    "description": "Tilted multi-column infinite scrolling testimonial wall with smooth fade edges, hover pause, dark mode, and reduced-motion support for React and Tailwind CSS.",
+    "keywords": [
+      "3d marquee testimonials",
+      "scrolling review wall react",
+      "tailwind testimonial wall",
+      "infinite vertical marquee",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "testimonial-dual-marquee",
+    "testimonial-review-marquee",
+    "testimonial-community-bento"
+  ],
+  "promptSpec": {
+    "purpose": "Present a dense, high-trust wall of authentic customer reviews with subtle architectural depth without consuming excessive vertical page height.",
+    "visualMood": "Editorial, kinetic, and balanced—reminiscent of a tilted gallery window over crisp typographic index cards with soft top and bottom feathering.",
+    "layoutStructure": "Centered header block above a 520px rounded viewport container with CSS perspective containing a 3-column grid (2 on tablet, 1 on mobile). Each column scrolls continuously on its own cadence.",
+    "typographyAndColor": "Uses semantic Tailwind v4 tokens (bg-background, bg-card, bg-muted/30, border-border, text-foreground, text-muted-foreground, text-brand). Star ratings inherit text-brand for quiet accent punctuation.",
+    "motionSpec": "GPU-composited CSS translate3d vertical loops run alternating directions at 34s, 40s, and 36s. Hovering any column pauses its track immediately. useReducedMotion disables both tilt transform and loop animation.",
+    "responsiveBehavior": "Shows 1 scrolling column below md, 2 columns at md, and all 3 perspective-tilted columns at lg while preserving smooth vertical mask edges across breakpoints.",
+    "adaptationNotes": "Swap items with live CRM or CMS reviews (aim for at least 6–9 entries so columns remain balanced). Adjust perspective angle or rotation transform for flatter or bolder depth.",
+    "customizationHooks": [
+      "Tune --wall-duration values per column to speed up or slow down reading cadence.",
+      "Replace CSS rotateX/rotateY transform angles for a subtle or flat vertical wall.",
+      "Swap Star icon color from text-brand to text-amber-500 if warm rating badges match your brand.",
+      "Adjust container height (h-[520px]) to match compact landing bands or taller proof sections."
+    ]
+  }
+}

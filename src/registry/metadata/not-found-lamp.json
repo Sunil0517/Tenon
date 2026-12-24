@@ -1,0 +1,41 @@
+{
+  "slug": "not-found-lamp",
+  "title": "Toggleable Spotlight Lamp 404 Page",
+  "exportName": "NotFoundLamp",
+  "description": "Atmospheric dark-stage 404 page featuring an overhead pendant lamp casting a toggleable indigo volumetric cone.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": ["404", "lamp", "spotlight", "dark", "toggle", "atmospheric"],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "heading", "type": "string", "defaultValue": "\"Nothing in the spotlight...\"", "description": "Headline centered under the light cone." },
+    { "name": "description", "type": "string", "defaultValue": "\"Flip the overhead lamp...\"", "description": "Short recovery note." },
+    { "name": "homeHref", "type": "string", "defaultValue": "\"/\"", "description": "Primary link destination." }
+  ],
+  "usageSnippet": "import { NotFoundLamp } from \"@/registry/components/not-found-lamp\";\n\nexport default function NotFound() {\n  return <NotFoundLamp />;\n}",
+  "seo": {
+    "title": "Spotlight Lamp 404 Error Page — Tenon UI",
+    "description": "Dramatic dark-mode React 404 page with a pure-CSS volumetric pendant lamp beam and interactive light switch built in Tailwind CSS v4.",
+    "keywords": ["spotlight 404 page", "lamp effect react", "dark mode not found", "tailwind volumetric beam", "nextjs 404"]
+  },
+  "relatedSlugs": ["not-found-dot-vortex", "not-found-unplugged", "cta-aurora-beam", "beams-background"],
+  "promptSpec": {
+    "purpose": "Create a moody, cinematic 404 screen suited for developer tools, creative portfolios, and dark-first products.",
+    "visualMood": "Minimal noir stage illuminated by a single soft indigo radial cone descending from a hairline pendant chord.",
+    "layoutStructure": "Centered dark container with top-anchored absolute lamp/beam behind bold glowing 404 numerals, copy, and two pill buttons.",
+    "typographyAndColor": "Intentional dark stage (bg-zinc-950) with soft indigo radial light cone and crisp white primary pill button.",
+    "motionSpec": "Smooth 500ms CSS opacity and text-shadow fade when toggling the lamp button.",
+    "responsiveBehavior": "Centered beam clip-path stays aligned cleanly across mobile and wide viewports.",
+    "adaptationNotes": "Button carries aria-pressed state to communicate lamp toggle status to screen readers.",
+    "customizationHooks": ["Swap indigo cone hue for amber or cyan", "Tie lamp toggle to global dark-mode theme switcher", "Add subtle dust mote particles"]
+  }
+}

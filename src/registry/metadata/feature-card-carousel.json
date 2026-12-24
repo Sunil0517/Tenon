@@ -1,0 +1,89 @@
+{
+  "slug": "feature-card-carousel",
+  "title": "Feature Card Carousel",
+  "exportName": "FeatureCardCarousel",
+  "description": "Horizontal snap-scrolling feature card carousel with prev/next buttons, keyboard support, image frames, and a live scroll progress bar.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["carousel", "horizontal-scroll", "snap", "cards", "progress-bar", "responsive"],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/features/feature-01.webp",
+    "/media/features/feature-02.webp",
+    "/media/features/feature-03.webp",
+    "/media/features/feature-04.webp",
+    "/media/features/feature-05.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Product Tour\"",
+      "description": "Short uppercase category label rendered above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Built for every stage of shipping\"",
+      "description": "Main section heading."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Swipe or step through the capabilities...\"",
+      "description": "Supporting description below the heading."
+    },
+    {
+      "name": "cards",
+      "type": "FeatureCarouselCard[]",
+      "defaultValue": "DEFAULT_CARDS",
+      "description": "Ordered list of feature cards with image, tag, title, description, and optional link."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional class names applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { FeatureCardCarousel } from \"@/registry/components/feature-card-carousel\";\n\nexport default function TourSection() {\n  return (\n    <FeatureCardCarousel\n      eyebrow=\"Platform Tour\"\n      heading=\"Explore every workflow\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Horizontal Feature Card Carousel Component",
+    "description": "Accessible horizontal snap-scrolling feature card carousel with prev and next controls, live progress bar, and responsive Tailwind v4 styling.",
+    "keywords": [
+      "feature card carousel",
+      "tailwind snap scroll carousel",
+      "react horizontal cards",
+      "accessible carousel component",
+      "nextjs feature slider"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-horizontal-chapters",
+    "feature-interactive-timeline",
+    "feature-marketplace-basic"
+  ],
+  "promptSpec": {
+    "purpose": "Showcase five or more visual product highlights inside a compact horizontal strip with smooth native touch scrolling and clear directional controls.",
+    "visualMood": "Editorial product gallery with crisp 16:10 photography frames, numbered mono badges, understated borders, and a calm indigo progress indicator.",
+    "layoutStructure": "Top row aligns headline copy on the left with circular prev/next buttons on the right. Below sits a CSS scroll-snap track of uniform flex cards followed by a slim full-width progress bar and percentage readout.",
+    "typographyAndColor": "Semantic tokens (`bg-background`, `bg-card`, `bg-muted`, `border-border`, `text-foreground`, `text-muted-foreground`, `text-brand`) ensure balanced contrast in both light and dark modes.",
+    "motionSpec": "Relies on native smooth scrolling with zero heavy animation library dependencies. Honors `prefers-reduced-motion` via JS media-query checks for `scrollBy` and Tailwind `motion-reduce:transition-none` utilities.",
+    "responsiveBehavior": "Cards size to `84%` width on mobile to hint at the next item, `62%` on tablets (`sm`), and `36%` on desktop (`lg`) showing nearly three cards per row.",
+    "adaptationNotes": "Swap the local `/media/features/feature-*.webp` assets for real product screenshots with matching 16:10 aspect ratios. Omit `href` and `ctaLabel` on cards that do not link out.",
+    "customizationHooks": [
+      "Provide custom cards and links via the `cards` prop",
+      "Adjust card width classes (`sm:w-[62%] lg:w-[36%]`) to change visible slide count",
+      "Style the progress bar fill or hide the percentage readout",
+      "Attach analytics callbacks inside `scrollByCard`"
+    ]
+  }
+}

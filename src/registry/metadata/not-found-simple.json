@@ -1,0 +1,42 @@
+{
+  "slug": "not-found-simple",
+  "title": "Minimal Centered 404 Page",
+  "exportName": "NotFoundSimple",
+  "description": "Zero-JavaScript centered 404 error view with monospace code label, crisp headline, reassuring copy, and dual pill recovery buttons.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": ["404", "simple", "minimal", "centered", "ssr", "error-page"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    { "name": "code", "type": "string", "defaultValue": "\"404\"", "description": "Displayed status code." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Page not found\"", "description": "Main heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"Sorry, we couldn't find...\"", "description": "Short explanation." },
+    { "name": "primaryHref", "type": "string", "defaultValue": "\"/\"", "description": "Home action URL." }
+  ],
+  "usageSnippet": "import { NotFoundSimple } from \"@/registry/components/not-found-simple\";\n\nexport default function NotFound() {\n  return <NotFoundSimple />;\n}",
+  "seo": {
+    "title": "Minimal Centered 404 Error Page — Tenon UI",
+    "description": "Clean Server Component 404 page with crisp typography, monospace status code, and dark-mode semantic tokens built in Tailwind CSS v4.",
+    "keywords": ["simple 404 page", "minimal not found react", "tailwind error page", "ssr 404 component", "nextjs not-found"]
+  },
+  "relatedSlugs": ["not-found-split-links", "not-found-isometric", "not-found-lamp", "not-found-cable-crew"],
+  "promptSpec": {
+    "purpose": "Provide a timeless, zero-hydration 404 fallback that blends seamlessly into any SaaS or documentation site.",
+    "visualMood": "Quiet typographic minimalism with high legibility and balanced vertical breathing room.",
+    "layoutStructure": "Centered max-w-lg column containing mono code eyebrow, h1 headline, description, and wrapping pill button pair.",
+    "typographyAndColor": "Semantic tokens with brand-colored status code and high-contrast primary pill button.",
+    "motionSpec": "Static Server Component with subtle CSS hover transitions.",
+    "responsiveBehavior": "Buttons wrap gracefully on narrow viewports with consistent spacing.",
+    "adaptationNotes": "Swap anchor tags for next/link Link in Next.js App Router projects.",
+    "customizationHooks": ["Add contact-support link beneath buttons", "Reuse for 500 or maintenance pages by changing code prop", "Overlay on subtle dot-grid background"]
+  }
+}

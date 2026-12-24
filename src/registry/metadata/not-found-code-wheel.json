@@ -1,0 +1,41 @@
+{
+  "slug": "not-found-code-wheel",
+  "title": "Interactive 404 Combination Dial",
+  "exportName": "NotFoundCodeWheel",
+  "description": "Tactile three-digit HTTP status wheel letting visitors spin tumblers from 404 to 200 with instant feedback and home link.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": ["404", "dial", "wheel", "interactive", "http", "error-page"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "heading", "type": "string", "defaultValue": "\"Wrong combination\"", "description": "Headline beneath the tumbler dials." },
+    { "name": "description", "type": "string", "defaultValue": "\"You dialed a route...\"", "description": "Supporting recovery copy." },
+    { "name": "homeHref", "type": "string", "defaultValue": "\"/\"", "description": "Primary recovery link URL." }
+  ],
+  "usageSnippet": "import { NotFoundCodeWheel } from \"@/registry/components/not-found-code-wheel\";\n\nexport default function NotFound() {\n  return <NotFoundCodeWheel />;\n}",
+  "seo": {
+    "title": "Interactive 404 Combination Dial — Tenon UI",
+    "description": "Clever React and Tailwind CSS v4 404 error screen with clickable HTTP status code tumblers and an easter-egg 200 OK state.",
+    "keywords": ["404 dial ui", "interactive 404 react", "status code wheel", "tailwind error page", "creative not found"]
+  },
+  "relatedSlugs": ["not-found-simple", "not-found-maze", "not-found-cable-crew", "not-found-newton-cradle"],
+  "promptSpec": {
+    "purpose": "Add lighthearted developer personality to 404 pages while keeping the home action unmistakably clear.",
+    "visualMood": "Precision mechanical combination lock styled with crisp hairline borders and bold monospace numerals.",
+    "layoutStructure": "Three equal vertical tumbler cards with increment/decrement buttons above hint text, headline, copy, and action pills.",
+    "typographyAndColor": "Tabular mono digits, semantic card surfaces, emerald highlight when dialed to 200.",
+    "motionSpec": "Crisp button hover transitions and instant numeral updates; zero heavy JS.",
+    "responsiveBehavior": "Compact w-20 wheels fit comfortably at 375px and expand to w-24 on sm+.",
+    "adaptationNotes": "Every increment/decrement button carries an explicit aria-label for keyboard and assistive tech users.",
+    "customizationHooks": ["Trigger router.push('/') automatically on 200", "Add scroll-wheel gesture support", "Map 418/500 easter-egg messages"]
+  }
+}

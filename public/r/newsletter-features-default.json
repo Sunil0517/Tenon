@@ -1,0 +1,84 @@
+{
+  "slug": "newsletter-features-default",
+  "title": "Newsletter Signup with Perks",
+  "exportName": "NewsletterFeaturesDefault",
+  "description": "Horizontal newsletter band pairing an email capture form on the left with two concise subscriber value cards on the right.",
+  "category": "forms-newsletters",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "newsletter",
+    "signup",
+    "perks",
+    "split",
+    "email",
+    "dark-mode"
+  ],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Changelog Notes\"",
+      "description": "Uppercase eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Stay ahead of every release\"",
+      "description": "Primary heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Subscribe for monthly engineering notes...\"",
+      "description": "Short value statement."
+    }
+  ],
+  "usageSnippet": "import { NewsletterFeaturesDefault } from \"@/registry/components/newsletter-features-default\";\n\nexport default function Demo() {\n  return <NewsletterFeaturesDefault />;\n}",
+  "seo": {
+    "title": "Newsletter Signup with Perks — Tenon UI",
+    "description": "Two-column React and Tailwind v4 newsletter signup section pairing an inline email form with two concise cadence and early-access benefit tiles.",
+    "keywords": [
+      "newsletter with features",
+      "email signup section",
+      "tailwind subscribe band",
+      "saas newsletter ui",
+      "nextjs form"
+    ]
+  },
+  "relatedSlugs": [
+    "newsletter-centered-card",
+    "newsletter-side-by-side",
+    "footer-wordmark-newsletter",
+    "cta-lead-magnet"
+  ],
+  "promptSpec": {
+    "purpose": "Increase newsletter signups by pairing the email input directly with clear cadence and subscriber expectations.",
+    "visualMood": "Structured SaaS footer band using subtle card elevation and two clean semantic icon tiles.",
+    "layoutStructure": "Full-bleed border-y bg-card section holding max-w-6xl 12-column grid (7 cols copy+form, 5 cols 2-up perk <dl> cards).",
+    "typographyAndColor": "Semantic tokens contrasting bg-card outer band with bg-background perk cards and brand icon chips.",
+    "motionSpec": "Minimal CSS hover/focus transitions; zero animation library overhead.",
+    "responsiveBehavior": "Stacks form above perk cards below lg breakpoint.",
+    "adaptationNotes": "Ideal positioned just above the global footer on docs and blog hubs.",
+    "customizationHooks": [
+      "Swap perks to match spam-free/open-source promises",
+      "Add live subscriber count pill",
+      "Wire API submit handler"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState, type FormEvent } from \"react\";\nimport { Calendar, CheckCircle2, Sparkles } from \"lucide-react\";\n\nexport interface NewsletterFeaturesDefaultProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  className?: string;\n}\n\nexport function NewsletterFeaturesDefault({\n  eyebrow = \"Changelog Notes\",\n  heading = \"Stay ahead of every release\",\n  description = \"Subscribe for monthly engineering notes, fresh component drops, and practical frontend architecture guides.\",\n  className = \"\",\n}: NewsletterFeaturesDefaultProps) {\n  const [email, setEmail] = useState(\"\");\n  const [done, setDone] = useState(false);\n\n  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {\n    e.preventDefault();\n    if (!email.includes(\"@\")) return;\n    setDone(true);\n  };\n\n  return (\n    <section className={`w-full border-y border-border bg-card py-20 text-card-foreground sm:py-24 ${className}`}>\n      <div className=\"mx-auto grid max-w-6xl gap-12 px-6 sm:px-8 lg:grid-cols-12 lg:items-center\">\n        <div className=\"lg:col-span-7\">\n          <p className=\"font-mono text-xs uppercase tracking-[0.18em] text-brand\">{eyebrow}</p>\n          <h2 className=\"mt-3 text-3xl font-semibold tracking-tight text-card-foreground sm:text-4xl\">\n            {heading}\n          </h2>\n          <p className=\"mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base\">\n            {description}\n          </p>\n\n          {done ? (\n            <p className=\"mt-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-700 dark:text-emerald-300\">\n              <CheckCircle2 className=\"h-4 w-4\" aria-hidden=\"true\" />\n              You&apos;re on the list!\n            </p>\n          ) : (\n            <form onSubmit={handleSubmit} className=\"mt-7 flex max-w-md flex-col gap-2.5 sm:flex-row\">\n              <label htmlFor=\"nl-feat-email\" className=\"sr-only\">Email address</label>\n              <input\n                id=\"nl-feat-email\"\n                type=\"email\"\n                required\n                value={email}\n                onChange={(e) => setEmail(e.target.value)}\n                placeholder=\"name@company.com\"\n                className=\"h-10 flex-1 rounded-lg border border-input bg-background px-3.5 text-sm text-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/20\"\n              />\n              <button\n                type=\"submit\"\n                className=\"h-10 shrink-0 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 cursor-pointer\"\n              >\n                Subscribe\n              </button>\n            </form>\n          )}\n        </div>\n\n        <dl className=\"grid gap-6 sm:grid-cols-2 lg:col-span-5\">\n          <div className=\"rounded-xl border border-border bg-background p-5\">\n            <span className=\"flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-brand\">\n              <Calendar className=\"h-4 w-4\" aria-hidden=\"true\" />\n            </span>\n            <dt className=\"mt-4 text-sm font-semibold text-foreground\">Monthly cadence</dt>\n            <dd className=\"mt-1.5 text-xs leading-relaxed text-muted-foreground\">\n              Curated release highlights sent once a month—never noisy daily blasts.\n            </dd>\n          </div>\n          <div className=\"rounded-xl border border-border bg-background p-5\">\n            <span className=\"flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-brand\">\n              <Sparkles className=\"h-4 w-4\" aria-hidden=\"true\" />\n            </span>\n            <dt className=\"mt-4 text-sm font-semibold text-foreground\">Early access</dt>\n            <dd className=\"mt-1.5 text-xs leading-relaxed text-muted-foreground\">\n              Preview upcoming components, AI prompt templates, and token packs first.\n            </dd>\n          </div>\n        </dl>\n      </div>\n    </section>\n  );\n}\n\nexport default NewsletterFeaturesDefault;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

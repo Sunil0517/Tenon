@@ -1,0 +1,92 @@
+{
+  "slug": "not-found-marquee",
+  "title": "Dual Kinetic Marquee 404 Page",
+  "exportName": "NotFoundMarquee",
+  "description": "High-impact editorial 404 view framed by two opposing infinite Framer Motion typography ribbons and clean recovery CTAs.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": [
+    "404",
+    "marquee",
+    "kinetic",
+    "typography",
+    "framer-motion",
+    "ticker"
+  ],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "tickerText",
+      "type": "string",
+      "defaultValue": "\"PAGE NOT FOUND · 404...\"",
+      "description": "Repeated marquee ribbon text."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"You wandered outside the grid\"",
+      "description": "Center headline."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"The address may have moved...\"",
+      "description": "Recovery description."
+    },
+    {
+      "name": "homeHref",
+      "type": "string",
+      "defaultValue": "\"/\"",
+      "description": "Primary link target."
+    }
+  ],
+  "usageSnippet": "import { NotFoundMarquee } from \"@/registry/components/not-found-marquee\";\n\nexport default function NotFound() {\n  return <NotFoundMarquee />;\n}",
+  "seo": {
+    "title": "Kinetic Marquee Ticker 404 Page — Tenon UI",
+    "description": "Bold typographic 404 page framed by opposing Framer Motion ticker bands, reduced-motion safety, and dark mode in Tailwind CSS v4.",
+    "keywords": [
+      "marquee 404 page",
+      "kinetic typography error",
+      "tailwind ticker not found",
+      "framer motion 404",
+      "nextjs error"
+    ]
+  },
+  "relatedSlugs": [
+    "content-marquee-ticker",
+    "not-found-simple",
+    "not-found-falling-cards",
+    "not-found-split-links"
+  ],
+  "promptSpec": {
+    "purpose": "Give creative studios, SaaS launches, and editorial publications an expressive kinetic 404 page.",
+    "visualMood": "Graphic poster layout combining giant translucent display ribbons with crisp centered sans-serif copy.",
+    "layoutStructure": "Flex-column full-height section: top marquee band, centered message and button pair, bottom opposing marquee band.",
+    "typographyAndColor": "Semantic tokens, mono display ticker tracks, subtle brand-tinted bottom band.",
+    "motionSpec": "Seamless -50% infinite linear Framer Motion loops; completely paused under useReducedMotion().",
+    "responsiveBehavior": "Marquee scales smoothly from text-2xl to text-4xl; buttons wrap below sm.",
+    "adaptationNotes": "Duplicate span inside flex track carries aria-hidden='true' so screen readers only announce text once.",
+    "customizationHooks": [
+      "Adjust scroll duration for faster or calmer tempo",
+      "Pause ribbons on hover",
+      "Replace bottom band with quick links"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport { Home, ArrowUpRight } from \"lucide-react\";\n\nexport interface NotFoundMarqueeProps {\n  tickerText?: string;\n  heading?: string;\n  description?: string;\n  homeHref?: string;\n  docsHref?: string;\n}\n\nexport function NotFoundMarquee({\n  tickerText = \"PAGE NOT FOUND · 404 · OFF THE MAP · \",\n  heading = \"You wandered outside the grid\",\n  description = \"The address may have moved or been renamed. Pick a working route below and we'll get you right back on track.\",\n  homeHref = \"/\",\n  docsHref = \"/components\",\n}: NotFoundMarqueeProps) {\n  const prefersReduced = useReducedMotion();\n  const track = Array.from({ length: 6 }, () => tickerText).join(\"\");\n\n  return (\n    <section className=\"flex min-h-[540px] w-full flex-col justify-between overflow-hidden bg-background py-12 text-foreground\">\n      {/* Top marquee band */}\n      <div className=\"overflow-hidden border-y border-border bg-muted/40 py-4\">\n        <motion.div\n          className=\"flex w-max whitespace-nowrap font-mono text-2xl font-bold tracking-widest text-foreground/20 sm:text-4xl\"\n          animate={prefersReduced ? undefined : { x: [\"0%\", \"-50%\"] }}\n          transition={\n            prefersReduced\n              ? undefined\n              : { repeat: Number.POSITIVE_INFINITY, duration: 24, ease: \"linear\" }\n          }\n        >\n          <span className=\"pr-8\">{track}</span>\n          <span className=\"pr-8\" aria-hidden=\"true\">\n            {track}\n          </span>\n        </motion.div>\n      </div>\n\n      {/* Center copy */}\n      <div className=\"mx-auto max-w-2xl px-6 py-12 text-center\">\n        <h1 className=\"text-4xl font-semibold tracking-tight sm:text-5xl\">\n          {heading}\n        </h1>\n        <p className=\"mx-auto mt-4 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base\">\n          {description}\n        </p>\n\n        <div className=\"mt-8 flex flex-wrap items-center justify-center gap-3\">\n          <a\n            href={homeHref}\n            className=\"inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90\"\n          >\n            <Home className=\"h-4 w-4\" aria-hidden=\"true\" />\n            Take me home\n          </a>\n          <a\n            href={docsHref}\n            className=\"inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-6 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted\"\n          >\n            Browse components\n            <ArrowUpRight className=\"h-4 w-4\" aria-hidden=\"true\" />\n          </a>\n        </div>\n      </div>\n\n      {/* Bottom reverse marquee band */}\n      <div className=\"overflow-hidden border-y border-border bg-brand/5 py-3\">\n        <motion.div\n          className=\"flex w-max whitespace-nowrap font-mono text-sm font-semibold tracking-[0.22em] text-brand\"\n          animate={prefersReduced ? undefined : { x: [\"-50%\", \"0%\"] }}\n          transition={\n            prefersReduced\n              ? undefined\n              : { repeat: Number.POSITIVE_INFINITY, duration: 28, ease: \"linear\" }\n          }\n        >\n          <span className=\"pr-6\">{track}</span>\n          <span className=\"pr-6\" aria-hidden=\"true\">\n            {track}\n          </span>\n        </motion.div>\n      </div>\n    </section>\n  );\n}\n\nexport default NotFoundMarquee;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

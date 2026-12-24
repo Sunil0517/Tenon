@@ -1,0 +1,83 @@
+{
+  "slug": "feature-offset-checklist",
+  "title": "Offset Sticky Checklist",
+  "exportName": "FeatureOffsetChecklist",
+  "description": "Asymmetric Server Component pairing a sticky left intro headline against a generous right-hand hairline checklist with crisp icons.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["checklist", "server-component", "static", "sticky", "asymmetric", "hairline"],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Enterprise Readiness\"",
+      "description": "Uppercase label rendered above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Quiet reliability built into every default\"",
+      "description": "Primary headline anchored in the sticky left column."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Skip months of boilerplate hardening...\"",
+      "description": "Supporting paragraph directly beneath the headline."
+    },
+    {
+      "name": "items",
+      "type": "OffsetChecklistItem[]",
+      "defaultValue": "DEFAULT_ITEMS",
+      "description": "Checklist rows with id, title, description, short mono meta pill, and Lucide icon."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional CSS classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { FeatureOffsetChecklist } from \"@/registry/components/feature-offset-checklist\";\n\nexport default function SecurityChecklist() {\n  return (\n    <FeatureOffsetChecklist\n      eyebrow=\"Security Defaults\"\n      heading=\"Built for calm production releases\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Asymmetric Sticky Checklist Feature Section",
+    "description": "Pair a sticky left intro headline with a generous right-hand hairline checklist and crisp icons in a fast static Next.js Server Component.",
+    "keywords": [
+      "offset checklist component",
+      "sticky left feature section",
+      "react server component checklist",
+      "hairline list tailwind v4",
+      "enterprise feature section"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-dot-navigation-scroll",
+    "feature-curved-integration",
+    "feature-integration-stack"
+  ],
+  "promptSpec": {
+    "purpose": "Present six trust, compliance, or default capability highlights with maximum legibility and zero client-side JavaScript overhead.",
+    "visualMood": "Restrained architectural typography with open whitespace, hairline horizontal dividers, crisp square icon tiles, and calm monospace badges.",
+    "layoutStructure": "Asymmetric 12-column layout: the left 5 columns hold a sticky eyebrow, display heading, summary copy, and safeguard count pill; the right 7 columns display a vertical `divide-y` list of feature rows.",
+    "typographyAndColor": "Built purely on semantic Tailwind v4 tokens (`bg-background`, `bg-card`, `bg-secondary`, `border-border`, `text-foreground`, `text-muted-foreground`, `text-brand`) with native `.dark` mode support.",
+    "motionSpec": "Completely static Server Component with zero client bundle or motion dependencies; subtle row surface hover tint provides gentle reading guidance.",
+    "responsiveBehavior": "Stacks cleanly below `lg` with the intro column above the hairline list; `lg:sticky lg:top-24` activates only on desktop viewports.",
+    "adaptationNotes": "Avoid putting `overflow: hidden` on ancestor wrappers so sticky positioning remains active. Replace `items` with domain-specific guarantees such as SLAs, onboarding perks, or API limits.",
+    "customizationHooks": [
+      "Pass custom checklist rows and static Lucide icons via `items`",
+      "Adjust `lg:top-24` offset to clear fixed navigation headers",
+      "Change `divide-y` spacing (`py-7`) for denser or airier rhythm",
+      "Swap the safeguard count pill for a primary link or documentation button"
+    ]
+  }
+}

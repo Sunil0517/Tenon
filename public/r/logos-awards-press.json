@@ -1,0 +1,106 @@
+{
+  "slug": "logos-awards-press",
+  "title": "Press Mentions Strip",
+  "exportName": "LogosAwardsPress",
+  "description": "As featured in press mention strip combining monochrome partner wordmarks with clickable pull-quote excerpts.",
+  "category": "logo-clouds",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "press",
+    "mentions",
+    "quotes",
+    "logo-cloud",
+    "server-component",
+    "editorial"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/logos/fieldnote.svg",
+    "/media/logos/meridian.svg",
+    "/media/logos/halcyon.svg",
+    "/media/logos/cairn.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"As featured in\"",
+      "description": "Small uppercase label above the press heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Press notes and editorial reviews\"",
+      "description": "Section title positioned along the left edge of the header rule."
+    },
+    {
+      "name": "pressKitLabel",
+      "type": "string",
+      "defaultValue": "\"Download press kit\"",
+      "description": "Optional right-aligned link label for press assets."
+    },
+    {
+      "name": "pressKitHref",
+      "type": "string",
+      "defaultValue": "\"#press-kit\"",
+      "description": "Target URL for the press kit action link."
+    },
+    {
+      "name": "mentions",
+      "type": "PressMention[]",
+      "defaultValue": "4 default press pull-quote cards",
+      "description": "Array of publication entries with logoSrc, quote excerpt, section label, date, and href."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional extra Tailwind classes applied to the section."
+    }
+  ],
+  "usageSnippet": "import { LogosAwardsPress } from \"@/components/logos-awards-press\";\n\nexport default function Page() {\n  return <LogosAwardsPress />;\n}",
+  "seo": {
+    "title": "Press Mentions & Pull-Quote Strip | Tenon UI",
+    "description": "An editorial press mention section pairing monochrome SVG wordmarks with clickable pull-quote excerpts and dates as a zero-JS Server Component.",
+    "keywords": [
+      "press mentions",
+      "as featured in section",
+      "pull quote logo cloud",
+      "editorial social proof"
+    ]
+  },
+  "relatedSlugs": [
+    "logos-award-cabinet",
+    "logos-cloud-default",
+    "logos-split"
+  ],
+  "promptSpec": {
+    "purpose": "Combine publication recognition with substantive editorial pull-quotes so visitors can click straight through to reviews and features.",
+    "visualMood": "Publication-grade, calm, literary, and high-trust with balanced card whitespace.",
+    "layoutStructure": "Top header row bounded by a bottom hairline rule above a spacious 2x2 grid of clickable anchor cards, each pairing a monochrome SVG wordmark and date with a blockquote and footer link cue.",
+    "typographyAndColor": "Uses semantic surface tokens (bg-card, border-border, text-foreground, text-muted-foreground) and applies dark:invert to monochrome SVG wordmarks for sharp contrast in both themes.",
+    "motionSpec": "Zero JavaScript runtime; relies on subtle CSS border, background tint, logo opacity, and arrow translation transitions on hover.",
+    "responsiveBehavior": "Stacks neatly into a single column on mobile viewports and expands into a comfortable 2x2 grid from md upward for ideal quote reading measure.",
+    "adaptationNotes": "Connect each mention href to external press articles, case studies, or internal newsroom posts.",
+    "customizationHooks": [
+      "Switch md:grid-cols-2 to lg:grid-cols-4 if using shorter one-sentence quotes.",
+      "Replace publication SVG paths in mentions with your own dark-on-transparent marks.",
+      "Hide the press kit link by passing an empty pressKitLabel.",
+      "Customize the Read excerpt footer cue text per publication type."
+    ]
+  },
+  "sourceCode": "import { ArrowUpRight } from \"lucide-react\";\n\nexport interface PressMention {\n  id: string;\n  publication: string;\n  logoSrc: string;\n  logoAlt: string;\n  quote: string;\n  section: string;\n  date: string;\n  href?: string;\n}\n\nexport interface LogosAwardsPressProps {\n  eyebrow?: string;\n  heading?: string;\n  pressKitLabel?: string;\n  pressKitHref?: string;\n  mentions?: PressMention[];\n  className?: string;\n}\n\nconst DEFAULT_MENTIONS: PressMention[] = [\n  {\n    id: \"fieldnote-review\",\n    publication: \"fieldnote\",\n    logoSrc: \"/media/logos/fieldnote.svg\",\n    logoAlt: \"fieldnote\",\n    quote:\n      \"A refreshingly disciplined toolkit that removes layout guesswork without locking teams into a heavy runtime.\",\n    section: \"Product Review\",\n    date: \"Oct 2026\",\n    href: \"#press-fieldnote\",\n  },\n  {\n    id: \"meridian-feature\",\n    publication: \"Meridian\",\n    logoSrc: \"/media/logos/meridian.svg\",\n    logoAlt: \"Meridian\",\n    quote:\n      \"Every section ships with calm typographic hierarchy and dark mode parity straight out of the box.\",\n    section: \"Design Systems\",\n    date: \"Sep 2026\",\n    href: \"#press-meridian\",\n  },\n  {\n    id: \"halcyon-journal\",\n    publication: \"Halcyon\",\n    logoSrc: \"/media/logos/halcyon.svg\",\n    logoAlt: \"Halcyon\",\n    quote:\n      \"Probably the cleanest way for small product studios to assemble editorial landing pages in an afternoon.\",\n    section: \"Quarterly Index\",\n    date: \"Aug 2026\",\n    href: \"#press-halcyon\",\n  },\n  {\n    id: \"cairn-dispatch\",\n    publication: \"cairn\",\n    logoSrc: \"/media/logos/cairn.svg\",\n    logoAlt: \"cairn\",\n    quote:\n      \"Semantic tokens and zero bloat make customization feel effortless when migrating legacy marketing pages.\",\n    section: \"Frontend Craft\",\n    date: \"Jul 2026\",\n    href: \"#press-cairn\",\n  },\n];\n\nexport function LogosAwardsPress({\n  eyebrow = \"As featured in\",\n  heading = \"Press notes and editorial reviews\",\n  pressKitLabel = \"Download press kit\",\n  pressKitHref = \"#press-kit\",\n  mentions = DEFAULT_MENTIONS,\n  className = \"\",\n}: LogosAwardsPressProps) {\n  return (\n    <section\n      className={`w-full bg-background py-16 text-foreground md:py-24 ${className}`.trim()}\n    >\n      <div className=\"mx-auto max-w-6xl px-6\">\n        <div className=\"flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end\">\n          <div>\n            {eyebrow ? (\n              <p className=\"font-mono text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground\">\n                {eyebrow}\n              </p>\n            ) : null}\n            {heading ? (\n              <h2 className=\"mt-2 text-2xl font-semibold tracking-tight text-foreground md:text-3xl\">\n                {heading}\n              </h2>\n            ) : null}\n          </div>\n\n          {pressKitLabel ? (\n            <a\n              href={pressKitHref}\n              className=\"group inline-flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n            >\n              <span>{pressKitLabel}</span>\n              <ArrowUpRight\n                className=\"h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5\"\n                aria-hidden=\"true\"\n              />\n            </a>\n          ) : null}\n        </div>\n\n        <div className=\"mt-8 grid grid-cols-1 gap-4 md:grid-cols-2\">\n          {mentions.map((mention) => (\n            <a\n              key={mention.id}\n              href={mention.href ?? `#${mention.id}`}\n              className=\"group flex h-full flex-col justify-between rounded-xl border border-border bg-card p-6 transition-colors duration-200 hover:border-foreground/20 hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:p-7\"\n            >\n              <div>\n                <div className=\"flex items-center justify-between gap-4\">\n                  <img\n                    src={mention.logoSrc}\n                    alt={mention.logoAlt}\n                    width={140}\n                    height={36}\n                    className=\"h-6 w-auto opacity-75 transition-opacity duration-200 group-hover:opacity-100 dark:invert\"\n                  />\n                  <span className=\"inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground tabular-nums\">\n                    {mention.date}\n                    <ArrowUpRight\n                      className=\"h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground\"\n                      aria-hidden=\"true\"\n                    />\n                  </span>\n                </div>\n\n                <blockquote className=\"mt-6 text-base leading-relaxed text-foreground/90\">\n                  &ldquo;{mention.quote}&rdquo;\n                </blockquote>\n              </div>\n\n              <div className=\"mt-6 flex items-center justify-between border-t border-border/70 pt-3.5 text-xs text-muted-foreground\">\n                <span>{mention.section}</span>\n                <span className=\"font-medium text-foreground/80 transition-colors group-hover:text-foreground\">\n                  Read excerpt\n                </span>\n              </div>\n            </a>\n          ))}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default LogosAwardsPress;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

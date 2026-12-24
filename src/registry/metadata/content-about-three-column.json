@@ -1,0 +1,44 @@
+{
+  "slug": "content-about-three-column",
+  "title": "Three-Column Mission & About",
+  "exportName": "ContentAboutThreeColumn",
+  "description": "Balanced studio mission section with three equal hairline-topped columns for Principles, Craft, and Impact plus staggered reveals.",
+  "category": "content-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["about", "mission", "three-column", "editorial", "framer-motion", "values"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Our Mission\"", "description": "Uppercase monospace eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"We build calm, durable software...\"", "description": "Primary mission statement headline." },
+    { "name": "intro", "type": "string", "defaultValue": "\"Founded in 2019, Meridian Studio...\"", "description": "Supporting studio introduction paragraph." },
+    { "name": "columns", "type": "AboutColumnItem[]", "defaultValue": "DEFAULT_COLUMNS", "description": "Three pillar columns with index, icon key, title, body, and metric." },
+    { "name": "footnoteLabel", "type": "string", "defaultValue": "\"Operating cadence\"", "description": "Left footer strip caption." },
+    { "name": "footnoteValue", "type": "string", "defaultValue": "\"Independent studio...\"", "description": "Right footer strip detail text." }
+  ],
+  "usageSnippet": "import { ContentAboutThreeColumn } from \"@/registry/components/content-about-three-column\";\n\nexport default function Demo() {\n  return <ContentAboutThreeColumn />;\n}",
+  "seo": {
+    "title": "Three-Column Mission & About — Tenon UI",
+    "description": "Balanced React and Tailwind v4 studio mission section featuring three equal hairline-topped columns, icon chips, tabular indices, and smooth scroll reveals.",
+    "keywords": ["about section", "three column values", "mission statement tailwind", "company principles ui", "framer motion about"]
+  },
+  "relatedSlugs": ["content-sticky-default", "stats-three-column", "team-grid-default", "content-statement-reveal"],
+  "promptSpec": {
+    "purpose": "Articulate company philosophy, principles, and operating standards in a calm, balanced three-column band.",
+    "visualMood": "Editorial restraint pairing wide typographic hierarchy, crisp top hairline rules, and quiet monospace indices.",
+    "layoutStructure": "Max-w-6xl 12-column intro row (7 cols title, 5 cols intro) above a 3-column article grid with bottom footnote strip.",
+    "typographyAndColor": "Semantic tokens with brand icon accents, tabular monospace indices, and subtle border-border/70 inner dividers.",
+    "motionSpec": "Staggered whileInView fade-and-rise (y: 18–22 to 0, 90ms stagger) respecting useReducedMotion.",
+    "responsiveBehavior": "Stacks intro and three columns gracefully on mobile before expanding to md:grid-cols-3.",
+    "adaptationNotes": "Great opening section for About, Manifesto, or Engineering Culture pages.",
+    "customizationHooks": ["Swap the three Lucide icons for domain-specific symbols", "Link each column metric to a public handbook page", "Drop framer-motion for a pure Server Component"]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "slug": "hero-object-showcase",
+  "title": "Architectural Object Showcase Hero",
+  "exportName": "HeroObjectShowcase",
+  "description": "Luxury minimalist split hero framing a sculptural studio photograph on an architectural plinth with subtle floating depth and a refined specification ledger.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["minimalist", "luxury", "hardware", "product", "editorial", "plinth"],
+  "featured": false,
+  "trending": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "subtle",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": ["/media/heroes/hero-studio-monolith.jpg"],
+  "props": [
+    { "name": "collection", "type": "string", "defaultValue": "\"SOLVAY ATELIER · EDITION 07\"", "description": "Tracked uppercase collection caption above the title." },
+    { "name": "headline", "type": "string", "defaultValue": "\"Form carved for quiet listening.\"", "description": "Medium-weight minimalist display heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"Machined from a single billet...\"", "description": "Refined material and craft description." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Reserve edition\"", "description": "Primary pill button text." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#reserve\"", "description": "Primary button URL." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"Inspect acoustics\"", "description": "Secondary outlined pill button text." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#specs\"", "description": "Secondary button URL." },
+    { "name": "imageSrc", "type": "string", "defaultValue": "\"/media/heroes/hero-studio-monolith.jpg\"", "description": "Studio object photograph displayed inside the plinth frame." },
+    { "name": "imageAlt", "type": "string", "defaultValue": "\"Sculptural monolithic acoustic object...\"", "description": "Accessible alternative text for the studio photo." },
+    { "name": "plinthLabel", "type": "string", "defaultValue": "\"MONOLITH ONE · ANODIZED SLATE\"", "description": "Tracked caption resting along the plinth base divider." },
+    { "name": "specs", "type": "ObjectSpecItem[]", "defaultValue": "[3 material specifications]", "description": "Hairline key-value rows beneath the action buttons." }
+  ],
+  "usageSnippet": "import HeroObjectShowcase from \"@/registry/components/hero-object-showcase\";\n\nexport default function Page() {\n  return <HeroObjectShowcase collection=\"ARCHIVE · 2026\" headline=\"Precision crafted daily objects.\" />;\n}",
+  "seo": {
+    "title": "Architectural Object Showcase Hero — Tenon UI",
+    "description": "Luxury minimalist React and Tailwind v4 hero showcasing sculptural studio photography on an architectural plinth with subtle floating motion and spec ledger.",
+    "keywords": ["luxury product hero", "minimalist object hero", "hardware launch hero", "plinth showcase", "editorial ecommerce hero"]
+  },
+  "relatedSlugs": ["hero-split-inset-review", "hero-glass-cube", "hero-background-image"],
+  "promptSpec": {
+    "purpose": "Present flagship hardware, furniture, audio gear, or limited editions with calm gallery poise and zero visual noise.",
+    "visualMood": "Quiet luxury, sculptural, museum-lit, refined industrial design.",
+    "layoutStructure": "Balanced 5/7 asymmetric split pairing tracked eyebrow, medium display title, pill CTAs, and hairline spec rows opposite a padded muted plinth framing a 4:3 studio photograph.",
+    "typographyAndColor": "Medium-weight tight-tracked sans headline, wide-tracked monospace captions, full-pill buttons, and restrained neutral tokens adapting smoothly between light alabaster and deep obsidian themes.",
+    "motionSpec": "Gentle 6-second infinite vertical float (-8px) on the framed photograph plate only; completely still under prefers-reduced-motion.",
+    "responsiveBehavior": "Stacks cleanly below lg with generous plinth padding stepping from p-4 on mobile to p-8 on tablet+.",
+    "adaptationNotes": "Use crisp studio lighting photography with consistent neutral backdrops to keep the architectural plinth calm and sculptural.",
+    "customizationHooks": [
+      "Swap aspect-[4/3] to aspect-square or aspect-[4/5] for tall sculptural pieces",
+      "Replace the spec rows with edition pricing and shipping window metadata",
+      "Add finish swatch buttons beneath the plinth base to swap imageSrc live",
+      "Adjust float amplitude or duration for even calmer museum stillness"
+    ]
+  }
+}

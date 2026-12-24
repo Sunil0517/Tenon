@@ -1,0 +1,73 @@
+{
+  "slug": "footer-halftone-wordmark",
+  "title": "Halftone Wordmark Footer",
+  "exportName": "FooterHalftoneWordmark",
+  "description": "Bold architectural footer featuring a crisp dotted halftone giant SVG wordmark anchored across the bottom edge.",
+  "category": "footers",
+  "family": "Navigation",
+  "tags": ["footer", "halftone", "wordmark", "svg", "architectural", "static", "server-component"],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "wordmark",
+      "type": "string",
+      "defaultValue": "\"MONOLITH\"",
+      "description": "Oversized display text rendered with the halftone dot SVG pattern."
+    },
+    {
+      "name": "tagline",
+      "type": "string",
+      "defaultValue": "\"Precision industrial robotics and fault-tolerant control hardware...\"",
+      "description": "Short mission summary displayed in the left identity column."
+    },
+    {
+      "name": "copyright",
+      "type": "string",
+      "defaultValue": "\"© 2026 Monolith Systems. All rights reserved.\"",
+      "description": "Copyright notice shown above the halftone graphic."
+    },
+    {
+      "name": "patternId",
+      "type": "string",
+      "defaultValue": "\"tenon-halftone-wordmark-dots\"",
+      "description": "Unique SVG pattern identifier; override if mounting multiple instances on one page."
+    },
+    {
+      "name": "columns",
+      "type": "FooterHalftoneColumn[]",
+      "defaultValue": "DEFAULT_COLUMNS",
+      "description": "Structured sitemap columns displayed alongside the brand lockup."
+    }
+  ],
+  "usageSnippet": "import { FooterHalftoneWordmark } from \"@/registry/components/footer-halftone-wordmark\";\n\nexport default function Demo() {\n  return <FooterHalftoneWordmark wordmark=\"MONOLITH\" />;\n}",
+  "seo": {
+    "title": "Halftone Wordmark Footer | Tenon UI",
+    "description": "Bold architectural footer featuring a giant dotted halftone SVG wordmark across the bottom edge, clean sitemap columns, and zero client JavaScript.",
+    "keywords": ["halftone footer", "giant wordmark footer", "svg dot footer", "server component footer", "tailwind footer"]
+  },
+  "relatedSlugs": ["footer-wordmark-settle", "footer-luxury-editorial", "footer-interactive-bento"],
+  "promptSpec": {
+    "purpose": "Close industrial, hardware, or architectural web pages with a memorable full-width graphic signature and zero runtime overhead.",
+    "visualMood": "Monolithic Swiss poster meets industrial engineering manual, anchored by crisp halftone dot typography fading toward the bottom frame.",
+    "layoutStructure": "Twelve-column top sitemap grid, thin horizontal meta row, and edge-to-edge SVG halftone wordmark slightly cropped along the bottom baseline.",
+    "typographyAndColor": "Uses currentColor inside an SVG pattern fill so the halftone dots automatically invert between light and dark semantic card surfaces.",
+    "motionSpec": "Pure static React Server Component with zero client JS and subtle CSS color hover transitions on links.",
+    "responsiveBehavior": "Stacks brand summary above a 2-to-3 column link grid while the responsive SVG viewBox scales cleanly at every viewport width.",
+    "adaptationNotes": "If your brand wordmark is longer than 9 characters, reduce inline fontSize on the SVG text node or widen the viewBox width.",
+    "customizationHooks": [
+      "Tune circle radii and pattern spacing inside the SVG <pattern> for finer or coarser halftone grain",
+      "Pass a distinct patternId when rendering two halftone footers on the same route",
+      "Adjust linearGradient stop opacities to deepen or soften the bottom fade",
+      "Swap text-foreground on the SVG for text-brand for an accent-tinted signature"
+    ]
+  }
+}

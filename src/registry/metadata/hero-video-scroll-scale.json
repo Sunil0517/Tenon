@@ -1,0 +1,56 @@
+{
+  "slug": "hero-video-scroll-scale",
+  "title": "Scroll-Scale Media Launch Hero",
+  "exportName": "HeroVideoScrollScale",
+  "description": "Centered product launch hero where a rounded 16:9 media frame backed by a prism poster or optional videoSrc smoothly scales wider as the page scrolls.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["video", "scroll", "scale", "launch", "media", "animated"],
+  "featured": true,
+  "trending": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": ["/media/heroes/hero-glass-prism.jpg"],
+  "props": [
+    { "name": "badge", "type": "string", "defaultValue": "\"Prism Optics Engine\"", "description": "Icon pill displayed above the launch headline." },
+    { "name": "headline", "type": "string", "defaultValue": "\"Color fidelity built to expand with the frame.\"", "description": "Centered display heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"Real-time HDR grading, spectral lens emulation...\"", "description": "Supporting summary beneath the heading." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Try Prism free\"", "description": "Primary pill button label." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#try\"", "description": "Primary button URL." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"Watch keynote\"", "description": "Secondary outlined pill button label." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#keynote\"", "description": "Secondary button URL." },
+    { "name": "posterUrl", "type": "string", "defaultValue": "\"/media/heroes/hero-glass-prism.jpg\"", "description": "Default still preview image and video poster." },
+    { "name": "posterAlt", "type": "string", "defaultValue": "\"Refracted glass prism showcase still...\"", "description": "Accessible alt text for the preview image." },
+    { "name": "videoSrc", "type": "string | undefined", "defaultValue": "undefined", "description": "Optional MP4/WebM source; renders a muted looping video element only when passed." },
+    { "name": "caption", "type": "string", "defaultValue": "\"PRISM 4.0 · REAL-TIME SPECTRAL PIPELINE\"", "description": "Tracked uppercase label inside the bottom overlay strip." },
+    { "name": "durationLabel", "type": "string", "defaultValue": "\"01:48 PREVIEW\"", "description": "Monospace runtime pill on the bottom right corner." }
+  ],
+  "usageSnippet": "import HeroVideoScrollScale from \"@/registry/components/hero-video-scroll-scale\";\n\nexport default function Page() {\n  return <HeroVideoScrollScale posterUrl=\"/media/heroes/hero-glass-prism.jpg\" />;\n}",
+  "seo": {
+    "title": "Scroll-Scale Media Launch Hero — Tenon UI",
+    "description": "Centered React and Tailwind v4 launch hero where a rounded 16:9 media frame scales wider on scroll using Framer Motion useScroll and optional videoSrc.",
+    "keywords": ["scroll scale hero", "video launch hero", "framer motion scale", "product reveal hero", "media preview hero"]
+  },
+  "relatedSlugs": ["hero-video-bg-cinematic", "hero-tablet-scroll", "hero-scroll-perspective"],
+  "promptSpec": {
+    "purpose": "Deliver a tactile keynote-style product reveal where the hero media canvas swells gracefully wider as the reader begins scrolling.",
+    "visualMood": "Luminous, focused, cinematic launch presentation with crisp rounded corners and restrained overlay metadata.",
+    "layoutStructure": "Centered header block above a max-w-5xl rounded-[2rem] 16:9 media container holding either an image poster or optional looping video with a bottom play badge overlay.",
+    "typographyAndColor": "High-weight negative-tracked sans heading, pill action buttons, white glass overlay badges, and semantic light/dark surface variables.",
+    "motionSpec": "useScroll + useTransform smoothly expands scale (0.84 -> 1) and lifts y (28 -> 0) over the opening scroll segment; flat full scale under prefers-reduced-motion.",
+    "responsiveBehavior": "Aspect ratio stays locked at 16:9 across mobile through wide desktop while bottom metadata wraps cleanly on narrow screens.",
+    "adaptationNotes": "Pass videoSrc to enable silent looping background footage while keeping posterUrl for instant first paint.",
+    "customizationHooks": [
+      "Adjust initial scale (0.78–0.92) for stronger or calmer zoom expansion",
+      "Attach an onClick handler to open the full keynote inside a lightbox modal",
+      "Swap aspect-[16/9] for aspect-[21/9] to achieve an anamorphic trailer frame",
+      "Replace the play overlay with live product telemetry chips"
+    ]
+  }
+}

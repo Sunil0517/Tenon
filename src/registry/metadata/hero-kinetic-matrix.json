@@ -1,0 +1,53 @@
+{
+  "slug": "hero-kinetic-matrix",
+  "title": "Kinetic Dot Matrix Hero",
+  "exportName": "HeroKineticMatrix",
+  "description": "Developer-focused centered hero set over an animated Canvas2D dot-matrix grid with shimmering wave highlights, pointer proximity glow, and copyable CLI command.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["matrix", "canvas", "developer", "cli", "dots", "interactive"],
+  "featured": true,
+  "trending": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    { "name": "badge", "type": "string", "defaultValue": "\"Buildforge Compute v3\"", "description": "Leading pill label above the display heading." },
+    { "name": "headline", "type": "string", "defaultValue": "\"Deterministic builds running on a kinetic grid.\"", "description": "Centered display headline." },
+    { "name": "description", "type": "string", "defaultValue": "\"Execute hermetic CI pipelines...\"", "description": "Supporting developer-focused copy." },
+    { "name": "installCommand", "type": "string", "defaultValue": "\"npx buildforge@latest init\"", "description": "One-click copyable CLI snippet displayed below the buttons." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Launch workspace\"", "description": "Primary action button label." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#launch\"", "description": "Primary button link destination." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"Read benchmarks\"", "description": "Secondary action button label." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#benchmarks\"", "description": "Secondary button link destination." },
+    { "name": "metaItems", "type": "Array<{ value: string; label: string }>", "defaultValue": "[3 performance metrics]", "description": "Monospace benchmark stats shown along the bottom divider." }
+  ],
+  "usageSnippet": "import HeroKineticMatrix from \"@/registry/components/hero-kinetic-matrix\";\n\nexport default function Page() {\n  return <HeroKineticMatrix installCommand=\"npm create my-app@latest\" />;\n}",
+  "seo": {
+    "title": "Kinetic Dot Matrix Hero — Tenon UI",
+    "description": "Developer React and Tailwind CSS v4 hero overlaid on an animated Canvas2D dot-matrix grid with shimmering highlights, pointer reactivity, and CLI copy button.",
+    "keywords": ["dot matrix hero", "developer hero section", "canvas grid background", "cli install hero", "animated matrix react"]
+  },
+  "relatedSlugs": ["hero-kinetic-type", "hero-globe-showcase", "sparkles-background"],
+  "promptSpec": {
+    "purpose": "Give developer tools, CI platforms, and SDKs a crisp, energetic opening canvas with immediate CLI onboarding right above the fold.",
+    "visualMood": "Precision technical, sharp, atmospheric, and modern with subtle brand-tinted shimmer waves across a muted dot field.",
+    "layoutStructure": "Centered max-w-5xl stack (badge, large display title, copy, dual CTAs, copyable CLI pill, 3-column benchmark strip) layered above a full-bleed Canvas2D field with a soft center readability scrim.",
+    "typographyAndColor": "Heavy negative-tracked sans heading contrasted with monospace CLI pill and metric numerals; Canvas2D automatically syncs foreground and brand variables on theme changes.",
+    "motionSpec": "Diagonal sine shimmer wave across the 28px dot grid plus smooth pointer proximity radius brightening; pauses RAF animation automatically when prefers-reduced-motion is active.",
+    "responsiveBehavior": "Canvas resizes fluidly via ResizeObserver while benchmark stats collapse cleanly to a single column below sm.",
+    "adaptationNotes": "Change the CLI command string to your package manager snippet and swap benchmarks for latency, throughput, or bundle-size proofs.",
+    "customizationHooks": [
+      "Tune grid spacing (20px–36px) to control dot density and CPU draw cost",
+      "Swap pointer radius (170px) for tighter or broader cursor illumination",
+      "Replace the radial center scrim opacity for stronger or softer text contrast",
+      "Add package-manager tabs (npm / bun / pnpm) above the CLI copy pill"
+    ]
+  }
+}

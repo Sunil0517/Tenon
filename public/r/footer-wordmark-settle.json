@@ -1,0 +1,104 @@
+{
+  "slug": "footer-wordmark-settle",
+  "title": "Scroll-Linked Wordmark Footer",
+  "exportName": "FooterWordmarkSettle",
+  "description": "Scroll-linked reveal footer where an oversized brand wordmark subtly settles upward into crisp alignment along the bottom edge.",
+  "category": "footers",
+  "family": "Navigation",
+  "tags": [
+    "footer",
+    "scroll-reveal",
+    "wordmark",
+    "framer-motion",
+    "useScroll",
+    "oversized-type"
+  ],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "wordmark",
+      "type": "string",
+      "defaultValue": "\"VERDANT\"",
+      "description": "Monumental brand wordmark animated upward as the footer enters view."
+    },
+    {
+      "name": "summary",
+      "type": "string",
+      "defaultValue": "\"Autonomous software that coordinates distributed clean energy assets...\"",
+      "description": "Concise positioning copy beside the link columns."
+    },
+    {
+      "name": "ctaLabel",
+      "type": "string",
+      "defaultValue": "\"Request briefing\"",
+      "description": "Action pill label above the wordmark."
+    },
+    {
+      "name": "ctaHref",
+      "type": "string",
+      "defaultValue": "\"#contact\"",
+      "description": "Target anchor or URL for the action pill."
+    },
+    {
+      "name": "groups",
+      "type": "WordmarkSettleLinkGroup[]",
+      "defaultValue": "DEFAULT_GROUPS",
+      "description": "Two concise sitemap link groups."
+    },
+    {
+      "name": "copyright",
+      "type": "string",
+      "defaultValue": "\"© 2026 Verdant Grid Inc.\"",
+      "description": "Legal copyright caption anchored in the bottom rail."
+    }
+  ],
+  "usageSnippet": "import { FooterWordmarkSettle } from \"@/registry/components/footer-wordmark-settle\";\n\nexport default function Demo() {\n  return <FooterWordmarkSettle wordmark=\"VERDANT\" />;\n}",
+  "seo": {
+    "title": "Scroll-Linked Wordmark Footer | Tenon UI",
+    "description": "Architectural reveal footer powered by Framer Motion scroll progress where an oversized brand wordmark subtly settles upward into crisp bottom alignment.",
+    "keywords": [
+      "scroll wordmark footer",
+      "reveal footer",
+      "useScroll footer",
+      "oversized typography footer",
+      "framer motion footer"
+    ]
+  },
+  "relatedSlugs": [
+    "footer-halftone-wordmark",
+    "footer-interactive-bento",
+    "footer-luxury-editorial"
+  ],
+  "promptSpec": {
+    "purpose": "Give marketing sites a calm, high-craft scroll payoff as users reach the bottom edge of the page.",
+    "visualMood": "Clean contemporary climate-tech and SaaS aesthetic dominated by tight grotesque display typography and quiet hairline dividers.",
+    "layoutStructure": "Upper flex band with brand summary, CTA pill, and link columns; central clipped wordmark stage; bottom muted copyright strip.",
+    "typographyAndColor": "Fluid clamp-sized font scaling with tight -0.06em tracking and semantic card/muted/primary tokens for light and dark themes.",
+    "motionSpec": "useScroll tracks the footer container from start-end to end-end, mapping scroll progress to a 56px-to-0px translateY settle and gentle opacity rise, skipped under reduced motion.",
+    "responsiveBehavior": "Stacks summary above link columns on compact screens while fluid clamp sizing prevents horizontal overflow across viewports.",
+    "adaptationNotes": "Inside fixed-height scrollable preview containers, the wordmark settles cleanly in place once mounted at the bottom of the scroll range.",
+    "customizationHooks": [
+      "Increase settleY range (e.g. [96, 0]) for a more dramatic reveal",
+      "Wrap wordmark in a subtle brand gradient text clip",
+      "Add a third column to groups for legal or developer docs links",
+      "Set scroll offset to ['start 0.95', 'end end'] to finish settling earlier"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport * as React from \"react\";\nimport { motion, useReducedMotion, useScroll, useTransform } from \"framer-motion\";\nimport { ArrowUpRight } from \"lucide-react\";\n\nexport interface WordmarkSettleLinkGroup {\n  title: string;\n  links: { label: string; href: string }[];\n}\n\nexport interface FooterWordmarkSettleProps {\n  wordmark?: string;\n  summary?: string;\n  ctaLabel?: string;\n  ctaHref?: string;\n  groups?: WordmarkSettleLinkGroup[];\n  copyright?: string;\n  className?: string;\n}\n\nconst DEFAULT_GROUPS: WordmarkSettleLinkGroup[] = [\n  {\n    title: \"Platform\",\n    links: [\n      { label: \"Grid Telemetry\", href: \"#telemetry\" },\n      { label: \"Load Balancing\", href: \"#balancing\" },\n      { label: \"Storage Dispatch\", href: \"#dispatch\" },\n    ],\n  },\n  {\n    title: \"Company\",\n    links: [\n      { label: \"Impact Report\", href: \"#impact\" },\n      { label: \"Research\", href: \"#research\" },\n      { label: \"Careers\", href: \"#careers\" },\n    ],\n  },\n];\n\nexport function FooterWordmarkSettle({\n  wordmark = \"VERDANT\",\n  summary = \"Autonomous software that coordinates distributed clean energy assets in real time.\",\n  ctaLabel = \"Request briefing\",\n  ctaHref = \"#contact\",\n  groups = DEFAULT_GROUPS,\n  copyright = \"© 2026 Verdant Grid Inc.\",\n  className = \"\",\n}: FooterWordmarkSettleProps) {\n  const containerRef = React.useRef<HTMLElement | null>(null);\n  const shouldReduceMotion = useReducedMotion();\n\n  const { scrollYProgress } = useScroll({\n    target: containerRef,\n    offset: [\"start end\", \"end end\"],\n  });\n\n  const settleY = useTransform(scrollYProgress, [0, 1], [56, 0]);\n  const settleOpacity = useTransform(scrollYProgress, [0, 0.75, 1], [0.25, 0.85, 1]);\n\n  return (\n    <footer\n      ref={containerRef}\n      className={[\n        \"relative w-full overflow-hidden rounded-2xl border border-border bg-card text-card-foreground\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n    >\n      {/* Upper Navigation & CTA Band */}\n      <div className=\"mx-auto flex max-w-6xl flex-col justify-between gap-10 px-6 pb-8 pt-12 sm:px-10 md:flex-row\">\n        <div className=\"max-w-sm\">\n          <p className=\"font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground\">\n            Clean Grid Infrastructure\n          </p>\n          <p className=\"mt-3 text-base leading-relaxed text-foreground\">\n            {summary}\n          </p>\n          <a\n            href={ctaHref}\n            className=\"mt-5 inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n          >\n            <span>{ctaLabel}</span>\n            <ArrowUpRight className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n          </a>\n        </div>\n\n        <div className=\"grid grid-cols-2 gap-10 sm:gap-14\">\n          {groups.map((group) => (\n            <div key={group.title}>\n              <h3 className=\"font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground\">\n                {group.title}\n              </h3>\n              <ul className=\"mt-3.5 space-y-2.5\">\n                {group.links.map((link) => (\n                  <li key={link.label}>\n                    <a\n                      href={link.href}\n                      className=\"text-sm text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n                    >\n                      {link.label}\n                    </a>\n                  </li>\n                ))}\n              </ul>\n            </div>\n          ))}\n        </div>\n      </div>\n\n      {/* Scroll-Linked Settling Wordmark */}\n      <div className=\"overflow-hidden border-t border-border px-4 pt-6 sm:px-8 sm:pt-8\">\n        <motion.div\n          style={\n            shouldReduceMotion\n              ? undefined\n              : { y: settleY, opacity: settleOpacity }\n          }\n          className=\"select-none text-center\"\n        >\n          <span\n            aria-label={wordmark}\n            className=\"block whitespace-nowrap text-[clamp(3.2rem,15.5vw,10.5rem)] font-black leading-[0.82] tracking-[-0.06em] text-foreground\"\n          >\n            {wordmark}\n          </span>\n        </motion.div>\n      </div>\n\n      {/* Bottom Meta Rail */}\n      <div className=\"flex flex-wrap items-center justify-between gap-4 border-t border-border bg-muted/40 px-6 py-3.5 text-xs text-muted-foreground sm:px-10\">\n        <span>{copyright}</span>\n        <div className=\"flex items-center gap-5\">\n          <a href=\"#privacy\" className=\"transition-colors hover:text-foreground\">\n            Privacy\n          </a>\n          <a href=\"#terms\" className=\"transition-colors hover:text-foreground\">\n            Terms\n          </a>\n          <span className=\"font-mono text-[11px]\">Scroll-linked reveal</span>\n        </div>\n      </div>\n    </footer>\n  );\n}\n\nexport default FooterWordmarkSettle;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

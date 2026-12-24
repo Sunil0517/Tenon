@@ -1,0 +1,84 @@
+{
+  "slug": "stats-three-column",
+  "title": "Three-Column Outcome Strip",
+  "exportName": "StatsThreeColumn",
+  "description": "Bold architectural three-column outcome strip featuring oversized display numerals, crisp top border rules with hover accent bars, and tight supporting copy.",
+  "category": "stats-metrics",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "three-column",
+    "oversized-type",
+    "editorial",
+    "minimal",
+    "server-component",
+    "tabular-nums",
+    "dark-mode"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Measured Impact\"",
+      "description": "Short uppercase category label rendered above the heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Three outcomes that define every rollout\"",
+      "description": "Main section headline."
+    },
+    {
+      "name": "stats",
+      "type": "ThreeColumnStat[]",
+      "defaultValue": "3 sample outcome metrics",
+      "description": "Array of three featured outcomes containing oversized value, label, description, and optional benchmark note."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { StatsThreeColumn } from \"@/components/stats-three-column\";\n\nexport function OutcomesBand() {\n  return <StatsThreeColumn eyebrow=\"Customer Outcomes\" />;\n}",
+  "seo": {
+    "title": "Three-Column Outcome Stats Strip | Tenon UI",
+    "description": "Architectural three-column outcome strip featuring oversized display numerals, crisp top rules, benchmark notes, and Tailwind CSS v4 tokens.",
+    "keywords": [
+      "three column stats section",
+      "large typography metrics",
+      "editorial kpi strip tailwind",
+      "react outcome section",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "stats-simple-grid",
+    "stats-kinetic-story",
+    "stats-timeline"
+  ],
+  "promptSpec": {
+    "purpose": "Anchor a marketing page with three unmistakable, high-conviction proof points framed with editorial restraint and zero card clutter.",
+    "visualMood": "Architectural, confident, and magazine-grade—pure typographic scale over open canvas with sharp horizontal top rules and index numerals.",
+    "layoutStructure": "Max-w-6xl open section without outer card boxes: heading above a 3-column grid where each column begins with a top hairline rule, short accent bar, numeric index, oversized display figure, label, copy, and bottom-aligned benchmark label.",
+    "typographyAndColor": "Oversized text-5xl to text-7xl numerals with tight -0.04em tracking and tabular-nums. Accent bar transitions quietly from foreground to brand cobalt on hover.",
+    "motionSpec": "Static Server Component with zero JS; includes only a subtle CSS color transition on the short accent bar hover.",
+    "responsiveBehavior": "Stacks neatly into a single column with generous vertical gap on mobile, snapping into three balanced equal-height columns at md and above.",
+    "adaptationNotes": "Use crisp short values (3.8×, 62%, 99.99%) so all three display numerals sit cleanly on a single line across desktop widths.",
+    "customizationHooks": [
+      "Swap the three outcome objects to highlight customer savings, speed, and reliability.",
+      "Adjust lg:text-7xl down to lg:text-6xl for longer numeric strings like '$14.2M'.",
+      "Keep benchmark labels omitted when metrics stand on their own."
+    ]
+  }
+}

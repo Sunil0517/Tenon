@@ -1,0 +1,42 @@
+{
+  "slug": "not-found-newton-cradle",
+  "title": "Newton's Cradle Kinetic 404 Page",
+  "exportName": "NotFoundNewtonCradle",
+  "description": "Hypnotic 404 screen featuring a pure CSS/Framer Motion swinging Newton's cradle with brand-accented outer pendulums.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": ["404", "physics", "pendulum", "newton-cradle", "framer-motion", "minimal"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "heading", "type": "string", "defaultValue": "\"Momentum stalled at 404\"", "description": "Headline beneath the pendulum frame." },
+    { "name": "description", "type": "string", "defaultValue": "\"This link didn't carry...\"", "description": "Short recovery paragraph." },
+    { "name": "homeHref", "type": "string", "defaultValue": "\"/\"", "description": "Home button destination." },
+    { "name": "exploreHref", "type": "string", "defaultValue": "\"/components\"", "description": "Secondary browse destination." }
+  ],
+  "usageSnippet": "import { NotFoundNewtonCradle } from \"@/registry/components/not-found-newton-cradle\";\n\nexport default function NotFound() {\n  return <NotFoundNewtonCradle />;\n}",
+  "seo": {
+    "title": "Newton's Cradle Animated 404 Page — Tenon UI",
+    "description": "Minimal animated React 404 screen with a looping Framer Motion Newton's cradle and full dark-mode support in Tailwind CSS v4.",
+    "keywords": ["newton cradle 404", "animated error page", "framer motion pendulum", "minimal 404 react", "nextjs not found"]
+  },
+  "relatedSlugs": ["not-found-falling-cards", "not-found-lamp", "not-found-simple", "not-found-code-wheel"],
+  "promptSpec": {
+    "purpose": "Present a calm, clever kinetic centerpiece for 404 error routes using pure DOM transforms.",
+    "visualMood": "Minimal industrial desk sculpture pairing brushed neutral spheres with accented outer pendulum bobs.",
+    "layoutStructure": "Centered top crossbar suspending five hairlines and spherical divs above 404 mono label, headline, copy, and pill CTAs.",
+    "typographyAndColor": "Semantic tokens, brand gradient outer spheres, soft muted inner spheres for light/dark harmony.",
+    "motionSpec": "Synchronized keyframe rotation on outer pendulums pivoted from top center; pauses under useReducedMotion().",
+    "responsiveBehavior": "Fixed compact crossbar fits comfortably on 375px mobile screens.",
+    "adaptationNotes": "Decorative cradle container uses aria-hidden='true' so screen readers focus straight on the error heading and actions.",
+    "customizationHooks": ["Stamp '4' '0' '4' subtly on the center three spheres", "Adjust swing angle and duration", "Add click-to-pause toggle"]
+  }
+}

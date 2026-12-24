@@ -1,0 +1,92 @@
+{
+  "slug": "not-found-newton-cradle",
+  "title": "Newton's Cradle Kinetic 404 Page",
+  "exportName": "NotFoundNewtonCradle",
+  "description": "Hypnotic 404 screen featuring a pure CSS/Framer Motion swinging Newton's cradle with brand-accented outer pendulums.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": [
+    "404",
+    "physics",
+    "pendulum",
+    "newton-cradle",
+    "framer-motion",
+    "minimal"
+  ],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Momentum stalled at 404\"",
+      "description": "Headline beneath the pendulum frame."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"This link didn't carry...\"",
+      "description": "Short recovery paragraph."
+    },
+    {
+      "name": "homeHref",
+      "type": "string",
+      "defaultValue": "\"/\"",
+      "description": "Home button destination."
+    },
+    {
+      "name": "exploreHref",
+      "type": "string",
+      "defaultValue": "\"/components\"",
+      "description": "Secondary browse destination."
+    }
+  ],
+  "usageSnippet": "import { NotFoundNewtonCradle } from \"@/registry/components/not-found-newton-cradle\";\n\nexport default function NotFound() {\n  return <NotFoundNewtonCradle />;\n}",
+  "seo": {
+    "title": "Newton's Cradle Animated 404 Page — Tenon UI",
+    "description": "Minimal animated React 404 screen with a looping Framer Motion Newton's cradle and full dark-mode support in Tailwind CSS v4.",
+    "keywords": [
+      "newton cradle 404",
+      "animated error page",
+      "framer motion pendulum",
+      "minimal 404 react",
+      "nextjs not found"
+    ]
+  },
+  "relatedSlugs": [
+    "not-found-falling-cards",
+    "not-found-lamp",
+    "not-found-simple",
+    "not-found-code-wheel"
+  ],
+  "promptSpec": {
+    "purpose": "Present a calm, clever kinetic centerpiece for 404 error routes using pure DOM transforms.",
+    "visualMood": "Minimal industrial desk sculpture pairing brushed neutral spheres with accented outer pendulum bobs.",
+    "layoutStructure": "Centered top crossbar suspending five hairlines and spherical divs above 404 mono label, headline, copy, and pill CTAs.",
+    "typographyAndColor": "Semantic tokens, brand gradient outer spheres, soft muted inner spheres for light/dark harmony.",
+    "motionSpec": "Synchronized keyframe rotation on outer pendulums pivoted from top center; pauses under useReducedMotion().",
+    "responsiveBehavior": "Fixed compact crossbar fits comfortably on 375px mobile screens.",
+    "adaptationNotes": "Decorative cradle container uses aria-hidden='true' so screen readers focus straight on the error heading and actions.",
+    "customizationHooks": [
+      "Stamp '4' '0' '4' subtly on the center three spheres",
+      "Adjust swing angle and duration",
+      "Add click-to-pause toggle"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport { Home, Compass } from \"lucide-react\";\n\nexport interface NotFoundNewtonCradleProps {\n  heading?: string;\n  description?: string;\n  homeHref?: string;\n  exploreHref?: string;\n}\n\nconst SPHERES = [0, 1, 2, 3, 4];\n\nexport function NotFoundNewtonCradle({\n  heading = \"Momentum stalled at 404\",\n  description = \"This link didn't carry through to a real page. Let's bounce you back to somewhere active.\",\n  homeHref = \"/\",\n  exploreHref = \"/components\",\n}: NotFoundNewtonCradleProps) {\n  const prefersReduced = useReducedMotion();\n\n  return (\n    <section className=\"flex min-h-[540px] w-full flex-col items-center justify-center bg-background px-6 py-16 text-foreground\">\n      <div className=\"mx-auto flex w-full max-w-xl flex-col items-center text-center\">\n        {/* Newton's Cradle assembly */}\n        <div className=\"mb-10 flex flex-col items-center\" aria-hidden=\"true\">\n          <div className=\"h-2 w-60 rounded-full bg-foreground/80\" />\n          <div className=\"flex items-start justify-center gap-0\">\n            {SPHERES.map((idx) => {\n              const isLeft = idx === 0;\n              const isRight = idx === 4;\n              const animateObj = prefersReduced\n                ? undefined\n                : isLeft\n                  ? { rotate: [0, 28, 0, 0, 0] }\n                  : isRight\n                    ? { rotate: [0, 0, 0, -28, 0] }\n                    : undefined;\n\n              return (\n                <motion.div\n                  key={idx}\n                  style={{ transformOrigin: \"top center\" }}\n                  animate={animateObj}\n                  transition={\n                    prefersReduced\n                      ? undefined\n                      : {\n                          repeat: Number.POSITIVE_INFINITY,\n                          duration: 2.2,\n                          ease: \"easeInOut\",\n                          times: [0, 0.25, 0.5, 0.75, 1],\n                        }\n                  }\n                  className=\"flex flex-col items-center\"\n                >\n                  <div className=\"h-24 w-px bg-border\" />\n                  <div\n                    className={`h-10 w-10 rounded-full border shadow-inner ${\n                      isLeft || isRight\n                        ? \"border-brand bg-gradient-to-br from-brand via-brand/80 to-indigo-700\"\n                        : \"border-border bg-gradient-to-br from-card via-muted to-secondary\"\n                    }`}\n                  />\n                </motion.div>\n              );\n            })}\n          </div>\n        </div>\n\n        <p className=\"font-mono text-sm font-semibold tracking-[0.25em] text-brand\">\n          404\n        </p>\n        <h1 className=\"mt-2 text-3xl font-semibold tracking-tight sm:text-4xl\">\n          {heading}\n        </h1>\n        <p className=\"mt-3 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base\">\n          {description}\n        </p>\n\n        <div className=\"mt-8 flex flex-wrap items-center justify-center gap-3\">\n          <a\n            href={homeHref}\n            className=\"inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90\"\n          >\n            <Home className=\"h-4 w-4\" aria-hidden=\"true\" />\n            Return home\n          </a>\n          <a\n            href={exploreHref}\n            className=\"inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted\"\n          >\n            <Compass className=\"h-4 w-4\" aria-hidden=\"true\" />\n            Explore catalog\n          </a>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default NotFoundNewtonCradle;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "slug": "faq-problem-solution-image-accordion",
+  "title": "Split Image FAQ Accordion",
+  "exportName": "FaqProblemSolutionImageAccordion",
+  "description": "Problem-and-solution FAQ accordion on the left synchronized with an animated product illustration preview frame on the right.",
+  "category": "faq-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["faq", "accordion", "split-layout", "image-preview", "interactive", "framer-motion"],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/analytics-dashboard.svg",
+    "/media/features/workflow-canvas.svg",
+    "/media/features/design-tokens.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"How it solves it\"",
+      "description": "Small uppercase label above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Questions paired with real product views\"",
+      "description": "Section title introducing the problem/solution split."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Select any challenge on the left...\"",
+      "description": "Short guidance sentence beneath the heading."
+    },
+    {
+      "name": "items",
+      "type": "SplitVisualFaqItem[]",
+      "defaultValue": "DEFAULT_ITEMS",
+      "description": "Array of challenge questions linked to local preview images and captions."
+    },
+    {
+      "name": "defaultActiveId",
+      "type": "string",
+      "defaultValue": "\"visibility\"",
+      "description": "Active challenge item displayed on initial load."
+    }
+  ],
+  "usageSnippet": "import { FaqProblemSolutionImageAccordion } from \"@/registry/components/faq-problem-solution-image-accordion\";\n\nexport default function Demo() {\n  return <FaqProblemSolutionImageAccordion />;\n}",
+  "seo": {
+    "title": "Split Image FAQ Accordion — Tenon UI",
+    "description": "Interactive React and Tailwind v4 split FAQ accordion pairing problem-solution items with a synced animated visual preview frame and crisp captions.",
+    "keywords": ["image faq accordion", "split faq section", "product objection faq", "framer motion tabs", "tailwind faq"]
+  },
+  "relatedSlugs": ["feature-capability-rail", "faq-side-by-side", "faq-accordion-centered", "process-accordion-showcase"],
+  "promptSpec": {
+    "purpose": "Turn common buyer objections into tangible product demonstrations by pairing each FAQ answer with a synchronized visual plate.",
+    "visualMood": "Structured SaaS precision blending calm hairline accordion cards with a crisp framed 3:2 media showcase.",
+    "layoutStructure": "Max-w-6xl 12-column grid (5 cols accordion stack left, 7 cols bordered 3:2 preview frame with caption bar right).",
+    "typographyAndColor": "Semantic tokens with brand-accented active challenge labels, smooth card surfaces, and clean muted captions.",
+    "motionSpec": "AnimatePresence height collapse on the left paired with AnimatePresence mode=wait opacity/scale crossfade (0.28s) on the right plate; reduced-motion friendly.",
+    "responsiveBehavior": "Stacks accordion above the preview plate cleanly on viewports below lg, maintaining crisp 3:2 aspect framing.",
+    "adaptationNotes": "Great bridge between feature showcase and objection-handling sections on B2B SaaS landing pages.",
+    "customizationHooks": [
+      "Flip column order to place preview plate on the left",
+      "Add auto-advance timer with pause-on-hover for kiosk demos",
+      "Replace SVG plates with localized product screenshots"
+    ]
+  }
+}

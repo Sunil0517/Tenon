@@ -1,0 +1,51 @@
+{
+  "slug": "portfolio-masonry-lightbox",
+  "title": "Masonry Gallery with Lightbox",
+  "exportName": "PortfolioMasonryLightbox",
+  "description": "Multi-column editorial masonry gallery opening a keyboard-accessible Escape/arrow lightbox modal with focus restoration.",
+  "category": "portfolios-galleries",
+  "family": "Dynamic & Media",
+  "tags": ["portfolio", "masonry", "lightbox", "gallery", "accessible", "framer-motion"],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/portfolios/portfolio-01.webp",
+    "/media/portfolios/portfolio-02.webp",
+    "/media/portfolios/portfolio-04.webp",
+    "/media/portfolios/portfolio-06.webp",
+    "/media/portfolios/portfolio-07.webp",
+    "/media/portfolios/portfolio-09.webp",
+    "/media/portfolios/portfolio-10.webp",
+    "/media/portfolios/portfolio-12.webp",
+    "/media/heroes/hero-03.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Visual Archive\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Masonry plate index.\"", "description": "Main gallery heading." },
+    { "name": "items", "type": "MasonryGalleryItem[]", "defaultValue": "DEFAULT_ITEMS", "description": "Plates with varied aspectClass values, client, discipline, year, and captions." }
+  ],
+  "usageSnippet": "import { PortfolioMasonryLightbox } from \"@/registry/components/portfolio-masonry-lightbox\";\n\nexport default function Demo() {\n  return <PortfolioMasonryLightbox />;\n}",
+  "seo": {
+    "title": "Masonry Gallery with Lightbox — Tenon UI",
+    "description": "Responsive React and Tailwind v4 CSS-columns masonry gallery opening an accessible keyboard lightbox modal with Escape close, arrows, and focus restore.",
+    "keywords": ["masonry gallery react", "lightbox modal tailwind", "accessible lightbox", "portfolio grid", "framer motion gallery"]
+  },
+  "relatedSlugs": ["portfolio-staggered-works", "portfolio-drag-canvas", "content-photo-marquee", "portfolio-item-shelf"],
+  "promptSpec": {
+    "purpose": "Present mixed-aspect photography and studio plates organically with instant full-resolution lightbox inspection.",
+    "visualMood": "Balanced gallery print wall mixing portrait, square, and landscape frames over a calm neutral backdrop.",
+    "layoutStructure": "Responsive multi-column CSS masonry layout (1/2/3 cols with break-inside-avoid) launching a full-screen AnimatePresence lightbox dialog with prev/next controls.",
+    "typographyAndColor": "Semantic tokens with subtle hover expand affordance and clean caption/metadata footer inside the dark-backdrop lightbox.",
+    "motionSpec": "AnimatePresence fade/scale lightbox transitions with wrap-around ArrowLeft/ArrowRight and Escape key close plus focus restoration to the triggering tile.",
+    "responsiveBehavior": "Flows cleanly from 1 column mobile to 2 columns sm and 3 columns lg without JS masonry recalculation.",
+    "adaptationNotes": "Pure CSS columns keep initial SSR layout instantaneous and zero-CLS.",
+    "customizationHooks": ["Add discipline filter chips above the masonry wall", "Display download button inside the lightbox bar", "Enable pinch-zoom or touch swipe in modal"]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "slug": "header-cinematic-immersive",
+  "title": "Cinematic Immersive Header",
+  "exportName": "HeaderCinematicImmersive",
+  "description": "Dark-capable full-width editorial header with an oversized hairline menu trigger, ambient backdrop panel, and smooth reveal overlay.",
+  "category": "navigation-headers",
+  "family": "Navigation",
+  "tags": [
+    "header",
+    "navigation",
+    "editorial",
+    "overlay",
+    "dark",
+    "framer-motion",
+    "menu"
+  ],
+  "featured": true,
+  "trending": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Kestrel\"",
+      "description": "Uppercase studio or brand wordmark displayed in the left header rail."
+    },
+    {
+      "name": "brandHref",
+      "type": "string",
+      "defaultValue": "\"#top\"",
+      "description": "Destination link for the brand wordmark."
+    },
+    {
+      "name": "tagline",
+      "type": "string",
+      "defaultValue": "\"Moving Image & Spatial Sound\"",
+      "description": "Short subtitle tucked beneath the wordmark."
+    },
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Editorial Navigation\"",
+      "description": "Small uppercase label above the resting canvas headline."
+    },
+    {
+      "name": "headline",
+      "type": "string",
+      "defaultValue": "\"Architectural cinema shaped with restraint, natural grain, and tactile acoustics.\"",
+      "description": "Editorial statement displayed inside the ambient header showcase."
+    },
+    {
+      "name": "navItems",
+      "type": "CinematicNavItem[]",
+      "defaultValue": "DEFAULT_NAV_ITEMS",
+      "description": "Ordered navigation entries with label, href, and optional side note."
+    },
+    {
+      "name": "contactEmail",
+      "type": "string",
+      "defaultValue": "\"commissions@kestrel.studio\"",
+      "description": "Email address anchored to the bottom of the open overlay."
+    },
+    {
+      "name": "locationLabel",
+      "type": "string",
+      "defaultValue": "\"Zurich · London\"",
+      "description": "Studio city caption shown in the top rail and open panel footer."
+    }
+  ],
+  "usageSnippet": "import { HeaderCinematicImmersive } from \"@/registry/components/header-cinematic-immersive\";\n\nexport default function Demo() {\n  return <HeaderCinematicImmersive brandName=\"Kestrel\" locationLabel=\"Zurich · London\" />;\n}",
+  "seo": {
+    "title": "Cinematic Immersive Header | Tenon UI",
+    "description": "Full-width editorial header with an oversized hairline menu trigger, ambient backdrop panel, and smooth reveal overlay built with Framer Motion and Tailwind.",
+    "keywords": [
+      "cinematic header",
+      "editorial navigation",
+      "overlay menu",
+      "react header",
+      "tailwind navbar"
+    ]
+  },
+  "relatedSlugs": [
+    "header-fullscreen-menu",
+    "header-clock-strip",
+    "header-morph-island"
+  ],
+  "promptSpec": {
+    "purpose": "Deliver an atmospheric editorial header and index overlay for film studios, architecture practices, and high-craft creative portfolios.",
+    "visualMood": "Cinematic, restrained, and gallery-dark with subtle ambient radial light pools and razor-thin hairline dividers.",
+    "layoutStructure": "Full-width top rail with brand lockup, location label, and oversized hairline menu pill trigger above an ambient canvas that transitions into a full-area blurred navigation panel.",
+    "typographyAndColor": "Wide-tracked uppercase micro-labels paired with large light-weight navigation links, monospace index numbers, and deep neutral surfaces wired to Tenon semantic tokens.",
+    "motionSpec": "AnimatePresence reveal with subtle vertical translation, staggered link entrance using cubic-bezier [0.22, 1, 0.36, 1], hover dimming focus across sibling links, and reduced-motion fallbacks.",
+    "responsiveBehavior": "Collapses location text and note metadata on compact screens while preserving generous tap targets and clean vertical scrolling inside the overlay.",
+    "adaptationNotes": "Change the overlay wrapper from absolute inset-0 to fixed inset-0 when mounting at the application root over page content.",
+    "customizationHooks": [
+      "Replace DEFAULT_NAV_ITEMS with routes and project counts",
+      "Swap ambient radial gradients for subtle film-grain or product tint colors",
+      "Connect brandHref and links to Next.js Link or client router navigation",
+      "Adjust panelTransition timing to match brand pacing"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport * as React from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { ArrowUpRight, X } from \"lucide-react\";\n\nexport interface CinematicNavItem {\n  label: string;\n  href: string;\n  note?: string;\n}\n\nexport interface HeaderCinematicImmersiveProps {\n  brandName?: string;\n  brandHref?: string;\n  tagline?: string;\n  eyebrow?: string;\n  headline?: string;\n  navItems?: CinematicNavItem[];\n  contactEmail?: string;\n  locationLabel?: string;\n  className?: string;\n}\n\nconst DEFAULT_NAV_ITEMS: CinematicNavItem[] = [\n  { label: \"Selected Films\", href: \"#films\", note: \"2023—2026\" },\n  { label: \"Spatial Audio\", href: \"#audio\", note: \"Atmos & Installations\" },\n  { label: \"Direction\", href: \"#direction\", note: \"Studio Ethos\" },\n  { label: \"Journal\", href: \"#journal\", note: \"Field Notes\" },\n  { label: \"Inquiries\", href: \"#contact\", note: \"New Commissions\" },\n];\n\nexport function HeaderCinematicImmersive({\n  brandName = \"Kestrel\",\n  brandHref = \"#top\",\n  tagline = \"Moving Image & Spatial Sound\",\n  eyebrow = \"Editorial Navigation\",\n  headline = \"Architectural cinema shaped with restraint, natural grain, and tactile acoustics.\",\n  navItems = DEFAULT_NAV_ITEMS,\n  contactEmail = \"commissions@kestrel.studio\",\n  locationLabel = \"Zurich · London\",\n  className = \"\",\n}: HeaderCinematicImmersiveProps) {\n  const [isOpen, setIsOpen] = React.useState(false);\n  const [hoveredIndex, setHoveredIndex] = React.useState<number | null>(null);\n  const shouldReduceMotion = useReducedMotion();\n\n  React.useEffect(() => {\n    if (!isOpen) return;\n    const handleKeyDown = (event: KeyboardEvent) => {\n      if (event.key === \"Escape\") {\n        setIsOpen(false);\n      }\n    };\n    window.addEventListener(\"keydown\", handleKeyDown);\n    return () => window.removeEventListener(\"keydown\", handleKeyDown);\n  }, [isOpen]);\n\n  const panelTransition = shouldReduceMotion\n    ? { duration: 0.01 }\n    : { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const };\n\n  return (\n    <div\n      className={[\n        \"relative min-h-[460px] w-full overflow-hidden rounded-2xl border border-border bg-neutral-950 text-neutral-100 shadow-sm dark:border-border dark:bg-background dark:text-foreground\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n    >\n      {/* Ambient architectural backdrop */}\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0\"\n      >\n        <div className=\"absolute -top-32 right-0 h-80 w-80 rounded-full bg-neutral-800/45 blur-3xl dark:bg-muted/60\" />\n        <div className=\"absolute bottom-0 left-1/4 h-72 w-72 rounded-full bg-stone-800/35 blur-3xl dark:bg-accent/50\" />\n        <div\n          className=\"absolute inset-0 opacity-[0.06]\"\n          style={{\n            backgroundImage:\n              \"linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)\",\n            backgroundSize: \"72px 72px\",\n          }}\n        />\n      </div>\n\n      {/* Top Editorial Bar */}\n      <header className=\"relative z-20 flex items-center justify-between border-b border-white/10 px-6 py-5 sm:px-10\">\n        <a\n          href={brandHref}\n          className=\"group inline-flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950\"\n        >\n          <span className=\"text-sm font-semibold uppercase tracking-[0.28em] text-neutral-50 dark:text-foreground\">\n            {brandName}\n          </span>\n          <span className=\"mt-0.5 text-[11px] tracking-[0.14em] text-neutral-400 dark:text-muted-foreground\">\n            {tagline}\n          </span>\n        </a>\n\n        <div className=\"flex items-center gap-6\">\n          <span className=\"hidden text-[11px] uppercase tracking-[0.2em] text-neutral-400 md:inline-block dark:text-muted-foreground\">\n            {locationLabel}\n          </span>\n\n          <button\n            type=\"button\"\n            onClick={() => setIsOpen((prev) => !prev)}\n            aria-expanded={isOpen}\n            aria-controls=\"cinematic-immersive-panel\"\n            aria-label={isOpen ? \"Close navigation menu\" : \"Open navigation menu\"}\n            className=\"group inline-flex items-center gap-4 rounded-full border border-white/20 px-4 py-2.5 text-xs uppercase tracking-[0.22em] text-neutral-100 transition-colors hover:border-white/50 hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-border dark:text-foreground dark:hover:bg-muted/40\"\n          >\n            <span className=\"hidden sm:inline\">{isOpen ? \"Close\" : \"Menu\"}</span>\n            {isOpen ? (\n              <X className=\"h-4 w-4 transition-transform duration-300\" />\n            ) : (\n              <span className=\"flex w-10 flex-col gap-1.5\" aria-hidden=\"true\">\n                <span className=\"block h-px w-full bg-current transition-transform duration-300 group-hover:translate-x-1\" />\n                <span className=\"block h-px w-3/4 self-end bg-current transition-all duration-300 group-hover:w-full\" />\n              </span>\n            )}\n          </button>\n        </div>\n      </header>\n\n      {/* Resting Canvas Context */}\n      <div className=\"relative z-10 flex min-h-[378px] flex-col justify-between px-6 py-10 sm:px-10 sm:py-12\">\n        <div className=\"max-w-2xl\">\n          <p className=\"text-[11px] font-medium uppercase tracking-[0.26em] text-neutral-400 dark:text-muted-foreground\">\n            {eyebrow}\n          </p>\n          <p className=\"mt-4 text-2xl font-light leading-snug tracking-tight text-neutral-100 sm:text-4xl dark:text-foreground\">\n            {headline}\n          </p>\n        </div>\n\n        <div className=\"mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5 text-xs text-neutral-400 dark:border-border dark:text-muted-foreground\">\n          <button\n            type=\"button\"\n            onClick={() => setIsOpen(true)}\n            className=\"inline-flex items-center gap-2 uppercase tracking-[0.2em] text-neutral-200 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:text-foreground\"\n          >\n            Explore Index\n            <ArrowUpRight className=\"h-3.5 w-3.5\" />\n          </button>\n          <span className=\"font-mono text-[11px] tracking-wider\">\n            Press Esc to close overlay\n          </span>\n        </div>\n      </div>\n\n      {/* Reveal Overlay Panel */}\n      <AnimatePresence>\n        {isOpen ? (\n          <motion.div\n            id=\"cinematic-immersive-panel\"\n            role=\"dialog\"\n            aria-modal=\"true\"\n            aria-label={`${brandName} navigation`}\n            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -16 }}\n            animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}\n            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}\n            transition={panelTransition}\n            className=\"absolute inset-0 z-10 flex flex-col justify-between bg-neutral-950/95 px-6 pb-8 pt-28 backdrop-blur-xl sm:px-10 dark:bg-background/95\"\n          >\n            <nav aria-label=\"Primary\" className=\"grid gap-1 border-t border-white/10 pt-4\">\n              {navItems.map((item, index) => {\n                const isDimmed = hoveredIndex !== null && hoveredIndex !== index;\n                return (\n                  <motion.a\n                    key={item.label}\n                    href={item.href}\n                    onClick={() => setIsOpen(false)}\n                    onMouseEnter={() => setHoveredIndex(index)}\n                    onMouseLeave={() => setHoveredIndex(null)}\n                    initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}\n                    animate={{ opacity: isDimmed ? 0.35 : 1, y: 0 }}\n                    transition={\n                      shouldReduceMotion\n                        ? { duration: 0.01 }\n                        : {\n                            duration: 0.4,\n                            delay: index * 0.045,\n                            ease: [0.22, 1, 0.36, 1],\n                          }\n                    }\n                    className=\"group flex items-baseline justify-between border-b border-white/10 py-3.5 transition-colors hover:border-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n                  >\n                    <div className=\"flex items-baseline gap-4 sm:gap-6\">\n                      <span className=\"font-mono text-xs text-neutral-500\">\n                        0{index + 1}\n                      </span>\n                      <span className=\"text-2xl font-light tracking-tight text-neutral-50 sm:text-4xl dark:text-foreground\">\n                        {item.label}\n                      </span>\n                    </div>\n                    <div className=\"flex items-center gap-3 text-xs text-neutral-400\">\n                      {item.note ? (\n                        <span className=\"hidden uppercase tracking-[0.18em] sm:inline\">\n                          {item.note}\n                        </span>\n                      ) : null}\n                      <ArrowUpRight className=\"h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5\" />\n                    </div>\n                  </motion.a>\n                );\n              })}\n            </nav>\n\n            <div className=\"mt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-neutral-400 dark:text-muted-foreground\">\n              <a\n                href={`mailto:${contactEmail}`}\n                className=\"tracking-wide text-neutral-200 underline-offset-4 transition-colors hover:text-white hover:underline dark:text-foreground\"\n              >\n                {contactEmail}\n              </a>\n              <span className=\"uppercase tracking-[0.2em]\">{locationLabel}</span>\n            </div>\n          </motion.div>\n        ) : null}\n      </AnimatePresence>\n    </div>\n  );\n}\n\nexport default HeaderCinematicImmersive;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "slug": "logos-crossing-ribbons",
+  "title": "Crossing Logo Ribbons",
+  "exportName": "LogosCrossingRibbons",
+  "description": "Dynamic dual angled crossing marquee ribbons scrolling monochrome SVG wordmarks smoothly in opposite directions with edge fades.",
+  "category": "logo-clouds",
+  "family": "Social Proof & Conversion",
+  "tags": ["marquee", "ribbons", "logo-cloud", "animated", "framer-motion", "kinetic"],
+  "featured": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/logos/kestrel.svg",
+    "/media/logos/fieldnote.svg",
+    "/media/logos/gridline.svg",
+    "/media/logos/northwind.svg",
+    "/media/logos/pebble.svg",
+    "/media/logos/halcyon.svg",
+    "/media/logos/bramble.svg",
+    "/media/logos/cairn.svg",
+    "/media/logos/ledgerly.svg",
+    "/media/logos/meridian.svg",
+    "/media/logos/trellis.svg",
+    "/media/logos/quarry.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Trusted network\"",
+      "description": "Short uppercase label above the crossing ribbon heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Adopted by fast-moving product teams\"",
+      "description": "Centered title introducing the dual scrolling logo bands."
+    },
+    {
+      "name": "topLogos",
+      "type": "RibbonLogo[]",
+      "defaultValue": "6 default SVG wordmarks",
+      "description": "Logos scrolling leftward on the foreground ribbon."
+    },
+    {
+      "name": "bottomLogos",
+      "type": "RibbonLogo[]",
+      "defaultValue": "6 default SVG wordmarks",
+      "description": "Logos scrolling rightward on the background ribbon."
+    },
+    {
+      "name": "durationSeconds",
+      "type": "number",
+      "defaultValue": "26",
+      "description": "Duration in seconds for one seamless loop cycle on the foreground track."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional extra Tailwind classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { LogosCrossingRibbons } from \"@/components/logos-crossing-ribbons\";\n\nexport default function Page() {\n  return <LogosCrossingRibbons durationSeconds={26} />;\n}",
+  "seo": {
+    "title": "Crossing Marquee Logo Ribbons | Tenon UI",
+    "description": "Dual angled crossing marquee ribbons scrolling monochrome SVG wordmarks in opposite directions with edge fades, Framer Motion, and reduced motion.",
+    "keywords": ["logo marquee", "crossing ribbons", "animated logo ticker", "framer motion marquee"]
+  },
+  "relatedSlugs": ["logos-cycling-wall", "logos-cloud-default", "logos-integration-tiles"],
+  "promptSpec": {
+    "purpose": "Add kinetic editorial energy to a social-proof band by showcasing twelve customer logos along two intersecting marquee ribbons.",
+    "visualMood": "Dynamic, modern, graphic, and crisp—monochrome contrast keeps the angled crossing energetic without visual clutter.",
+    "layoutStructure": "Centered header above a full-bleed overflow-hidden stage holding two tilted horizontal ribbons (bg-secondary rotated +2.4deg behind bg-card rotated -2.4deg) framed by soft left/right background gradient fades.",
+    "typographyAndColor": "High-contrast monochrome SVG marks with dark:invert, semantic bg-card and bg-secondary ribbon surfaces, and crisp hairline top/bottom borders.",
+    "motionSpec": "Infinite linear Framer Motion x-axis marquee translation running in opposite directions across duplicated seamless tracks; automatically switches to calm static centered rows when prefers-reduced-motion is enabled.",
+    "responsiveBehavior": "Oversized w-[112%] ribbons prevent corner clipping across mobile, tablet, and desktop widths; gradient edge fades tighten smoothly on smaller viewports.",
+    "adaptationNotes": "Lower durationSeconds for a brisker launch-page feel or raise it to 36–45s for a quiet ambient pace.",
+    "customizationHooks": [
+      "Tune rotate-[2.4deg] / -rotate-[2.4deg] for sharper or subtler crossing geometry.",
+      "Swap topLogos and bottomLogos with custom partner or press SVGs.",
+      "Adjust ribbon padding and gap-12 spacing to alter wordmark cadence.",
+      "Change bg-card/bg-secondary tokens to add a bold brand-colored ribbon layer."
+    ]
+  }
+}

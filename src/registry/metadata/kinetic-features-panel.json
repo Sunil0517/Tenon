@@ -1,0 +1,41 @@
+{
+  "slug": "kinetic-features-panel",
+  "title": "Kinetic Interactive Features Panel",
+  "exportName": "KineticFeaturesPanel",
+  "description": "Animated split feature panel with a shared layoutId vertical accent bar driving smooth horizontal content slides and ambient glow.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["features", "kinetic", "tabs", "interactive", "framer-motion", "accent-bar"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Kinetic Panel\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Fluid interaction meets disciplined engineering\"", "description": "Section title." },
+    { "name": "items", "type": "KineticFeatureItem[]", "defaultValue": "DEFAULT_ITEMS", "description": "Selectable feature tabs with headline, body, badge, and benchmark stat." }
+  ],
+  "usageSnippet": "import { KineticFeaturesPanel } from \"@/registry/components/kinetic-features-panel\";\n\nexport default function Demo() {\n  return <KineticFeaturesPanel />;\n}",
+  "seo": {
+    "title": "Kinetic Interactive Features Panel — Tenon UI",
+    "description": "Sleek React and Tailwind v4 interactive feature switcher featuring a spring layoutId accent bar, sliding Framer Motion detail cards, and ambient glow.",
+    "keywords": ["kinetic features panel", "animated tab panel", "layoutId accent bar", "framer motion features", "tailwind tabs"]
+  },
+  "relatedSlugs": ["feature-capability-rail", "feature-premium-saas-showcase", "feature-glow-card-grid", "horizon-grid-panel"],
+  "promptSpec": {
+    "purpose": "Present four technical differentiators cleanly with crisp tactile feedback and subtle corner ambient light.",
+    "visualMood": "Precision modern SaaS panel pairing quiet stacked tabs with a softly illuminated display card.",
+    "layoutStructure": "Max-w-6xl 12-column grid (5 cols vertical tab buttons with layoutId bar, 7 cols relative glow card with AnimatePresence content).",
+    "typographyAndColor": "Semantic tokens with brand icon/bar highlights, subtle blurred brand radial orb, and primary action CTA.",
+    "motionSpec": "Spring layoutId left bar plus AnimatePresence mode=wait horizontal slide (x: 14→0 / 0→-14, 0.24s); respects useReducedMotion.",
+    "responsiveBehavior": "Stacks tablist cleanly above detail card below lg breakpoint.",
+    "adaptationNotes": "Great lightweight alternative to heavy screenshot carousels on developer tool homepages.",
+    "customizationHooks": ["Add auto-advance timer with pause-on-hover", "Embed compact code block inside each detail view", "Add keyboard Up/Down arrow tab switching"]
+  }
+}

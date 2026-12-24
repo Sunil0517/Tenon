@@ -1,0 +1,72 @@
+{
+  "slug": "faq-accordion-centered",
+  "title": "Centered FAQ Accordion",
+  "exportName": "FaqAccordionCentered",
+  "description": "Calm single-column accessible FAQ accordion with smooth height animation, rotating plus trigger, and crisp hairline dividers.",
+  "category": "faq-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["faq", "accordion", "centered", "accessible", "framer-motion", "dark-mode"],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"FAQ\"",
+      "description": "Small uppercase label above the main heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Common questions, clear answers\"",
+      "description": "Centered display heading introducing the FAQ list."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Everything you need to know...\"",
+      "description": "Short lead sentence below the heading."
+    },
+    {
+      "name": "items",
+      "type": "FaqItem[]",
+      "defaultValue": "DEFAULT_ITEMS",
+      "description": "Array of question and answer items with stable IDs."
+    },
+    {
+      "name": "defaultOpenId",
+      "type": "string | null",
+      "defaultValue": "\"license\"",
+      "description": "Item ID expanded on initial render, or null to start collapsed."
+    }
+  ],
+  "usageSnippet": "import { FaqAccordionCentered } from \"@/registry/components/faq-accordion-centered\";\n\nexport default function Demo() {\n  return <FaqAccordionCentered />;\n}",
+  "seo": {
+    "title": "Centered FAQ Accordion — Tenon UI",
+    "description": "Accessible single-column React and Tailwind v4 FAQ accordion with smooth Framer Motion height transitions, rotating plus icon, and full dark mode support.",
+    "keywords": ["react faq accordion", "tailwind faq component", "accessible accordion", "framer motion faq", "nextjs faq"]
+  },
+  "relatedSlugs": ["faq-display-accordion", "faq-side-by-side", "faq-list-default", "pricing-classic"],
+  "promptSpec": {
+    "purpose": "Resolve common product, licensing, or technical questions in a calm, distraction-free single-column reading layout.",
+    "visualMood": "Restrained architectural minimalism with crisp hairline borders, balanced whitespace, and calm high-contrast typography.",
+    "layoutStructure": "Centered max-w-3xl header stack (eyebrow, h2, lead) above a rounded bordered card container divided by 1px horizontal hairlines into expandable rows.",
+    "typographyAndColor": "Semantic Tailwind v4 tokens (bg-background, bg-card, border-border, text-foreground, text-muted-foreground, text-brand). Monospace uppercase eyebrow, medium-weight questions, relaxed body measure.",
+    "motionSpec": "AnimatePresence smooth height/opacity collapse (0.26s ease-out) paired with a 45-degree rotating Plus icon (0.2s), fully disabled under prefers-reduced-motion.",
+    "responsiveBehavior": "Scales comfortably from 375px mobile to wide desktop with consistent px-6/px-7 inner padding and full-width button hit targets.",
+    "adaptationNotes": "Wire aria-expanded, aria-controls, and role=region for full screen-reader clarity. Easily switch to multi-open state by storing a Set of IDs.",
+    "customizationHooks": [
+      "Replace single openId state with Set<string> for multi-expand mode",
+      "Swap Plus icon for ChevronDown to match softer editorial systems",
+      "Emit FAQPage JSON-LD from the same items array for SEO rich snippets"
+    ]
+  }
+}

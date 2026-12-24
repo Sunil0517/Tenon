@@ -1,0 +1,84 @@
+{
+  "slug": "cookie-consent-classic",
+  "title": "Full-Width Classic Cookie Banner",
+  "exportName": "CookieConsentClassic",
+  "description": "Straightforward edge-to-edge bottom cookie consent bar with shield icon, inline policy link, and balanced Decline/Accept buttons.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": [
+    "cookie",
+    "banner",
+    "classic",
+    "full-width",
+    "gdpr",
+    "privacy"
+  ],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    {
+      "name": "message",
+      "type": "string",
+      "defaultValue": "\"This website uses cookies...\"",
+      "description": "Banner copy."
+    },
+    {
+      "name": "policyHref",
+      "type": "string",
+      "defaultValue": "\"#privacy\"",
+      "description": "Link to cookie documentation."
+    },
+    {
+      "name": "onSave",
+      "type": "(accepted: boolean) => void",
+      "defaultValue": "undefined",
+      "description": "Fired when user picks an option."
+    }
+  ],
+  "usageSnippet": "import { CookieConsentClassic } from \"@/registry/components/cookie-consent-classic\";\n\nexport default function Demo() {\n  return <CookieConsentClassic />;\n}",
+  "seo": {
+    "title": "Full-Width Classic Cookie Banner — Tenon UI",
+    "description": "Clean full-width GDPR cookie consent bar for React and Next.js using semantic Tailwind CSS v4 tokens and accessible region landmarks.",
+    "keywords": [
+      "classic cookie banner",
+      "full width gdpr bar",
+      "tailwind cookie consent",
+      "privacy banner react",
+      "nextjs cookie bar"
+    ]
+  },
+  "relatedSlugs": [
+    "cookie-consent-card",
+    "cookie-consent-pill",
+    "cookie-consent-privacy-center",
+    "footer-simple"
+  ],
+  "promptSpec": {
+    "purpose": "Display a predictable, low-friction bottom consent bar compatible with corporate and EU compliance requirements.",
+    "visualMood": "Restrained horizontal strip with crisp top hairline border and calm icon-plus-copy layout.",
+    "layoutStructure": "Full-width bottom bar flexing vertically on mobile and horizontally on md+ with right-aligned button pair.",
+    "typographyAndColor": "Semantic tokens, brand shield icon, crisp muted copy and high-contrast primary button.",
+    "motionSpec": "Minimal CSS hover states; zero animation library dependency.",
+    "responsiveBehavior": "Stacks message over wrapping buttons below md breakpoint.",
+    "adaptationNotes": "Previewed in a relative container; change outer banner to fixed inset-x-0 bottom-0 z-50 in production.",
+    "customizationHooks": [
+      "Persist selection in cookie header for SSR gating",
+      "Add Preferences link next to Decline",
+      "Fire analytics init inside onSave"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState } from \"react\";\nimport { ShieldCheck, Check, RotateCcw } from \"lucide-react\";\n\nexport interface CookieConsentClassicProps {\n  message?: string;\n  policyHref?: string;\n  onSave?: (accepted: boolean) => void;\n}\n\nexport function CookieConsentClassic({\n  message = \"This website uses cookies to maintain core functionality and measure anonymous traffic patterns.\",\n  policyHref = \"#privacy\",\n  onSave,\n}: CookieConsentClassicProps) {\n  const [saved, setSaved] = useState<boolean | null>(null);\n\n  function decide(accept: boolean) {\n    setSaved(accept);\n    onSave?.(accept);\n  }\n\n  return (\n    <section className=\"relative flex min-h-[300px] w-full flex-col justify-end overflow-hidden rounded-2xl border border-border bg-muted/30 text-foreground\">\n      <div className=\"pointer-events-none absolute inset-0 space-y-4 p-8 opacity-35\" aria-hidden=\"true\">\n        <div className=\"h-4 w-32 rounded-full bg-border\" />\n        <div className=\"h-8 w-2/3 max-w-lg rounded-xl bg-border/80\" />\n        <div className=\"h-3 w-full max-w-xl rounded-full bg-border/60\" />\n      </div>\n\n      {saved !== null ? (\n        <div className=\"relative z-10 flex items-center justify-between gap-4 border-t border-border bg-card px-6 py-4 text-sm\">\n          <span className=\"inline-flex items-center gap-2 text-card-foreground\">\n            <Check className=\"h-4 w-4 text-emerald-500\" aria-hidden=\"true\" />\n            Cookie preference recorded: {saved ? \"Accepted all\" : \"Essential only\"}.\n          </span>\n          <button\n            type=\"button\"\n            onClick={() => setSaved(null)}\n            className=\"inline-flex items-center gap-1 text-xs font-medium text-brand hover:underline\"\n          >\n            <RotateCcw className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n            Change\n          </button>\n        </div>\n      ) : (\n        <div\n          role=\"region\"\n          aria-label=\"Cookie consent banner\"\n          className=\"relative z-10 flex flex-col gap-4 border-t border-border bg-card px-6 py-5 shadow-lg md:flex-row md:items-center md:justify-between\"\n        >\n          <div className=\"flex items-start gap-3\">\n            <ShieldCheck className=\"mt-0.5 h-5 w-5 shrink-0 text-brand\" aria-hidden=\"true\" />\n            <p className=\"max-w-2xl text-sm leading-relaxed text-muted-foreground\">\n              {message}{\" \"}\n              <a\n                href={policyHref}\n                className=\"font-medium text-foreground underline underline-offset-4 hover:text-brand\"\n              >\n                Learn more\n              </a>\n            </p>\n          </div>\n\n          <div className=\"flex shrink-0 flex-wrap items-center gap-2.5\">\n            <button\n              type=\"button\"\n              onClick={() => decide(false)}\n              className=\"rounded-lg border border-border bg-background px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted sm:text-sm\"\n            >\n              Decline optional\n            </button>\n            <button\n              type=\"button\"\n              onClick={() => decide(true)}\n              className=\"rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:text-sm\"\n            >\n              Accept cookies\n            </button>\n          </div>\n        </div>\n      )}\n    </section>\n  );\n}\n\nexport default CookieConsentClassic;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

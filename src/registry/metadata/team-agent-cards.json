@@ -1,0 +1,49 @@
+{
+  "slug": "team-agent-cards",
+  "title": "Leadership & Specialist Team Cards",
+  "exportName": "TeamAgentCards",
+  "description": "Crisp 3-column team portrait cards featuring role badges, short bios, location tags, and contact links as a Server Component.",
+  "category": "team-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["team", "cards", "portraits", "leadership", "static", "server-component"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/avatars/avatar-01.webp",
+    "/media/avatars/avatar-02.webp",
+    "/media/avatars/avatar-03.webp",
+    "/media/avatars/avatar-04.webp",
+    "/media/avatars/avatar-05.webp",
+    "/media/avatars/avatar-06.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Leadership & specialists\"", "description": "Uppercase label above the heading." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Experienced builders behind every release\"", "description": "Primary section heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"A compact senior team...\"", "description": "Introductory lead copy." },
+    { "name": "members", "type": "TeamAgentMember[]", "defaultValue": "DEFAULT_MEMBERS", "description": "Array of member profiles with portrait, badge, bio, location, and optional links." }
+  ],
+  "usageSnippet": "import { TeamAgentCards } from \"@/registry/components/team-agent-cards\";\n\nexport default function Demo() {\n  return <TeamAgentCards />;\n}",
+  "seo": {
+    "title": "Leadership & Specialist Team Cards — Tenon UI",
+    "description": "Static React and Tailwind v4 team card grid pairing 4:3 portraits, overlaid tier badges, concise bios, location metadata, and contact links.",
+    "keywords": ["team profile cards", "leadership grid", "specialist cards", "tailwind team section", "server component team"]
+  },
+  "relatedSlugs": ["team-grid-default", "team-spotlight-grid", "team-full-width-vertical", "team-round-grid"],
+  "promptSpec": {
+    "purpose": "Introduce key leaders, consultants, or advisors with enough bio context and contact actions to establish trust immediately.",
+    "visualMood": "Clean editorial card architecture combining top-cropped portraits, translucent overlay pills, and structured footer metadata.",
+    "layoutStructure": "Max-w-6xl header over a responsive 1/2/3-column grid of rounded bordered cards (4:3 image, title/role/link row, bio, hairline-separated location & icon bar).",
+    "typographyAndColor": "Semantic tokens with brand-tinted role subtitle, muted bios, and dark translucent backdrop-blur badge pill over photos.",
+    "motionSpec": "Static Server Component using lightweight CSS hover border and image scale transitions.",
+    "responsiveBehavior": "Flows cleanly from 1 column mobile to 2 columns sm and 3 columns lg.",
+    "adaptationNotes": "Use object-top on portrait images so faces remain properly framed across responsive widths.",
+    "customizationHooks": ["Add department filter tabs above the grid", "Wire card action links to dedicated member detail routes", "Swap email/globe icons for social profiles"]
+  }
+}

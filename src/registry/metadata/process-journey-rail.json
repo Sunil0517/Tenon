@@ -1,0 +1,43 @@
+{
+  "slug": "process-journey-rail",
+  "title": "Horizontal Process Journey Rail",
+  "exportName": "ProcessJourneyRail",
+  "description": "Sleek horizontal step rail with an animated progress fill bar stepping interactively through Discovery, Design, Build, and Launch.",
+  "category": "process-timelines",
+  "family": "Marketing & Narrative",
+  "tags": ["process", "journey", "stepper", "progress-rail", "interactive", "framer-motion"],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Delivery rail\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"A transparent path from Discovery to Launch\"", "description": "Section display heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"Step along the horizontal rail...\"", "description": "Short guidance sentence." },
+    { "name": "steps", "type": "JourneyRailStep[]", "defaultValue": "DEFAULT_STEPS", "description": "Ordered delivery stages with icon key, duration, outcomes, and exit checkpoint." },
+    { "name": "initialStepIndex", "type": "number", "defaultValue": "0", "description": "Zero-based index of the initial active stage." }
+  ],
+  "usageSnippet": "import { ProcessJourneyRail } from \"@/registry/components/process-journey-rail\";\n\nexport default function Demo() {\n  return <ProcessJourneyRail />;\n}",
+  "seo": {
+    "title": "Horizontal Process Journey Rail — Tenon UI",
+    "description": "Interactive React and Tailwind v4 horizontal stepper rail with animated progress bar, completed check states, and synchronized stage detail panels.",
+    "keywords": ["horizontal process rail", "step progress bar", "react stepper", "tailwind timeline", "framer motion process"]
+  },
+  "relatedSlugs": ["process-steps", "process-accordion-showcase", "process-rising-steps", "hero-kinetic-timeline"],
+  "promptSpec": {
+    "purpose": "Communicate delivery stages clearly with interactive forward/backward navigation and visual completion state.",
+    "visualMood": "Crisp operational clarity balancing circular milestone nodes, connecting progress hairline, and clean detail card.",
+    "layoutStructure": "Header row with prev/next circular buttons, horizontal 4-column ordered step rail with scaleX progress line, and rounded detail panel below.",
+    "typographyAndColor": "Semantic tokens with brand-filled active node, inverted completed check nodes, and secondary duration badges.",
+    "motionSpec": "Animated scaleX progress fill (0.45s), layoutId active ring halo spring, and AnimatePresence mode=wait detail transitions; reduced-motion friendly.",
+    "responsiveBehavior": "Switches smoothly from 4-column horizontal rail on md+ to a clean 2×2 node grid on mobile.",
+    "adaptationNotes": "Easily wire initialStepIndex or callback to drive multi-step onboarding wizards.",
+    "customizationHooks": ["Support 5–6 steps by updating md:grid-cols-*", "Add auto-advance timer option", "Connect step click to URL query state"]
+  }
+}

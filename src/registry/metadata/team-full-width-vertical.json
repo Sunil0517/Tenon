@@ -1,0 +1,49 @@
+{
+  "slug": "team-full-width-vertical",
+  "title": "Editorial Team Directory List",
+  "exportName": "TeamFullWidthVertical",
+  "description": "Full-width hairline-ruled team directory listing numbered portraits, roles, focus-area pills, tenure metadata, and quick contact links.",
+  "category": "team-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["team", "directory", "list", "editorial", "static", "server-component"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/avatars/avatar-07.webp",
+    "/media/avatars/avatar-08.webp",
+    "/media/avatars/avatar-09.webp",
+    "/media/avatars/avatar-10.webp",
+    "/media/avatars/avatar-11.webp",
+    "/media/avatars/avatar-12.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Team directory\"", "description": "Uppercase label above the heading." },
+    { "name": "heading", "type": "string", "defaultValue": "\"People across six time zones\"", "description": "Main directory heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"An editorial index of engineers...\"", "description": "Short summary under the title." },
+    { "name": "members", "type": "TeamDirectoryEntry[]", "defaultValue": "DEFAULT_MEMBERS", "description": "Ordered directory entries with thumbnail, role, focus areas, tenure, and links." }
+  ],
+  "usageSnippet": "import { TeamFullWidthVertical } from \"@/registry/components/team-full-width-vertical\";\n\nexport default function Demo() {\n  return <TeamFullWidthVertical />;\n}",
+  "seo": {
+    "title": "Editorial Team Directory List — Tenon UI",
+    "description": "Full-width React and Tailwind v4 team directory featuring horizontal hairline rows, portrait thumbnails, focus area tags, tenure labels, and direct contact links.",
+    "keywords": ["team directory list", "vertical team layout", "editorial roster", "tailwind directory", "server component team"]
+  },
+  "relatedSlugs": ["team-grid-default", "team-agent-cards", "team-round-grid", "portfolio-interactive-index"],
+  "promptSpec": {
+    "purpose": "Display a structured team roster in a high-density, scannable horizontal index suited for About and Studio pages.",
+    "visualMood": "Quiet Swiss index table using crisp full-width bottom borders, monospace row counters, and subtle row hover wash.",
+    "layoutStructure": "Split header with member count over a semantic <ul> where each <li> uses a 12-column row (5 cols index+thumb+name, 3 cols role, 3 cols pills, 1 col icons).",
+    "typographyAndColor": "Semantic tokens with tabular-nums counts, bordered card pill badges, and circular arrow/mail action links.",
+    "motionSpec": "Static Server Component with gentle CSS row hover background and arrow diagonal nudge.",
+    "responsiveBehavior": "Stacks cleanly into compact vertical member blocks below lg while hiding the redundant index gutter on extra-small screens.",
+    "adaptationNotes": "Great for larger companies (10–50+ people) where full photo grids become excessively tall.",
+    "customizationHooks": ["Add a department search or filter bar above the list", "Reveal bio copy on row expand", "Link rows to individual bio pages"]
+  }
+}

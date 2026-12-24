@@ -1,0 +1,103 @@
+{
+  "slug": "process-photo-step-loop",
+  "title": "Auto-Cycling Process Photo Loop",
+  "exportName": "ProcessPhotoStepLoop",
+  "description": "Auto-advancing editorial workflow showcase cycling local studio photos with play/pause control and animated step progress bars.",
+  "category": "process-timelines",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "process",
+    "slideshow",
+    "autoplay",
+    "photos",
+    "progress-bar",
+    "framer-motion"
+  ],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/feature-01.webp",
+    "/media/features/feature-02.webp",
+    "/media/features/feature-03.webp",
+    "/media/features/feature-04.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Workflow reel\"",
+      "description": "Uppercase eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"See every chapter of our studio cadence\"",
+      "description": "Primary section title."
+    },
+    {
+      "name": "steps",
+      "type": "PhotoLoopStep[]",
+      "defaultValue": "DEFAULT_STEPS",
+      "description": "Ordered steps with photo paths, captions, and summaries."
+    },
+    {
+      "name": "intervalMs",
+      "type": "number",
+      "defaultValue": "5200",
+      "description": "Milliseconds per slide during auto-play."
+    },
+    {
+      "name": "autoPlay",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Whether cycling starts automatically when motion is allowed."
+    }
+  ],
+  "usageSnippet": "import { ProcessPhotoStepLoop } from \"@/registry/components/process-photo-step-loop\";\n\nexport default function Demo() {\n  return <ProcessPhotoStepLoop />;\n}",
+  "seo": {
+    "title": "Auto-Cycling Process Photo Loop — Tenon UI",
+    "description": "Editorial React and Tailwind v4 process showcase cycling workflow photography with an accessible pause/play toggle and linear step progress indicators.",
+    "keywords": [
+      "process slideshow",
+      "auto playing steps",
+      "workflow gallery",
+      "framer motion loop",
+      "tailwind process"
+    ]
+  },
+  "relatedSlugs": [
+    "process-accordion-showcase",
+    "testimonial-spotlight-reel",
+    "hero-thumbnail-slideshow",
+    "process-sticky-progress"
+  ],
+  "promptSpec": {
+    "purpose": "Present a studio or manufacturing cadence cinematically through auto-cycling photographs and synchronized step cards.",
+    "visualMood": "Warm editorial storytelling with 16:11 dark-scrim photo stage beside quiet bordered selector cards.",
+    "layoutStructure": "Header row with play/pause pill button above a 12-column split (7 cols photo stage left, 5 cols stacked step buttons with bottom progress bars right).",
+    "typographyAndColor": "Semantic tokens with white caption overlay over subtle bottom gradient scrim on photos and brand progress bar fill.",
+    "motionSpec": "AnimatePresence scale/fade photo crossfade (0.55s) plus linear scaleX progress timer matched to intervalMs; pauses automatically under prefers-reduced-motion.",
+    "responsiveBehavior": "Stacks photo stage above step selector cards on viewports below lg.",
+    "adaptationNotes": "Pause cycling automatically on pointer hover or keyboard focus for improved accessibility.",
+    "customizationHooks": [
+      "Adjust intervalMs for faster or slower cadence",
+      "Add pause-on-hover wrapper",
+      "Swap photos for portrait orientation plates"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { Pause, Play } from \"lucide-react\";\n\nconst EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;\n\nexport interface PhotoLoopStep {\n  id: string;\n  number: string;\n  title: string;\n  caption: string;\n  summary: string;\n  imageSrc: string;\n  imageAlt: string;\n}\n\nexport interface ProcessPhotoStepLoopProps {\n  eyebrow?: string;\n  heading?: string;\n  steps?: PhotoLoopStep[];\n  intervalMs?: number;\n  autoPlay?: boolean;\n  className?: string;\n}\n\nconst DEFAULT_STEPS: PhotoLoopStep[] = [\n  {\n    id: \"capture\",\n    number: \"01\",\n    title: \"Capture field context\",\n    caption: \"On-site interviews & system audit\",\n    summary:\n      \"Gather real operator workflows, edge-case screenshots, and existing spreadsheets into a single shared briefing room.\",\n    imageSrc: \"/media/features/feature-01.webp\",\n    imageAlt: \"Designers reviewing workflow notes and screens around a studio table\",\n  },\n  {\n    id: \"prototype\",\n    number: \"02\",\n    title: \"Prototype rapidly\",\n    caption: \"Interactive flows in real data\",\n    summary:\n      \"Test high-risk interactions early with realistic payloads so teams resolve layout tradeoffs before engineering commits.\",\n    imageSrc: \"/media/features/feature-02.webp\",\n    imageAlt: \"Product team collaborating over a laptop displaying an interface prototype\",\n  },\n  {\n    id: \"refine\",\n    number: \"03\",\n    title: \"Refine craft & speed\",\n    caption: \"Performance & accessibility pass\",\n    summary:\n      \"Verify keyboard navigation, responsive breakpoints, dark surface contrast, and rendering speed across every viewport.\",\n    imageSrc: \"/media/features/feature-03.webp\",\n    imageAlt: \"Focused studio workspace illustrating detailed interface polish\",\n  },\n  {\n    id: \"ship\",\n    number: \"04\",\n    title: \"Ship with clarity\",\n    caption: \"Guided rollout & playbooks\",\n    summary:\n      \"Deliver annotated component guides, live monitoring hooks, and phased release checklists so adoption climbs steadily.\",\n    imageSrc: \"/media/features/feature-04.webp\",\n    imageAlt: \"Teammates reviewing launch metrics and release checklists together\",\n  },\n];\n\nexport function ProcessPhotoStepLoop({\n  eyebrow = \"Workflow reel\",\n  heading = \"See every chapter of our studio cadence\",\n  steps = DEFAULT_STEPS,\n  intervalMs = 5200,\n  autoPlay = true,\n  className = \"\",\n}: ProcessPhotoStepLoopProps) {\n  const prefersReducedMotion = useReducedMotion();\n  const [activeIndex, setActiveIndex] = useState<number>(0);\n  const [isPlaying, setIsPlaying] = useState<boolean>(autoPlay);\n\n  const shouldCycle = isPlaying && !prefersReducedMotion && steps.length > 1;\n\n  useEffect(() => {\n    if (!shouldCycle) {\n      return;\n    }\n\n    const timer = window.setTimeout(() => {\n      setActiveIndex((prev) => (prev + 1) % steps.length);\n    }, intervalMs);\n\n    return () => window.clearTimeout(timer);\n  }, [activeIndex, intervalMs, shouldCycle, steps.length]);\n\n  const activeStep = steps[activeIndex] ?? steps[0];\n  if (!activeStep) {\n    return null;\n  }\n\n  return (\n    <section\n      className={`w-full bg-background py-16 sm:py-24 text-foreground ${className}`}\n      aria-labelledby=\"process-photo-loop-heading\"\n    >\n      <div className=\"mx-auto max-w-6xl px-4 sm:px-6 lg:px-8\">\n        <div className=\"flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between\">\n          <div className=\"max-w-xl\">\n            <p className=\"text-xs font-semibold uppercase tracking-[0.18em] text-brand\">\n              {eyebrow}\n            </p>\n            <h2\n              id=\"process-photo-loop-heading\"\n              className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\"\n            >\n              {heading}\n            </h2>\n          </div>\n\n          <button\n            type=\"button\"\n            onClick={() => setIsPlaying((prev) => !prev)}\n            disabled={Boolean(prefersReducedMotion)}\n            aria-pressed={isPlaying}\n            className=\"inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-xs font-medium text-card-foreground transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n          >\n            {shouldCycle ? (\n              <>\n                <Pause aria-hidden=\"true\" className=\"h-3.5 w-3.5\" />\n                Pause reel\n              </>\n            ) : (\n              <>\n                <Play aria-hidden=\"true\" className=\"h-3.5 w-3.5\" />\n                {prefersReducedMotion ? \"Auto-play paused\" : \"Play reel\"}\n              </>\n            )}\n          </button>\n        </div>\n\n        <div className=\"mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch\">\n          {/* Editorial photo stage */}\n          <div className=\"relative overflow-hidden rounded-2xl border border-border bg-card lg:col-span-7\">\n            <div className=\"relative aspect-[16/11] w-full overflow-hidden bg-muted\">\n              <AnimatePresence mode=\"wait\">\n                <motion.img\n                  key={activeStep.id}\n                  src={activeStep.imageSrc}\n                  alt={activeStep.imageAlt}\n                  initial={\n                    prefersReducedMotion\n                      ? { opacity: 0 }\n                      : { opacity: 0, scale: 1.04 }\n                  }\n                  animate={{ opacity: 1, scale: 1 }}\n                  exit={\n                    prefersReducedMotion\n                      ? { opacity: 0 }\n                      : { opacity: 0, scale: 0.99 }\n                  }\n                  transition={{\n                    duration: prefersReducedMotion ? 0 : 0.55,\n                    ease: EASE_OUT_EXPO,\n                  }}\n                  className=\"h-full w-full object-cover\"\n                />\n              </AnimatePresence>\n\n              <div\n                aria-hidden=\"true\"\n                className=\"pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/70 via-black/25 to-transparent\"\n              />\n\n              <div className=\"absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6\">\n                <div>\n                  <span className=\"font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-white/80 tabular-nums\">\n                    Step {activeStep.number} of 0{steps.length}\n                  </span>\n                  <p className=\"mt-1 text-base font-medium text-white sm:text-lg\">\n                    {activeStep.caption}\n                  </p>\n                </div>\n              </div>\n            </div>\n          </div>\n\n          {/* Step selector stack with active progress line */}\n          <div className=\"flex flex-col justify-between gap-3 lg:col-span-5\">\n            {steps.map((step, index) => {\n              const isActive = index === activeIndex;\n\n              return (\n                <button\n                  key={step.id}\n                  type=\"button\"\n                  onClick={() => setActiveIndex(index)}\n                  aria-current={isActive ? \"step\" : undefined}\n                  className={`relative flex-1 overflow-hidden rounded-xl border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-5 ${\n                    isActive\n                      ? \"border-brand/40 bg-card shadow-sm\"\n                      : \"border-border bg-muted/30 hover:bg-muted/60\"\n                  }`}\n                >\n                  <div className=\"flex items-start gap-3.5\">\n                    <span\n                      className={`mt-0.5 font-mono text-xs font-semibold tabular-nums ${\n                        isActive ? \"text-brand\" : \"text-muted-foreground\"\n                      }`}\n                    >\n                      {step.number}\n                    </span>\n                    <div className=\"min-w-0\">\n                      <span className=\"block text-base font-semibold text-card-foreground\">\n                        {step.title}\n                      </span>\n                      <span className=\"mt-1.5 block text-sm leading-relaxed text-muted-foreground\">\n                        {step.summary}\n                      </span>\n                    </div>\n                  </div>\n\n                  {/* Bottom progress indicator */}\n                  <div\n                    aria-hidden=\"true\"\n                    className=\"absolute inset-x-0 bottom-0 h-0.5 bg-border/60\"\n                  >\n                    {isActive && (\n                      <motion.div\n                        key={`${step.id}-${shouldCycle ? \"run\" : \"stop\"}`}\n                        className=\"h-full origin-left bg-brand\"\n                        initial={{ scaleX: shouldCycle ? 0 : 1 }}\n                        animate={{ scaleX: 1 }}\n                        transition={\n                          shouldCycle\n                            ? { duration: intervalMs / 1000, ease: \"linear\" }\n                            : { duration: 0 }\n                        }\n                      />\n                    )}\n                  </div>\n                </button>\n              );\n            })}\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default ProcessPhotoStepLoop;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

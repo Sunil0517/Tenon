@@ -1,0 +1,102 @@
+{
+  "slug": "faq-problem-solution-image-accordion",
+  "title": "Split Image FAQ Accordion",
+  "exportName": "FaqProblemSolutionImageAccordion",
+  "description": "Problem-and-solution FAQ accordion on the left synchronized with an animated product illustration preview frame on the right.",
+  "category": "faq-sections",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "faq",
+    "accordion",
+    "split-layout",
+    "image-preview",
+    "interactive",
+    "framer-motion"
+  ],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/analytics-dashboard.svg",
+    "/media/features/workflow-canvas.svg",
+    "/media/features/design-tokens.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"How it solves it\"",
+      "description": "Small uppercase label above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Questions paired with real product views\"",
+      "description": "Section title introducing the problem/solution split."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Select any challenge on the left...\"",
+      "description": "Short guidance sentence beneath the heading."
+    },
+    {
+      "name": "items",
+      "type": "SplitVisualFaqItem[]",
+      "defaultValue": "DEFAULT_ITEMS",
+      "description": "Array of challenge questions linked to local preview images and captions."
+    },
+    {
+      "name": "defaultActiveId",
+      "type": "string",
+      "defaultValue": "\"visibility\"",
+      "description": "Active challenge item displayed on initial load."
+    }
+  ],
+  "usageSnippet": "import { FaqProblemSolutionImageAccordion } from \"@/registry/components/faq-problem-solution-image-accordion\";\n\nexport default function Demo() {\n  return <FaqProblemSolutionImageAccordion />;\n}",
+  "seo": {
+    "title": "Split Image FAQ Accordion — Tenon UI",
+    "description": "Interactive React and Tailwind v4 split FAQ accordion pairing problem-solution items with a synced animated visual preview frame and crisp captions.",
+    "keywords": [
+      "image faq accordion",
+      "split faq section",
+      "product objection faq",
+      "framer motion tabs",
+      "tailwind faq"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-capability-rail",
+    "faq-side-by-side",
+    "faq-accordion-centered",
+    "process-accordion-showcase"
+  ],
+  "promptSpec": {
+    "purpose": "Turn common buyer objections into tangible product demonstrations by pairing each FAQ answer with a synchronized visual plate.",
+    "visualMood": "Structured SaaS precision blending calm hairline accordion cards with a crisp framed 3:2 media showcase.",
+    "layoutStructure": "Max-w-6xl 12-column grid (5 cols accordion stack left, 7 cols bordered 3:2 preview frame with caption bar right).",
+    "typographyAndColor": "Semantic tokens with brand-accented active challenge labels, smooth card surfaces, and clean muted captions.",
+    "motionSpec": "AnimatePresence height collapse on the left paired with AnimatePresence mode=wait opacity/scale crossfade (0.28s) on the right plate; reduced-motion friendly.",
+    "responsiveBehavior": "Stacks accordion above the preview plate cleanly on viewports below lg, maintaining crisp 3:2 aspect framing.",
+    "adaptationNotes": "Great bridge between feature showcase and objection-handling sections on B2B SaaS landing pages.",
+    "customizationHooks": [
+      "Flip column order to place preview plate on the left",
+      "Add auto-advance timer with pause-on-hover for kiosk demos",
+      "Replace SVG plates with localized product screenshots"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { ChevronDown } from \"lucide-react\";\n\nexport interface SplitVisualFaqItem {\n  id: string;\n  problemLabel: string;\n  question: string;\n  answer: string;\n  imageSrc: string;\n  imageAlt: string;\n  caption: string;\n}\n\nexport interface FaqProblemSolutionImageAccordionProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  items?: SplitVisualFaqItem[];\n  defaultActiveId?: string;\n  className?: string;\n}\n\nconst DEFAULT_ITEMS: SplitVisualFaqItem[] = [\n  {\n    id: \"visibility\",\n    problemLabel: \"Challenge 01\",\n    question: \"How do we spot bottlenecks across dozens of deployments?\",\n    answer:\n      \"Every release feeds latency percentiles, error budgets, and conversion deltas into one unified overview so regressions stand out immediately instead of hiding in scattered dashboards.\",\n    imageSrc: \"/media/features/analytics-dashboard.svg\",\n    imageAlt: \"Unified analytics dashboard displaying deployment KPIs and trend charts\",\n    caption: \"Live release telemetry correlated with product metrics\",\n  },\n  {\n    id: \"handoffs\",\n    problemLabel: \"Challenge 02\",\n    question: \"Can non-engineers maintain multi-step automation flows?\",\n    answer:\n      \"Visual workflow canvases represent triggers, branches, and retries as readable nodes while still exporting version-controlled JSON diffs for engineering review.\",\n    imageSrc: \"/media/features/workflow-canvas.svg\",\n    imageAlt: \"Node-based automation canvas connecting triggers and delivery steps\",\n    caption: \"Visual workflow graphs backed by clean git diffs\",\n  },\n  {\n    id: \"consistency\",\n    problemLabel: \"Challenge 03\",\n    question: \"How do light and dark themes stay aligned across teams?\",\n    answer:\n      \"Centralized semantic design tokens lock typography ramps, surface contrast, and border weights together so new pages inherit polished light and dark parity out of the box.\",\n    imageSrc: \"/media/features/design-tokens.svg\",\n    imageAlt: \"Structured design token swatches and typography pairing specimen\",\n    caption: \"Single-source CSS token matrix across every surface\",\n  },\n];\n\nconst EASE_OUT = [0.22, 1, 0.36, 1] as const;\n\nexport function FaqProblemSolutionImageAccordion({\n  eyebrow = \"How it solves it\",\n  heading = \"Questions paired with real product views\",\n  description = \"Select any challenge on the left to inspect the exact workflow surface designed to resolve it.\",\n  items = DEFAULT_ITEMS,\n  defaultActiveId = \"visibility\",\n  className = \"\",\n}: FaqProblemSolutionImageAccordionProps) {\n  const [activeId, setActiveId] = useState<string>(defaultActiveId);\n  const prefersReduced = useReducedMotion() ?? false;\n  const activeItem = items.find((i) => i.id === activeId) ?? items[0];\n\n  return (\n    <section\n      className={`w-full bg-background py-20 text-foreground sm:py-28 ${className}`}\n      aria-labelledby=\"faq-split-visual-heading\"\n    >\n      <div className=\"mx-auto max-w-6xl px-6 sm:px-8\">\n        <div className=\"max-w-2xl\">\n          <p className=\"font-mono text-xs uppercase tracking-[0.16em] text-brand\">\n            {eyebrow}\n          </p>\n          <h2\n            id=\"faq-split-visual-heading\"\n            className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\"\n          >\n            {heading}\n          </h2>\n          <p className=\"mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base\">\n            {description}\n          </p>\n        </div>\n\n        <div className=\"mt-12 grid items-start gap-8 lg:grid-cols-12 lg:gap-12\">\n          <div className=\"divide-y divide-border rounded-2xl border border-border bg-card lg:col-span-5\">\n            {items.map((item) => {\n              const isOpen = item.id === activeItem?.id;\n              const panelId = `faq-vis-panel-${item.id}`;\n              const triggerId = `faq-vis-trigger-${item.id}`;\n              return (\n                <div key={item.id} className=\"px-5 py-1 sm:px-6\">\n                  <h3>\n                    <button\n                      id={triggerId}\n                      type=\"button\"\n                      aria-expanded={isOpen}\n                      aria-controls={panelId}\n                      onClick={() => setActiveId(item.id)}\n                      className=\"flex w-full items-start justify-between gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md cursor-pointer\"\n                    >\n                      <div>\n                        <span\n                          className={`font-mono text-[11px] uppercase tracking-[0.14em] ${\n                            isOpen ? \"text-brand\" : \"text-muted-foreground\"\n                          }`}\n                        >\n                          {item.problemLabel}\n                        </span>\n                        <span className=\"mt-1 block text-base font-medium text-foreground\">\n                          {item.question}\n                        </span>\n                      </div>\n                      <motion.span\n                        animate={{ rotate: isOpen ? 180 : 0 }}\n                        transition={prefersReduced ? { duration: 0.01 } : { duration: 0.2 }}\n                        className=\"mt-1 shrink-0 text-muted-foreground\"\n                      >\n                        <ChevronDown className=\"h-4 w-4\" aria-hidden=\"true\" />\n                      </motion.span>\n                    </button>\n                  </h3>\n                  <AnimatePresence initial={false}>\n                    {isOpen ? (\n                      <motion.div\n                        id={panelId}\n                        role=\"region\"\n                        aria-labelledby={triggerId}\n                        initial={prefersReduced ? { opacity: 1 } : { height: 0, opacity: 0 }}\n                        animate={prefersReduced ? { opacity: 1 } : { height: \"auto\", opacity: 1 }}\n                        exit={prefersReduced ? { opacity: 0 } : { height: 0, opacity: 0 }}\n                        transition={prefersReduced ? { duration: 0.01 } : { duration: 0.24, ease: EASE_OUT }}\n                        className=\"overflow-hidden\"\n                      >\n                        <p className=\"pb-5 text-sm leading-relaxed text-muted-foreground\">\n                          {item.answer}\n                        </p>\n                      </motion.div>\n                    ) : null}\n                  </AnimatePresence>\n                </div>\n              );\n            })}\n          </div>\n\n          <div className=\"lg:col-span-7\">\n            <div className=\"overflow-hidden rounded-2xl border border-border bg-card shadow-xs\">\n              <div className=\"relative aspect-[3/2] w-full overflow-hidden bg-muted\">\n                <AnimatePresence mode=\"wait\">\n                  {activeItem ? (\n                    <motion.img\n                      key={activeItem.id}\n                      src={activeItem.imageSrc}\n                      alt={activeItem.imageAlt}\n                      loading=\"lazy\"\n                      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.985 }}\n                      animate={{ opacity: 1, scale: 1 }}\n                      exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 1.01 }}\n                      transition={prefersReduced ? { duration: 0.01 } : { duration: 0.28, ease: EASE_OUT }}\n                      className=\"h-full w-full object-cover\"\n                    />\n                  ) : null}\n                </AnimatePresence>\n              </div>\n              {activeItem ? (\n                <div className=\"flex items-center justify-between border-t border-border px-5 py-3.5 text-xs text-muted-foreground\">\n                  <span className=\"font-mono uppercase tracking-[0.12em] text-brand\">\n                    {activeItem.problemLabel}\n                  </span>\n                  <span>{activeItem.caption}</span>\n                </div>\n              ) : null}\n            </div>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default FaqProblemSolutionImageAccordion;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

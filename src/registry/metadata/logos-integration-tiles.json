@@ -1,0 +1,80 @@
+{
+  "slug": "logos-integration-tiles",
+  "title": "Integration Tiles",
+  "exportName": "LogosIntegrationTiles",
+  "description": "Elevated interactive tile grid pairing local SVG brand marks with concise integration descriptions, category filters, and animated hover spotlight borders.",
+  "category": "logo-clouds",
+  "family": "Social Proof & Conversion",
+  "tags": ["integrations", "spotlight", "filterable", "interactive", "framer-motion", "logo-cloud"],
+  "featured": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/logos/kestrel.svg",
+    "/media/logos/ledgerly.svg",
+    "/media/logos/gridline.svg",
+    "/media/logos/quarry.svg",
+    "/media/logos/harbor.svg",
+    "/media/logos/anvil.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Ecosystem\"",
+      "description": "Small uppercase label above the main heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Integrations built for reliability at scale\"",
+      "description": "Section title introducing the interactive connector tiles."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Filter by category and hover any connector tile to inspect its sync pattern.\"",
+      "description": "Short guidance text below the heading."
+    },
+    {
+      "name": "items",
+      "type": "IntegrationTileItem[]",
+      "defaultValue": "6 default connector tiles across Workflows, Data, and Security",
+      "description": "Array of integration tile records with logoSrc, category, connectionType, description, and optional href."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional extra Tailwind classes merged on the section wrapper."
+    }
+  ],
+  "usageSnippet": "import { LogosIntegrationTiles } from \"@/components/logos-integration-tiles\";\n\nexport default function Page() {\n  return <LogosIntegrationTiles />;\n}",
+  "seo": {
+    "title": "Spotlight Integration Logo Tiles | Tenon UI",
+    "description": "Filterable integration logo tile grid with brand wordmarks, sync descriptions, category tabs, and cursor-tracked Framer Motion spotlight borders.",
+    "keywords": ["spotlight border cards", "integration logo tiles", "filterable integrations", "framer motion spotlight"]
+  },
+  "relatedSlugs": ["integrations-grid", "logos-tiered-board", "logos-crossing-ribbons"],
+  "promptSpec": {
+    "purpose": "Showcase flagship ecosystem partners with richer context than a bare logo strip, letting visitors filter by domain and explore each tile interactively.",
+    "visualMood": "Tactile, elevated, modern, and sharp—subtle radial spotlights illuminate hairlines on hover without neon distraction.",
+    "layoutStructure": "Split header with an animated segmented category filter rail on the right above a 3-column grid of padded 1px-shell spotlight tiles.",
+    "typographyAndColor": "Uses color-mix with --brand for the cursor spotlight border and inner ambient tint, crisp bg-card interiors, dark:invert SVG wordmarks, and mono category pills.",
+    "motionSpec": "Pointer coordinates are stored in Framer Motion useMotionValue + useMotionTemplate for zero-rerender spotlight borders, paired with a scoped layoutId spring indicator on filter tabs; honors prefers-reduced-motion.",
+    "responsiveBehavior": "Adapts from 3 columns (lg) to 2 columns (md) and 1 column on mobile, wrapping filter tabs gracefully when needed.",
+    "adaptationNotes": "Extend TileCategory and FILTER_OPTIONS to match your own connector domains such as Analytics, CRM, or Payments.",
+    "customizationHooks": [
+      "Change radial-gradient radius or color-mix opacity inside SpotlightTile for stronger or subtler glow.",
+      "Replace Configure cue text and href targets to route into integration setup drawers.",
+      "Adjust grid-cols-3 to grid-cols-2 for wider integration descriptions.",
+      "Pass a custom items array featuring your own monochrome SVG marks."
+    ]
+  }
+}

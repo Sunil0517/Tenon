@@ -1,0 +1,49 @@
+{
+  "slug": "portfolio-featured-project",
+  "title": "Featured Project Monograph Spotlight",
+  "exportName": "PortfolioFeaturedProject",
+  "description": "High-impact editorial monograph spotlight pairing a full-bleed architectural plate with a Swiss metadata ledger and detail diptych.",
+  "category": "portfolios-galleries",
+  "family": "Dynamic & Media",
+  "tags": ["portfolio", "featured", "monograph", "case-study", "editorial", "framer-motion"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/heroes/hero-studio-monolith.jpg",
+    "/media/portfolios/portfolio-03.webp",
+    "/media/portfolios/portfolio-04.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Featured Monograph\"", "description": "Small uppercase label." },
+    { "name": "indexLabel", "type": "string", "defaultValue": "\"Case 01 / 2026\"", "description": "Tabular project index beside the eyebrow." },
+    { "name": "title", "type": "string", "defaultValue": "\"Monolith Pavilion & Exhibition Archive\"", "description": "Project headline." },
+    { "name": "summary", "type": "string", "defaultValue": "\"A restrained visual system...\"", "description": "Concise case study summary." },
+    { "name": "heroImage", "type": "string", "defaultValue": "\"/media/heroes/hero-studio-monolith.jpg\"", "description": "Primary wide hero plate." },
+    { "name": "metadata", "type": "ProjectMetaRow[]", "defaultValue": "4 ledger items", "description": "Client, Year, Scope, and Outcome ledger strip." },
+    { "name": "detailPlates", "type": "ProjectDetailPlate[]", "defaultValue": "2 detail plates", "description": "Secondary diptych figures below the ledger." }
+  ],
+  "usageSnippet": "import { PortfolioFeaturedProject } from \"@/registry/components/portfolio-featured-project\";\n\nexport default function Demo() {\n  return <PortfolioFeaturedProject />;\n}",
+  "seo": {
+    "title": "Featured Project Monograph Spotlight — Tenon UI",
+    "description": "Editorial React and Tailwind v4 featured project spotlight featuring a wide hero plate, Swiss 4-column metadata ledger, and secondary detail diptych.",
+    "keywords": ["featured project section", "monograph showcase", "case study hero", "tailwind portfolio", "framer motion case study"]
+  },
+  "relatedSlugs": ["portfolio-project-showcase", "portfolio-staggered-works", "content-animated-split", "portfolio-before-after"],
+  "promptSpec": {
+    "purpose": "Open a studio homepage or case study index with one authoritative flagship project presented like a print monograph.",
+    "visualMood": "Museum-grade Swiss restraint anchored by crisp horizontal rules, generous scale contrast, and captioned plates.",
+    "layoutStructure": "Max-w-6xl asymmetric header (7 cols title, 5 cols summary+CTA), rounded 21:10 hero figure, 4-column border-divided <dl> ledger, and 2-up detail diptych.",
+    "typographyAndColor": "Semantic tokens with inverted pill CTA button (bg-foreground text-background) and subtle tabular metadata captions.",
+    "motionSpec": "Gentle whileInView fade/rise and subtle scale reveal (0.985→1) respecting useReducedMotion.",
+    "responsiveBehavior": "Adapts metadata ledger cleanly from 2×2 mobile to 4-column desktop and stacks header smoothly.",
+    "adaptationNotes": "Supports either href navigation or an interactive onAction button callback.",
+    "customizationHooks": ["Swap heroImage aspect to 16:9 for mobile app demos", "Add a second secondary diptych row", "Link captions to full lightbox zoom"]
+  }
+}

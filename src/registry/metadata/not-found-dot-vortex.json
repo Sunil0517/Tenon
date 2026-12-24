@@ -1,0 +1,42 @@
+{
+  "slug": "not-found-dot-vortex",
+  "title": "Interactive Dot Vortex 404 Canvas",
+  "exportName": "NotFoundDotVortex",
+  "description": "Theme-aware Canvas2D dot lattice that swirls smoothly around the pointer behind a frosted 404 recovery card.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": ["404", "canvas", "dots", "vortex", "cursor", "interactive"],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "heading", "type": "string", "defaultValue": "\"Lost in the dot field\"", "description": "Heading inside frosted card." },
+    { "name": "description", "type": "string", "defaultValue": "\"Move your cursor...\"", "description": "Supporting recovery note." },
+    { "name": "homeHref", "type": "string", "defaultValue": "\"/\"", "description": "Home button URL." },
+    { "name": "exploreHref", "type": "string", "defaultValue": "\"/components\"", "description": "Secondary browse link URL." }
+  ],
+  "usageSnippet": "import { NotFoundDotVortex } from \"@/registry/components/not-found-dot-vortex\";\n\nexport default function NotFound() {\n  return <NotFoundDotVortex />;\n}",
+  "seo": {
+    "title": "Interactive Dot Vortex 404 Page — Tenon UI",
+    "description": "Zero-dependency Canvas2D dot vortex 404 page with cursor swirl physics, dark-mode adaptation, and frosted card UI in Tailwind CSS v4.",
+    "keywords": ["canvas 404 page", "dot vortex react", "cursor effect error page", "tailwind 404", "interactive not found"]
+  },
+  "relatedSlugs": ["not-found-isometric", "not-found-lamp", "hover-ripple-field", "sparkles-background"],
+  "promptSpec": {
+    "purpose": "Deliver an elevated, interactive 404 screen using pure Canvas2D with zero external graphics packages.",
+    "visualMood": "Subtle architectural dot grid turning electric indigo near the cursor beneath a crisp glassmorphic center card.",
+    "layoutStructure": "Full-bleed relative section with absolute canvas behind a centered rounded-3xl blurred card.",
+    "typographyAndColor": "Automatic .dark class inspection inside canvas draw loop plus semantic card and button tokens.",
+    "motionSpec": "60fps requestAnimationFrame swirl displacement; halts loop and renders static grid under prefers-reduced-motion.",
+    "responsiveBehavior": "Canvas resizes via window listener with devicePixelRatio capped at 2.",
+    "adaptationNotes": "Cleanly cancels RAF and removes event listeners on unmount to prevent leaks.",
+    "customizationHooks": ["Adjust dot gap and influence radius", "Replace indigo highlight with CSS variable color", "Add search input inside center card"]
+  }
+}

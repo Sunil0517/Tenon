@@ -1,0 +1,107 @@
+{
+  "slug": "content-photo-marquee",
+  "title": "Dual-Speed Photo Gallery Marquee",
+  "exportName": "ContentPhotoMarquee",
+  "description": "Opposing dual-row studio photography marquee with varied editorial aspect ratios, edge fades, and smooth hover/manual pause controls.",
+  "category": "content-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "marquee",
+    "gallery",
+    "photography",
+    "dual-row",
+    "framer-motion",
+    "animated"
+  ],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/portfolios/portfolio-05.webp",
+    "/media/portfolios/portfolio-06.webp",
+    "/media/portfolios/portfolio-07.webp",
+    "/media/portfolios/portfolio-08.webp",
+    "/media/portfolios/portfolio-09.webp",
+    "/media/portfolios/portfolio-10.webp",
+    "/media/portfolios/portfolio-11.webp",
+    "/media/portfolios/portfolio-12.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Studio Archive\"",
+      "description": "Uppercase eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Selected frames in motion\"",
+      "description": "Primary section heading."
+    },
+    {
+      "name": "topRow",
+      "type": "PhotoMarqueeItem[]",
+      "defaultValue": "DEFAULT_TOP_ROW",
+      "description": "Upper leftward-scrolling plate collection."
+    },
+    {
+      "name": "bottomRow",
+      "type": "PhotoMarqueeItem[]",
+      "defaultValue": "DEFAULT_BOTTOM_ROW",
+      "description": "Lower rightward-scrolling plate collection."
+    },
+    {
+      "name": "pauseOnHover",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Pauses motion seamlessly when hovering either row."
+    }
+  ],
+  "usageSnippet": "import { ContentPhotoMarquee } from \"@/registry/components/content-photo-marquee\";\n\nexport default function Demo() {\n  return <ContentPhotoMarquee />;\n}",
+  "seo": {
+    "title": "Dual-Speed Photo Gallery Marquee — Tenon UI",
+    "description": "Opposing dual-row React and Tailwind v4 photography marquee featuring varied aspect ratios, mask edge fades, pause toggle, and smooth Framer Motion loops.",
+    "keywords": [
+      "photo marquee",
+      "gallery carousel",
+      "dual row marquee",
+      "framer motion gallery",
+      "tailwind photo strip"
+    ]
+  },
+  "relatedSlugs": [
+    "team-portrait-marquee",
+    "content-marquee-ticker",
+    "content-slat-gallery",
+    "portfolio-focus-reel"
+  ],
+  "promptSpec": {
+    "purpose": "Showcase a rich visual archive of brand, product, or studio photography in an energetic yet calm horizontal band.",
+    "visualMood": "Curated gallery contact sheet mixing landscape, portrait, and square plates across opposing gentle streams.",
+    "layoutStructure": "Header row with play/pause button over two stacked full-bleed motion tracks with soft edge gradients.",
+    "typographyAndColor": "Semantic tokens with minimal title and category captions tucked cleanly under or over crisp rounded plates.",
+    "motionSpec": "useAnimationFrame + useMotionValue driving seamless opposing loops without reset jitter on pause; respects useReducedMotion.",
+    "responsiveBehavior": "Plate widths scale down cleanly from desktop (280–420px) to mobile (220–300px) preserving aspect ratios.",
+    "adaptationNotes": "All local portfolio images load lazily and duplicated loop items remain hidden from assistive tech.",
+    "customizationHooks": [
+      "Tune topSpeedPxPerSecond and bottomSpeedPxPerSecond for parallax contrast",
+      "Add click handler to open lightbox modal",
+      "Keep single row for compact pages"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\nimport {\n  motion,\n  useAnimationFrame,\n  useMotionValue,\n  useReducedMotion,\n  useTransform,\n} from \"framer-motion\";\nimport { ArrowUpRight, Pause, Play } from \"lucide-react\";\n\nexport interface PhotoMarqueeItem {\n  id: string;\n  src: string;\n  alt: string;\n  title: string;\n  category: string;\n  aspect?: \"landscape\" | \"portrait\" | \"square\";\n}\n\nexport interface ContentPhotoMarqueeProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  topRow?: PhotoMarqueeItem[];\n  bottomRow?: PhotoMarqueeItem[];\n  topSpeedPxPerSecond?: number;\n  bottomSpeedPxPerSecond?: number;\n  pauseOnHover?: boolean;\n  className?: string;\n}\n\nconst DEFAULT_TOP_ROW: PhotoMarqueeItem[] = [\n  {\n    id: \"top-1\",\n    src: \"/media/portfolios/portfolio-05.webp\",\n    alt: \"Minimalist studio lighting setup over architectural surfaces\",\n    title: \"Monolith Table System\",\n    category: \"Industrial\",\n    aspect: \"landscape\",\n  },\n  {\n    id: \"top-2\",\n    src: \"/media/portfolios/portfolio-06.webp\",\n    alt: \"Clean workspace objects arranged on neutral matte stone\",\n    title: \"Harbor Desk Collection\",\n    category: \"Objects\",\n    aspect: \"portrait\",\n  },\n  {\n    id: \"top-3\",\n    src: \"/media/portfolios/portfolio-07.webp\",\n    alt: \"Editorial product frame highlighting crisp geometric shadow\",\n    title: \"Nordic Audio Chassis\",\n    category: \"Hardware\",\n    aspect: \"landscape\",\n  },\n  {\n    id: \"top-4\",\n    src: \"/media/portfolios/portfolio-08.webp\",\n    alt: \"Warm natural light washing across textured gallery wall\",\n    title: \"Solstice Pavilion Study\",\n    category: \"Architecture\",\n    aspect: \"square\",\n  },\n];\n\nconst DEFAULT_BOTTOM_ROW: PhotoMarqueeItem[] = [\n  {\n    id: \"bot-1\",\n    src: \"/media/portfolios/portfolio-09.webp\",\n    alt: \"Tactile print packaging layout captured overhead in daylight\",\n    title: \"Kestrel Print Identity\",\n    category: \"Editorial\",\n    aspect: \"square\",\n  },\n  {\n    id: \"bot-2\",\n    src: \"/media/portfolios/portfolio-10.webp\",\n    alt: \"Architectural glass corridor with soft diffused morning light\",\n    title: \"Cinder Atrium Retrofit\",\n    category: \"Spatial\",\n    aspect: \"landscape\",\n  },\n  {\n    id: \"bot-3\",\n    src: \"/media/portfolios/portfolio-11.webp\",\n    alt: \"Detailed close-up of matte ceramic vessel and linen swatch\",\n    title: \"Alder Material Library\",\n    category: \"Materials\",\n    aspect: \"portrait\",\n  },\n  {\n    id: \"bot-4\",\n    src: \"/media/portfolios/portfolio-12.webp\",\n    alt: \"Contemporary exhibition interior showing curated design forms\",\n    title: \"Forma Autumn Archive\",\n    category: \"Exhibition\",\n    aspect: \"landscape\",\n  },\n];\n\ninterface GalleryRowProps {\n  items: PhotoMarqueeItem[];\n  speedPxPerSecond: number;\n  direction: \"left\" | \"right\";\n  isPausedGlobal: boolean;\n  pauseOnHover: boolean;\n  reducedMotion: boolean;\n  onHoverChange: (hovered: boolean) => void;\n}\n\nfunction getAspectClass(aspect: PhotoMarqueeItem[\"aspect\"]) {\n  if (aspect === \"portrait\") return \"w-[220px] sm:w-[250px] md:w-[280px] aspect-[4/5]\";\n  if (aspect === \"square\") return \"w-[240px] sm:w-[280px] md:w-[320px] aspect-square\";\n  return \"w-[300px] sm:w-[360px] md:w-[420px] aspect-[4/3]\";\n}\n\nfunction GalleryRow({\n  items,\n  speedPxPerSecond,\n  direction,\n  isPausedGlobal,\n  pauseOnHover,\n  reducedMotion,\n  onHoverChange,\n}: GalleryRowProps) {\n  const rowRef = useRef<HTMLDivElement | null>(null);\n  const rowHoveredRef = useRef(false);\n  const pausedGlobalRef = useRef(isPausedGlobal);\n  const progress = useMotionValue(direction === \"right\" ? 25 : 0);\n\n  useEffect(() => {\n    pausedGlobalRef.current = isPausedGlobal;\n  }, [isPausedGlobal]);\n\n  const x = useTransform(progress, (value) => {\n    const normalized = ((value % 50) + 50) % 50;\n    return `-${normalized}%`;\n  });\n\n  useAnimationFrame((_, delta) => {\n    if (reducedMotion || pausedGlobalRef.current || rowHoveredRef.current) return;\n    const width = rowRef.current?.scrollWidth ?? 0;\n    const loopDistance = width / 2;\n    if (loopDistance <= 0) return;\n\n    const deltaSeconds = Math.min(delta, 64) / 1000;\n    const percentStep = ((speedPxPerSecond * deltaSeconds) / loopDistance) * 50;\n    progress.set(progress.get() + (direction === \"left\" ? percentStep : -percentStep));\n  });\n\n  const handleEnter = () => {\n    if (!pauseOnHover) return;\n    rowHoveredRef.current = true;\n    onHoverChange(true);\n  };\n\n  const handleLeave = () => {\n    if (!pauseOnHover) return;\n    rowHoveredRef.current = false;\n    onHoverChange(false);\n  };\n\n  const repeated = [...items, ...items];\n\n  return (\n    <div\n      className=\"relative overflow-hidden py-2\"\n      onMouseEnter={handleEnter}\n      onMouseLeave={handleLeave}\n    >\n      <motion.div\n        ref={rowRef}\n        style={{ x: reducedMotion ? 0 : x }}\n        className=\"flex w-max items-end gap-4 will-change-transform md:gap-5\"\n      >\n        {repeated.map((item, idx) => {\n          const isDuplicate = idx >= items.length;\n          return (\n            <figure\n              key={`${item.id}-${idx}`}\n              aria-hidden={isDuplicate}\n              className={`group relative shrink-0 overflow-hidden rounded-2xl border border-border/70 bg-muted ${getAspectClass(item.aspect)}`}\n            >\n              <img\n                src={item.src}\n                alt={isDuplicate ? \"\" : item.alt}\n                loading=\"lazy\"\n                draggable={false}\n                className=\"h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105\"\n              />\n              <div\n                aria-hidden=\"true\"\n                className=\"pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100\"\n              />\n              <figcaption className=\"absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 translate-y-2\">\n                <div className=\"min-w-0\">\n                  <p className=\"font-mono text-[10px] tracking-[0.16em] text-white/75 uppercase\">\n                    {item.category}\n                  </p>\n                  <p className=\"truncate text-sm font-medium tracking-[-0.01em] sm:text-base\">\n                    {item.title}\n                  </p>\n                </div>\n                <span className=\"inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 backdrop-blur-sm\">\n                  <ArrowUpRight className=\"h-4 w-4\" />\n                </span>\n              </figcaption>\n            </figure>\n          );\n        })}\n      </motion.div>\n    </div>\n  );\n}\n\nexport function ContentPhotoMarquee({\n  eyebrow = \"Studio Archive\",\n  heading = \"Recent commissions in motion\",\n  description = \"A living contact sheet across industrial hardware, tactile print systems, and quiet architectural spaces.\",\n  topRow = DEFAULT_TOP_ROW,\n  bottomRow = DEFAULT_BOTTOM_ROW,\n  topSpeedPxPerSecond = 44,\n  bottomSpeedPxPerSecond = 28,\n  pauseOnHover = true,\n  className = \"\",\n}: ContentPhotoMarqueeProps) {\n  const prefersReducedMotion = useReducedMotion() === true;\n  const [isPaused, setIsPaused] = useState(false);\n  const [isHovered, setIsHovered] = useState(false);\n\n  const effectivePaused = prefersReducedMotion || isPaused || isHovered;\n\n  return (\n    <section\n      className={`relative w-full overflow-x-clip bg-background py-16 text-foreground md:py-24 ${className}`}\n      aria-labelledby=\"photo-marquee-heading\"\n    >\n      <div className=\"mx-auto mb-10 flex max-w-7xl flex-col gap-6 px-6 md:mb-14 md:flex-row md:items-end md:justify-between md:px-10\">\n        <div className=\"max-w-2xl\">\n          <p className=\"mb-3 font-mono text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase\">\n            {eyebrow}\n          </p>\n          <h2\n            id=\"photo-marquee-heading\"\n            className=\"text-3xl font-medium tracking-[-0.03em] text-balance sm:text-4xl md:text-5xl\"\n          >\n            {heading}\n          </h2>\n          <p className=\"mt-4 max-w-xl text-base leading-relaxed text-muted-foreground\">\n            {description}\n          </p>\n        </div>\n\n        <div className=\"flex items-center gap-3\">\n          {!prefersReducedMotion ? (\n            <button\n              type=\"button\"\n              onClick={() => setIsPaused((prev) => !prev)}\n              className=\"inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-xs font-medium tracking-[0.04em] text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n              aria-pressed={isPaused}\n            >\n              {effectivePaused ? (\n                <>\n                  <Play className=\"h-3.5 w-3.5\" />\n                  <span>{isPaused ? \"Resume stream\" : \"Paused on hover\"}</span>\n                </>\n              ) : (\n                <>\n                  <Pause className=\"h-3.5 w-3.5\" />\n                  <span>Pause stream</span>\n                </>\n              )}\n            </button>\n          ) : (\n            <span className=\"rounded-full border border-border bg-muted px-3.5 py-1.5 font-mono text-[11px] text-muted-foreground\">\n              Reduced motion active\n            </span>\n          )}\n        </div>\n      </div>\n\n      <div className=\"relative space-y-3 md:space-y-4\">\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-background to-transparent sm:w-24 md:w-36\"\n        />\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-background to-transparent sm:w-24 md:w-36\"\n        />\n\n        <GalleryRow\n          items={topRow}\n          speedPxPerSecond={topSpeedPxPerSecond}\n          direction=\"left\"\n          isPausedGlobal={isPaused}\n          pauseOnHover={pauseOnHover}\n          reducedMotion={prefersReducedMotion}\n          onHoverChange={setIsHovered}\n        />\n\n        <GalleryRow\n          items={bottomRow}\n          speedPxPerSecond={bottomSpeedPxPerSecond}\n          direction=\"right\"\n          isPausedGlobal={isPaused}\n          pauseOnHover={pauseOnHover}\n          reducedMotion={prefersReducedMotion}\n          onHoverChange={setIsHovered}\n        />\n      </div>\n    </section>\n  );\n}\n\nexport default ContentPhotoMarquee;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

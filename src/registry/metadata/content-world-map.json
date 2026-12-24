@@ -1,0 +1,41 @@
+{
+  "slug": "content-world-map",
+  "title": "Interactive Edge World Map",
+  "exportName": "ContentWorldMap",
+  "description": "Stylized inline SVG world map with clickable city hubs, dynamic radiating route arcs, and live latency readout card.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": ["world-map", "svg", "edge", "regions", "interactive", "arcs"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "interactive",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "heading", "type": "string", "defaultValue": "\"Live edge presence...\"", "description": "Primary section headline." },
+    { "name": "subheading", "type": "string", "defaultValue": "\"Select any glowing pin...\"", "description": "Short interaction hint." },
+    { "name": "hubs", "type": "WorldRegionHub[]", "defaultValue": "DEFAULT_HUBS", "description": "Array of SVG coordinates, city labels, and latency values." }
+  ],
+  "usageSnippet": "import { ContentWorldMap } from \"@/registry/components/content-world-map\";\n\nexport default function Demo() {\n  return <ContentWorldMap />;\n}",
+  "seo": {
+    "title": "Interactive Edge World Map SVG — Tenon UI",
+    "description": "Zero-dependency stylized SVG world map in React and Tailwind CSS v4 with interactive regional pins, quadratic route arcs, and dark mode.",
+    "keywords": ["svg world map react", "interactive region map", "tailwind edge network map", "status map ui", "nextjs map"]
+  },
+  "relatedSlugs": ["content-globe-network", "dotted-world-map", "map-location-finder", "interactive-globe"],
+  "promptSpec": {
+    "purpose": "Showcase global infrastructure hubs, office footprints, or multi-region availability without external map SDKs.",
+    "visualMood": "Clean cartographic telemetry view combining muted continent geometry with electric indigo arcs.",
+    "layoutStructure": "Split header with live selected-hub badge above a full-width rounded-3xl card housing a responsive 780×340 inline SVG map.",
+    "typographyAndColor": "Semantic tokens, brand arc strokes, emerald operational dot, tabular latency figure.",
+    "motionSpec": "Instant state-driven arc rerouting on pin hover or click.",
+    "responsiveBehavior": "SVG viewBox scales fluidly across mobile, tablet, and desktop widths.",
+    "adaptationNotes": "All geometry is inline vector with zero external tile requests or API keys.",
+    "customizationHooks": ["Replace simplified silhouettes with TopoJSON or geo projection", "Add keyboard-focusable pin buttons", "Wire real health API data"]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "slug": "portfolio-featured-project",
+  "title": "Featured Project Monograph Spotlight",
+  "exportName": "PortfolioFeaturedProject",
+  "description": "High-impact editorial monograph spotlight pairing a full-bleed architectural plate with a Swiss metadata ledger and detail diptych.",
+  "category": "portfolios-galleries",
+  "family": "Dynamic & Media",
+  "tags": [
+    "portfolio",
+    "featured",
+    "monograph",
+    "case-study",
+    "editorial",
+    "framer-motion"
+  ],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/heroes/hero-studio-monolith.jpg",
+    "/media/portfolios/portfolio-03.webp",
+    "/media/portfolios/portfolio-04.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Featured Monograph\"",
+      "description": "Small uppercase label."
+    },
+    {
+      "name": "indexLabel",
+      "type": "string",
+      "defaultValue": "\"Case 01 / 2026\"",
+      "description": "Tabular project index beside the eyebrow."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Monolith Pavilion & Exhibition Archive\"",
+      "description": "Project headline."
+    },
+    {
+      "name": "summary",
+      "type": "string",
+      "defaultValue": "\"A restrained visual system...\"",
+      "description": "Concise case study summary."
+    },
+    {
+      "name": "heroImage",
+      "type": "string",
+      "defaultValue": "\"/media/heroes/hero-studio-monolith.jpg\"",
+      "description": "Primary wide hero plate."
+    },
+    {
+      "name": "metadata",
+      "type": "ProjectMetaRow[]",
+      "defaultValue": "4 ledger items",
+      "description": "Client, Year, Scope, and Outcome ledger strip."
+    },
+    {
+      "name": "detailPlates",
+      "type": "ProjectDetailPlate[]",
+      "defaultValue": "2 detail plates",
+      "description": "Secondary diptych figures below the ledger."
+    }
+  ],
+  "usageSnippet": "import { PortfolioFeaturedProject } from \"@/registry/components/portfolio-featured-project\";\n\nexport default function Demo() {\n  return <PortfolioFeaturedProject />;\n}",
+  "seo": {
+    "title": "Featured Project Monograph Spotlight — Tenon UI",
+    "description": "Editorial React and Tailwind v4 featured project spotlight featuring a wide hero plate, Swiss 4-column metadata ledger, and secondary detail diptych.",
+    "keywords": [
+      "featured project section",
+      "monograph showcase",
+      "case study hero",
+      "tailwind portfolio",
+      "framer motion case study"
+    ]
+  },
+  "relatedSlugs": [
+    "portfolio-project-showcase",
+    "portfolio-staggered-works",
+    "content-animated-split",
+    "portfolio-before-after"
+  ],
+  "promptSpec": {
+    "purpose": "Open a studio homepage or case study index with one authoritative flagship project presented like a print monograph.",
+    "visualMood": "Museum-grade Swiss restraint anchored by crisp horizontal rules, generous scale contrast, and captioned plates.",
+    "layoutStructure": "Max-w-6xl asymmetric header (7 cols title, 5 cols summary+CTA), rounded 21:10 hero figure, 4-column border-divided <dl> ledger, and 2-up detail diptych.",
+    "typographyAndColor": "Semantic tokens with inverted pill CTA button (bg-foreground text-background) and subtle tabular metadata captions.",
+    "motionSpec": "Gentle whileInView fade/rise and subtle scale reveal (0.985→1) respecting useReducedMotion.",
+    "responsiveBehavior": "Adapts metadata ledger cleanly from 2×2 mobile to 4-column desktop and stacks header smoothly.",
+    "adaptationNotes": "Supports either href navigation or an interactive onAction button callback.",
+    "customizationHooks": [
+      "Swap heroImage aspect to 16:9 for mobile app demos",
+      "Add a second secondary diptych row",
+      "Link captions to full lightbox zoom"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport { ArrowUpRight } from \"lucide-react\";\n\nexport interface ProjectMetaRow {\n  label: string;\n  value: string;\n}\n\nexport interface ProjectDetailPlate {\n  image: string;\n  alt: string;\n  caption: string;\n}\n\nexport interface PortfolioFeaturedProjectProps {\n  eyebrow?: string;\n  indexLabel?: string;\n  title?: string;\n  summary?: string;\n  ctaLabel?: string;\n  ctaHref?: string;\n  onAction?: () => void;\n  heroImage?: string;\n  heroAlt?: string;\n  heroCaption?: string;\n  metadata?: ProjectMetaRow[];\n  detailPlates?: ProjectDetailPlate[];\n  className?: string;\n}\n\nconst DEFAULT_METADATA: ProjectMetaRow[] = [\n  { label: \"Client\", value: \"Bramwell Architecture\" },\n  { label: \"Year\", value: \"2026\" },\n  { label: \"Scope\", value: \"Identity, Monograph, Wayfinding\" },\n  { label: \"Outcome\", value: \"3× Archive Inquiry Lift\" },\n];\n\nconst DEFAULT_DETAILS: ProjectDetailPlate[] = [\n  {\n    image: \"/media/portfolios/portfolio-03.webp\",\n    alt: \"Monolith pavilion interior material plate\",\n    caption: \"Plate 02 — Daylight calibration inside the west gallery corridor.\",\n  },\n  {\n    image: \"/media/portfolios/portfolio-04.webp\",\n    alt: \"Monolith pavilion architectural hardware detail\",\n    caption: \"Plate 03 — Brushed bronze signage and recessed structural seams.\",\n  },\n];\n\nconst EASE_OUT = [0.22, 1, 0.36, 1] as const;\n\nexport function PortfolioFeaturedProject({\n  eyebrow = \"Featured Monograph\",\n  indexLabel = \"Case 01 / 2026\",\n  title = \"Monolith Pavilion & Exhibition Archive\",\n  summary = \"A restrained visual system and spatial wayfinding suite translating monolithic concrete proportions into crisp print monographs and serene digital documentation.\",\n  ctaLabel = \"Read Case Study\",\n  ctaHref = \"#case-study\",\n  onAction,\n  heroImage = \"/media/heroes/hero-studio-monolith.jpg\",\n  heroAlt = \"Monolith Pavilion architectural exterior plate bathed in diffused daylight\",\n  heroCaption = \"Plate 01 — Primary north facade photographed at overcast equinox.\",\n  metadata = DEFAULT_METADATA,\n  detailPlates = DEFAULT_DETAILS,\n  className = \"\",\n}: PortfolioFeaturedProjectProps) {\n  const shouldReduceMotion = useReducedMotion() ?? false;\n\n  return (\n    <section\n      className={`w-full bg-background text-foreground py-16 md:py-24 px-5 sm:px-8 lg:px-12 ${className}`}\n    >\n      <div className=\"mx-auto max-w-6xl\">\n        {/* Editorial header */}\n        <motion.div\n          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}\n          whileInView={{ opacity: 1, y: 0 }}\n          viewport={{ once: true, amount: 0.25 }}\n          transition={{ duration: 0.55, ease: EASE_OUT }}\n          className=\"grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end pb-10\"\n        >\n          <div className=\"lg:col-span-7\">\n            <div className=\"flex flex-wrap items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground tabular-nums\">\n              <span>{eyebrow}</span>\n              <span aria-hidden=\"true\">/</span>\n              <span>{indexLabel}</span>\n            </div>\n            <h2 className=\"mt-4 text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08] text-foreground\">\n              {title}\n            </h2>\n          </div>\n\n          <div className=\"lg:col-span-5 flex flex-col items-start gap-5 lg:pb-1\">\n            <p className=\"text-sm sm:text-base leading-relaxed text-muted-foreground\">\n              {summary}\n            </p>\n            {onAction ? (\n              <button\n                type=\"button\"\n                onClick={onAction}\n                className=\"group inline-flex items-center gap-2 rounded-full border border-foreground bg-foreground px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-background transition-opacity hover:opacity-85 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2\"\n              >\n                {ctaLabel}\n                <ArrowUpRight\n                  className=\"h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5\"\n                  aria-hidden=\"true\"\n                />\n              </button>\n            ) : (\n              <a\n                href={ctaHref}\n                className=\"group inline-flex items-center gap-2 rounded-full border border-foreground bg-foreground px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] text-background transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2\"\n              >\n                {ctaLabel}\n                <ArrowUpRight\n                  className=\"h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5\"\n                  aria-hidden=\"true\"\n                />\n              </a>\n            )}\n          </div>\n        </motion.div>\n\n        {/* Full-bleed hero plate */}\n        <motion.figure\n          initial={shouldReduceMotion ? false : { opacity: 0, y: 24, scale: 0.985 }}\n          whileInView={{ opacity: 1, y: 0, scale: 1 }}\n          viewport={{ once: true, amount: 0.15 }}\n          transition={{ duration: 0.7, ease: EASE_OUT }}\n          className=\"overflow-hidden rounded-2xl border border-border bg-card\"\n        >\n          <div className=\"aspect-[16/10] sm:aspect-[21/10] w-full overflow-hidden bg-muted\">\n            <img\n              src={heroImage}\n              alt={heroAlt}\n              className=\"h-full w-full object-cover\"\n            />\n          </div>\n          {heroCaption && (\n            <figcaption className=\"border-t border-border px-4 sm:px-6 py-3 text-xs text-muted-foreground tabular-nums\">\n              {heroCaption}\n            </figcaption>\n          )}\n        </motion.figure>\n\n        {/* Concise Swiss metadata ledger */}\n        <dl className=\"mt-8 grid grid-cols-2 lg:grid-cols-4 border-y border-border divide-y lg:divide-y-0 lg:divide-x divide-border\">\n          {metadata.map((row, idx) => (\n            <motion.div\n              key={row.label}\n              initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}\n              whileInView={{ opacity: 1, y: 0 }}\n              viewport={{ once: true, amount: 0.3 }}\n              transition={{\n                duration: 0.45,\n                delay: shouldReduceMotion ? 0 : idx * 0.06,\n                ease: EASE_OUT,\n              }}\n              className=\"px-4 sm:px-6 py-5 first:pl-0 lg:first:pl-0\"\n            >\n              <dt className=\"text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground\">\n                {row.label}\n              </dt>\n              <dd className=\"mt-2 text-sm sm:text-base font-medium text-foreground tabular-nums\">\n                {row.value}\n              </dd>\n            </motion.div>\n          ))}\n        </dl>\n\n        {/* Secondary detail diptych */}\n        {detailPlates.length > 0 && (\n          <div className=\"mt-10 grid grid-cols-1 gap-6 md:grid-cols-2\">\n            {detailPlates.map((plate, idx) => (\n              <motion.figure\n                key={plate.image}\n                initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}\n                whileInView={{ opacity: 1, y: 0 }}\n                viewport={{ once: true, amount: 0.2 }}\n                transition={{\n                  duration: 0.55,\n                  delay: shouldReduceMotion ? 0 : idx * 0.08,\n                  ease: EASE_OUT,\n                }}\n                className=\"group overflow-hidden rounded-xl border border-border bg-card\"\n              >\n                <div className=\"aspect-[16/11] w-full overflow-hidden bg-muted\">\n                  <img\n                    src={plate.image}\n                    alt={plate.alt}\n                    loading=\"lazy\"\n                    className={`h-full w-full object-cover ${\n                      shouldReduceMotion\n                        ? \"\"\n                        : \"transition-transform duration-500 ease-out group-hover:scale-[1.03]\"\n                    }`}\n                  />\n                </div>\n                <figcaption className=\"border-t border-border px-4 py-3 text-xs text-muted-foreground tabular-nums\">\n                  {plate.caption}\n                </figcaption>\n              </motion.figure>\n            ))}\n          </div>\n        )}\n      </div>\n    </section>\n  );\n}\n\nexport default PortfolioFeaturedProject;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "slug": "feature-dot-navigation-scroll",
+  "title": "Dot Navigation Scroll Chapters",
+  "exportName": "FeatureDotNavigationScroll",
+  "description": "Vertical feature chapters paired with a sticky left dot-index navigation rail that tracks the active chapter smoothly on scroll.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "scroll-spy",
+    "sticky-nav",
+    "dot-index",
+    "chapters",
+    "narrative",
+    "illustrations"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "full",
+  "assets": [
+    "/media/features/workflow-canvas.svg",
+    "/media/features/api-metrics.svg",
+    "/media/features/design-tokens.svg",
+    "/media/features/global-latency.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Deep Dive\"",
+      "description": "Uppercase eyebrow label displayed above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Follow the architecture chapter by chapter\"",
+      "description": "Main section headline."
+    },
+    {
+      "name": "chapters",
+      "type": "DotNavigationChapter[]",
+      "defaultValue": "DEFAULT_CHAPTERS",
+      "description": "Ordered chapter items with id, indexLabel, eyebrow, title, description, bullets, and visual SVG asset."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional CSS classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { FeatureDotNavigationScroll } from \"@/registry/components/feature-dot-navigation-scroll\";\n\nexport default function ArchitectureChapters() {\n  return (\n    <FeatureDotNavigationScroll\n      eyebrow=\"Platform Guide\"\n      heading=\"Inside every layer of the stack\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Sticky Dot Navigation Scroll Feature Section",
+    "description": "Guide readers through vertical feature chapters with a sticky dot-index rail, active IntersectionObserver tracking, and crisp visual mockups.",
+    "keywords": [
+      "dot navigation scroll section",
+      "sticky sidebar feature chapters",
+      "intersection observer react nav",
+      "scroll spy tailwind component",
+      "nextjs feature storytelling"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-horizontal-chapters",
+    "feature-offset-checklist",
+    "feature-interactive-timeline"
+  ],
+  "promptSpec": {
+    "purpose": "Walk readers through four rich architectural chapters vertically while keeping location context anchored via a sticky numbered dot-index rail.",
+    "visualMood": "Editorial technical documentation: restrained card borders, disciplined whitespace, crisp vector diagrams, and a subtle active indigo hairline.",
+    "layoutStructure": "A 12-column grid pairs a sticky 3-column left rail of dot-indexed chapter buttons with a 9-column vertical stack of spacious feature cards containing copy, bullets, and full-width 3:2 visual frames.",
+    "typographyAndColor": "Uses semantic Tailwind v4 tokens (`bg-background`, `bg-card`, `bg-muted/40`, `bg-accent`, `text-brand`, `border-border`) with monospace index badges and full `.dark` support.",
+    "motionSpec": "A Framer Motion `layoutId` rail bar slides between active chapters as `IntersectionObserver` detects scroll visibility. Smooth scrolling and spring motion respect `useReducedMotion()`.",
+    "responsiveBehavior": "Below `lg`, the sticky rail transforms into a horizontal scrollable chip strip above the chapter stack so every chapter remains one tap away.",
+    "adaptationNotes": "Make sure parent wrappers do not apply `overflow: hidden`, which would prevent `position: sticky` on the left rail from engaging. Swap the SVG paths for custom 3:2 product visuals.",
+    "customizationHooks": [
+      "Add or remove chapters via the `chapters` prop array",
+      "Adjust `rootMargin` on the IntersectionObserver to shift activation timing",
+      "Customize active rail placement (`top-24`) to clear fixed site headers",
+      "Replace the 3:2 illustration frames with interactive previews or videos"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport * as React from \"react\";\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport { Check } from \"lucide-react\";\n\nexport interface DotNavigationChapter {\n  id: string;\n  indexLabel: string;\n  title: string;\n  eyebrow: string;\n  description: string;\n  bullets: string[];\n  image: string;\n  imageAlt: string;\n}\n\nexport interface FeatureDotNavigationScrollProps {\n  eyebrow?: string;\n  heading?: string;\n  chapters?: DotNavigationChapter[];\n  className?: string;\n}\n\nconst DEFAULT_CHAPTERS: DotNavigationChapter[] = [\n  {\n    id: \"orchestrate\",\n    indexLabel: \"01\",\n    eyebrow: \"Orchestration\",\n    title: \"Map every workflow step in plain sight\",\n    description:\n      \"Replace opaque cron scripts with structured visual paths that capture conditions, retries, and human sign-offs in one auditable place.\",\n    bullets: [\n      \"Conditional branching with real-time trace inspection\",\n      \"Versioned rollbacks for safe policy changes\",\n      \"Built-in reviewer queues with timeout escalations\",\n    ],\n    image: \"/media/features/workflow-canvas.svg\",\n    imageAlt: \"Workflow automation canvas showing connected trigger and approval nodes\",\n  },\n  {\n    id: \"measure\",\n    indexLabel: \"02\",\n    eyebrow: \"Observability\",\n    title: \"Track tail latency before users feel it\",\n    description:\n      \"Monitor p50, p95, and p99 response curves alongside throughput histograms so regressions surface during rollout rather than on support calls.\",\n    bullets: [\n      \"Per-endpoint percentile breakdowns over rolling 24h windows\",\n      \"Error-rate annotations pinned to every deploy event\",\n      \"Instant alerts when SLO thresholds tighten\",\n    ],\n    image: \"/media/features/api-metrics.svg\",\n    imageAlt: \"API metrics console with percentile sparklines and endpoint table\",\n  },\n  {\n    id: \"standardize\",\n    indexLabel: \"03\",\n    eyebrow: \"Design Systems\",\n    title: \"Keep typography and tokens in lockstep\",\n    description:\n      \"Distribute semantic color, spacing, and type scales from a single contract so light and dark interfaces stay consistent across every team.\",\n    bullets: [\n      \"Contrast-verified neutral and accent palettes\",\n      \"Four-point spacing rhythm shared across packages\",\n      \"Zero-drift exports for CSS variables and code editors\",\n    ],\n    image: \"/media/features/design-tokens.svg\",\n    imageAlt: \"Design token reference showing typography scale, swatches, and primitives\",\n  },\n  {\n    id: \"distribute\",\n    indexLabel: \"04\",\n    eyebrow: \"Edge Network\",\n    title: \"Serve responses close to every customer\",\n    description:\n      \"Anycast routing pairs regional compute with smart caching so global teams experience crisp responsiveness without tuning infrastructure.\",\n    bullets: [\n      \"Automatic failover across seven regional clusters\",\n      \"Cache invalidation propagated in milliseconds\",\n      \"Median global response times under 25 ms\",\n    ],\n    image: \"/media/features/global-latency.svg\",\n    imageAlt: \"Isometric global edge network lattice with latency routing arcs\",\n  },\n];\n\nexport function FeatureDotNavigationScroll({\n  eyebrow = \"Deep Dive\",\n  heading = \"Follow the architecture chapter by chapter\",\n  chapters = DEFAULT_CHAPTERS,\n  className = \"\",\n}: FeatureDotNavigationScrollProps) {\n  const prefersReducedMotion = useReducedMotion();\n  const safeChapters = chapters.length > 0 ? chapters : DEFAULT_CHAPTERS;\n  const [activeId, setActiveId] = React.useState<string>(safeChapters[0]?.id ?? \"\");\n  const sectionRefs = React.useRef<Record<string, HTMLElement | null>>({});\n\n  React.useEffect(() => {\n    if (typeof IntersectionObserver === \"undefined\") return;\n\n    const observer = new IntersectionObserver(\n      (entries) => {\n        const visible = entries\n          .filter((entry) => entry.isIntersecting)\n          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);\n        const top = visible[0]?.target;\n        if (top instanceof HTMLElement && top.dataset.chapterId) {\n          setActiveId(top.dataset.chapterId);\n        }\n      },\n      {\n        rootMargin: \"-25% 0px -45% 0px\",\n        threshold: [0.15, 0.35, 0.6],\n      }\n    );\n\n    safeChapters.forEach((chapter) => {\n      const node = sectionRefs.current[chapter.id];\n      if (node) observer.observe(node);\n    });\n\n    return () => observer.disconnect();\n  }, [safeChapters]);\n\n  const scrollToChapter = (id: string) => {\n    setActiveId(id);\n    const node = sectionRefs.current[id];\n    if (!node) return;\n    node.scrollIntoView({\n      behavior: prefersReducedMotion ? \"auto\" : \"smooth\",\n      block: \"center\",\n    });\n  };\n\n  return (\n    <section\n      className={`w-full bg-background py-20 text-foreground md:py-28 ${className}`.trim()}\n      aria-label={heading}\n    >\n      <div className=\"mx-auto max-w-6xl px-6\">\n        <div className=\"mb-14 max-w-2xl\">\n          <p className=\"mb-3 font-mono text-xs font-medium tracking-wider text-brand uppercase\">\n            {eyebrow}\n          </p>\n          <h2 className=\"text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\">\n            {heading}\n          </h2>\n        </div>\n\n        <div className=\"relative grid gap-10 lg:grid-cols-12\">\n          {/* Sticky Dot-Index Navigation Rail */}\n          <aside className=\"lg:col-span-3\" aria-label=\"Chapter navigation\">\n            <div className=\"sticky top-24\">\n              <div className=\"relative flex flex-row gap-2 overflow-x-auto pb-2 lg:flex-col lg:gap-1 lg:overflow-visible lg:border-l lg:border-border lg:pl-5 lg:pb-0\">\n                {safeChapters.map((chapter) => {\n                  const isActive = chapter.id === activeId;\n                  return (\n                    <button\n                      key={chapter.id}\n                      type=\"button\"\n                      onClick={() => scrollToChapter(chapter.id)}\n                      aria-current={isActive ? \"step\" : undefined}\n                      className={`group relative flex shrink-0 items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:px-2 lg:py-2.5 ${\n                        isActive\n                          ? \"bg-accent text-foreground lg:bg-transparent\"\n                          : \"text-muted-foreground hover:text-foreground\"\n                      }`}\n                    >\n                      {/* Desktop Active Rail Indicator */}\n                      {isActive && (\n                        <motion.span\n                          layoutId=\"dot-nav-active-rail\"\n                          transition={\n                            prefersReducedMotion\n                              ? { duration: 0 }\n                              : { type: \"spring\", stiffness: 320, damping: 28 }\n                          }\n                          className=\"hidden lg:block lg:absolute lg:top-2 lg:bottom-2 lg:-left-[21px] lg:w-0.5 lg:rounded-full lg:bg-brand\"\n                          aria-hidden=\"true\"\n                        />\n                      )}\n\n                      <span\n                        className={`h-2 w-2 shrink-0 rounded-full transition-colors ${\n                          isActive\n                            ? \"bg-brand\"\n                            : \"bg-border group-hover:bg-muted-foreground\"\n                        }`}\n                        aria-hidden=\"true\"\n                      />\n                      <span className=\"font-mono text-[11px] font-medium tabular-nums\">\n                        {chapter.indexLabel}\n                      </span>\n                      <span\n                        className={`text-sm font-medium whitespace-nowrap ${\n                          isActive ? \"text-foreground\" : \"text-muted-foreground\"\n                        }`}\n                      >\n                        {chapter.eyebrow}\n                      </span>\n                    </button>\n                  );\n                })}\n              </div>\n            </div>\n          </aside>\n\n          {/* Vertical Chapter Stack */}\n          <div className=\"space-y-16 lg:col-span-9 lg:space-y-24\">\n            {safeChapters.map((chapter) => {\n              const isActive = chapter.id === activeId;\n              return (\n                <article\n                  key={chapter.id}\n                  data-chapter-id={chapter.id}\n                  ref={(el) => {\n                    sectionRefs.current[chapter.id] = el;\n                  }}\n                  className={`scroll-mt-28 overflow-hidden rounded-2xl border bg-card transition-colors ${\n                    isActive ? \"border-brand/40 shadow-sm\" : \"border-border\"\n                  }`}\n                >\n                  <div className=\"p-7 sm:p-9\">\n                    <div className=\"flex items-center gap-3\">\n                      <span className=\"rounded-md bg-accent px-2 py-0.5 font-mono text-xs font-semibold text-brand tabular-nums\">\n                        {chapter.indexLabel}\n                      </span>\n                      <span className=\"font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase\">\n                        {chapter.eyebrow}\n                      </span>\n                    </div>\n\n                    <h3 className=\"mt-4 text-2xl font-semibold tracking-tight text-foreground sm:text-[28px]\">\n                      {chapter.title}\n                    </h3>\n                    <p className=\"mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base\">\n                      {chapter.description}\n                    </p>\n\n                    <ul className=\"mt-6 grid gap-2.5 sm:grid-cols-1\">\n                      {chapter.bullets.map((bullet) => (\n                        <li\n                          key={bullet}\n                          className=\"flex items-start gap-2.5 text-sm text-foreground\"\n                        >\n                          <Check\n                            className=\"mt-0.5 h-4 w-4 shrink-0 text-brand\"\n                            aria-hidden=\"true\"\n                          />\n                          <span>{bullet}</span>\n                        </li>\n                      ))}\n                    </ul>\n                  </div>\n\n                  <div className=\"border-t border-border bg-muted/40 p-3 sm:p-5\">\n                    <div className=\"overflow-hidden rounded-xl border border-border bg-background\">\n                      <img\n                        src={chapter.image}\n                        alt={chapter.imageAlt}\n                        className=\"aspect-[3/2] w-full object-cover\"\n                        loading=\"lazy\"\n                      />\n                    </div>\n                  </div>\n                </article>\n              );\n            })}\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default FeatureDotNavigationScroll;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

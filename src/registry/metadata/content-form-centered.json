@@ -1,0 +1,42 @@
+{
+  "slug": "content-form-centered",
+  "title": "Centered Contact Card Form",
+  "exportName": "ContentFormCentered",
+  "description": "Focused single-column contact card with full validation, topic selector, accessible error alerts, and instant confirmation feedback.",
+  "category": "forms-newsletters",
+  "family": "Social Proof & Conversion",
+  "tags": ["form", "contact", "centered", "validation", "accessible", "dark-mode"],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Contact\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Start a conversation\"", "description": "Centered form heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"Share a quick note...\"", "description": "Supporting response-time hint." },
+    { "name": "submitLabel", "type": "string", "defaultValue": "\"Send message\"", "description": "Primary submit button copy." }
+  ],
+  "usageSnippet": "import { ContentFormCentered } from \"@/registry/components/content-form-centered\";\n\nexport default function Demo() {\n  return <ContentFormCentered />;\n}",
+  "seo": {
+    "title": "Centered Contact Card Form — Tenon UI",
+    "description": "Clean React and Tailwind v4 centered contact form featuring client-side validation, topic dropdown, accessible alerts, and confirmation state.",
+    "keywords": ["contact form react", "tailwind contact card", "centered form ui", "accessible form", "nextjs contact form"]
+  },
+  "relatedSlugs": ["content-form-split", "content-form-contact-details", "content-form-light-minimal", "newsletter-centered-card"],
+  "promptSpec": {
+    "purpose": "Capture general inquiries or support requests quickly in a focused, distraction-free card.",
+    "visualMood": "Calm minimal utility pairing generous outer whitespace with crisp bordered form controls.",
+    "layoutStructure": "Centered max-w-xl header above a bordered rounded-2xl card containing 2-col name/email inputs, topic select, textarea, alert, and full-width submit.",
+    "typographyAndColor": "Semantic tokens with destructive validation feedback, ring focus indicators, and emerald confirmation icon.",
+    "motionSpec": "Subtle opacity hover transitions with zero animation library dependency.",
+    "responsiveBehavior": "Stacks name/email fields neatly below sm breakpoint with comfortable touch input height (h-10).",
+    "adaptationNotes": "Replace client-side confirmation toggle with a Server Action or POST fetch handler in production.",
+    "customizationHooks": ["Add optional company/phone field", "Connect to Resend or Formspree endpoint", "Add rate-limit / honeypot hidden field"]
+  }
+}

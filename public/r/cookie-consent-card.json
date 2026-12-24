@@ -1,0 +1,96 @@
+{
+  "slug": "cookie-consent-card",
+  "title": "Floating Corner Cookie Consent Card",
+  "exportName": "CookieConsentCard",
+  "description": "Compact bottom-left cookie consent card with cookie icon badge, privacy policy link, equal accept/reject actions, and reopen chip.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": [
+    "cookie",
+    "consent",
+    "gdpr",
+    "privacy",
+    "banner",
+    "card"
+  ],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"We value your privacy\"",
+      "description": "Dialog heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"We use essential cookies...\"",
+      "description": "Consent explanation."
+    },
+    {
+      "name": "policyHref",
+      "type": "string",
+      "defaultValue": "\"#privacy\"",
+      "description": "Link to full privacy policy."
+    },
+    {
+      "name": "onAccept",
+      "type": "() => void",
+      "defaultValue": "undefined",
+      "description": "Callback when user accepts all cookies."
+    },
+    {
+      "name": "onReject",
+      "type": "() => void",
+      "defaultValue": "undefined",
+      "description": "Callback when user chooses essential only."
+    }
+  ],
+  "usageSnippet": "import { CookieConsentCard } from \"@/registry/components/cookie-consent-card\";\n\nexport default function Demo() {\n  return <CookieConsentCard />;\n}",
+  "seo": {
+    "title": "Floating Corner Cookie Consent Card — Tenon UI",
+    "description": "GDPR-friendly floating React cookie consent card with equal Accept/Essential buttons and dark-mode semantic tokens in Tailwind CSS v4.",
+    "keywords": [
+      "cookie consent card",
+      "gdpr banner react",
+      "tailwind cookie popup",
+      "privacy dialog ui",
+      "nextjs cookie banner"
+    ]
+  },
+  "relatedSlugs": [
+    "cookie-consent-classic",
+    "cookie-consent-pill",
+    "cookie-consent-privacy-center",
+    "content-legal-toc"
+  ],
+  "promptSpec": {
+    "purpose": "Collect clear, non-dark-pattern cookie consent in the corner of a marketing site or web app.",
+    "visualMood": "Tactile, unobtrusive card with crisp hairline borders, balanced dual buttons, and calm brand icon chip.",
+    "layoutStructure": "Contained demo viewport anchoring a max-w-sm rounded-2xl dialog in the bottom-left corner with saved-state confirmation chip.",
+    "typographyAndColor": "Semantic tokens, equal-weight primary/outline action buttons, emerald saved icon.",
+    "motionSpec": "Crisp CSS hover states and instant dialog-to-chip transition.",
+    "responsiveBehavior": "Spans comfortably up to max-w-sm on mobile and desktop.",
+    "adaptationNotes": "Rendered inside a relative preview container so it never hijacks parent layouts; swap to fixed bottom-4 left-4 z-50 in production and persist choices in localStorage or cookies.",
+    "customizationHooks": [
+      "Persist preference via cookie or localStorage",
+      "Add Customize button opening granular modal",
+      "Switch anchor to bottom-right"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Cookie, Check, RotateCcw } from \"lucide-react\";\n\nexport interface CookieConsentCardProps {\n  title?: string;\n  description?: string;\n  policyHref?: string;\n  onAccept?: () => void;\n  onReject?: () => void;\n}\n\nexport function CookieConsentCard({\n  title = \"We value your privacy\",\n  description = \"We use essential cookies to keep this site working smoothly and optional analytics to understand which components developers rely on most.\",\n  policyHref = \"#privacy\",\n  onAccept,\n  onReject,\n}: CookieConsentCardProps) {\n  const [choice, setChoice] = useState<\"accepted\" | \"rejected\" | null>(null);\n\n  function handleAccept() {\n    setChoice(\"accepted\");\n    onAccept?.();\n  }\n\n  function handleReject() {\n    setChoice(\"rejected\");\n    onReject?.();\n  }\n\n  return (\n    <section className=\"relative flex min-h-[380px] w-full items-end justify-start overflow-hidden rounded-2xl border border-border bg-muted/30 p-6 text-foreground sm:p-8\">\n      {/* Subtle simulated page backdrop */}\n      <div className=\"pointer-events-none absolute inset-0 space-y-4 p-8 opacity-35\" aria-hidden=\"true\">\n        <div className=\"h-4 w-40 rounded-full bg-border\" />\n        <div className=\"h-10 w-3/4 max-w-md rounded-xl bg-border/80\" />\n        <div className=\"h-3 w-full max-w-lg rounded-full bg-border/60\" />\n        <div className=\"h-3 w-2/3 max-w-sm rounded-full bg-border/60\" />\n      </div>\n\n      {choice ? (\n        <div className=\"relative z-10 inline-flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-sm shadow-lg\">\n          <Check className=\"h-4 w-4 text-emerald-500\" aria-hidden=\"true\" />\n          <span className=\"text-card-foreground\">\n            Preferences saved ({choice === \"accepted\" ? \"all cookies\" : \"essential only\"}).\n          </span>\n          <button\n            type=\"button\"\n            onClick={() => setChoice(null)}\n            className=\"inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-foreground hover:bg-muted/80\"\n          >\n            <RotateCcw className=\"h-3 w-3\" aria-hidden=\"true\" />\n            Reopen\n          </button>\n        </div>\n      ) : (\n        <div\n          role=\"dialog\"\n          aria-labelledby=\"cookie-card-title\"\n          className=\"relative z-10 w-full max-w-sm rounded-2xl border border-border bg-card p-6 shadow-xl\"\n        >\n          <div className=\"mb-3 flex items-center gap-2.5\">\n            <span className=\"inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-muted\">\n              <Cookie className=\"h-4 w-4 text-brand\" aria-hidden=\"true\" />\n            </span>\n            <h2 id=\"cookie-card-title\" className=\"text-base font-semibold text-card-foreground\">\n              {title}\n            </h2>\n          </div>\n\n          <p className=\"text-xs leading-relaxed text-muted-foreground sm:text-sm\">\n            {description}{\" \"}\n            <a href={policyHref} className=\"font-medium text-foreground underline underline-offset-4 hover:text-brand\">\n              Privacy policy\n            </a>\n          </p>\n\n          <div className=\"mt-5 flex items-center gap-2.5\">\n            <button\n              type=\"button\"\n              onClick={handleAccept}\n              className=\"flex-1 rounded-xl bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:text-sm\"\n            >\n              Accept all\n            </button>\n            <button\n              type=\"button\"\n              onClick={handleReject}\n              className=\"flex-1 rounded-xl border border-border bg-background px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted sm:text-sm\"\n            >\n              Essential only\n            </button>\n          </div>\n        </div>\n      )}\n    </section>\n  );\n}\n\nexport default CookieConsentCard;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

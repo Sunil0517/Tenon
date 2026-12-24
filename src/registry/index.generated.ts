@@ -3,6 +3,367 @@ import type { RegistryIndexEntry } from "./types";
 
 export const REGISTRY_INDEX: RegistryIndexEntry[] = [
   {
+    "slug": "article-author-related",
+    "title": "Article Author Bio & Related Grid",
+    "exportName": "ArticleAuthorRelated",
+    "description": "Post-article editorial footer combining an author biography card with a three-column related reading grid and metadata.",
+    "category": "articles-case-studies",
+    "family": "Dynamic & Media",
+    "tags": [
+      "article",
+      "author",
+      "bio",
+      "related-posts",
+      "blog",
+      "editorial"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [
+      "/media/avatars/avatar-04.webp",
+      "/media/articles/article-02.webp",
+      "/media/articles/article-03.webp",
+      "/media/articles/article-04.webp"
+    ],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Continue reading\"",
+        "description": "Heading above the related articles grid."
+      },
+      {
+        "name": "author",
+        "type": "ArticleAuthor",
+        "defaultValue": "DEFAULT_AUTHOR",
+        "description": "Author portrait, role, bio, and optional handle."
+      },
+      {
+        "name": "related",
+        "type": "RelatedArticleItem[]",
+        "defaultValue": "DEFAULT_RELATED",
+        "description": "List of related essay cards."
+      }
+    ],
+    "usageSnippet": "import { ArticleAuthorRelated } from \"@/registry/components/article-author-related\";\n\nexport default function Demo() {\n  return <ArticleAuthorRelated />;\n}",
+    "seo": {
+      "title": "Article Author Bio & Related Posts Grid — Tenon UI",
+      "description": "Editorial blog footer pairing a clean author bio card with a responsive three-column related articles grid built in React and Tailwind CSS v4.",
+      "keywords": [
+        "blog author bio",
+        "related articles grid",
+        "tailwind editorial section",
+        "article footer ui",
+        "nextjs blog component"
+      ]
+    },
+    "relatedSlugs": [
+      "article-cover-story",
+      "article-featured-grid",
+      "case-study-detail",
+      "team-spotlight-grid"
+    ],
+    "promptSpec": {
+      "purpose": "Close long-form essays and documentation posts with credible authorship and high-signal next reads.",
+      "visualMood": "Quiet editorial publishing layout with crisp hairline borders, generous whitespace, and restrained hover motion.",
+      "layoutStructure": "Horizontal author card above a bordered section header and a 3-column grid of 16:10 image article cards.",
+      "typographyAndColor": "Semantic card and background tokens with brand role accent and subtle muted category badges.",
+      "motionSpec": "CSS-only image scale and border color transitions on hover; zero client JS.",
+      "responsiveBehavior": "Author avatar stacks above text on mobile; related cards flow from 1 column to 3 columns at md+.",
+      "adaptationNotes": "Keep Server Component compatible so article pages render with zero hydration cost.",
+      "customizationHooks": [
+        "Swap href targets with Next.js Link",
+        "Add social profile icon links in author card",
+        "Show tag filter pills above related posts"
+      ]
+    },
+    "sourcePath": "src/registry/components/article-author-related.tsx",
+    "codeSizeBytes": 5682,
+    "lineCount": 156
+  },
+  {
+    "slug": "article-cover-story",
+    "title": "Split Editorial Cover Story",
+    "exportName": "ArticleCoverStory",
+    "description": "Magazine-style 7/5 split lead article card featuring edge-to-edge photography, issue pill, author byline, and action button.",
+    "category": "articles-case-studies",
+    "family": "Dynamic & Media",
+    "tags": [
+      "article",
+      "cover-story",
+      "editorial",
+      "magazine",
+      "featured",
+      "blog"
+    ],
+    "featured": true,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [
+      "/media/articles/article-01.webp",
+      "/media/avatars/avatar-02.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Issue 42 · Cover Story\"",
+        "description": "Overlay pill label shown on the cover photo."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "defaultValue": "\"Building calm interfaces...\"",
+        "description": "Primary article headline."
+      },
+      {
+        "name": "excerpt",
+        "type": "string",
+        "defaultValue": "\"When teams monitor dozens...\"",
+        "description": "Short teaser paragraph."
+      },
+      {
+        "name": "authorName",
+        "type": "string",
+        "defaultValue": "\"Hannah Reyes\"",
+        "description": "Byline author name."
+      },
+      {
+        "name": "readTime",
+        "type": "string",
+        "defaultValue": "\"11 min read\"",
+        "description": "Estimated reading time label."
+      }
+    ],
+    "usageSnippet": "import { ArticleCoverStory } from \"@/registry/components/article-cover-story\";\n\nexport default function Demo() {\n  return <ArticleCoverStory />;\n}",
+    "seo": {
+      "title": "Split Editorial Cover Story Card — Tenon UI",
+      "description": "Magazine-inspired split cover story layout for featured blog posts and essays, built with React Server Components and Tailwind CSS v4.",
+      "keywords": [
+        "cover story layout",
+        "featured blog post card",
+        "editorial split ui",
+        "tailwind magazine hero",
+        "nextjs blog hero"
+      ]
+    },
+    "relatedSlugs": [
+      "article-featured-grid",
+      "article-author-related",
+      "case-study-detail",
+      "content-animated-split"
+    ],
+    "promptSpec": {
+      "purpose": "Spotlight the flagship article or release essay at the top of a blog, journal, or engineering publication.",
+      "visualMood": "Editorial magazine cover translated to crisp modern SaaS UI with generous border radius and balanced negative space.",
+      "layoutStructure": "12-column rounded-3xl card split 7 columns full-bleed photo with overlaid issue badge and 5 columns structured copy plus author footer.",
+      "typographyAndColor": "Semantic card surface, crisp tight display headline, muted metadata row, and high-contrast primary pill CTA.",
+      "motionSpec": "Subtle hover zoom on cover image and arrow nudge; Server Component friendly.",
+      "responsiveBehavior": "Stacks photo above copy below lg breakpoint; author and CTA stack cleanly below sm.",
+      "adaptationNotes": "Overlay pill uses frosted dark scrim for guaranteed readability over light or dark photography.",
+      "customizationHooks": [
+        "Flip photo to right column on lg+",
+        "Add reading progress or bookmark button",
+        "Replace image with editorial illustration"
+      ]
+    },
+    "sourcePath": "src/registry/components/article-cover-story.tsx",
+    "codeSizeBytes": 4207,
+    "lineCount": 104
+  },
+  {
+    "slug": "article-event-cards",
+    "title": "Filterable Event & Workshop Cards",
+    "exportName": "ArticleEventCards",
+    "description": "Upcoming events grid with client-side format tabs, floating date badges, location metadata, and crisp RSVP links.",
+    "category": "articles-case-studies",
+    "family": "Dynamic & Media",
+    "tags": [
+      "events",
+      "workshops",
+      "calendar",
+      "filterable",
+      "cards",
+      "meetups"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [
+      "/media/articles/article-05.webp",
+      "/media/articles/article-06.webp",
+      "/media/articles/article-07.webp"
+    ],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Upcoming events & workshops\"",
+        "description": "Section title."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "defaultValue": "\"Join engineering sessions...\"",
+        "description": "Intro description under heading."
+      },
+      {
+        "name": "events",
+        "type": "EventCardItem[]",
+        "defaultValue": "DEFAULT_EVENTS",
+        "description": "Array of event records with date, format, and location."
+      }
+    ],
+    "usageSnippet": "import { ArticleEventCards } from \"@/registry/components/article-event-cards\";\n\nexport default function Demo() {\n  return <ArticleEventCards />;\n}",
+    "seo": {
+      "title": "Filterable Event & Workshop Cards — Tenon UI",
+      "description": "Responsive React and Tailwind CSS v4 event card grid with format filter tabs, floating month/day badges, and accessible RSVP actions.",
+      "keywords": [
+        "event cards ui",
+        "workshop grid tailwind",
+        "filterable calendar cards",
+        "meetup section react",
+        "nextjs events"
+      ]
+    },
+    "relatedSlugs": [
+      "content-weekly-timetable",
+      "content-agenda-tabs",
+      "article-featured-grid",
+      "listing-careers-board"
+    ],
+    "promptSpec": {
+      "purpose": "Promote upcoming webinars, workshops, and regional meetups with instant format filtering.",
+      "visualMood": "Clean editorial event directory with high-contrast calendar date chips and soft card surfaces.",
+      "layoutStructure": "Header row with accessible tab filter pills above a 3-column grid of cards with 16:10 photo, date badge, and footer details.",
+      "typographyAndColor": "Tabular numerals on day stamps, brand accent eyebrow and RSVP link, semantic dark-mode card tokens.",
+      "motionSpec": "CSS scale hover on imagery and smooth border/tab color transitions.",
+      "responsiveBehavior": "Filters wrap cleanly on narrow screens; grid switches from 1 column to 3 at md+.",
+      "adaptationNotes": "All filter tabs carry role='tab' and aria-selected for keyboard and screen reader clarity.",
+      "customizationHooks": [
+        "Add empty-state card when a filter has zero events",
+        "Connect RSVP links to Luma or ICS download",
+        "Include speaker avatar stack"
+      ]
+    },
+    "sourcePath": "src/registry/components/article-event-cards.tsx",
+    "codeSizeBytes": 6890,
+    "lineCount": 185
+  },
+  {
+    "slug": "article-featured-grid",
+    "title": "Asymmetric Featured Articles Grid",
+    "exportName": "ArticleFeaturedGrid",
+    "description": "Two-column editorial journal grid pairing one large lead essay with three stacked compact article cards on the right.",
+    "category": "articles-case-studies",
+    "family": "Dynamic & Media",
+    "tags": [
+      "blog",
+      "articles",
+      "journal",
+      "featured-grid",
+      "editorial",
+      "magazine"
+    ],
+    "featured": true,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/articles/article-08.webp",
+      "/media/articles/article-02.webp",
+      "/media/articles/article-03.webp",
+      "/media/articles/article-04.webp"
+    ],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Latest from the journal\"",
+        "description": "Header title for the journal section."
+      },
+      {
+        "name": "lead",
+        "type": "FeaturedArticleItem",
+        "defaultValue": "DEFAULT_LEAD",
+        "description": "Hero article rendered in the left 7-column panel."
+      },
+      {
+        "name": "secondary",
+        "type": "FeaturedArticleItem[]",
+        "defaultValue": "DEFAULT_SECONDARY",
+        "description": "Stacked compact cards in the right 5-column panel."
+      }
+    ],
+    "usageSnippet": "import { ArticleFeaturedGrid } from \"@/registry/components/article-featured-grid\";\n\nexport default function Demo() {\n  return <ArticleFeaturedGrid />;\n}",
+    "seo": {
+      "title": "Asymmetric Featured Articles Grid — Tenon UI",
+      "description": "Clean asymmetric React blog index pairing one prominent featured story with three compact stacked cards in Tailwind CSS v4.",
+      "keywords": [
+        "featured blog grid",
+        "asymmetric article layout",
+        "tailwind journal ui",
+        "news grid react",
+        "nextjs blog section"
+      ]
+    },
+    "relatedSlugs": [
+      "article-cover-story",
+      "article-author-related",
+      "article-event-cards",
+      "case-study-grid"
+    ],
+    "promptSpec": {
+      "purpose": "Present a balanced editorial index highlighting one flagship post alongside recent secondary reads.",
+      "visualMood": "Modern publication layout with strong typographic contrast, subtle card framing, and crisp thumbnail squares.",
+      "layoutStructure": "12-column grid: 7-column vertical lead card with 16:10 hero photo, 5-column vertical stack of horizontal thumbnail cards.",
+      "typographyAndColor": "Semantic tokens, brand category pill on lead card, muted inline metadata across secondary stack.",
+      "motionSpec": "CSS-only image scale and headline color transition on hover; Server Component compatible.",
+      "responsiveBehavior": "Stacks lead article above compact cards below lg breakpoint; thumbnails shrink gracefully at sm.",
+      "adaptationNotes": "Use line-clamp-2 on secondary titles and excerpts to maintain consistent row height.",
+      "customizationHooks": [
+        "Swap secondary list to 2x2 grid underneath",
+        "Add RSS feed link beside Browse archive",
+        "Wire category tags to filter routes"
+      ]
+    },
+    "sourcePath": "src/registry/components/article-featured-grid.tsx",
+    "codeSizeBytes": 6564,
+    "lineCount": 167
+  },
+  {
     "slug": "beams-background",
     "title": "Beams Background",
     "exportName": "BeamsBackground",
@@ -666,6 +1027,3127 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "sourcePath": "src/registry/components/bento-two-row-three-column.tsx",
     "codeSizeBytes": 9319,
     "lineCount": 262
+  },
+  {
+    "slug": "case-study-detail",
+    "title": "Customer Case Study Detail Block",
+    "exportName": "CaseStudyDetail",
+    "description": "Structured customer story section with client logo, KPI summary row, challenge and approach columns, checklist outcomes, and executive quote.",
+    "category": "articles-case-studies",
+    "family": "Dynamic & Media",
+    "tags": [
+      "case-study",
+      "customer-story",
+      "metrics",
+      "quote",
+      "enterprise",
+      "editorial"
+    ],
+    "featured": true,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/logos/ledgerly.svg",
+      "/media/portfolios/portfolio-05.webp",
+      "/media/avatars/avatar-06.webp"
+    ],
+    "props": [
+      {
+        "name": "clientName",
+        "type": "string",
+        "defaultValue": "\"Ledgerly\"",
+        "description": "Name of the featured customer."
+      },
+      {
+        "name": "metrics",
+        "type": "CaseStudyMetric[]",
+        "defaultValue": "DEFAULT_METRICS",
+        "description": "Four key quantitative results displayed with tabular numerals."
+      },
+      {
+        "name": "challenge",
+        "type": "string",
+        "defaultValue": "\"Every regional team...\"",
+        "description": "Narrative summary of the initial problem."
+      },
+      {
+        "name": "solution",
+        "type": "string",
+        "defaultValue": "\"We audited 140...\"",
+        "description": "Narrative summary of the implemented solution."
+      },
+      {
+        "name": "outcomes",
+        "type": "string[]",
+        "defaultValue": "DEFAULT_OUTCOMES",
+        "description": "Bullet checklist of verified impact statements."
+      }
+    ],
+    "usageSnippet": "import { CaseStudyDetail } from \"@/registry/components/case-study-detail\";\n\nexport default function Demo() {\n  return <CaseStudyDetail />;\n}",
+    "seo": {
+      "title": "Customer Case Study Detail Layout — Tenon UI",
+      "description": "Complete React case study breakdown featuring KPI cards, challenge vs. approach columns, verified outcomes checklist, and quote in Tailwind CSS v4.",
+      "keywords": [
+        "case study layout",
+        "customer story tailwind",
+        "b2b case study react",
+        "metrics showcase",
+        "nextjs case study"
+      ]
+    },
+    "relatedSlugs": [
+      "case-study-grid",
+      "stats-three-column",
+      "testimonial-side-by-side",
+      "article-cover-story"
+    ],
+    "promptSpec": {
+      "purpose": "Tell a complete, high-trust customer transformation story combining hard metrics with narrative context and social proof.",
+      "visualMood": "Executive B2B editorial layout using hairline borders, tabular numerals, and balanced muted quote framing.",
+      "layoutStructure": "Hero split (7/5) with logo and 4 KPI tiles, hairline-divided challenge/approach 2-column row, then outcomes card beside quote block.",
+      "typographyAndColor": "Semantic tokens, dark:invert on monochrome client SVG logo, brand accents on section headers and check icons.",
+      "motionSpec": "Static Server Component with subtle hover link state.",
+      "responsiveBehavior": "KPI tiles shift from 2 columns to 4 at sm+; split panels stack cleanly below lg.",
+      "adaptationNotes": "Use figure/figcaption and blockquote semantics for the executive testimonial.",
+      "customizationHooks": [
+        "Swap hero photo for interactive before/after slider",
+        "Add PDF download link for full report",
+        "Link client logo to customer directory"
+      ]
+    },
+    "sourcePath": "src/registry/components/case-study-detail.tsx",
+    "codeSizeBytes": 7214,
+    "lineCount": 184
+  },
+  {
+    "slug": "case-study-grid",
+    "title": "Customer Case Study Metric Grid",
+    "exportName": "CaseStudyGrid",
+    "description": "Two-column portfolio and customer story grid pairing 16:9 visuals, floating outcome badges, monochrome logos, and sector pills.",
+    "category": "articles-case-studies",
+    "family": "Dynamic & Media",
+    "tags": [
+      "case-studies",
+      "customers",
+      "grid",
+      "metrics",
+      "logos",
+      "b2b"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/logos/northwind.svg",
+      "/media/logos/quarry.svg",
+      "/media/logos/halcyon.svg",
+      "/media/logos/harbor.svg",
+      "/media/portfolios/portfolio-01.webp",
+      "/media/portfolios/portfolio-02.webp",
+      "/media/portfolios/portfolio-03.webp",
+      "/media/portfolios/portfolio-04.webp"
+    ],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Selected customer stories\"",
+        "description": "Primary section title."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "defaultValue": "\"Measurable results...\"",
+        "description": "Supporting description."
+      },
+      {
+        "name": "studies",
+        "type": "CaseStudyGridItem[]",
+        "defaultValue": "DEFAULT_STUDIES",
+        "description": "Array of customer study card items."
+      }
+    ],
+    "usageSnippet": "import { CaseStudyGrid } from \"@/registry/components/case-study-grid\";\n\nexport default function Demo() {\n  return <CaseStudyGrid />;\n}",
+    "seo": {
+      "title": "Customer Case Study Metric Grid — Tenon UI",
+      "description": "Two-column B2B case study grid with floating metric badges, dark-mode-ready client SVG logos, and crisp hover states in Tailwind CSS v4.",
+      "keywords": [
+        "case study grid",
+        "customer results cards",
+        "tailwind logo cards",
+        "b2b showcase react",
+        "nextjs portfolio grid"
+      ]
+    },
+    "relatedSlugs": [
+      "case-study-detail",
+      "portfolio-project-showcase",
+      "logos-cloud-default",
+      "stats-simple-grid"
+    ],
+    "promptSpec": {
+      "purpose": "Present multiple customer success stories in a scannable grid where quantitative impact pops immediately.",
+      "visualMood": "Structured B2B showcase blending studio photography with crisp glassmorphic KPI callouts and monochrome SVG marks.",
+      "layoutStructure": "Section header with right-aligned button above a 2x2 grid of rounded-2xl cards with 16:9 image, bottom-right metric chip, logo/sector row, and title.",
+      "typographyAndColor": "Tabular numerals on floating KPI pills, dark:invert on monochrome SVGs, brand color hover accent on titles.",
+      "motionSpec": "CSS-only image zoom and arrow diagonal shift on hover.",
+      "responsiveBehavior": "Single column on mobile expanding to 2 columns at md+.",
+      "adaptationNotes": "Use original monochrome SVG logos stored locally so light and dark themes stay sharp.",
+      "customizationHooks": [
+        "Add sector filter bar above grid",
+        "Swap first card to full-width featured span",
+        "Replace floating metric badge with tag chips"
+      ]
+    },
+    "sourcePath": "src/registry/components/case-study-grid.tsx",
+    "codeSizeBytes": 5279,
+    "lineCount": 145
+  },
+  {
+    "slug": "content-about-three-column",
+    "title": "Three-Column Mission & About",
+    "exportName": "ContentAboutThreeColumn",
+    "description": "Balanced studio mission section with three equal hairline-topped columns for Principles, Craft, and Impact plus staggered reveals.",
+    "category": "content-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "about",
+      "mission",
+      "three-column",
+      "editorial",
+      "framer-motion",
+      "values"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Our Mission\"",
+        "description": "Uppercase monospace eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"We build calm, durable software...\"",
+        "description": "Primary mission statement headline."
+      },
+      {
+        "name": "intro",
+        "type": "string",
+        "defaultValue": "\"Founded in 2019, Meridian Studio...\"",
+        "description": "Supporting studio introduction paragraph."
+      },
+      {
+        "name": "columns",
+        "type": "AboutColumnItem[]",
+        "defaultValue": "DEFAULT_COLUMNS",
+        "description": "Three pillar columns with index, icon key, title, body, and metric."
+      },
+      {
+        "name": "footnoteLabel",
+        "type": "string",
+        "defaultValue": "\"Operating cadence\"",
+        "description": "Left footer strip caption."
+      },
+      {
+        "name": "footnoteValue",
+        "type": "string",
+        "defaultValue": "\"Independent studio...\"",
+        "description": "Right footer strip detail text."
+      }
+    ],
+    "usageSnippet": "import { ContentAboutThreeColumn } from \"@/registry/components/content-about-three-column\";\n\nexport default function Demo() {\n  return <ContentAboutThreeColumn />;\n}",
+    "seo": {
+      "title": "Three-Column Mission & About — Tenon UI",
+      "description": "Balanced React and Tailwind v4 studio mission section featuring three equal hairline-topped columns, icon chips, tabular indices, and smooth scroll reveals.",
+      "keywords": [
+        "about section",
+        "three column values",
+        "mission statement tailwind",
+        "company principles ui",
+        "framer motion about"
+      ]
+    },
+    "relatedSlugs": [
+      "content-sticky-default",
+      "stats-three-column",
+      "team-grid-default",
+      "content-statement-reveal"
+    ],
+    "promptSpec": {
+      "purpose": "Articulate company philosophy, principles, and operating standards in a calm, balanced three-column band.",
+      "visualMood": "Editorial restraint pairing wide typographic hierarchy, crisp top hairline rules, and quiet monospace indices.",
+      "layoutStructure": "Max-w-6xl 12-column intro row (7 cols title, 5 cols intro) above a 3-column article grid with bottom footnote strip.",
+      "typographyAndColor": "Semantic tokens with brand icon accents, tabular monospace indices, and subtle border-border/70 inner dividers.",
+      "motionSpec": "Staggered whileInView fade-and-rise (y: 18–22 to 0, 90ms stagger) respecting useReducedMotion.",
+      "responsiveBehavior": "Stacks intro and three columns gracefully on mobile before expanding to md:grid-cols-3.",
+      "adaptationNotes": "Great opening section for About, Manifesto, or Engineering Culture pages.",
+      "customizationHooks": [
+        "Swap the three Lucide icons for domain-specific symbols",
+        "Link each column metric to a public handbook page",
+        "Drop framer-motion for a pure Server Component"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-about-three-column.tsx",
+    "codeSizeBytes": 6553,
+    "lineCount": 182
+  },
+  {
+    "slug": "content-agenda-tabs",
+    "title": "Multi-Day Conference Agenda Tabs",
+    "exportName": "ContentAgendaTabs",
+    "description": "Interactive multi-day conference schedule with animated tab indicator, track badges, speaker rows, and keyboard arrow navigation.",
+    "category": "content-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "agenda",
+      "schedule",
+      "tabs",
+      "event",
+      "conference",
+      "framer-motion"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Conference Schedule\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Three days of practical sessions\"",
+        "description": "Section display title."
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "defaultValue": "\"Switch between daily tracks...\"",
+        "description": "Short lead sentence."
+      },
+      {
+        "name": "days",
+        "type": "AgendaDay[]",
+        "defaultValue": "DEFAULT_DAYS",
+        "description": "Ordered days containing session time slots, tracks, speakers, and rooms."
+      },
+      {
+        "name": "defaultDayId",
+        "type": "string",
+        "defaultValue": "first day id",
+        "description": "Initial active schedule tab ID."
+      }
+    ],
+    "usageSnippet": "import { ContentAgendaTabs } from \"@/registry/components/content-agenda-tabs\";\n\nexport default function Demo() {\n  return <ContentAgendaTabs />;\n}",
+    "seo": {
+      "title": "Multi-Day Conference Agenda Tabs — Tenon UI",
+      "description": "Interactive React and Tailwind v4 event schedule featuring animated day tabs, track badges, speaker metadata, room icons, and full keyboard arrow support.",
+      "keywords": [
+        "conference agenda",
+        "event schedule tabs",
+        "tailwind timetable",
+        "framer motion tabs",
+        "speaker schedule"
+      ]
+    },
+    "relatedSlugs": [
+      "content-weekly-timetable",
+      "content-changelog-roadmap",
+      "feature-capability-rail",
+      "process-journey-rail"
+    ],
+    "promptSpec": {
+      "purpose": "Present multi-day event or summit schedules clearly with instant day switching and scannable session rows.",
+      "visualMood": "Structured editorial timetable with crisp time columns, subtle track pills, and smooth active tab choreography.",
+      "layoutStructure": "Header stack, accessible role=tablist day selector with shared layoutId indicator, and hairline-divided session rows.",
+      "typographyAndColor": "Semantic tokens with tabular-nums session times, brand active accents, and muted speaker/room metadata.",
+      "motionSpec": "layoutId spring tab indicator plus AnimatePresence day panel transitions; honors useReducedMotion.",
+      "responsiveBehavior": "Adapts multi-column desktop session rows into clean stacked cards on narrow mobile viewports.",
+      "adaptationNotes": "Supports keyboard arrow navigation across day tabs with scoped useId() IDs for safe multi-instance use.",
+      "customizationHooks": [
+        "Add track filter pills inside each day panel",
+        "Include Add-to-Calendar (.ics) download actions per row",
+        "Highlight live/current sessions dynamically"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-agenda-tabs.tsx",
+    "codeSizeBytes": 11976,
+    "lineCount": 353
+  },
+  {
+    "slug": "content-animated-split",
+    "title": "Masked Editorial Animated Split",
+    "exportName": "ContentAnimatedSplit",
+    "description": "Two-column editorial split pairing staggered copy, KPI stats, and CTA with a clip-path masked studio image reveal.",
+    "category": "content-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "split",
+      "editorial",
+      "clip-path",
+      "reveal",
+      "framer-motion",
+      "storytelling"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [
+      "/media/features/feature-01.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Editorial Note\"",
+        "description": "Small uppercase eyebrow."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Quiet structure gives bold ideas...\"",
+        "description": "Display section heading."
+      },
+      {
+        "name": "paragraphs",
+        "type": "string[]",
+        "defaultValue": "2 paragraphs",
+        "description": "Body paragraphs staggered on reveal."
+      },
+      {
+        "name": "stats",
+        "type": "SplitStat[]",
+        "defaultValue": "2 metrics",
+        "description": "Compact hairline-separated metric pair."
+      },
+      {
+        "name": "ctaLabel",
+        "type": "string",
+        "defaultValue": "\"Read the case study\"",
+        "description": "Action button label."
+      },
+      {
+        "name": "imageSrc",
+        "type": "string",
+        "defaultValue": "\"/media/features/feature-01.webp\"",
+        "description": "Local 4:3 visual plate path."
+      },
+      {
+        "name": "imagePosition",
+        "type": "\"left\" | \"right\"",
+        "defaultValue": "\"right\"",
+        "description": "Alternates media placement on desktop."
+      }
+    ],
+    "usageSnippet": "import { ContentAnimatedSplit } from \"@/registry/components/content-animated-split\";\n\nexport default function Demo() {\n  return <ContentAnimatedSplit imagePosition=\"right\" />;\n}",
+    "seo": {
+      "title": "Masked Editorial Animated Split — Tenon UI",
+      "description": "Two-column React and Tailwind v4 editorial split section featuring staggered typography, compact metrics, and a smooth clip-path masked image entrance.",
+      "keywords": [
+        "animated split section",
+        "clip path reveal",
+        "editorial 2 column",
+        "framer motion image reveal",
+        "tailwind split"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-split-default",
+      "content-sticky-default",
+      "content-depth-journey",
+      "cta-split-image"
+    ],
+    "promptSpec": {
+      "purpose": "Highlight a flagship product narrative or case study with alternating editorial pacing and smooth masked media reveal.",
+      "visualMood": "Calm architectural magazine split balancing generous negative space, crisp 4:3 photography, and subtle motion.",
+      "layoutStructure": "Max-w-6xl 12-column grid (6 cols staggered copy+stats+CTA, 6 cols rounded 4:3 image figure with caption); order flips cleanly via imagePosition prop.",
+      "typographyAndColor": "Semantic tokens with primary button fill, brand eyebrow, tabular-nums stats, and muted body/caption text.",
+      "motionSpec": "Staggered whileInView copy reveals paired with inset clipPath wipe (0.8s) and subtle image zoom settle (1.07 to 1, 0.95s); honors useReducedMotion.",
+      "responsiveBehavior": "Stacks cleanly on mobile with readable spacing and crisp 4:3 aspect ratio.",
+      "adaptationNotes": "Use imagePosition alternating left/right when chaining multiple split bands vertically.",
+      "customizationHooks": [
+        "Toggle imagePosition for zigzag editorial pacing",
+        "Hide stats array for simpler marketing stories",
+        "Swap button for subtle underlined text link"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-animated-split.tsx",
+    "codeSizeBytes": 7773,
+    "lineCount": 206
+  },
+  {
+    "slug": "content-category-filter",
+    "title": "Searchable Category Filter Grid",
+    "exportName": "ContentCategoryFilter",
+    "description": "Client-side filterable article and resource grid with category pills, live keyword search, animated transitions, and empty-state reset.",
+    "category": "content-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "filter",
+      "search",
+      "articles",
+      "grid",
+      "interactive",
+      "framer-motion"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/articles/article-01.webp",
+      "/media/articles/article-02.webp",
+      "/media/articles/article-03.webp",
+      "/media/articles/article-04.webp",
+      "/media/articles/article-05.webp",
+      "/media/articles/article-06.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Library & Notes\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Browse essays by discipline\"",
+        "description": "Section display heading."
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "defaultValue": "\"Filter our field notes...\"",
+        "description": "Short guidance copy."
+      },
+      {
+        "name": "items",
+        "type": "FilterableArticleItem[]",
+        "defaultValue": "DEFAULT_ITEMS",
+        "description": "Array of articles or resources filtered client-side by category and search text."
+      },
+      {
+        "name": "searchPlaceholder",
+        "type": "string",
+        "defaultValue": "\"Search titles or topics...\"",
+        "description": "Placeholder text inside the live search input."
+      }
+    ],
+    "usageSnippet": "import { ContentCategoryFilter } from \"@/registry/components/content-category-filter\";\n\nexport default function Demo() {\n  return <ContentCategoryFilter />;\n}",
+    "seo": {
+      "title": "Searchable Category Filter Grid — Tenon UI",
+      "description": "Interactive React and Tailwind v4 content grid with category filter pills, live search input, clear reset state, and smooth Framer Motion transitions.",
+      "keywords": [
+        "filterable article grid",
+        "category filter pills",
+        "search card grid",
+        "tailwind blog filter",
+        "framer motion grid"
+      ]
+    },
+    "relatedSlugs": [
+      "content-changelog-roadmap",
+      "portfolio-project-showcase",
+      "feature-marketplace-basic",
+      "content-agenda-tabs"
+    ],
+    "promptSpec": {
+      "purpose": "Let readers filter blog posts, guides, or resources instantaneously by topic pill and keyword query.",
+      "visualMood": "Clean editorial library with pill toggles, hairline search bar, crisp thumbnail cards, and zero clutter.",
+      "layoutStructure": "Max-w-6xl header, split filter toolbar (category pills left, search input right), responsive 3-column article card grid with empty-state reset view.",
+      "typographyAndColor": "Semantic tokens with primary-filled active pill, muted card excerpts, and crisp date/read-time metadata.",
+      "motionSpec": "AnimatePresence layout transitions smoothly filtering cards in/out while honoring useReducedMotion.",
+      "responsiveBehavior": "Stacks pills above full-width search bar on mobile; flows 1 → 2 → 3 columns cleanly across breakpoints.",
+      "adaptationNotes": "Sync selectedCategory and query with URLSearchParams if you want shareable filtered links.",
+      "customizationHooks": [
+        "Add sort dropdown (Newest / Shortest read)",
+        "Display result count beside search box",
+        "Connect items prop to MDX or CMS output"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-category-filter.tsx",
+    "codeSizeBytes": 12628,
+    "lineCount": 315
+  },
+  {
+    "slug": "content-changelog-roadmap",
+    "title": "Filterable Changelog & Roadmap",
+    "exportName": "ContentChangelogRoadmap",
+    "description": "Developer changelog and product roadmap timeline with version tags, Shipped/In Progress/Planned filter pills, and release notes.",
+    "category": "content-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "changelog",
+      "roadmap",
+      "timeline",
+      "filter",
+      "developer",
+      "framer-motion"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Changelog & Roadmap\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Shipping steadily, in public\"",
+        "description": "Primary section title."
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "defaultValue": "\"Follow recent production releases...\"",
+        "description": "Short lead copy."
+      },
+      {
+        "name": "entries",
+        "type": "ReleaseEntry[]",
+        "defaultValue": "DEFAULT_ENTRIES",
+        "description": "Release items with version, date, status, summary, and bullet notes."
+      }
+    ],
+    "usageSnippet": "import { ContentChangelogRoadmap } from \"@/registry/components/content-changelog-roadmap\";\n\nexport default function Demo() {\n  return <ContentChangelogRoadmap />;\n}",
+    "seo": {
+      "title": "Filterable Changelog & Roadmap — Tenon UI",
+      "description": "Developer-focused React and Tailwind v4 changelog and roadmap timeline with semantic status badges, version tags, filter pills, and animated transitions.",
+      "keywords": [
+        "changelog component",
+        "product roadmap ui",
+        "release notes tailwind",
+        "framer motion changelog",
+        "saas changelog"
+      ]
+    },
+    "relatedSlugs": [
+      "hero-kinetic-timeline",
+      "process-sticky-progress",
+      "content-category-filter",
+      "stats-timeline"
+    ],
+    "promptSpec": {
+      "purpose": "Share product releases and upcoming roadmap bets transparently in a single scannable developer-friendly feed.",
+      "visualMood": "Precision technical log with monospace version numbers, subtle semantic status pills, and calm reading width.",
+      "layoutStructure": "Max-w-4xl header, segmented filter bar (All, Shipped, In Progress, Planned), and vertical timeline feed of structured release entries.",
+      "typographyAndColor": "Semantic tokens with subtle emerald shipped badge, brand in-progress badge, and neutral secondary planned badge.",
+      "motionSpec": "AnimatePresence smooth entry filtering with shared tab indicator keyed via useId(); reduced-motion friendly.",
+      "responsiveBehavior": "Stacks version/date metadata neatly above card body on narrow screens.",
+      "adaptationNotes": "Great for developer tools, open-source docs, and public build-in-public roadmaps.",
+      "customizationHooks": [
+        "Parse releases directly from GitHub Releases or CHANGELOG.md",
+        "Add upvote counters on Planned items",
+        "Include RSS feed link beside the header"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-changelog-roadmap.tsx",
+    "codeSizeBytes": 10557,
+    "lineCount": 283
+  },
+  {
+    "slug": "content-depth-journey",
+    "title": "Perspective Depth Scroll Journey",
+    "exportName": "ContentDepthJourney",
+    "description": "Sticky narrative intro paired with layered scroll-linked chapter cards tilting cleanly forward with subtle perspective depth.",
+    "category": "content-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "scroll-linked",
+      "perspective",
+      "storytelling",
+      "sticky",
+      "framer-motion",
+      "chapters"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/heroes/hero-01.webp",
+      "/media/portfolios/portfolio-01.webp",
+      "/media/features/feature-02.webp",
+      "/media/articles/article-07.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Depth Journey\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Four deliberate chapters...\"",
+        "description": "Sticky left-column heading."
+      },
+      {
+        "name": "intro",
+        "type": "string",
+        "defaultValue": "\"Scroll through each stage...\"",
+        "description": "Introductory paragraph below the sticky heading."
+      },
+      {
+        "name": "chapters",
+        "type": "JourneyChapter[]",
+        "defaultValue": "DEFAULT_CHAPTERS",
+        "description": "Ordered narrative chapters with step badge, phase, copy, highlight, and photo."
+      }
+    ],
+    "usageSnippet": "import { ContentDepthJourney } from \"@/registry/components/content-depth-journey\";\n\nexport default function Demo() {\n  return <ContentDepthJourney />;\n}",
+    "seo": {
+      "title": "Perspective Depth Scroll Journey — Tenon UI",
+      "description": "Scroll-linked React and Tailwind v4 narrative section pairing a sticky left intro with 3D perspective chapter cards that settle flat smoothly on scroll.",
+      "keywords": [
+        "scroll perspective cards",
+        "depth journey ui",
+        "sticky storytelling",
+        "framer motion useScroll",
+        "tailwind chapters"
+      ]
+    },
+    "relatedSlugs": [
+      "content-scroll-media-stack",
+      "content-scroll-story",
+      "hero-scroll-perspective",
+      "process-sticky-progress"
+    ],
+    "promptSpec": {
+      "purpose": "Present a four-stage studio or product story with physical scroll depth that rewards reading without hijacking native scrolling.",
+      "visualMood": "Tactile editorial cards using restrained shadows, 1200px perspective tilt, and balanced 50/50 split image framing.",
+      "layoutStructure": "Max-w-6xl 12-column grid with overflow-x-clip: 4 cols sticky left intro, 8 cols vertical stack of perspective-wrapped JourneyCard splits.",
+      "typographyAndColor": "Semantic tokens with brand phase labels, secondary step badges, and crisp card elevation.",
+      "motionSpec": "Per-card useScroll + useTransform interpolating scale (0.94→1), y (44→0), rotateX (7→0), opacity (0.35→1), and image zoom (1.08→1); honors useReducedMotion.",
+      "responsiveBehavior": "Unsticks intro above card stack below lg while maintaining crisp 16:10 image aspect ratios.",
+      "adaptationNotes": "Use overflow-x-clip (not overflow-hidden) on the outer section so sticky positioning stays intact.",
+      "customizationHooks": [
+        "Tune rotateX start angle for subtler or bolder tilt",
+        "Add chapter jump anchors inside the sticky left column",
+        "Swap card splits for full-bleed dark editorial plates"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-depth-journey.tsx",
+    "codeSizeBytes": 7907,
+    "lineCount": 222
+  },
+  {
+    "slug": "content-focus-statement",
+    "title": "Scroll-Lit Manifesto Statement",
+    "exportName": "ContentFocusStatement",
+    "description": "Bold centered manifesto block progressively illuminating each word from muted ink to crisp full contrast as you scroll through.",
+    "category": "content-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "manifesto",
+      "scroll-reveal",
+      "typography",
+      "statement",
+      "framer-motion",
+      "useScroll"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Manifesto\"",
+        "description": "Centered uppercase eyebrow label."
+      },
+      {
+        "name": "statement",
+        "type": "string",
+        "defaultValue": "\"Software earns trust...\"",
+        "description": "Manifesto sentence split into individually scroll-lit word tokens."
+      },
+      {
+        "name": "attribution",
+        "type": "string",
+        "defaultValue": "\"Principles for calm interfaces...\"",
+        "description": "Small caption rendered below the progress hairline."
+      }
+    ],
+    "usageSnippet": "import { ContentFocusStatement } from \"@/registry/components/content-focus-statement\";\n\nexport default function Demo() {\n  return <ContentFocusStatement />;\n}",
+    "seo": {
+      "title": "Scroll-Lit Manifesto Statement — Tenon UI",
+      "description": "Centered React and Tailwind v4 manifesto block illuminating words smoothly on scroll using Framer Motion useScroll with a hairline progress indicator.",
+      "keywords": [
+        "scroll text reveal",
+        "word opacity scroll",
+        "manifesto section",
+        "framer motion typography",
+        "tailwind statement"
+      ]
+    },
+    "relatedSlugs": [
+      "content-statement-reveal",
+      "hero-staggered-wordmark",
+      "testimonial-centered",
+      "content-about-three-column"
+    ],
+    "promptSpec": {
+      "purpose": "Create a quiet, memorable editorial pause between dense feature blocks that pulls attention to your core product thesis.",
+      "visualMood": "High-contrast minimalist typographic centerpiece surrounded by generous vertical whitespace.",
+      "layoutStructure": "Max-w-4xl centered stack: monospace eyebrow, large balanced h2 word tokens, narrow 1px scroll progress rule, and muted attribution line.",
+      "typographyAndColor": "Semantic foreground ink sweeping from 0.22 opacity to 1.0 over bg-background with brand progress bar fill.",
+      "motionSpec": "Single container useScroll mapped across per-word ManifestoWord components via useTransform plus barScaleX; instant opacity: 1 under useReducedMotion.",
+      "responsiveBehavior": "Scales smoothly from text-3xl mobile to lg:text-[3.1rem] desktop with comfortable horizontal padding.",
+      "adaptationNotes": "Wrap each word in its own child component so useTransform runs strictly at top level (React Rules of Hooks compliant).",
+      "customizationHooks": [
+        "Adjust scroll offset range for slower or faster illumination",
+        "Left-align for editorial essay layouts",
+        "Highlight select keywords in text-brand"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-focus-statement.tsx",
+    "codeSizeBytes": 3149,
+    "lineCount": 113
+  },
+  {
+    "slug": "content-form-centered",
+    "title": "Centered Contact Card Form",
+    "exportName": "ContentFormCentered",
+    "description": "Focused single-column contact card with full validation, topic selector, accessible error alerts, and instant confirmation feedback.",
+    "category": "forms-newsletters",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "form",
+      "contact",
+      "centered",
+      "validation",
+      "accessible",
+      "dark-mode"
+    ],
+    "featured": true,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Contact\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Start a conversation\"",
+        "description": "Centered form heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Share a quick note...\"",
+        "description": "Supporting response-time hint."
+      },
+      {
+        "name": "submitLabel",
+        "type": "string",
+        "defaultValue": "\"Send message\"",
+        "description": "Primary submit button copy."
+      }
+    ],
+    "usageSnippet": "import { ContentFormCentered } from \"@/registry/components/content-form-centered\";\n\nexport default function Demo() {\n  return <ContentFormCentered />;\n}",
+    "seo": {
+      "title": "Centered Contact Card Form — Tenon UI",
+      "description": "Clean React and Tailwind v4 centered contact form featuring client-side validation, topic dropdown, accessible alerts, and confirmation state.",
+      "keywords": [
+        "contact form react",
+        "tailwind contact card",
+        "centered form ui",
+        "accessible form",
+        "nextjs contact form"
+      ]
+    },
+    "relatedSlugs": [
+      "content-form-split",
+      "content-form-contact-details",
+      "content-form-light-minimal",
+      "newsletter-centered-card"
+    ],
+    "promptSpec": {
+      "purpose": "Capture general inquiries or support requests quickly in a focused, distraction-free card.",
+      "visualMood": "Calm minimal utility pairing generous outer whitespace with crisp bordered form controls.",
+      "layoutStructure": "Centered max-w-xl header above a bordered rounded-2xl card containing 2-col name/email inputs, topic select, textarea, alert, and full-width submit.",
+      "typographyAndColor": "Semantic tokens with destructive validation feedback, ring focus indicators, and emerald confirmation icon.",
+      "motionSpec": "Subtle opacity hover transitions with zero animation library dependency.",
+      "responsiveBehavior": "Stacks name/email fields neatly below sm breakpoint with comfortable touch input height (h-10).",
+      "adaptationNotes": "Replace client-side confirmation toggle with a Server Action or POST fetch handler in production.",
+      "customizationHooks": [
+        "Add optional company/phone field",
+        "Connect to Resend or Formspree endpoint",
+        "Add rate-limit / honeypot hidden field"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-form-centered.tsx",
+    "codeSizeBytes": 6807,
+    "lineCount": 159
+  },
+  {
+    "slug": "content-form-contact-details",
+    "title": "Contact Details & Inquiry Form",
+    "exportName": "ContentFormContactDetails",
+    "description": "Two-column contact page combining email, phone, office address, and hours metadata beside a clean validated inquiry form card.",
+    "category": "forms-newsletters",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "form",
+      "contact",
+      "details",
+      "split",
+      "business",
+      "dark-mode"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Get in touch\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Talk directly with our engineering team\"",
+        "description": "Section title."
+      },
+      {
+        "name": "email",
+        "type": "string",
+        "defaultValue": "\"hello@fieldnote.dev\"",
+        "description": "Support email displayed in the metadata list."
+      },
+      {
+        "name": "phone",
+        "type": "string",
+        "defaultValue": "\"+1 (415) 555-0182\"",
+        "description": "Contact phone number."
+      },
+      {
+        "name": "address",
+        "type": "string",
+        "defaultValue": "\"548 Market Street...\"",
+        "description": "Office mailing address."
+      },
+      {
+        "name": "hours",
+        "type": "string",
+        "defaultValue": "\"Mon–Fri · 09:00–18:00 PT\"",
+        "description": "Operating hours string."
+      }
+    ],
+    "usageSnippet": "import { ContentFormContactDetails } from \"@/registry/components/content-form-contact-details\";\n\nexport default function Demo() {\n  return <ContentFormContactDetails />;\n}",
+    "seo": {
+      "title": "Contact Details & Inquiry Form — Tenon UI",
+      "description": "Two-column React and Tailwind v4 contact section displaying email, phone, office address, and hours beside a structured validated inquiry form card.",
+      "keywords": [
+        "contact details form",
+        "two column contact",
+        "sales inquiry form",
+        "tailwind contact page",
+        "nextjs form"
+      ]
+    },
+    "relatedSlugs": [
+      "content-form-centered",
+      "content-form-split",
+      "content-map-location",
+      "faq-side-by-side"
+    ],
+    "promptSpec": {
+      "purpose": "Offer both direct contact details and a structured inquiry form side by side on Contact or Sales pages.",
+      "visualMood": "Balanced B2B reliability combining semantic icon metadata rows with a crisp bordered form sheet.",
+      "layoutStructure": "Max-w-6xl 12-column grid (5 cols heading + <dl> contact rows, 7 cols bordered inquiry form card).",
+      "typographyAndColor": "Semantic tokens with brand icon boxes, uppercase monospace field labels, and full-width primary submit button.",
+      "motionSpec": "Minimal CSS hover/focus transitions; zero animation library required.",
+      "responsiveBehavior": "Stacks contact metadata cleanly above the form card on mobile and tablet.",
+      "adaptationNotes": "Wrap email/phone values in mailto:/tel: links when deploying to production.",
+      "customizationHooks": [
+        "Add copy-to-clipboard button next to email",
+        "Embed office map preview under hours",
+        "Connect form to server API route"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-form-contact-details.tsx",
+    "codeSizeBytes": 7462,
+    "lineCount": 141
+  },
+  {
+    "slug": "content-form-dark-cinematic",
+    "title": "Dark Cinematic Glass Contact Form",
+    "exportName": "ContentFormDarkCinematic",
+    "description": "Atmospheric always-dark contact showcase pairing a local moody backdrop scrim with a translucent glassmorphism inquiry form card.",
+    "category": "forms-newsletters",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "form",
+      "dark",
+      "cinematic",
+      "glass",
+      "agency",
+      "contact"
+    ],
+    "featured": true,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/heroes/hero-dark-04.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Private Inquiries\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Commission your next flagship release\"",
+        "description": "High-contrast centered heading."
+      },
+      {
+        "name": "backdropSrc",
+        "type": "string",
+        "defaultValue": "\"/media/heroes/hero-dark-04.webp\"",
+        "description": "Moody local background photograph."
+      }
+    ],
+    "usageSnippet": "import { ContentFormDarkCinematic } from \"@/registry/components/content-form-dark-cinematic\";\n\nexport default function Demo() {\n  return <ContentFormDarkCinematic />;\n}",
+    "seo": {
+      "title": "Dark Cinematic Glass Contact Form — Tenon UI",
+      "description": "Atmospheric dark React and Tailwind v4 contact form over a subtle backdrop image with frosted glass inputs, crisp contrast, and confirmation state.",
+      "keywords": [
+        "dark contact form",
+        "glassmorphism form",
+        "cinematic inquiry section",
+        "tailwind dark form",
+        "agency contact"
+      ]
+    },
+    "relatedSlugs": [
+      "pricing-premium-overlay",
+      "cta-aurora-beam",
+      "content-form-centered",
+      "content-form-light-minimal"
+    ],
+    "promptSpec": {
+      "purpose": "Close high-ticket agency, studio, or luxury product sites with an atmospheric, high-contrast inquiry band.",
+      "visualMood": "Deep carbon obsidian backdrop layered with dimmed moody photography and crisp frosted glass form chrome.",
+      "layoutStructure": "Full-bleed dark section with background scrim, centered max-w-4xl display heading, and translucent 2-column form card.",
+      "typographyAndColor": "Always-dark palette (#090a0c ground, white/5 glass card, white/15 borders, soft indigo #8ca6ff eyebrow, crisp white primary button).",
+      "motionSpec": "Subtle hover opacity transitions with zero JS animation dependency.",
+      "responsiveBehavior": "Stacks name/email inputs vertically on narrow screens while preserving generous padding.",
+      "adaptationNotes": "Use decorative empty alt + aria-hidden on the background photograph for clean accessibility.",
+      "customizationHooks": [
+        "Add budget range selector chips",
+        "Replace static photo with subtle WebGL BeamsBackground",
+        "Wire submission to email API route"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-form-dark-cinematic.tsx",
+    "codeSizeBytes": 4295,
+    "lineCount": 94
+  },
+  {
+    "slug": "content-form-light-minimal",
+    "title": "Minimal Underline Editorial Form",
+    "exportName": "ContentFormLightMinimal",
+    "description": "Ultra-minimal open-canvas contact form using bottom-hairline underline inputs and refined typographic submit link without box chrome.",
+    "category": "forms-newsletters",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "form",
+      "minimal",
+      "editorial",
+      "underline",
+      "contact",
+      "light-dark"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Say Hello\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Quiet, direct correspondence\"",
+        "description": "Left-column editorial heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"No bloated fields...\"",
+        "description": "Supporting paragraph."
+      }
+    ],
+    "usageSnippet": "import { ContentFormLightMinimal } from \"@/registry/components/content-form-light-minimal\";\n\nexport default function Demo() {\n  return <ContentFormLightMinimal />;\n}",
+    "seo": {
+      "title": "Minimal Underline Editorial Form — Tenon UI",
+      "description": "Ultra-clean React and Tailwind v4 editorial contact form built with bottom-hairline underline inputs, zero box clutter, and full light/dark token parity.",
+      "keywords": [
+        "minimal contact form",
+        "underline input form",
+        "editorial form ui",
+        "tailwind minimal form",
+        "studio contact"
+      ]
+    },
+    "relatedSlugs": [
+      "footer-luxury-editorial",
+      "content-form-centered",
+      "content-form-dark-cinematic",
+      "content-about-three-column"
+    ],
+    "promptSpec": {
+      "purpose": "Match serene editorial, architecture, or independent studio brands where heavy boxed inputs feel out of place.",
+      "visualMood": "Print-inspired stationery minimalism relying purely on bottom hairline rules, generous vertical spacing, and uppercase labels.",
+      "layoutStructure": "Max-w-5xl 12-column split (5 cols heading/note, 7 cols border-b stacked inputs and underlined submit link).",
+      "typographyAndColor": "Semantic tokens shifting bottom borders cleanly from border-border to border-foreground on focus.",
+      "motionSpec": "Subtle focus border shift and diagonal arrow nudge on hover.",
+      "responsiveBehavior": "Stacks left intro above underline form seamlessly below md.",
+      "adaptationNotes": "Great match for portfolio sites, boutique retail, and design advisories.",
+      "customizationHooks": [
+        "Pair with serif display font on heading",
+        "Add inline validation messages per underline field",
+        "Swap ArrowUpRight for pill button if higher conversion prominence is needed"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-form-light-minimal.tsx",
+    "codeSizeBytes": 4294,
+    "lineCount": 101
+  },
+  {
+    "slug": "content-form-split",
+    "title": "Split Media Demo Request Form",
+    "exportName": "ContentFormSplit",
+    "description": "Balanced 50/50 split card pairing a concise B2B demo request form on the left with crisp full-bleed studio photography on the right.",
+    "category": "forms-newsletters",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "form",
+      "split",
+      "demo-request",
+      "sales",
+      "image",
+      "contact"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [
+      "/media/features/feature-03.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Contact Sales\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"See how teams scale faster...\"",
+        "description": "Form headline."
+      },
+      {
+        "name": "imageSrc",
+        "type": "string",
+        "defaultValue": "\"/media/features/feature-03.webp\"",
+        "description": "Right-half full-bleed image path."
+      }
+    ],
+    "usageSnippet": "import { ContentFormSplit } from \"@/registry/components/content-form-split\";\n\nexport default function Demo() {\n  return <ContentFormSplit />;\n}",
+    "seo": {
+      "title": "Split Media Demo Request Form — Tenon UI",
+      "description": "Clean 50/50 split React and Tailwind v4 demo request card with team size dropdown, confirmation banner, and full-bleed side photography.",
+      "keywords": [
+        "split contact form",
+        "demo request form",
+        "saas sales form",
+        "tailwind split card",
+        "nextjs contact"
+      ]
+    },
+    "relatedSlugs": [
+      "cta-split-image",
+      "content-form-contact-details",
+      "content-form-centered",
+      "pricing-classic"
+    ],
+    "promptSpec": {
+      "purpose": "Convert high-intent SaaS visitors into booked demos inside one crisp, balanced split card.",
+      "visualMood": "Modern software product card pairing restrained neutral inputs against warm full-bleed studio photography.",
+      "layoutStructure": "Max-w-6xl rounded-2xl bordered card split 6/6 on lg+ between form column and full-bleed image pane.",
+      "typographyAndColor": "Semantic tokens with clean input borders, focus ring accents, and emerald success banner.",
+      "motionSpec": "Minimal CSS hover/focus transitions; zero animation library dependency.",
+      "responsiveBehavior": "Displays form on top and crisp 4:3 image below on mobile/tablet.",
+      "adaptationNotes": "Swap image pane for a customer quote card if you prefer social proof beside the form.",
+      "customizationHooks": [
+        "Add subtle privacy assurance link below submit",
+        "Integrate Calendly/Cal redirect post-submit",
+        "Flip column order with lg:order-2"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-form-split.tsx",
+    "codeSizeBytes": 4371,
+    "lineCount": 97
+  },
+  {
+    "slug": "content-globe-network",
+    "title": "Dotted Canvas Globe Network Section",
+    "exportName": "ContentGlobeNetwork",
+    "description": "Zero-dependency rotating Canvas2D dotted sphere with glowing indigo mesh arcs paired beside edge latency KPI cards.",
+    "category": "utility-pages",
+    "family": "Navigation",
+    "tags": [
+      "globe",
+      "network",
+      "canvas",
+      "map",
+      "latency",
+      "edge"
+    ],
+    "featured": true,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Global Network\"",
+        "description": "Small uppercase label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Routed close to every user...\"",
+        "description": "Primary section headline."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Requests automatically terminate...\"",
+        "description": "Supporting narrative paragraph."
+      },
+      {
+        "name": "metrics",
+        "type": "GlobeHubMetric[]",
+        "defaultValue": "DEFAULT_METRICS",
+        "description": "Four KPI summary cards."
+      }
+    ],
+    "usageSnippet": "import { ContentGlobeNetwork } from \"@/registry/components/content-globe-network\";\n\nexport default function Demo() {\n  return <ContentGlobeNetwork />;\n}",
+    "seo": {
+      "title": "Dotted Canvas Globe Network Section — Tenon UI",
+      "description": "Zero-dependency rotating 3D dotted globe built with pure Canvas2D, indigo hub arcs, and edge KPI tiles in React and Tailwind CSS v4.",
+      "keywords": [
+        "canvas globe react",
+        "dotted sphere network",
+        "edge latency section",
+        "tailwind globe ui",
+        "nextjs globe"
+      ]
+    },
+    "relatedSlugs": [
+      "interactive-globe",
+      "content-world-map",
+      "dotted-world-map",
+      "map-location-finder"
+    ],
+    "promptSpec": {
+      "purpose": "Illustrate global edge infrastructure, distributed CDNs, or international availability with zero heavy WebGL packages.",
+      "visualMood": "Precision technical telemetry pairing a calm monochrome Fibonacci-dot sphere with crisp indigo hub arcs.",
+      "layoutStructure": "12-column split: left text block with 2×2 KPI metric cards; right circular framed Canvas2D rotating globe.",
+      "typographyAndColor": "Automatic .dark inspection in canvas renderer, tabular KPI numerals, semantic card tokens.",
+      "motionSpec": "Smooth 60fps Y-axis rotation via requestAnimationFrame; renders single static frame under prefers-reduced-motion.",
+      "responsiveBehavior": "Globe scales cleanly from 300px on phones to 380px on sm+.",
+      "adaptationNotes": "Cancels RAF cleanly on unmount and uses Fibonacci lattice distribution for even point density.",
+      "customizationHooks": [
+        "Replace hub index modulo with real lat/lon coordinates",
+        "Add drag-to-rotate pointer controls",
+        "Swap indigo arc stroke to match brand"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-globe-network.tsx",
+    "codeSizeBytes": 6472,
+    "lineCount": 197
+  },
+  {
+    "slug": "content-guided-finder",
+    "title": "Interactive Three-Step Guided Finder",
+    "exportName": "ContentGuidedFinder",
+    "description": "Interactive three-step decision helper and setup quiz guiding visitors smoothly to a tailored workflow or plan recommendation.",
+    "category": "content-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "quiz",
+      "wizard",
+      "finder",
+      "interactive",
+      "onboarding",
+      "framer-motion"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Guided Finder\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Find the right starting setup...\"",
+        "description": "Primary quiz section heading."
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "defaultValue": "\"Answer three brief questions...\"",
+        "description": "Supporting guidance sentence."
+      },
+      {
+        "name": "steps",
+        "type": "FinderStep[]",
+        "defaultValue": "DEFAULT_STEPS",
+        "description": "Array of decision questions and selectable option cards."
+      }
+    ],
+    "usageSnippet": "import { ContentGuidedFinder } from \"@/registry/components/content-guided-finder\";\n\nexport default function Demo() {\n  return <ContentGuidedFinder />;\n}",
+    "seo": {
+      "title": "Interactive Three-Step Guided Finder — Tenon UI",
+      "description": "Interactive React and Tailwind v4 three-step recommendation quiz with progress bar, animated step transitions, back/reset controls, and tailored result card.",
+      "keywords": [
+        "guided finder quiz",
+        "interactive wizard ui",
+        "recommendation quiz",
+        "tailwind stepper",
+        "framer motion wizard"
+      ]
+    },
+    "relatedSlugs": [
+      "pricing-package-builder",
+      "process-journey-rail",
+      "content-agenda-tabs",
+      "stats-savings-calculator"
+    ],
+    "promptSpec": {
+      "purpose": "Help undecided visitors pick the right plan, starter template, or workflow in three effortless clicks with zero sign-up.",
+      "visualMood": "Focused, calm interactive card with crisp selectable option rows, subtle progress line, and celebratory result view.",
+      "layoutStructure": "Header stack above a rounded card container showing step counter, progress bar, option cards, back/next buttons, and deterministic recommendation summary.",
+      "typographyAndColor": "Semantic tokens with brand selection rings, checkmark indicators, and high-contrast primary recommendation CTA.",
+      "motionSpec": "AnimatePresence step slide transitions with directional spring pacing; respects useReducedMotion.",
+      "responsiveBehavior": "Stacks option cards cleanly on mobile with generous touch targets and persistent navigation controls.",
+      "adaptationNotes": "Replace buildRecommendation() scoring logic with your own product matrix or link CTA directly to pre-filtered URLs.",
+      "customizationHooks": [
+        "Extend to 4–5 questions by adding items to DEFAULT_STEPS",
+        "Emit analytics events on completion",
+        "Persist quiz answers in sessionStorage"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-guided-finder.tsx",
+    "codeSizeBytes": 16371,
+    "lineCount": 427
+  },
+  {
+    "slug": "content-legal-toc",
+    "title": "Legal Policy with Sticky TOC",
+    "exportName": "ContentLegalToc",
+    "description": "Clean privacy policy and documentation layout with sticky left table of contents, numbered prose sections, and retention table.",
+    "category": "content-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "legal",
+      "privacy",
+      "toc",
+      "documentation",
+      "static",
+      "server-component"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Legal Documentation\"",
+        "description": "Uppercase document type label."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "defaultValue": "\"Privacy Policy\"",
+        "description": "Primary page heading (h1)."
+      },
+      {
+        "name": "effectiveDate",
+        "type": "string",
+        "defaultValue": "\"Last updated: December 24, 2026\"",
+        "description": "Revision date displayed in header."
+      },
+      {
+        "name": "summary",
+        "type": "string",
+        "defaultValue": "\"Plain-language overview...\"",
+        "description": "Summary callout displayed inside a bordered card."
+      },
+      {
+        "name": "sections",
+        "type": "LegalSectionItem[]",
+        "defaultValue": "DEFAULT_SECTIONS",
+        "description": "Numbered document sections linked by the sticky TOC."
+      },
+      {
+        "name": "retentionRows",
+        "type": "RetentionRow[]",
+        "defaultValue": "DEFAULT_RETENTION",
+        "description": "Structured retention schedule table rows."
+      },
+      {
+        "name": "contactEmail",
+        "type": "string",
+        "defaultValue": "\"privacy@harborwork.io\"",
+        "description": "Contact email address for privacy requests."
+      },
+      {
+        "name": "contactAddress",
+        "type": "string",
+        "defaultValue": "\"420 NW Flanders St...\"",
+        "description": "Mailing address for legal notices."
+      }
+    ],
+    "usageSnippet": "import { ContentLegalToc } from \"@/registry/components/content-legal-toc\";\n\nexport default function Demo() {\n  return <ContentLegalToc />;\n}",
+    "seo": {
+      "title": "Legal Policy with Sticky TOC — Tenon UI",
+      "description": "Zero-JavaScript React and Tailwind v4 privacy policy and legal documentation layout featuring a sticky table of contents, anchor navigation, and retention table.",
+      "keywords": [
+        "privacy policy template",
+        "sticky table of contents",
+        "legal docs tailwind",
+        "server component docs",
+        "terms layout"
+      ]
+    },
+    "relatedSlugs": [
+      "content-sticky-default",
+      "faq-list-default",
+      "content-about-three-column",
+      "footer-columns"
+    ],
+    "promptSpec": {
+      "purpose": "Present privacy policies, terms of service, or long compliance guides in a readable, trustworthy, fast-loading layout.",
+      "visualMood": "Structured documentation clarity pairing a subtle bordered summary card, calm reading column, and crisp sticky anchor nav.",
+      "layoutStructure": "Full-width header with summary callout above a 12-column split (4 cols sticky bordered TOC nav, 8 cols numbered sections + retention table + contact block).",
+      "typographyAndColor": "Semantic tokens with brand monospace section numbers, muted prose copy, and clean hairline table dividers.",
+      "motionSpec": "Static Server Component with native anchor jump links and zero client JavaScript.",
+      "responsiveBehavior": "Places TOC neatly above document sections on mobile and pins it via lg:sticky on desktop.",
+      "adaptationNotes": "Use scroll-mt-* on section anchors when pairing with a sticky top site navbar.",
+      "customizationHooks": [
+        "Reuse for Terms of Service or Security Whitepapers",
+        "Add print stylesheet rules for PDF exports",
+        "Enhance with active-section scroll spy if client JS is acceptable"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-legal-toc.tsx",
+    "codeSizeBytes": 13698,
+    "lineCount": 335
+  },
+  {
+    "slug": "content-map-location",
+    "title": "Interactive Studio Map & Locations",
+    "exportName": "ContentMapLocation",
+    "description": "Global office switcher pairing city selector cards with a crisp inline SVG coordinate grid map and animated detail panel.",
+    "category": "content-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "locations",
+      "map",
+      "offices",
+      "svg",
+      "interactive",
+      "framer-motion"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Global Studios\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Four workshops, one shared cadence\"",
+        "description": "Primary section title."
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "defaultValue": "\"Select a city card...\"",
+        "description": "Short guidance sentence."
+      },
+      {
+        "name": "locations",
+        "type": "StudioLocation[]",
+        "defaultValue": "DEFAULT_LOCATIONS",
+        "description": "City records with address, hours, phone, email, coordinates, and SVG pin coords."
+      }
+    ],
+    "usageSnippet": "import { ContentMapLocation } from \"@/registry/components/content-map-location\";\n\nexport default function Demo() {\n  return <ContentMapLocation />;\n}",
+    "seo": {
+      "title": "Interactive Studio Map & Locations — Tenon UI",
+      "description": "Self-contained React and Tailwind v4 office locations switcher pairing selectable city cards with an inline SVG coordinate map and zero external map SDKs.",
+      "keywords": [
+        "office locations map",
+        "svg location switcher",
+        "contact map section",
+        "tailwind locations ui",
+        "no sdk map"
+      ]
+    },
+    "relatedSlugs": [
+      "dotted-world-map",
+      "interactive-globe",
+      "footer-interactive-bento",
+      "team-full-width-vertical"
+    ],
+    "promptSpec": {
+      "purpose": "Display multiple office addresses, studio hours, and time zones interactively without loading heavy third-party map embeds.",
+      "visualMood": "Technical architectural blueprint blending clean selector cards with a quiet SVG coordinate grid and pulsing pin marker.",
+      "layoutStructure": "Max-w-6xl 12-column grid (4 cols stacked city selector buttons, 8 cols framed SVG coordinate map + active address/hours/contact footer).",
+      "typographyAndColor": "Semantic tokens with brand active pin and border accent, monospace coordinates, and muted timezone captions.",
+      "motionSpec": "AnimatePresence smooth detail transitions plus subtle pulsing ring around the active SVG marker; honors useReducedMotion.",
+      "responsiveBehavior": "Stacks selector cards above the responsive viewBox SVG map below lg.",
+      "adaptationNotes": "Zero external API keys or cookies required—ideal for privacy-conscious marketing and contact pages.",
+      "customizationHooks": [
+        "Replace grid SVG with a custom regional silhouette path",
+        "Add live local time badges using Intl.DateTimeFormat",
+        "Link each address to Google/Apple Maps directions"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-map-location.tsx",
+    "codeSizeBytes": 15525,
+    "lineCount": 399
+  },
+  {
+    "slug": "content-marquee-ticker",
+    "title": "Dual-Row Editorial Marquee Ticker",
+    "exportName": "ContentMarqueeTicker",
+    "description": "Continuous infinite horizontal editorial ticker pairing high-impact statements, monospace indices, and geometric Lucide icon separators.",
+    "category": "content-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "marquee",
+      "ticker",
+      "editorial",
+      "animated",
+      "framer-motion",
+      "typography"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "sm",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Optional uppercase caption above the ticker band."
+      },
+      {
+        "name": "items",
+        "type": "MarqueeTickerItem[]",
+        "defaultValue": "DEFAULT_PRIMARY_ITEMS",
+        "description": "Primary marquee phrases with optional index metadata and icon separator."
+      },
+      {
+        "name": "secondaryItems",
+        "type": "MarqueeTickerItem[]",
+        "defaultValue": "DEFAULT_SECONDARY_ITEMS",
+        "description": "Second opposing-direction row statements."
+      },
+      {
+        "name": "showSecondaryRow",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Toggles the counter-scrolling second row."
+      },
+      {
+        "name": "speedPxPerSecond",
+        "type": "number",
+        "defaultValue": "56",
+        "description": "Scroll velocity for the primary row in pixels per second."
+      },
+      {
+        "name": "pauseOnHover",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Pauses smoothly on pointer hover or keyboard focus."
+      },
+      {
+        "name": "variant",
+        "type": "\"default\" | \"surface\" | \"contrast\"",
+        "defaultValue": "\"default\"",
+        "description": "Visual surface tone for light, card, or inverted bands."
+      }
+    ],
+    "usageSnippet": "import { ContentMarqueeTicker } from \"@/registry/components/content-marquee-ticker\";\n\nexport default function Demo() {\n  return <ContentMarqueeTicker variant=\"contrast\" />;\n}",
+    "seo": {
+      "title": "Dual-Row Editorial Marquee Ticker — Tenon UI",
+      "description": "Smooth React and Tailwind v4 infinite marquee ticker powered by Framer Motion useAnimationFrame with hover pause, geometric separators, and reduced-motion support.",
+      "keywords": [
+        "editorial marquee",
+        "infinite ticker react",
+        "tailwind marquee",
+        "framer motion ticker",
+        "scrolling text band"
+      ]
+    },
+    "relatedSlugs": [
+      "logos-crossing-ribbons",
+      "testimonial-review-marquee",
+      "content-photo-marquee",
+      "content-focus-statement"
+    ],
+    "promptSpec": {
+      "purpose": "Add kinetic editorial rhythm between major landing page sections with crisp scrolling value propositions.",
+      "visualMood": "Graphic typographic ribbon mixing oversized sans statements, tiny monospace indices, and circular icon separators.",
+      "layoutStructure": "Full-width overflow-hidden horizontal band with one or two counter-scrolling duplicated flex tracks.",
+      "typographyAndColor": "Semantic tokens supporting default, elevated surface, and inverted contrast variants across light and dark mode.",
+      "motionSpec": "useAnimationFrame + useMotionValue driving seamless pixel-accurate wrap-around loop that pauses smoothly without jumps on hover/focus; freezes cleanly under useReducedMotion.",
+      "responsiveBehavior": "Scales display text smoothly from text-2xl mobile to lg:text-[2.6rem] desktop.",
+      "adaptationNotes": "Duplicate items carry aria-hidden so screen readers announce statements once.",
+      "customizationHooks": [
+        "Toggle showSecondaryRow for a single compact band",
+        "Swap variant to contrast for dramatic section breaks",
+        "Adjust speedPxPerSecond for calmer editorial pace"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-marquee-ticker.tsx",
+    "codeSizeBytes": 8892,
+    "lineCount": 277
+  },
+  {
+    "slug": "content-photo-marquee",
+    "title": "Dual-Speed Photo Gallery Marquee",
+    "exportName": "ContentPhotoMarquee",
+    "description": "Opposing dual-row studio photography marquee with varied editorial aspect ratios, edge fades, and smooth hover/manual pause controls.",
+    "category": "content-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "marquee",
+      "gallery",
+      "photography",
+      "dual-row",
+      "framer-motion",
+      "animated"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/portfolios/portfolio-05.webp",
+      "/media/portfolios/portfolio-06.webp",
+      "/media/portfolios/portfolio-07.webp",
+      "/media/portfolios/portfolio-08.webp",
+      "/media/portfolios/portfolio-09.webp",
+      "/media/portfolios/portfolio-10.webp",
+      "/media/portfolios/portfolio-11.webp",
+      "/media/portfolios/portfolio-12.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Studio Archive\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Selected frames in motion\"",
+        "description": "Primary section heading."
+      },
+      {
+        "name": "topRow",
+        "type": "PhotoMarqueeItem[]",
+        "defaultValue": "DEFAULT_TOP_ROW",
+        "description": "Upper leftward-scrolling plate collection."
+      },
+      {
+        "name": "bottomRow",
+        "type": "PhotoMarqueeItem[]",
+        "defaultValue": "DEFAULT_BOTTOM_ROW",
+        "description": "Lower rightward-scrolling plate collection."
+      },
+      {
+        "name": "pauseOnHover",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Pauses motion seamlessly when hovering either row."
+      }
+    ],
+    "usageSnippet": "import { ContentPhotoMarquee } from \"@/registry/components/content-photo-marquee\";\n\nexport default function Demo() {\n  return <ContentPhotoMarquee />;\n}",
+    "seo": {
+      "title": "Dual-Speed Photo Gallery Marquee — Tenon UI",
+      "description": "Opposing dual-row React and Tailwind v4 photography marquee featuring varied aspect ratios, mask edge fades, pause toggle, and smooth Framer Motion loops.",
+      "keywords": [
+        "photo marquee",
+        "gallery carousel",
+        "dual row marquee",
+        "framer motion gallery",
+        "tailwind photo strip"
+      ]
+    },
+    "relatedSlugs": [
+      "team-portrait-marquee",
+      "content-marquee-ticker",
+      "content-slat-gallery",
+      "portfolio-focus-reel"
+    ],
+    "promptSpec": {
+      "purpose": "Showcase a rich visual archive of brand, product, or studio photography in an energetic yet calm horizontal band.",
+      "visualMood": "Curated gallery contact sheet mixing landscape, portrait, and square plates across opposing gentle streams.",
+      "layoutStructure": "Header row with play/pause button over two stacked full-bleed motion tracks with soft edge gradients.",
+      "typographyAndColor": "Semantic tokens with minimal title and category captions tucked cleanly under or over crisp rounded plates.",
+      "motionSpec": "useAnimationFrame + useMotionValue driving seamless opposing loops without reset jitter on pause; respects useReducedMotion.",
+      "responsiveBehavior": "Plate widths scale down cleanly from desktop (280–420px) to mobile (220–300px) preserving aspect ratios.",
+      "adaptationNotes": "All local portfolio images load lazily and duplicated loop items remain hidden from assistive tech.",
+      "customizationHooks": [
+        "Tune topSpeedPxPerSecond and bottomSpeedPxPerSecond for parallax contrast",
+        "Add click handler to open lightbox modal",
+        "Keep single row for compact pages"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-photo-marquee.tsx",
+    "codeSizeBytes": 10551,
+    "lineCount": 320
+  },
+  {
+    "slug": "content-scroll-media-stack",
+    "title": "Scroll-Linked Peeling Media Stack",
+    "exportName": "ContentScrollMediaStack",
+    "description": "Scroll-choreographed card stack where layered visual plates peel upward smoothly with slight rotation alongside narrative prose.",
+    "category": "content-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "scroll-linked",
+      "media-stack",
+      "sticky",
+      "peel",
+      "framer-motion",
+      "storytelling"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/features/feature-07.webp",
+      "/media/features/feature-08.webp",
+      "/media/features/feature-09.webp",
+      "/media/features/feature-10.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Process Plates\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Scroll through four layered stages\"",
+        "description": "Section display heading."
+      },
+      {
+        "name": "intro",
+        "type": "string",
+        "defaultValue": "\"A tactile sequence...\"",
+        "description": "Short introductory narrative."
+      },
+      {
+        "name": "plates",
+        "type": "MediaStackPlate[]",
+        "defaultValue": "DEFAULT_PLATES",
+        "description": "Ordered stack of plates with step, copy, caption, and image path."
+      }
+    ],
+    "usageSnippet": "import { ContentScrollMediaStack } from \"@/registry/components/content-scroll-media-stack\";\n\nexport default function Demo() {\n  return <ContentScrollMediaStack />;\n}",
+    "seo": {
+      "title": "Scroll-Linked Peeling Media Stack — Tenon UI",
+      "description": "Tactile React and Tailwind v4 scroll-linked card deck where visual plates peel upward with gentle tilt alongside narrative chapters using Framer Motion.",
+      "keywords": [
+        "scroll media stack",
+        "peeling cards",
+        "useScroll card deck",
+        "framer motion stack",
+        "tailwind storytelling"
+      ]
+    },
+    "relatedSlugs": [
+      "content-depth-journey",
+      "content-scroll-scenes",
+      "content-scroll-story",
+      "hero-scroll-showcase"
+    ],
+    "promptSpec": {
+      "purpose": "Walk visitors through sequential design artifacts or product stages using a satisfying tactile peeling photo deck.",
+      "visualMood": "Studio proof deck with rounded 3xl bordered plates, soft deep elevation shadows, and crisp caption footers.",
+      "layoutStructure": "Tall scroll track pairing narrative chapter copy beside a sticky aspect-locked frame container stacking AnimatedPlate figures absolutely.",
+      "typographyAndColor": "Semantic tokens with card surface elevation, monospace step numbers, and muted editorial captions.",
+      "motionSpec": "useScroll + useTransform interpolating peelY, subtle alternating rotate (±3.5deg), underScale (0.93→1), and opacity; renders static vertical stack under useReducedMotion.",
+      "responsiveBehavior": "Adapts cleanly to stacked vertical plates on small screens and reduced-motion setups.",
+      "adaptationNotes": "Avoid overflow-hidden on outer containers so sticky scroll pinning works seamlessly.",
+      "customizationHooks": [
+        "Adjust peel rotation angle for straight vertical slides",
+        "Add chapter jump dot buttons next to the deck",
+        "Replace 4 plates with 3 or 5 steps"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-scroll-media-stack.tsx",
+    "codeSizeBytes": 11433,
+    "lineCount": 317
+  },
+  {
+    "slug": "content-scroll-scenes",
+    "title": "Scroll-Synced Crossfade Scenes",
+    "exportName": "ContentScrollScenes",
+    "description": "Multi-scene editorial storytelling band crossfading full-bleed rounded media frames as accompanying narrative copy scrolls past.",
+    "category": "content-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "scroll-scenes",
+      "crossfade",
+      "storytelling",
+      "sticky",
+      "framer-motion",
+      "tabs"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/heroes/hero-05.webp",
+      "/media/heroes/hero-07.webp",
+      "/media/heroes/hero-08.webp",
+      "/media/heroes/hero-dark-03.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Editorial Narrative\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Four scenes across a single visual rhythm\"",
+        "description": "Main section heading."
+      },
+      {
+        "name": "scenes",
+        "type": "ScrollSceneItem[]",
+        "defaultValue": "DEFAULT_SCENES",
+        "description": "Ordered scenes pairing narrative text with atmospheric full-bleed plates."
+      }
+    ],
+    "usageSnippet": "import { ContentScrollScenes } from \"@/registry/components/content-scroll-scenes\";\n\nexport default function Demo() {\n  return <ContentScrollScenes />;\n}",
+    "seo": {
+      "title": "Scroll-Synced Crossfade Scenes — Tenon UI",
+      "description": "Multi-scene React and Tailwind v4 scroll storytelling section syncing clickable chapter tabs and narrative copy with crossfading rounded photography.",
+      "keywords": [
+        "scroll crossfade scenes",
+        "editorial scroll story",
+        "framer motion scenes",
+        "sticky image switcher",
+        "tailwind narrative"
+      ]
+    },
+    "relatedSlugs": [
+      "content-scroll-story",
+      "content-scroll-media-stack",
+      "feature-pinned-chapters",
+      "content-depth-journey"
+    ],
+    "promptSpec": {
+      "purpose": "Present a calm, cinematic multi-chapter brand story where scrolling or clicking scene pills transitions a sticky visual canvas.",
+      "visualMood": "Atmospheric editorial filmstrip pairing crisp pill navigation, hairline header rules, and wide rounded photography.",
+      "layoutStructure": "Max-w-7xl header with scene tab pills above a scroll-tracked split syncing copy scenes with a sticky AnimatePresence image stage.",
+      "typographyAndColor": "Semantic tokens with inverted active tab pill (bg-foreground text-background) and subtle progress bar line.",
+      "motionSpec": "useMotionValueEvent maps scrollYProgress to activeIndex smoothly without IntersectionObserver jitter; honors useReducedMotion on scrollIntoView.",
+      "responsiveBehavior": "Stacks scene images cleanly inline on smaller mobile screens for effortless vertical reading.",
+      "adaptationNotes": "Use overflow-x-clip on outer section so sticky media stage stays anchored.",
+      "customizationHooks": [
+        "Swap jump pills for numbered vertical rail",
+        "Add subtle Ken Burns scale inside active frame",
+        "Pair scenes with short captions or video posters"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-scroll-scenes.tsx",
+    "codeSizeBytes": 11971,
+    "lineCount": 303
+  },
+  {
+    "slug": "content-scroll-story",
+    "title": "Long-Form Chaptered Scroll Story",
+    "exportName": "ContentScrollStory",
+    "description": "Long-form editorial narrative combining a sticky chapter jump bar, horizontal reading progress indicator, callout metrics, and photography.",
+    "category": "content-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "scroll-story",
+      "editorial",
+      "long-form",
+      "chapters",
+      "framer-motion",
+      "reading-progress"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/articles/article-01.webp",
+      "/media/articles/article-02.webp",
+      "/media/articles/article-03.webp",
+      "/media/articles/article-04.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Long-Form Story\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Designing pages people actually finish reading\"",
+        "description": "Primary story headline."
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "defaultValue": "\"A chaptered narrative layout...\"",
+        "description": "Lead summary beneath the heading."
+      },
+      {
+        "name": "chapters",
+        "type": "StoryChapter[]",
+        "defaultValue": "DEFAULT_CHAPTERS",
+        "description": "Structured editorial chapters with prose, metric callout, read time, and plate."
+      }
+    ],
+    "usageSnippet": "import { ContentScrollStory } from \"@/registry/components/content-scroll-story\";\n\nexport default function Demo() {\n  return <ContentScrollStory />;\n}",
+    "seo": {
+      "title": "Long-Form Chaptered Scroll Story — Tenon UI",
+      "description": "Chaptered React and Tailwind v4 editorial story template with sticky jump navigation, horizontal reading progress bar, metric callouts, and framed photography.",
+      "keywords": [
+        "scroll story template",
+        "reading progress bar",
+        "chaptered editorial",
+        "framer motion story",
+        "tailwind long form"
+      ]
+    },
+    "relatedSlugs": [
+      "content-scroll-scenes",
+      "content-legal-toc",
+      "process-sticky-progress",
+      "content-animated-split"
+    ],
+    "promptSpec": {
+      "purpose": "Turn annual reports, product essays, or deep case studies into engaging chaptered reading experiences.",
+      "visualMood": "Quiet literary journalism balancing generous 65ch prose measure with crisp quantitative callouts and warm photography.",
+      "layoutStructure": "Header stack, sticky horizontal chapter navigation bar with thin scaleX progress track, and spaced multi-chapter split articles.",
+      "typographyAndColor": "Semantic tokens with monospace chapter counters, high-contrast metric callout cards, and subtle hairline dividers.",
+      "motionSpec": "useScroll drives scaleX reading progress and active chapter index highlight; smooth jumps respect useReducedMotion.",
+      "responsiveBehavior": "Scrollable horizontal chapter pill bar on mobile with clean stacked prose-and-image chapters.",
+      "adaptationNotes": "Great foundation for MDX-powered product essays or engineering postmortems.",
+      "customizationHooks": [
+        "Append an author bio block after the final chapter",
+        "Add estimated total read time in the header",
+        "Wire chapters directly from CMS rich text"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-scroll-story.tsx",
+    "codeSizeBytes": 12400,
+    "lineCount": 304
+  },
+  {
+    "slug": "content-slat-gallery",
+    "title": "Expandable Vertical Slat Gallery",
+    "exportName": "ContentSlatGallery",
+    "description": "Architectural vertical slatted photo strip expanding smoothly on hover, click, or arrow-key focus to reveal captions and tags.",
+    "category": "content-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "gallery",
+      "slats",
+      "accordion",
+      "interactive",
+      "keyboard",
+      "framer-motion"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/articles/article-05.webp",
+      "/media/articles/article-06.webp",
+      "/media/articles/article-07.webp",
+      "/media/articles/article-08.webp",
+      "/media/portfolios/portfolio-05.webp",
+      "/media/portfolios/portfolio-09.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Visual Index\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Selected frames across disciplines\"",
+        "description": "Primary gallery heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Hover, click, or use the left and right arrow keys...\"",
+        "description": "Interaction hint beside the heading."
+      },
+      {
+        "name": "items",
+        "type": "SlatGalleryItem[]",
+        "defaultValue": "DEFAULT_ITEMS",
+        "description": "Vertical slats with index, title, subtitle, tag, and photo path."
+      },
+      {
+        "name": "defaultActiveIndex",
+        "type": "number",
+        "defaultValue": "0",
+        "description": "Initial expanded slat index."
+      }
+    ],
+    "usageSnippet": "import { ContentSlatGallery } from \"@/registry/components/content-slat-gallery\";\n\nexport default function Demo() {\n  return <ContentSlatGallery />;\n}",
+    "seo": {
+      "title": "Expandable Vertical Slat Gallery — Tenon UI",
+      "description": "Interactive React and Tailwind v4 vertical slat gallery expanding smoothly on hover, click, or arrow keys with spring physics and mobile card fallback.",
+      "keywords": [
+        "slat gallery",
+        "expanding photo strip",
+        "accordion gallery",
+        "framer motion gallery",
+        "tailwind gallery"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-expanding-panels",
+      "content-photo-marquee",
+      "portfolio-focus-reel",
+      "portfolio-item-shelf"
+    ],
+    "promptSpec": {
+      "purpose": "Display six curated visual projects inside one dramatic horizontal frame where interaction smoothly focuses any single discipline.",
+      "visualMood": "High-craft studio index combining tall rounded 3xl photo slats, subtle dimmed inactive slices, and crisp index typography.",
+      "layoutStructure": "Desktop renders a 460–520px tall flex listbox animating flexGrow (4.8 active vs 0.75 collapsed); mobile renders an accessible expandable card stack.",
+      "typographyAndColor": "Semantic tokens with dark gradient scrims ensuring crisp white overlay legibility in both light and dark modes.",
+      "motionSpec": "Spring flexGrow expansion (stiffness 260, damping 30) plus smooth scale/brightness image settling; instant snaps under useReducedMotion.",
+      "responsiveBehavior": "Switches cleanly from horizontal slats on lg+ to vertical tappable cards below lg.",
+      "adaptationNotes": "Full keyboard ArrowLeft/ArrowRight/ArrowUp/ArrowDown navigation with role=listbox/option semantics.",
+      "customizationHooks": [
+        "Wrap active slat CTA in an anchor link to project case study",
+        "Adjust flexGrow ratio for wider active showcase",
+        "Add autoplay cycling option"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-slat-gallery.tsx",
+    "codeSizeBytes": 11718,
+    "lineCount": 293
+  },
+  {
+    "slug": "content-statement-reveal",
+    "title": "Line-by-Line Scroll Statement Reveal",
+    "exportName": "ContentStatementReveal",
+    "description": "High-contrast editorial pull-statement illuminating line by line on scroll with attribution metadata and default or inverted variants.",
+    "category": "content-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "statement",
+      "scroll-reveal",
+      "editorial",
+      "blockquote",
+      "framer-motion",
+      "contrast"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Editorial Thesis\"",
+        "description": "Pill badge label above the quote."
+      },
+      {
+        "name": "lines",
+        "type": "string[]",
+        "defaultValue": "4 lines",
+        "description": "Ordered quote lines illuminated progressively on scroll."
+      },
+      {
+        "name": "attribution",
+        "type": "string",
+        "defaultValue": "\"Hannah Lindholm\"",
+        "description": "Author name below the hairline divider."
+      },
+      {
+        "name": "role",
+        "type": "string",
+        "defaultValue": "\"Principal Systems Designer\"",
+        "description": "Author title or affiliation."
+      },
+      {
+        "name": "metadata",
+        "type": "StatementMetadata[]",
+        "defaultValue": "3 entries",
+        "description": "Compact edition/focus/standard footer metadata."
+      },
+      {
+        "name": "variant",
+        "type": "\"default\" | \"contrast\"",
+        "defaultValue": "\"default\"",
+        "description": "Switches between standard background and inverted foreground band."
+      }
+    ],
+    "usageSnippet": "import { ContentStatementReveal } from \"@/registry/components/content-statement-reveal\";\n\nexport default function Demo() {\n  return <ContentStatementReveal variant=\"contrast\" />;\n}",
+    "seo": {
+      "title": "Line-by-Line Scroll Statement Reveal — Tenon UI",
+      "description": "Editorial React and Tailwind v4 pull-statement revealing quote lines sequentially on scroll with attribution metadata and an inverted contrast mode.",
+      "keywords": [
+        "line reveal scroll",
+        "editorial pull quote",
+        "framer motion blockquote",
+        "contrast statement",
+        "tailwind quote"
+      ]
+    },
+    "relatedSlugs": [
+      "content-focus-statement",
+      "testimonial-centered",
+      "content-about-three-column",
+      "hero-staggered-wordmark"
+    ],
+    "promptSpec": {
+      "purpose": "Deliver an authoritative brand thesis or founder quote with deliberate line-by-line scroll cadence.",
+      "visualMood": "Monumental editorial typography framed by pill badge, quote icon, and crisp bottom colophon row.",
+      "layoutStructure": "Full-width bordered band containing max-w-6xl eyebrow/quote header, oversized multi-line blockquote, and attribution + 3-item metadata footer.",
+      "typographyAndColor": "Supports semantic default and inverted contrast surface modes (bg-foreground text-background) across light and dark themes.",
+      "motionSpec": "Per-line RevealLine components map useScroll progress to opacity (0.18→1) and subtle y (10→0) plus progress bar scaleX; honors useReducedMotion.",
+      "responsiveBehavior": "Typography scales fluidly from text-3xl mobile to lg:text-[3.75rem] desktop with generous vertical padding.",
+      "adaptationNotes": "Great rhythm breaker placed between dense grids or right before a closing CTA.",
+      "customizationHooks": [
+        "Toggle variant to contrast for dramatic full-bleed bands",
+        "Increase line count for manifesto passages",
+        "Left-pair with a compact portrait thumbnail"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-statement-reveal.tsx",
+    "codeSizeBytes": 5567,
+    "lineCount": 186
+  },
+  {
+    "slug": "content-sticky-default",
+    "title": "Sticky Narrative & Stacked Cards",
+    "exportName": "ContentStickyDefault",
+    "description": "Classic two-column Server Component pairing a sticky left narrative introduction with cleanly stacked editorial cards on the right.",
+    "category": "content-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "sticky",
+      "editorial",
+      "server-component",
+      "cards",
+      "static",
+      "two-column"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/features/feature-07.webp",
+      "/media/features/feature-08.webp",
+      "/media/portfolios/portfolio-06.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Editorial Architecture\"",
+        "description": "Uppercase monospace eyebrow."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Anchor your core argument...\"",
+        "description": "Sticky left-column heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"A calm two-column Server Component...\"",
+        "description": "Supporting narrative copy."
+      },
+      {
+        "name": "principles",
+        "type": "string[]",
+        "defaultValue": "3 checklist bullets",
+        "description": "Compact check-icon bullets under the intro."
+      },
+      {
+        "name": "ctaLabel",
+        "type": "string",
+        "defaultValue": "\"Explore specifications\"",
+        "description": "Primary pill link label."
+      },
+      {
+        "name": "cards",
+        "type": "StickyFeatureCard[]",
+        "defaultValue": "DEFAULT_CARDS",
+        "description": "Right-column stacked cards with optional imagery and highlights."
+      }
+    ],
+    "usageSnippet": "import { ContentStickyDefault } from \"@/registry/components/content-sticky-default\";\n\nexport default function Demo() {\n  return <ContentStickyDefault />;\n}",
+    "seo": {
+      "title": "Sticky Narrative & Stacked Cards — Tenon UI",
+      "description": "Zero-JavaScript React and Tailwind v4 sticky split layout pairing a pinned left narrative column with stacked editorial cards and framed photography.",
+      "keywords": [
+        "sticky split section",
+        "server component layout",
+        "stacked editorial cards",
+        "tailwind sticky",
+        "two column content"
+      ]
+    },
+    "relatedSlugs": [
+      "content-legal-toc",
+      "content-about-three-column",
+      "faq-side-by-side",
+      "feature-offset-checklist"
+    ],
+    "promptSpec": {
+      "purpose": "Keep your primary thesis and CTA pinned in view while readers scroll through four supporting arguments and visual plates.",
+      "visualMood": "Quiet editorial architecture with crisp borders, generous column gutters, and zero client JavaScript.",
+      "layoutStructure": "Max-w-7xl 12-column split (overflow-x-clip): 5 cols sticky intro + checklist + pill CTA, 7 cols vertically stacked editorial cards.",
+      "typographyAndColor": "Semantic tokens with inverted primary pill CTA (bg-foreground text-background) and muted secondary descriptions.",
+      "motionSpec": "Static Server Component using native CSS position: sticky with zero hydration cost.",
+      "responsiveBehavior": "Stacks intro cleanly above cards below lg breakpoint.",
+      "adaptationNotes": "Mix image and text-only cards inside DEFAULT_CARDS for lively editorial pacing.",
+      "customizationHooks": [
+        "Flip sticky column to right side with lg:order-2",
+        "Add index jump links under the principles list",
+        "Keep all cards text-only for technical specs"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-sticky-default.tsx",
+    "codeSizeBytes": 8350,
+    "lineCount": 219
+  },
+  {
+    "slug": "content-video-theater",
+    "title": "Chaptered Cinema Video Theater",
+    "exportName": "ContentVideoTheater",
+    "description": "Cinema-framed showcase player using local poster photography, optional videoSrc prop, chapter selector strip, and Escape-dismissible modal.",
+    "category": "content-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "video",
+      "theater",
+      "modal",
+      "chapters",
+      "cinema",
+      "framer-motion"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/heroes/hero-dark-03.webp",
+      "/media/heroes/hero-05.webp",
+      "/media/heroes/hero-07.webp",
+      "/media/heroes/hero-08.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Film Showcase\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Watch the craft behind the interface\"",
+        "description": "Primary theater section heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Browse chapters below...\"",
+        "description": "Supporting guidance copy."
+      },
+      {
+        "name": "posterSrc",
+        "type": "string",
+        "defaultValue": "\"/media/heroes/hero-dark-03.webp\"",
+        "description": "Fallback local 16:9 poster image."
+      },
+      {
+        "name": "videoSrc",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Optional user-supplied MP4 or WebM URL played inside the expanded modal."
+      },
+      {
+        "name": "chapters",
+        "type": "VideoChapter[]",
+        "defaultValue": "DEFAULT_CHAPTERS",
+        "description": "Selectable reel chapters with timestamps, summaries, posters, and optional video URLs."
+      }
+    ],
+    "usageSnippet": "import { ContentVideoTheater } from \"@/registry/components/content-video-theater\";\n\nexport default function Demo() {\n  return <ContentVideoTheater videoSrc=\"/videos/demo.mp4\" />;\n}",
+    "seo": {
+      "title": "Chaptered Cinema Video Theater — Tenon UI",
+      "description": "Cinema-framed React and Tailwind v4 video showcase with local poster frames, chapter selector strip, optional videoSrc support, and accessible modal player.",
+      "keywords": [
+        "video theater component",
+        "chaptered video player",
+        "lightbox video modal",
+        "tailwind video section",
+        "framer motion modal"
+      ]
+    },
+    "relatedSlugs": [
+      "hero-video-bg-cinematic",
+      "hero-video-scroll-scale",
+      "testimonial-video-grid",
+      "portfolio-featured-project"
+    ],
+    "promptSpec": {
+      "purpose": "Present product walkthroughs, launch films, or demo reels with crisp poster imagery and zero bloated upfront video downloads.",
+      "visualMood": "Deep obsidian cinema frame (bg-zinc-950) with soft vignette scrim, luminous controls, and structured chapter strip.",
+      "layoutStructure": "Max-w-7xl header above a rounded-[2rem] 16:9 stage card, clickable chapter rail below, and full-screen Escape-dismissible theater dialog.",
+      "typographyAndColor": "Always-dark cinema stage paired with semantic outer section tokens so both light and dark pages frame the reel cleanly.",
+      "motionSpec": "AnimatePresence mode=wait poster crossfade (0.45s) and smooth modal fade/scale; locks body scroll and honors Escape key + useReducedMotion.",
+      "responsiveBehavior": "Maintains strict 16:9 stage proportions on all screens with responsive stacked chapter cards on mobile.",
+      "adaptationNotes": "Ships zero large MP4 blobs—renders crisp local posters until consumers supply their own videoSrc prop.",
+      "customizationHooks": [
+        "Pass Mux/Cloudflare Stream HLS or MP4 URLs per chapter",
+        "Add keyboard Left/Right chapter shortcuts inside modal",
+        "Wire chapter clicks to analytics"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-video-theater.tsx",
+    "codeSizeBytes": 15333,
+    "lineCount": 361
+  },
+  {
+    "slug": "content-weekly-timetable",
+    "title": "Interactive Weekly Schedule Timetable",
+    "exportName": "ContentWeeklyTimetable",
+    "description": "Clean Mon–Fri weekly timetable grid with category filter pills, session capacity badges, host metadata, and mobile day selector.",
+    "category": "content-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "timetable",
+      "schedule",
+      "weekly",
+      "calendar",
+      "filter",
+      "framer-motion"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Weekly Rhythm\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Studio schedule across the week\"",
+        "description": "Primary heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Filter sessions by track...\"",
+        "description": "Short guidance sentence."
+      },
+      {
+        "name": "days",
+        "type": "TimetableDay[]",
+        "defaultValue": "[\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\"]",
+        "description": "Day columns displayed on desktop and tabs on mobile."
+      },
+      {
+        "name": "slots",
+        "type": "TimetableSlot[]",
+        "defaultValue": "DEFAULT_SLOTS",
+        "description": "Scheduled session cards with time, track, room, host, and optional badge."
+      }
+    ],
+    "usageSnippet": "import { ContentWeeklyTimetable } from \"@/registry/components/content-weekly-timetable\";\n\nexport default function Demo() {\n  return <ContentWeeklyTimetable />;\n}",
+    "seo": {
+      "title": "Interactive Weekly Schedule Timetable — Tenon UI",
+      "description": "Responsive React and Tailwind v4 weekly timetable featuring Mon–Fri columns, category filter pills, room and host metadata, and mobile day tab switching.",
+      "keywords": [
+        "weekly timetable ui",
+        "schedule grid react",
+        "class schedule tailwind",
+        "filterable calendar",
+        "framer motion schedule"
+      ]
+    },
+    "relatedSlugs": [
+      "content-agenda-tabs",
+      "content-category-filter",
+      "content-changelog-roadmap",
+      "pricing-comparison-table"
+    ],
+    "promptSpec": {
+      "purpose": "Present recurring weekly workshops, classes, office hours, or studio schedules clearly across desktop and mobile.",
+      "visualMood": "Crisp calendar workspace using balanced column cards, subtle status pills, and tabular monospace time ranges.",
+      "layoutStructure": "Header with category filter chips above a 5-column Mon–Fri desktop grid that transforms cleanly into a single-day tabbed view on mobile.",
+      "typographyAndColor": "Semantic tokens with brand-accent active day/category chips, card elevation for slots, and muted room/host metadata.",
+      "motionSpec": "AnimatePresence smooth filtering and mobile day panel transitions honoring useReducedMotion.",
+      "responsiveBehavior": "5-column overview on lg+ collapsing gracefully to mobile day selector tabs below lg.",
+      "adaptationNotes": "Great for bootcamps, coworking spaces, gyms, and internal engineering ritual calendars.",
+      "customizationHooks": [
+        "Add click-to-RSVP drawer on each slot card",
+        "Include weekend columns (Sat/Sun)",
+        "Display timezone selector above the grid"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-weekly-timetable.tsx",
+    "codeSizeBytes": 19598,
+    "lineCount": 504
+  },
+  {
+    "slug": "content-world-map",
+    "title": "Interactive Edge World Map",
+    "exportName": "ContentWorldMap",
+    "description": "Stylized inline SVG world map with clickable city hubs, dynamic radiating route arcs, and live latency readout card.",
+    "category": "utility-pages",
+    "family": "Navigation",
+    "tags": [
+      "world-map",
+      "svg",
+      "edge",
+      "regions",
+      "interactive",
+      "arcs"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Live edge presence...\"",
+        "description": "Primary section headline."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "defaultValue": "\"Select any glowing pin...\"",
+        "description": "Short interaction hint."
+      },
+      {
+        "name": "hubs",
+        "type": "WorldRegionHub[]",
+        "defaultValue": "DEFAULT_HUBS",
+        "description": "Array of SVG coordinates, city labels, and latency values."
+      }
+    ],
+    "usageSnippet": "import { ContentWorldMap } from \"@/registry/components/content-world-map\";\n\nexport default function Demo() {\n  return <ContentWorldMap />;\n}",
+    "seo": {
+      "title": "Interactive Edge World Map SVG — Tenon UI",
+      "description": "Zero-dependency stylized SVG world map in React and Tailwind CSS v4 with interactive regional pins, quadratic route arcs, and dark mode.",
+      "keywords": [
+        "svg world map react",
+        "interactive region map",
+        "tailwind edge network map",
+        "status map ui",
+        "nextjs map"
+      ]
+    },
+    "relatedSlugs": [
+      "content-globe-network",
+      "dotted-world-map",
+      "map-location-finder",
+      "interactive-globe"
+    ],
+    "promptSpec": {
+      "purpose": "Showcase global infrastructure hubs, office footprints, or multi-region availability without external map SDKs.",
+      "visualMood": "Clean cartographic telemetry view combining muted continent geometry with electric indigo arcs.",
+      "layoutStructure": "Split header with live selected-hub badge above a full-width rounded-3xl card housing a responsive 780×340 inline SVG map.",
+      "typographyAndColor": "Semantic tokens, brand arc strokes, emerald operational dot, tabular latency figure.",
+      "motionSpec": "Instant state-driven arc rerouting on pin hover or click.",
+      "responsiveBehavior": "SVG viewBox scales fluidly across mobile, tablet, and desktop widths.",
+      "adaptationNotes": "All geometry is inline vector with zero external tile requests or API keys.",
+      "customizationHooks": [
+        "Replace simplified silhouettes with TopoJSON or geo projection",
+        "Add keyboard-focusable pin buttons",
+        "Wire real health API data"
+      ]
+    },
+    "sourcePath": "src/registry/components/content-world-map.tsx",
+    "codeSizeBytes": 6615,
+    "lineCount": 166
+  },
+  {
+    "slug": "cookie-consent-card",
+    "title": "Floating Corner Cookie Consent Card",
+    "exportName": "CookieConsentCard",
+    "description": "Compact bottom-left cookie consent card with cookie icon badge, privacy policy link, equal accept/reject actions, and reopen chip.",
+    "category": "utility-pages",
+    "family": "Navigation",
+    "tags": [
+      "cookie",
+      "consent",
+      "gdpr",
+      "privacy",
+      "banner",
+      "card"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "sm",
+    "assets": [],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "defaultValue": "\"We value your privacy\"",
+        "description": "Dialog heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"We use essential cookies...\"",
+        "description": "Consent explanation."
+      },
+      {
+        "name": "policyHref",
+        "type": "string",
+        "defaultValue": "\"#privacy\"",
+        "description": "Link to full privacy policy."
+      },
+      {
+        "name": "onAccept",
+        "type": "() => void",
+        "defaultValue": "undefined",
+        "description": "Callback when user accepts all cookies."
+      },
+      {
+        "name": "onReject",
+        "type": "() => void",
+        "defaultValue": "undefined",
+        "description": "Callback when user chooses essential only."
+      }
+    ],
+    "usageSnippet": "import { CookieConsentCard } from \"@/registry/components/cookie-consent-card\";\n\nexport default function Demo() {\n  return <CookieConsentCard />;\n}",
+    "seo": {
+      "title": "Floating Corner Cookie Consent Card — Tenon UI",
+      "description": "GDPR-friendly floating React cookie consent card with equal Accept/Essential buttons and dark-mode semantic tokens in Tailwind CSS v4.",
+      "keywords": [
+        "cookie consent card",
+        "gdpr banner react",
+        "tailwind cookie popup",
+        "privacy dialog ui",
+        "nextjs cookie banner"
+      ]
+    },
+    "relatedSlugs": [
+      "cookie-consent-classic",
+      "cookie-consent-pill",
+      "cookie-consent-privacy-center",
+      "content-legal-toc"
+    ],
+    "promptSpec": {
+      "purpose": "Collect clear, non-dark-pattern cookie consent in the corner of a marketing site or web app.",
+      "visualMood": "Tactile, unobtrusive card with crisp hairline borders, balanced dual buttons, and calm brand icon chip.",
+      "layoutStructure": "Contained demo viewport anchoring a max-w-sm rounded-2xl dialog in the bottom-left corner with saved-state confirmation chip.",
+      "typographyAndColor": "Semantic tokens, equal-weight primary/outline action buttons, emerald saved icon.",
+      "motionSpec": "Crisp CSS hover states and instant dialog-to-chip transition.",
+      "responsiveBehavior": "Spans comfortably up to max-w-sm on mobile and desktop.",
+      "adaptationNotes": "Rendered inside a relative preview container so it never hijacks parent layouts; swap to fixed bottom-4 left-4 z-50 in production and persist choices in localStorage or cookies.",
+      "customizationHooks": [
+        "Persist preference via cookie or localStorage",
+        "Add Customize button opening granular modal",
+        "Switch anchor to bottom-right"
+      ]
+    },
+    "sourcePath": "src/registry/components/cookie-consent-card.tsx",
+    "codeSizeBytes": 3909,
+    "lineCount": 103
+  },
+  {
+    "slug": "cookie-consent-classic",
+    "title": "Full-Width Classic Cookie Banner",
+    "exportName": "CookieConsentClassic",
+    "description": "Straightforward edge-to-edge bottom cookie consent bar with shield icon, inline policy link, and balanced Decline/Accept buttons.",
+    "category": "utility-pages",
+    "family": "Navigation",
+    "tags": [
+      "cookie",
+      "banner",
+      "classic",
+      "full-width",
+      "gdpr",
+      "privacy"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "sm",
+    "assets": [],
+    "props": [
+      {
+        "name": "message",
+        "type": "string",
+        "defaultValue": "\"This website uses cookies...\"",
+        "description": "Banner copy."
+      },
+      {
+        "name": "policyHref",
+        "type": "string",
+        "defaultValue": "\"#privacy\"",
+        "description": "Link to cookie documentation."
+      },
+      {
+        "name": "onSave",
+        "type": "(accepted: boolean) => void",
+        "defaultValue": "undefined",
+        "description": "Fired when user picks an option."
+      }
+    ],
+    "usageSnippet": "import { CookieConsentClassic } from \"@/registry/components/cookie-consent-classic\";\n\nexport default function Demo() {\n  return <CookieConsentClassic />;\n}",
+    "seo": {
+      "title": "Full-Width Classic Cookie Banner — Tenon UI",
+      "description": "Clean full-width GDPR cookie consent bar for React and Next.js using semantic Tailwind CSS v4 tokens and accessible region landmarks.",
+      "keywords": [
+        "classic cookie banner",
+        "full width gdpr bar",
+        "tailwind cookie consent",
+        "privacy banner react",
+        "nextjs cookie bar"
+      ]
+    },
+    "relatedSlugs": [
+      "cookie-consent-card",
+      "cookie-consent-pill",
+      "cookie-consent-privacy-center",
+      "footer-simple"
+    ],
+    "promptSpec": {
+      "purpose": "Display a predictable, low-friction bottom consent bar compatible with corporate and EU compliance requirements.",
+      "visualMood": "Restrained horizontal strip with crisp top hairline border and calm icon-plus-copy layout.",
+      "layoutStructure": "Full-width bottom bar flexing vertically on mobile and horizontally on md+ with right-aligned button pair.",
+      "typographyAndColor": "Semantic tokens, brand shield icon, crisp muted copy and high-contrast primary button.",
+      "motionSpec": "Minimal CSS hover states; zero animation library dependency.",
+      "responsiveBehavior": "Stacks message over wrapping buttons below md breakpoint.",
+      "adaptationNotes": "Previewed in a relative container; change outer banner to fixed inset-x-0 bottom-0 z-50 in production.",
+      "customizationHooks": [
+        "Persist selection in cookie header for SSR gating",
+        "Add Preferences link next to Decline",
+        "Fire analytics init inside onSave"
+      ]
+    },
+    "sourcePath": "src/registry/components/cookie-consent-classic.tsx",
+    "codeSizeBytes": 3411,
+    "lineCount": 89
+  },
+  {
+    "slug": "cookie-consent-pill",
+    "title": "Floating Cookie Consent Pill Bar",
+    "exportName": "CookieConsentPill",
+    "description": "Ultra-minimal frosted pill cookie prompt designed for indie apps and developer sites that want polite, unobtrusive consent.",
+    "category": "utility-pages",
+    "family": "Navigation",
+    "tags": [
+      "cookie",
+      "pill",
+      "compact",
+      "minimal",
+      "floating",
+      "privacy"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "sm",
+    "assets": [],
+    "props": [
+      {
+        "name": "label",
+        "type": "string",
+        "defaultValue": "\"Cookies keep analytics anonymous.\"",
+        "description": "Short inline message."
+      },
+      {
+        "name": "acceptLabel",
+        "type": "string",
+        "defaultValue": "\"Allow\"",
+        "description": "Confirm button text."
+      },
+      {
+        "name": "declineLabel",
+        "type": "string",
+        "defaultValue": "\"Decline\"",
+        "description": "Reject button text."
+      }
+    ],
+    "usageSnippet": "import { CookieConsentPill } from \"@/registry/components/cookie-consent-pill\";\n\nexport default function Demo() {\n  return <CookieConsentPill />;\n}",
+    "seo": {
+      "title": "Floating Cookie Consent Pill Bar — Tenon UI",
+      "description": "Compact frosted floating pill cookie banner built in React and Tailwind CSS v4 with inline Undo feedback and dark mode.",
+      "keywords": [
+        "cookie pill banner",
+        "compact cookie prompt",
+        "minimal gdpr ui",
+        "tailwind floating pill",
+        "nextjs privacy"
+      ]
+    },
+    "relatedSlugs": [
+      "cookie-consent-card",
+      "cookie-consent-classic",
+      "cookie-consent-privacy-center",
+      "header-capsule"
+    ],
+    "promptSpec": {
+      "purpose": "Present a tasteful, space-saving cookie consent control that avoids obscuring landing page heroes.",
+      "visualMood": "Modern translucent floating capsule matching capsule navbars and command bars.",
+      "layoutStructure": "Centered bottom rounded-full pill combining cookie icon, one-line copy, ghost Decline, and primary Allow buttons.",
+      "typographyAndColor": "Semantic frosted card tokens with subtle backdrop blur and emerald confirmation state.",
+      "motionSpec": "Crisp CSS hover states and instant inline status swap.",
+      "responsiveBehavior": "Wraps gracefully if label exceeds viewport width on small phones.",
+      "adaptationNotes": "Mount with fixed bottom-5 left-1/2 -translate-x-1/2 z-50 when integrating globally.",
+      "customizationHooks": [
+        "Auto-dismiss pill 2 seconds after selection",
+        "Add inline info link to privacy policy",
+        "Sync state with localStorage"
+      ]
+    },
+    "sourcePath": "src/registry/components/cookie-consent-pill.tsx",
+    "codeSizeBytes": 2871,
+    "lineCount": 76
+  },
+  {
+    "slug": "cookie-consent-privacy-center",
+    "title": "Granular Privacy Preferences Center",
+    "exportName": "CookieConsentPrivacyCenter",
+    "description": "Full GDPR preference panel with locked essential toggle, accessible switch controls, save feedback, and Accept/Reject bulk actions.",
+    "category": "utility-pages",
+    "family": "Navigation",
+    "tags": [
+      "privacy",
+      "cookie",
+      "preferences",
+      "gdpr",
+      "toggles",
+      "settings"
+    ],
+    "featured": true,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Privacy & cookie preferences\"",
+        "description": "Panel heading."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "defaultValue": "\"Control exactly which...\"",
+        "description": "Short explanation of cookie categories."
+      }
+    ],
+    "usageSnippet": "import { CookieConsentPrivacyCenter } from \"@/registry/components/cookie-consent-privacy-center\";\n\nexport default function Demo() {\n  return <CookieConsentPrivacyCenter />;\n}",
+    "seo": {
+      "title": "Granular Privacy Preferences Center — Tenon UI",
+      "description": "Accessible React GDPR privacy center with category switch toggles, locked essential cookies, and bulk actions built in Tailwind CSS v4.",
+      "keywords": [
+        "privacy preferences modal",
+        "gdpr cookie center",
+        "tailwind switch panel",
+        "consent manager react",
+        "nextjs privacy"
+      ]
+    },
+    "relatedSlugs": [
+      "cookie-consent-card",
+      "cookie-consent-classic",
+      "cookie-consent-pill",
+      "content-legal-toc"
+    ],
+    "promptSpec": {
+      "purpose": "Give users transparent, granular control over analytics, workspace preference, and announcement storage.",
+      "visualMood": "Clean developer settings card with hairline dividers, crisp pill switches, and calm emerald confirmation notice.",
+      "layoutStructure": "Max-w-2xl rounded-3xl card with shield header, divided toggle rows, and footer pairing status text with three action buttons.",
+      "typographyAndColor": "Semantic tokens, brand active switches, muted Always active badge, dark-mode emerald feedback.",
+      "motionSpec": "Smooth CSS thumb translation and track color transition on switches.",
+      "responsiveBehavior": "Action buttons wrap neatly below status note on narrow phones.",
+      "adaptationNotes": "Each toggle button uses role='switch', aria-checked, and an explicit aria-label.",
+      "customizationHooks": [
+        "Wrap inside an accessible Dialog portal",
+        "Persist state JSON inside consent cookie",
+        "Add accordion details listing cookie names per category"
+      ]
+    },
+    "sourcePath": "src/registry/components/cookie-consent-privacy-center.tsx",
+    "codeSizeBytes": 6082,
+    "lineCount": 150
   },
   {
     "slug": "cta-aurora-beam",
@@ -1537,6 +5019,595 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "lineCount": 412
   },
   {
+    "slug": "faq-accordion-centered",
+    "title": "Centered FAQ Accordion",
+    "exportName": "FaqAccordionCentered",
+    "description": "Calm single-column accessible FAQ accordion with smooth height animation, rotating plus trigger, and crisp hairline dividers.",
+    "category": "faq-sections",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "faq",
+      "accordion",
+      "centered",
+      "accessible",
+      "framer-motion",
+      "dark-mode"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"FAQ\"",
+        "description": "Small uppercase label above the main heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Common questions, clear answers\"",
+        "description": "Centered display heading introducing the FAQ list."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Everything you need to know...\"",
+        "description": "Short lead sentence below the heading."
+      },
+      {
+        "name": "items",
+        "type": "FaqItem[]",
+        "defaultValue": "DEFAULT_ITEMS",
+        "description": "Array of question and answer items with stable IDs."
+      },
+      {
+        "name": "defaultOpenId",
+        "type": "string | null",
+        "defaultValue": "\"license\"",
+        "description": "Item ID expanded on initial render, or null to start collapsed."
+      }
+    ],
+    "usageSnippet": "import { FaqAccordionCentered } from \"@/registry/components/faq-accordion-centered\";\n\nexport default function Demo() {\n  return <FaqAccordionCentered />;\n}",
+    "seo": {
+      "title": "Centered FAQ Accordion — Tenon UI",
+      "description": "Accessible single-column React and Tailwind v4 FAQ accordion with smooth Framer Motion height transitions, rotating plus icon, and full dark mode support.",
+      "keywords": [
+        "react faq accordion",
+        "tailwind faq component",
+        "accessible accordion",
+        "framer motion faq",
+        "nextjs faq"
+      ]
+    },
+    "relatedSlugs": [
+      "faq-display-accordion",
+      "faq-side-by-side",
+      "faq-list-default",
+      "pricing-classic"
+    ],
+    "promptSpec": {
+      "purpose": "Resolve common product, licensing, or technical questions in a calm, distraction-free single-column reading layout.",
+      "visualMood": "Restrained architectural minimalism with crisp hairline borders, balanced whitespace, and calm high-contrast typography.",
+      "layoutStructure": "Centered max-w-3xl header stack (eyebrow, h2, lead) above a rounded bordered card container divided by 1px horizontal hairlines into expandable rows.",
+      "typographyAndColor": "Semantic Tailwind v4 tokens (bg-background, bg-card, border-border, text-foreground, text-muted-foreground, text-brand). Monospace uppercase eyebrow, medium-weight questions, relaxed body measure.",
+      "motionSpec": "AnimatePresence smooth height/opacity collapse (0.26s ease-out) paired with a 45-degree rotating Plus icon (0.2s), fully disabled under prefers-reduced-motion.",
+      "responsiveBehavior": "Scales comfortably from 375px mobile to wide desktop with consistent px-6/px-7 inner padding and full-width button hit targets.",
+      "adaptationNotes": "Wire aria-expanded, aria-controls, and role=region for full screen-reader clarity. Easily switch to multi-open state by storing a Set of IDs.",
+      "customizationHooks": [
+        "Replace single openId state with Set<string> for multi-expand mode",
+        "Swap Plus icon for ChevronDown to match softer editorial systems",
+        "Emit FAQPage JSON-LD from the same items array for SEO rich snippets"
+      ]
+    },
+    "sourcePath": "src/registry/components/faq-accordion-centered.tsx",
+    "codeSizeBytes": 6199,
+    "lineCount": 155
+  },
+  {
+    "slug": "faq-display-accordion",
+    "title": "Numbered Display FAQ Accordion",
+    "exportName": "FaqDisplayAccordion",
+    "description": "Bold oversized typographic FAQ accordion with zero-padded monospace indices, optional category tags, and crisp hairline dividers.",
+    "category": "faq-sections",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "faq",
+      "accordion",
+      "editorial",
+      "numbered",
+      "typography",
+      "framer-motion"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Index\"",
+        "description": "Small uppercase index label above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Frequently asked\"",
+        "description": "Large display heading across the top header rail."
+      },
+      {
+        "name": "items",
+        "type": "DisplayFaqItem[]",
+        "defaultValue": "DEFAULT_ITEMS",
+        "description": "List of numbered questions with optional category tags and answers."
+      },
+      {
+        "name": "defaultOpenId",
+        "type": "string | null",
+        "defaultValue": "\"timeline\"",
+        "description": "Initial expanded row identifier."
+      }
+    ],
+    "usageSnippet": "import { FaqDisplayAccordion } from \"@/registry/components/faq-display-accordion\";\n\nexport default function Demo() {\n  return <FaqDisplayAccordion />;\n}",
+    "seo": {
+      "title": "Numbered Display FAQ Accordion — Tenon UI",
+      "description": "Editorial React and Tailwind v4 FAQ accordion featuring oversized display typography, zero-padded monospace row indices, category tags, and animated arrow icons.",
+      "keywords": [
+        "editorial faq",
+        "numbered accordion",
+        "display typography faq",
+        "tailwind accordion",
+        "nextjs faq"
+      ]
+    },
+    "relatedSlugs": [
+      "faq-ink-fill",
+      "faq-accordion-centered",
+      "faq-side-by-side",
+      "content-legal-toc"
+    ],
+    "promptSpec": {
+      "purpose": "Present high-impact agency, SaaS, or editorial FAQs with unmistakable visual rhythm and oversized scannable typography.",
+      "visualMood": "Bold Swiss editorial precision pairing wide horizontal hairlines, tabular numerals, and generous vertical row padding.",
+      "layoutStructure": "Max-w-6xl container with split header row (title left, entry count right) over full-width 3-column grid rows (index / tag+question / rotating arrow circle).",
+      "typographyAndColor": "Semantic tokens with brand-filled active indicator circle (bg-brand text-brand-foreground). Display scale text-xl to text-2xl questions paired with font-mono indices.",
+      "motionSpec": "AnimatePresence smooth vertical expand/collapse plus -90 degree rotation on ArrowDownRight, collapsing to instant state swaps under prefers-reduced-motion.",
+      "responsiveBehavior": "Index gutter tightens from 4.5rem to 2.75rem on mobile while keeping comfortable tap targets and readable indented answer copy.",
+      "adaptationNotes": "Great fit for studios, product launches, and developer documentation hubs where FAQs double as a focal design band.",
+      "customizationHooks": [
+        "Adjust row vertical padding for denser documentation pages",
+        "Hide optional tag captions for a purer two-part index",
+        "Connect openId to URL hash fragments for shareable deep links"
+      ]
+    },
+    "sourcePath": "src/registry/components/faq-display-accordion.tsx",
+    "codeSizeBytes": 6806,
+    "lineCount": 163
+  },
+  {
+    "slug": "faq-ink-fill",
+    "title": "Ink Fill Hover FAQ Accordion",
+    "exportName": "FaqInkFill",
+    "description": "High-contrast editorial FAQ where hovering or expanding any row smoothly inverts the surface fill using semantic primary ink tokens.",
+    "category": "faq-sections",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "faq",
+      "accordion",
+      "hover-effect",
+      "contrast",
+      "editorial",
+      "framer-motion"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Support\"",
+        "description": "Small uppercase label above the FAQ heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Direct answers, zero guesswork\"",
+        "description": "Section title above the bordered stack."
+      },
+      {
+        "name": "items",
+        "type": "InkFaqItem[]",
+        "defaultValue": "DEFAULT_ITEMS",
+        "description": "List of questions and answers displayed in the inverted-fill stack."
+      },
+      {
+        "name": "defaultOpenId",
+        "type": "string | null",
+        "defaultValue": "\"custom-styles\"",
+        "description": "ID of the row initially opened and filled."
+      }
+    ],
+    "usageSnippet": "import { FaqInkFill } from \"@/registry/components/faq-ink-fill\";\n\nexport default function Demo() {\n  return <FaqInkFill />;\n}",
+    "seo": {
+      "title": "Ink Fill Hover FAQ Accordion — Tenon UI",
+      "description": "Editorial React and Tailwind v4 FAQ stack where hovering or expanding rows smoothly fills the panel with inverted semantic primary ink colors in light and dark mode.",
+      "keywords": [
+        "hover faq accordion",
+        "inverted contrast ui",
+        "tailwind faq stack",
+        "framer motion accordion",
+        "dark mode faq"
+      ]
+    },
+    "relatedSlugs": [
+      "faq-display-accordion",
+      "faq-accordion-centered",
+      "faq-side-by-side",
+      "cta-aurora-beam"
+    ],
+    "promptSpec": {
+      "purpose": "Add tactile editorial emphasis to product FAQs by inverting the active or hovered question row for unmistakable focus.",
+      "visualMood": "Graphic studio clarity combining rounded bordered hairline stacks with crisp monochrome ink inversion.",
+      "layoutStructure": "Max-w-5xl left-aligned header above a single rounded bordered container with divide-y rows toggling between card and primary surfaces.",
+      "typographyAndColor": "Uses bg-card/text-card-foreground at rest and bg-primary/text-primary-foreground when hovered or open so both light and dark modes invert cleanly.",
+      "motionSpec": "200ms background/text transition plus AnimatePresence height/opacity panel expansion (0.25s ease-out) respecting prefers-reduced-motion.",
+      "responsiveBehavior": "Stacks comfortably down to 375px with generous px-6/px-8 inset padding and full-row touch targets.",
+      "adaptationNotes": "Swap bg-primary for bg-brand to give the active row a signature accent highlight instead of pure monochrome inversion.",
+      "customizationHooks": [
+        "Replace bg-primary fill with bg-brand for accent-colored active rows",
+        "Swap AnimatePresence for native CSS grid-rows animation to drop framer-motion",
+        "Add subtle index numbers alongside each question"
+      ]
+    },
+    "sourcePath": "src/registry/components/faq-ink-fill.tsx",
+    "codeSizeBytes": 5882,
+    "lineCount": 149
+  },
+  {
+    "slug": "faq-list-default",
+    "title": "Two-Column Open FAQ Grid",
+    "exportName": "FaqListDefault",
+    "description": "Clean static two-column FAQ grid displaying every question and answer visibly with zero client JavaScript for instant crawlability.",
+    "category": "faq-sections",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "faq",
+      "static",
+      "grid",
+      "two-column",
+      "server-component",
+      "seo"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"FAQ\"",
+        "description": "Small uppercase label above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Everything teams ask before switching\"",
+        "description": "Primary section heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Clear, scannable answers...\"",
+        "description": "Lead sentence introducing the open FAQ list."
+      },
+      {
+        "name": "items",
+        "type": "StaticFaqItem[]",
+        "defaultValue": "DEFAULT_ITEMS",
+        "description": "Questions and answers rendered semantically inside a <dl> grid."
+      },
+      {
+        "name": "contactLabel",
+        "type": "string",
+        "defaultValue": "\"Still have a question? Reach support\"",
+        "description": "Support anchor link text aligned to the right of the header."
+      },
+      {
+        "name": "contactHref",
+        "type": "string",
+        "defaultValue": "\"#contact\"",
+        "description": "Destination URL for the support link."
+      }
+    ],
+    "usageSnippet": "import { FaqListDefault } from \"@/registry/components/faq-list-default\";\n\nexport default function Demo() {\n  return <FaqListDefault />;\n}",
+    "seo": {
+      "title": "Two-Column Open FAQ Grid — Tenon UI",
+      "description": "Zero-JavaScript React and Tailwind v4 two-column FAQ grid using semantic description list markup for instant readability, accessibility, and SEO performance.",
+      "keywords": [
+        "static faq grid",
+        "two column faq",
+        "server component faq",
+        "tailwind faq list",
+        "semantic dl faq"
+      ]
+    },
+    "relatedSlugs": [
+      "faq-accordion-centered",
+      "faq-side-by-side",
+      "pricing-classic",
+      "pricing-comparison-table"
+    ],
+    "promptSpec": {
+      "purpose": "Present billing, security, and onboarding questions immediately visible with zero click friction and zero client JavaScript.",
+      "visualMood": "Clean documentation clarity with generous horizontal gutters, thin top hairline rules, and effortless scan speed.",
+      "layoutStructure": "Max-w-6xl header bar (title left, support link right) above a responsive 2-column semantic <dl> grid (1 column mobile, 2 columns md+).",
+      "typographyAndColor": "Semantic tokens with brand-tinted eyebrow and support link. Bold question terms (<dt>) paired with muted relaxed definitions (<dd>).",
+      "motionSpec": "Static Server Component with zero animations or hydration cost.",
+      "responsiveBehavior": "Collapses smoothly from two balanced columns on md+ to a single spaced vertical list on mobile.",
+      "adaptationNotes": "Ideal right below pricing tables when buyers prefer scanning all policies at once without clicking individual accordion rows.",
+      "customizationHooks": [
+        "Switch to lg:grid-cols-3 for compact 9-item help grids",
+        "Add subtle category pills above each question term",
+        "Inject matching FAQPage JSON-LD in the parent page"
+      ]
+    },
+    "sourcePath": "src/registry/components/faq-list-default.tsx",
+    "codeSizeBytes": 3863,
+    "lineCount": 105
+  },
+  {
+    "slug": "faq-problem-solution-image-accordion",
+    "title": "Split Image FAQ Accordion",
+    "exportName": "FaqProblemSolutionImageAccordion",
+    "description": "Problem-and-solution FAQ accordion on the left synchronized with an animated product illustration preview frame on the right.",
+    "category": "faq-sections",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "faq",
+      "accordion",
+      "split-layout",
+      "image-preview",
+      "interactive",
+      "framer-motion"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/features/analytics-dashboard.svg",
+      "/media/features/workflow-canvas.svg",
+      "/media/features/design-tokens.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"How it solves it\"",
+        "description": "Small uppercase label above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Questions paired with real product views\"",
+        "description": "Section title introducing the problem/solution split."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Select any challenge on the left...\"",
+        "description": "Short guidance sentence beneath the heading."
+      },
+      {
+        "name": "items",
+        "type": "SplitVisualFaqItem[]",
+        "defaultValue": "DEFAULT_ITEMS",
+        "description": "Array of challenge questions linked to local preview images and captions."
+      },
+      {
+        "name": "defaultActiveId",
+        "type": "string",
+        "defaultValue": "\"visibility\"",
+        "description": "Active challenge item displayed on initial load."
+      }
+    ],
+    "usageSnippet": "import { FaqProblemSolutionImageAccordion } from \"@/registry/components/faq-problem-solution-image-accordion\";\n\nexport default function Demo() {\n  return <FaqProblemSolutionImageAccordion />;\n}",
+    "seo": {
+      "title": "Split Image FAQ Accordion — Tenon UI",
+      "description": "Interactive React and Tailwind v4 split FAQ accordion pairing problem-solution items with a synced animated visual preview frame and crisp captions.",
+      "keywords": [
+        "image faq accordion",
+        "split faq section",
+        "product objection faq",
+        "framer motion tabs",
+        "tailwind faq"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-capability-rail",
+      "faq-side-by-side",
+      "faq-accordion-centered",
+      "process-accordion-showcase"
+    ],
+    "promptSpec": {
+      "purpose": "Turn common buyer objections into tangible product demonstrations by pairing each FAQ answer with a synchronized visual plate.",
+      "visualMood": "Structured SaaS precision blending calm hairline accordion cards with a crisp framed 3:2 media showcase.",
+      "layoutStructure": "Max-w-6xl 12-column grid (5 cols accordion stack left, 7 cols bordered 3:2 preview frame with caption bar right).",
+      "typographyAndColor": "Semantic tokens with brand-accented active challenge labels, smooth card surfaces, and clean muted captions.",
+      "motionSpec": "AnimatePresence height collapse on the left paired with AnimatePresence mode=wait opacity/scale crossfade (0.28s) on the right plate; reduced-motion friendly.",
+      "responsiveBehavior": "Stacks accordion above the preview plate cleanly on viewports below lg, maintaining crisp 3:2 aspect framing.",
+      "adaptationNotes": "Great bridge between feature showcase and objection-handling sections on B2B SaaS landing pages.",
+      "customizationHooks": [
+        "Flip column order to place preview plate on the left",
+        "Add auto-advance timer with pause-on-hover for kiosk demos",
+        "Replace SVG plates with localized product screenshots"
+      ]
+    },
+    "sourcePath": "src/registry/components/faq-problem-solution-image-accordion.tsx",
+    "codeSizeBytes": 8182,
+    "lineCount": 191
+  },
+  {
+    "slug": "faq-side-by-side",
+    "title": "Sticky Side-by-Side FAQ",
+    "exportName": "FaqSideBySide",
+    "description": "Classic 2-column FAQ pairing a sticky left intro and support contact card with expandable hairline accordion items on the right.",
+    "category": "faq-sections",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "faq",
+      "accordion",
+      "side-by-side",
+      "sticky",
+      "support-card",
+      "framer-motion"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"FAQ\"",
+        "description": "Small uppercase label above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Questions & answers\"",
+        "description": "Sticky left-column heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Concise guidance on setup...\"",
+        "description": "Short description below the heading."
+      },
+      {
+        "name": "supportTitle",
+        "type": "string",
+        "defaultValue": "\"Need a specific layout?\"",
+        "description": "Title inside the sticky support callout card."
+      },
+      {
+        "name": "supportDescription",
+        "type": "string",
+        "defaultValue": "\"Reach our team or browse...\"",
+        "description": "Body copy inside the support callout card."
+      },
+      {
+        "name": "supportCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Contact support\"",
+        "description": "Anchor link text for the support callout."
+      },
+      {
+        "name": "supportCtaHref",
+        "type": "string",
+        "defaultValue": "\"#contact\"",
+        "description": "Destination URL for the support link."
+      },
+      {
+        "name": "items",
+        "type": "SideBySideFaqItem[]",
+        "defaultValue": "DEFAULT_ITEMS",
+        "description": "Accordion entries displayed in the right 8-column rail."
+      }
+    ],
+    "usageSnippet": "import { FaqSideBySide } from \"@/registry/components/faq-side-by-side\";\n\nexport default function Demo() {\n  return <FaqSideBySide />;\n}",
+    "seo": {
+      "title": "Sticky Side-by-Side FAQ — Tenon UI",
+      "description": "Two-column React and Tailwind v4 FAQ layout with a sticky left heading and support card beside expandable Framer Motion accordion items on the right.",
+      "keywords": [
+        "sticky faq section",
+        "side by side faq",
+        "support card faq",
+        "tailwind accordion",
+        "nextjs faq layout"
+      ]
+    },
+    "relatedSlugs": [
+      "faq-accordion-centered",
+      "faq-list-default",
+      "faq-display-accordion",
+      "cta-split-image"
+    ],
+    "promptSpec": {
+      "purpose": "Anchor long FAQ lists beside a persistent title and direct support escape hatch so visitors never hit a dead end.",
+      "visualMood": "Clean SaaS editorial balance using a narrow sticky sidebar and generous hairline-ruled right column.",
+      "layoutStructure": "Max-w-6xl 12-column grid with overflow-x-clip: 4 cols sticky heading + support card left, 8 cols divide-y accordion right.",
+      "typographyAndColor": "Semantic tokens with card-elevated support box, muted body copy, and brand-tinted eyebrow and contact link.",
+      "motionSpec": "AnimatePresence smooth height/opacity collapse (0.24s ease-out) toggling between Minus and Plus square icon buttons; reduced-motion respected.",
+      "responsiveBehavior": "Unsticks smoothly into a vertical stack on mobile/tablet below lg breakpoint.",
+      "adaptationNotes": "Use overflow-x-clip on the section root instead of overflow-hidden so position: sticky works reliably in all browsers.",
+      "customizationHooks": [
+        "Add a live search input inside the sticky left column for large FAQs",
+        "Swap the support card for a Slack or Discord community link",
+        "Group items by category heading on the right rail"
+      ]
+    },
+    "sourcePath": "src/registry/components/faq-side-by-side.tsx",
+    "codeSizeBytes": 6913,
+    "lineCount": 165
+  },
+  {
     "slug": "feature-before-after-split-cards",
     "title": "Before vs. After Split Cards",
     "exportName": "FeatureBeforeAfterSplitCards",
@@ -1644,6 +5715,108 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "sourcePath": "src/registry/components/feature-before-after-split-cards.tsx",
     "codeSizeBytes": 8284,
     "lineCount": 210
+  },
+  {
+    "slug": "feature-capability-dial",
+    "title": "Capability Dial",
+    "exportName": "FeatureCapabilityDial",
+    "description": "Interactive radial circular dial where clicking capability nodes spins the active indicator arc and smoothly updates the detail panel.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "dial",
+      "radial",
+      "interactive",
+      "capabilities",
+      "architecture",
+      "tabs"
+    ],
+    "featured": true,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Core Architecture\"",
+        "description": "Small uppercase pill label displayed above the section heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Six pillars tuned to move as one\"",
+        "description": "Primary section headline."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "defaultValue": "\"Select any capability around the dial...\"",
+        "description": "Concise supporting paragraph introducing the interactive dial."
+      },
+      {
+        "name": "items",
+        "type": "CapabilityDialItem[]",
+        "defaultValue": "DEFAULT_ITEMS",
+        "description": "Array of capability objects with id, labels, metric, description, highlights, and Lucide icon."
+      },
+      {
+        "name": "defaultActiveId",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Optional id of the capability selected on initial render."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Additional CSS classes applied to the outer section element."
+      }
+    ],
+    "usageSnippet": "import { FeatureCapabilityDial } from \"@/registry/components/feature-capability-dial\";\n\nexport default function ArchitectureSection() {\n  return (\n    <FeatureCapabilityDial\n      eyebrow=\"Platform Pillars\"\n      heading=\"Engineered for predictable scale\"\n    />\n  );\n}",
+    "seo": {
+      "title": "Interactive Capability Dial Feature Section",
+      "description": "Explore product capabilities with a radial interactive dial, smooth spring ring indicator, and animated detail panel built with Framer Motion.",
+      "keywords": [
+        "capability dial component",
+        "radial feature selector",
+        "interactive circle tabs react",
+        "framer motion feature section",
+        "tailwind v4 feature showcase"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-order-constellation",
+      "feature-curved-integration",
+      "feature-horizontal-chapters"
+    ],
+    "promptSpec": {
+      "purpose": "Present six core platform capabilities around a tactile radial dial so visitors can actively inspect metrics and technical highlights without leaving a single viewport.",
+      "visualMood": "Precision engineering console meets clean editorial SaaS: airy neutral surfaces, crisp hairline rings, disciplined indigo indicator arc, and high-legibility tabular metrics.",
+      "layoutStructure": "Centered eyebrow, headline, and subheading above a 12-column grid pairing the 6-column radial SVG dial (with prev/next controls underneath) and a 6-column rounded detail card with quick-selector pills.",
+      "typographyAndColor": "Uses semantic Tailwind v4 tokens (`bg-background`, `bg-card`, `border-border`, `text-foreground`, `text-muted-foreground`, `text-brand`, `bg-accent`) with monospace uppercase labels, tabular numeric metrics, and automatic `.dark` contrast support.",
+      "motionSpec": "A spring-animated SVG indicator arc rotates smoothly to the active node angle while the center hub and detail card crossfade via AnimatePresence. Respects `useReducedMotion()` by collapsing rotations and fades to instant transitions.",
+      "responsiveBehavior": "Stacks vertically on mobile and tablet with a compact 340px dial above the detail card; expands to a 400px dial beside the card at the `lg` breakpoint.",
+      "adaptationNotes": "Replace `DEFAULT_ITEMS` with domain pillars (up to 6–8 nodes work cleanly before pills crowd the ring). Keep `shortLabel` concise (1 word) so node buttons stay balanced on narrow viewports.",
+      "customizationHooks": [
+        "Swap node count and supply custom Lucide icons via the `items` prop",
+        "Adjust spring stiffness and damping on the rotating indicator ring",
+        "Pre-select a highlighted pillar with `defaultActiveId`",
+        "Override `--brand` and `--accent` tokens to re-theme the active arc and hub"
+      ]
+    },
+    "sourcePath": "src/registry/components/feature-capability-dial.tsx",
+    "codeSizeBytes": 16304,
+    "lineCount": 408
   },
   {
     "slug": "feature-capability-matrix",
@@ -1858,6 +6031,107 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "lineCount": 328
   },
   {
+    "slug": "feature-card-carousel",
+    "title": "Feature Card Carousel",
+    "exportName": "FeatureCardCarousel",
+    "description": "Horizontal snap-scrolling feature card carousel with prev/next buttons, keyboard support, image frames, and a live scroll progress bar.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "carousel",
+      "horizontal-scroll",
+      "snap",
+      "cards",
+      "progress-bar",
+      "responsive"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [
+      "/media/features/feature-01.webp",
+      "/media/features/feature-02.webp",
+      "/media/features/feature-03.webp",
+      "/media/features/feature-04.webp",
+      "/media/features/feature-05.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Product Tour\"",
+        "description": "Short uppercase category label rendered above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Built for every stage of shipping\"",
+        "description": "Main section heading."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "defaultValue": "\"Swipe or step through the capabilities...\"",
+        "description": "Supporting description below the heading."
+      },
+      {
+        "name": "cards",
+        "type": "FeatureCarouselCard[]",
+        "defaultValue": "DEFAULT_CARDS",
+        "description": "Ordered list of feature cards with image, tag, title, description, and optional link."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional class names applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { FeatureCardCarousel } from \"@/registry/components/feature-card-carousel\";\n\nexport default function TourSection() {\n  return (\n    <FeatureCardCarousel\n      eyebrow=\"Platform Tour\"\n      heading=\"Explore every workflow\"\n    />\n  );\n}",
+    "seo": {
+      "title": "Horizontal Feature Card Carousel Component",
+      "description": "Accessible horizontal snap-scrolling feature card carousel with prev and next controls, live progress bar, and responsive Tailwind v4 styling.",
+      "keywords": [
+        "feature card carousel",
+        "tailwind snap scroll carousel",
+        "react horizontal cards",
+        "accessible carousel component",
+        "nextjs feature slider"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-horizontal-chapters",
+      "feature-interactive-timeline",
+      "feature-marketplace-basic"
+    ],
+    "promptSpec": {
+      "purpose": "Showcase five or more visual product highlights inside a compact horizontal strip with smooth native touch scrolling and clear directional controls.",
+      "visualMood": "Editorial product gallery with crisp 16:10 photography frames, numbered mono badges, understated borders, and a calm indigo progress indicator.",
+      "layoutStructure": "Top row aligns headline copy on the left with circular prev/next buttons on the right. Below sits a CSS scroll-snap track of uniform flex cards followed by a slim full-width progress bar and percentage readout.",
+      "typographyAndColor": "Semantic tokens (`bg-background`, `bg-card`, `bg-muted`, `border-border`, `text-foreground`, `text-muted-foreground`, `text-brand`) ensure balanced contrast in both light and dark modes.",
+      "motionSpec": "Relies on native smooth scrolling with zero heavy animation library dependencies. Honors `prefers-reduced-motion` via JS media-query checks for `scrollBy` and Tailwind `motion-reduce:transition-none` utilities.",
+      "responsiveBehavior": "Cards size to `84%` width on mobile to hint at the next item, `62%` on tablets (`sm`), and `36%` on desktop (`lg`) showing nearly three cards per row.",
+      "adaptationNotes": "Swap the local `/media/features/feature-*.webp` assets for real product screenshots with matching 16:10 aspect ratios. Omit `href` and `ctaLabel` on cards that do not link out.",
+      "customizationHooks": [
+        "Provide custom cards and links via the `cards` prop",
+        "Adjust card width classes (`sm:w-[62%] lg:w-[36%]`) to change visible slide count",
+        "Style the progress bar fill or hide the percentage readout",
+        "Attach analytics callbacks inside `scrollByCard`"
+      ]
+    },
+    "sourcePath": "src/registry/components/feature-card-carousel.tsx",
+    "codeSizeBytes": 10229,
+    "lineCount": 265
+  },
+  {
     "slug": "feature-centered-grid",
     "title": "Centered Feature Grid",
     "exportName": "FeatureCenteredGrid",
@@ -1954,6 +6228,215 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "sourcePath": "src/registry/components/feature-centered-grid.tsx",
     "codeSizeBytes": 5414,
     "lineCount": 150
+  },
+  {
+    "slug": "feature-curved-integration",
+    "title": "Curved Integration Diagram",
+    "exportName": "FeatureCurvedIntegration",
+    "description": "Feature showcase pairing headline and checklist with a curved SVG spoke diagram connecting five tool icons into a central core hub.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "integrations",
+      "svg",
+      "diagram",
+      "hub",
+      "animated",
+      "checklist"
+    ],
+    "featured": true,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Connected Stack\"",
+        "description": "Uppercase label rendered above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Plug directly into the tools your team trusts\"",
+        "description": "Primary section headline."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Keep source control, data warehouses...\"",
+        "description": "Introductory paragraph explaining the integration layer."
+      },
+      {
+        "name": "benefits",
+        "type": "string[]",
+        "defaultValue": "DEFAULT_BENEFITS",
+        "description": "List of short value points paired with checkmark icons."
+      },
+      {
+        "name": "hubLabel",
+        "type": "string",
+        "defaultValue": "\"Core Hub\"",
+        "description": "Title inside the central hub card."
+      },
+      {
+        "name": "hubSublabel",
+        "type": "string",
+        "defaultValue": "\"Unified event bus\"",
+        "description": "Secondary caption inside the central hub card."
+      },
+      {
+        "name": "nodes",
+        "type": "CurvedIntegrationNode[]",
+        "defaultValue": "DEFAULT_NODES",
+        "description": "Five tool nodes connected via curved SVG spokes into the core hub."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Additional CSS classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { FeatureCurvedIntegration } from \"@/registry/components/feature-curved-integration\";\n\nexport default function StackSection() {\n  return (\n    <FeatureCurvedIntegration\n      eyebrow=\"Integrations\"\n      hubLabel=\"Relay Core\"\n    />\n  );\n}",
+    "seo": {
+      "title": "Curved SVG Integration Hub Feature Section",
+      "description": "Showcase connected tools using a curved SVG spoke diagram with animated signal paths, interactive hover states, and a concise feature checklist.",
+      "keywords": [
+        "curved svg integration diagram",
+        "hub and spoke feature section",
+        "animated svg connector react",
+        "framer motion integration ui",
+        "tailwind v4 integration section"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-integration-stack",
+      "feature-order-constellation",
+      "feature-marketplace-basic"
+    ],
+    "promptSpec": {
+      "purpose": "Illustrate how five external tools stream data into a single unified hub while presenting key integration guarantees in a scannable checklist.",
+      "visualMood": "Technical, calm, and trustworthy—flat card surfaces, hairline cubic Bézier curves, crisp Lucide icons, and animated indigo dash pulses.",
+      "layoutStructure": "Asymmetric 12-column split: 5 columns on the left hold eyebrow, heading, copy, checkmark list, and a live connector detail card; 7 columns on the right frame the SVG spoke diagram connecting 5 stacked left-side pills to a focal right-hand hub.",
+      "typographyAndColor": "Built strictly on semantic Tailwind v4 tokens (`bg-card`, `bg-background`, `border-border`, `text-brand`, `bg-accent`) with automatic `.dark` theme support and monospace micro-labels.",
+      "motionSpec": "Animated `strokeDashoffset` pulses travel continuously along each cubic Bézier path and accelerate on the hovered connector, while a soft halo breathes around the hub. All loops disable automatically under `useReducedMotion()`.",
+      "responsiveBehavior": "Stacks into a single column below `lg`. On narrow mobile widths, tool node labels collapse cleanly to crisp icon buttons so SVG spokes never crowd text.",
+      "adaptationNotes": "Pass exactly five items in `nodes` to align with the symmetric SVG Bézier curve coordinates. Avoid dynamic icon imports; provide static Lucide icon references.",
+      "customizationHooks": [
+        "Override `nodes` with product-specific connectors and static Lucide icons",
+        "Rename `hubLabel` and `hubSublabel` to match your platform name",
+        "Tune dash speed or switch `strokeDasharray` for denser pulse traffic",
+        "Swap `benefits` for compliance, SLA, or SDK highlights"
+      ]
+    },
+    "sourcePath": "src/registry/components/feature-curved-integration.tsx",
+    "codeSizeBytes": 10415,
+    "lineCount": 267
+  },
+  {
+    "slug": "feature-dot-navigation-scroll",
+    "title": "Dot Navigation Scroll Chapters",
+    "exportName": "FeatureDotNavigationScroll",
+    "description": "Vertical feature chapters paired with a sticky left dot-index navigation rail that tracks the active chapter smoothly on scroll.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "scroll-spy",
+      "sticky-nav",
+      "dot-index",
+      "chapters",
+      "narrative",
+      "illustrations"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "full",
+    "assets": [
+      "/media/features/workflow-canvas.svg",
+      "/media/features/api-metrics.svg",
+      "/media/features/design-tokens.svg",
+      "/media/features/global-latency.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Deep Dive\"",
+        "description": "Uppercase eyebrow label displayed above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Follow the architecture chapter by chapter\"",
+        "description": "Main section headline."
+      },
+      {
+        "name": "chapters",
+        "type": "DotNavigationChapter[]",
+        "defaultValue": "DEFAULT_CHAPTERS",
+        "description": "Ordered chapter items with id, indexLabel, eyebrow, title, description, bullets, and visual SVG asset."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional CSS classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { FeatureDotNavigationScroll } from \"@/registry/components/feature-dot-navigation-scroll\";\n\nexport default function ArchitectureChapters() {\n  return (\n    <FeatureDotNavigationScroll\n      eyebrow=\"Platform Guide\"\n      heading=\"Inside every layer of the stack\"\n    />\n  );\n}",
+    "seo": {
+      "title": "Sticky Dot Navigation Scroll Feature Section",
+      "description": "Guide readers through vertical feature chapters with a sticky dot-index rail, active IntersectionObserver tracking, and crisp visual mockups.",
+      "keywords": [
+        "dot navigation scroll section",
+        "sticky sidebar feature chapters",
+        "intersection observer react nav",
+        "scroll spy tailwind component",
+        "nextjs feature storytelling"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-horizontal-chapters",
+      "feature-offset-checklist",
+      "feature-interactive-timeline"
+    ],
+    "promptSpec": {
+      "purpose": "Walk readers through four rich architectural chapters vertically while keeping location context anchored via a sticky numbered dot-index rail.",
+      "visualMood": "Editorial technical documentation: restrained card borders, disciplined whitespace, crisp vector diagrams, and a subtle active indigo hairline.",
+      "layoutStructure": "A 12-column grid pairs a sticky 3-column left rail of dot-indexed chapter buttons with a 9-column vertical stack of spacious feature cards containing copy, bullets, and full-width 3:2 visual frames.",
+      "typographyAndColor": "Uses semantic Tailwind v4 tokens (`bg-background`, `bg-card`, `bg-muted/40`, `bg-accent`, `text-brand`, `border-border`) with monospace index badges and full `.dark` support.",
+      "motionSpec": "A Framer Motion `layoutId` rail bar slides between active chapters as `IntersectionObserver` detects scroll visibility. Smooth scrolling and spring motion respect `useReducedMotion()`.",
+      "responsiveBehavior": "Below `lg`, the sticky rail transforms into a horizontal scrollable chip strip above the chapter stack so every chapter remains one tap away.",
+      "adaptationNotes": "Make sure parent wrappers do not apply `overflow: hidden`, which would prevent `position: sticky` on the left rail from engaging. Swap the SVG paths for custom 3:2 product visuals.",
+      "customizationHooks": [
+        "Add or remove chapters via the `chapters` prop array",
+        "Adjust `rootMargin` on the IntersectionObserver to shift activation timing",
+        "Customize active rail placement (`top-24`) to clear fixed site headers",
+        "Replace the 3:2 illustration frames with interactive previews or videos"
+      ]
+    },
+    "sourcePath": "src/registry/components/feature-dot-navigation-scroll.tsx",
+    "codeSizeBytes": 10862,
+    "lineCount": 278
   },
   {
     "slug": "feature-expanding-panels",
@@ -2164,6 +6647,211 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "lineCount": 234
   },
   {
+    "slug": "feature-horizontal-chapters",
+    "title": "Horizontal Chapters Switcher",
+    "exportName": "FeatureHorizontalChapters",
+    "description": "Interactive chapter switcher stepping horizontally through four numbered product chapters with animated directional slide transitions.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "chapters",
+      "tabs",
+      "horizontal",
+      "animated",
+      "slide-transition",
+      "showcase"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/features/analytics-dashboard.svg",
+      "/media/features/workflow-canvas.svg",
+      "/media/features/design-tokens.svg",
+      "/media/features/api-metrics.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"How It Flows\"",
+        "description": "Uppercase eyebrow label rendered above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Four chapters from signal to global scale\"",
+        "description": "Primary section headline."
+      },
+      {
+        "name": "chapters",
+        "type": "HorizontalChapterItem[]",
+        "defaultValue": "DEFAULT_CHAPTERS",
+        "description": "Array of chapter items containing number, label, title, description, points, metric, and illustration path."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional CSS classes applied to the outer section element."
+      }
+    ],
+    "usageSnippet": "import { FeatureHorizontalChapters } from \"@/registry/components/feature-horizontal-chapters\";\n\nexport default function ChaptersSection() {\n  return (\n    <FeatureHorizontalChapters\n      eyebrow=\"Product Flow\"\n      heading=\"Move from insight to production\"\n    />\n  );\n}",
+    "seo": {
+      "title": "Horizontal Product Chapters Feature Switcher",
+      "description": "Step horizontally through four numbered product chapters with animated directional slide transitions, arrow controls, and crisp mockups.",
+      "keywords": [
+        "horizontal chapters component",
+        "animated tab switcher react",
+        "numbered product tour section",
+        "framer motion directional slide",
+        "tailwind v4 feature tabs"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-dot-navigation-scroll",
+      "feature-interactive-timeline",
+      "feature-card-carousel"
+    ],
+    "promptSpec": {
+      "purpose": "Walk prospects through a sequential four-step product narrative inside a single interactive panel without forcing long vertical scrolling.",
+      "visualMood": "Clean editorial SaaS with crisp hairline tabs, numbered monospace indices, generous padding, and high-resolution vector UI frames.",
+      "layoutStructure": "Header pairs section title on the left with prev/next arrow buttons on the right. Below sits a 4-column underline tab bar with a sliding active rule, above a split 5/7 rounded card displaying copy + metric alongside a 3:2 visual.",
+      "typographyAndColor": "Semantic Tailwind v4 tokens (`bg-background`, `bg-card`, `bg-secondary`, `bg-muted/40`, `border-border`, `text-brand`) ensure balanced contrast in both light and dark modes.",
+      "motionSpec": "Directional slide transitions via `AnimatePresence` shift panels horizontally based on forward/backward navigation, paired with a spring `layoutId` underline bar. Disabled cleanly under `useReducedMotion()`.",
+      "responsiveBehavior": "Tab bar wraps neatly to 2 columns on mobile and 4 columns from `sm` upward; the split chapter panel stacks text above the illustration below `lg`.",
+      "adaptationNotes": "Maintain concise 1–2 word `label` strings so the 4-column tab bar stays aligned on single lines. Swap local SVG paths for matching 3:2 product imagery.",
+      "customizationHooks": [
+        "Replace `chapters` with custom steps, metrics, and local illustrations",
+        "Adjust directional slide distance (`x: 36`) or easing curve",
+        "Add auto-advance timer with pause-on-hover if desired",
+        "Customize tab indicator color via `--brand`"
+      ]
+    },
+    "sourcePath": "src/registry/components/feature-horizontal-chapters.tsx",
+    "codeSizeBytes": 11073,
+    "lineCount": 287
+  },
+  {
+    "slug": "feature-hotspot-explorer",
+    "title": "Hotspot Explorer",
+    "exportName": "FeatureHotspotExplorer",
+    "description": "Interactive annotated product preview with pulsing hotspot pins that reveal contextual callout cards on click, focus, or hover.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "hotspots",
+      "annotated-preview",
+      "interactive",
+      "dashboard",
+      "pins",
+      "tour"
+    ],
+    "featured": true,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/features/analytics-dashboard.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Interactive Preview\"",
+        "description": "Uppercase eyebrow label rendered above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Inspect every corner of the dashboard\"",
+        "description": "Primary section headline."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "defaultValue": "\"Hover or select any pulsing pin...\"",
+        "description": "Short explanatory text below the headline."
+      },
+      {
+        "name": "image",
+        "type": "string",
+        "defaultValue": "\"/media/features/analytics-dashboard.svg\"",
+        "description": "Local image path rendered inside the 3:2 preview frame."
+      },
+      {
+        "name": "imageAlt",
+        "type": "string",
+        "defaultValue": "\"Annotated revenue analytics dashboard preview...\"",
+        "description": "Descriptive alternative text for the preview image."
+      },
+      {
+        "name": "hotspots",
+        "type": "HotspotItem[]",
+        "defaultValue": "DEFAULT_HOTSPOTS",
+        "description": "Array of hotspot pins with percentage coordinates, labels, metrics, icons, and descriptions."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional CSS classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { FeatureHotspotExplorer } from \"@/registry/components/feature-hotspot-explorer\";\n\nexport default function DashboardTour() {\n  return (\n    <FeatureHotspotExplorer\n      eyebrow=\"Product Tour\"\n      heading=\"Explore every signal in one view\"\n    />\n  );\n}",
+    "seo": {
+      "title": "Interactive Product Hotspot Explorer Section",
+      "description": "Annotate product dashboards with pulsing interactive hotspot pins, contextual callout cards, and synchronized index tabs using Framer Motion.",
+      "keywords": [
+        "interactive hotspot explorer",
+        "annotated product screenshot react",
+        "pulsing pin callout component",
+        "dashboard tour tailwind v4",
+        "framer motion hotspot ui"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-phone-use-cases",
+      "feature-horizontal-chapters",
+      "feature-dot-navigation-scroll"
+    ],
+    "promptSpec": {
+      "purpose": "Highlight five distinct UI regions on a real product screenshot without cluttering the frame with permanent labels or dense paragraphs.",
+      "visualMood": "Focused SaaS product tour with crisp numbered pins, gentle sonar pulse rings, translucent popover cards, and a synchronized bottom legend bar.",
+      "layoutStructure": "Centered intro header above a 3:2 bordered screenshot frame containing percentage-positioned pins and a smart-anchored floating popover card (desktop). Underneath sits a 5-column synchronized selector grid that also displays full descriptions on mobile.",
+      "typographyAndColor": "Uses semantic Tailwind v4 tokens (`bg-card`, `bg-popover/95`, `bg-brand`, `bg-accent`, `border-border`, `text-foreground`) with crisp tabular pin numbers and full `.dark` support.",
+      "motionSpec": "Pins emit subtle repeating scale/opacity rings and the floating popover transitions smoothly via `AnimatePresence`. Pulse loops and transitions automatically pause when `useReducedMotion()` is enabled.",
+      "responsiveBehavior": "Floating popover displays from `md` upward with automatic left/right and top/bottom edge flipping; mobile screens suppress floating overlays and show copy cleanly inside the stacked bottom selector cards.",
+      "adaptationNotes": "Pin coordinates (`xPct`, `yPct`) are calibrated specifically to `/media/features/analytics-dashboard.svg`. Recalculate percentages if swapping to a different screenshot.",
+      "customizationHooks": [
+        "Replace `image` and `hotspots` coordinates for any 3:2 product visual",
+        "Tune pulse cadence or disable rings by adjusting the motion transition",
+        "Swap pin styling between numbered indices and Lucide icons",
+        "Sync `activeId` with external analytics or guided-tour state"
+      ]
+    },
+    "sourcePath": "src/registry/components/feature-hotspot-explorer.tsx",
+    "codeSizeBytes": 11015,
+    "lineCount": 268
+  },
+  {
     "slug": "feature-hover-reveal-bento",
     "title": "Hover-Reveal Feature Bento",
     "exportName": "FeatureHoverRevealBento",
@@ -2258,6 +6946,609 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "sourcePath": "src/registry/components/feature-hover-reveal-bento.tsx",
     "codeSizeBytes": 15778,
     "lineCount": 301
+  },
+  {
+    "slug": "feature-integration-stack",
+    "title": "Integration Layer Stack",
+    "exportName": "FeatureIntegrationStack",
+    "description": "Stacked integration layer diagram showing SDK, API, Webhooks, and Edge Sync cards peeling cleanly apart with hover depth and live details.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "stack",
+      "layers",
+      "sdk",
+      "api",
+      "webhooks",
+      "edge-sync",
+      "interactive"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Developer Architecture\"",
+        "description": "Uppercase label displayed above the section heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Four clean layers from SDK to edge\"",
+        "description": "Primary section headline."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "defaultValue": "\"Hover or select any card in the stack...\"",
+        "description": "Concise introduction below the headline."
+      },
+      {
+        "name": "layers",
+        "type": "IntegrationStackLayer[]",
+        "defaultValue": "DEFAULT_LAYERS",
+        "description": "Ordered stack layers with tier label, title, subtitle, description, codeHint, capabilities, and Lucide icon."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Additional CSS classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { FeatureIntegrationStack } from \"@/registry/components/feature-integration-stack\";\n\nexport default function ArchitectureLayers() {\n  return (\n    <FeatureIntegrationStack\n      eyebrow=\"Stack Overview\"\n      heading=\"Built in modular layers\"\n    />\n  );\n}",
+    "seo": {
+      "title": "Interactive Layered Integration Stack Section",
+      "description": "Visualize SDK, API, Webhooks, and Edge Sync layers as interactive stacked cards that peel smoothly apart on hover with synchronized details.",
+      "keywords": [
+        "integration stack diagram",
+        "layered architecture cards react",
+        "sdk api webhooks showcase",
+        "framer motion stacked layers",
+        "developer feature section"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-curved-integration",
+      "feature-order-constellation",
+      "feature-capability-dial"
+    ],
+    "promptSpec": {
+      "purpose": "Explain a four-tier developer integration stack—Typed SDK, Unified API, Webhooks, and Edge Sync—through a clean interactive peel effect and code snippet preview.",
+      "visualMood": "Minimal technical architecture showcase with subtle elevation shifts, monospace tier tags, crisp borders, and calm indigo highlights.",
+      "layoutStructure": "A 12-column grid pairs a 6-column vertical stack of selectable layer cards on the left with a 6-column live inspector panel on the right containing description, inline code hint, and capability bullets.",
+      "typographyAndColor": "Uses semantic Tailwind v4 tokens (`bg-background`, `bg-card`, `bg-muted/60`, `bg-accent`, `border-border`, `text-brand`) with monospace hints and automatic `.dark` support.",
+      "motionSpec": "Hovering the stack applies gentle horizontal/vertical peel offsets via Framer Motion springs; selecting a layer crossfades the inspector panel via `AnimatePresence`. Respects `useReducedMotion()` by disabling offset shifts and fade delays.",
+      "responsiveBehavior": "Stacks cleanly below `lg` with the selectable layer buttons above the detail panel; horizontal offsets stay minimal so cards never cause horizontal overflow.",
+      "adaptationNotes": "Supply between 3 and 5 items in `layers` for balanced vertical alignment beside the detail card. Swap `codeHint` strings for authentic client or endpoint syntax.",
+      "customizationHooks": [
+        "Override `layers` with custom architectural tiers and static Lucide icons",
+        "Adjust spring stiffness and `depthOffset` for subtler or bolder peel motion",
+        "Swap the inline code hint strip for a tabbed snippet viewer",
+        "Connect active layer selection to documentation deep links"
+      ]
+    },
+    "sourcePath": "src/registry/components/feature-integration-stack.tsx",
+    "codeSizeBytes": 10345,
+    "lineCount": 269
+  },
+  {
+    "slug": "feature-interactive-timeline",
+    "title": "Interactive Milestone Timeline",
+    "exportName": "FeatureInteractiveTimeline",
+    "description": "Clickable milestone timeline with an animated progress rail switching feature summary cards, metrics, and local illustrations smoothly.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "timeline",
+      "milestones",
+      "roadmap",
+      "animate-presence",
+      "interactive",
+      "progress"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/features/design-tokens.svg",
+      "/media/features/workflow-canvas.svg",
+      "/media/features/feature-06.webp",
+      "/media/features/global-latency.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Roadmap & Rollout\"",
+        "description": "Uppercase eyebrow label rendered above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Track how capabilities unfold over time\"",
+        "description": "Primary section headline."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "defaultValue": "\"Click any milestone along the timeline...\"",
+        "description": "Short supporting paragraph below the heading."
+      },
+      {
+        "name": "milestones",
+        "type": "TimelineMilestone[]",
+        "defaultValue": "DEFAULT_MILESTONES",
+        "description": "Ordered milestones containing phase, dateLabel, title, summary, deliverables, metric, and local media path."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Additional CSS classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { FeatureInteractiveTimeline } from \"@/registry/components/feature-interactive-timeline\";\n\nexport default function RoadmapSection() {\n  return (\n    <FeatureInteractiveTimeline\n      eyebrow=\"Rollout Plan\"\n      heading=\"From foundation to global edge\"\n    />\n  );\n}",
+    "seo": {
+      "title": "Interactive Feature Milestone Timeline Section",
+      "description": "Switch through product roadmap milestones on an animated timeline bar paired with rich summary cards, key metrics, and local illustrations.",
+      "keywords": [
+        "interactive timeline react",
+        "feature roadmap component",
+        "animate presence milestone switcher",
+        "tailwind v4 timeline section",
+        "product launch timeline ui"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-horizontal-chapters",
+      "feature-dot-navigation-scroll",
+      "feature-card-carousel"
+    ],
+    "promptSpec": {
+      "purpose": "Present a four-phase product journey or rollout sequence on an interactive timeline where clicking nodes swaps detailed summary cards and visuals.",
+      "visualMood": "Structured, forward-looking editorial aesthetic with numbered node pills, a crisp indigo progress connector, and clean 3:2 media frames.",
+      "layoutStructure": "Header sits above a horizontal 4-column milestone bar with an animated connecting line. Below, a 12-column card places the illustration on the left (6 columns) and deliverables, badge, and impact metric on the right (6 columns).",
+      "typographyAndColor": "Semantic Tailwind v4 tokens (`bg-background`, `bg-card`, `bg-accent`, `bg-brand`, `border-border`, `text-foreground`) provide clean hierarchy and seamless `.dark` mode parity.",
+      "motionSpec": "The timeline progress bar smoothly expands toward the active node while `AnimatePresence` fades and lifts the summary panel between milestones. Respects `useReducedMotion()` throughout.",
+      "responsiveBehavior": "On mobile and tablet, the horizontal connecting line hides and milestones transform into crisp selectable bordered cards in a 1- or 2-column grid above the stacked summary card.",
+      "adaptationNotes": "Use 3 to 5 milestones to preserve comfortable horizontal spacing on desktop. Replace `image` paths with 3:2 screenshots or photos under `public/media/`.",
+      "customizationHooks": [
+        "Customize milestones, dates, and deliverables via the `milestones` prop",
+        "Swap node numbers for Lucide icons or checkmarks on completed phases",
+        "Change the card split order by flipping the image column classes",
+        "Wire `activeIndex` to a URL hash or parent controller"
+      ]
+    },
+    "sourcePath": "src/registry/components/feature-interactive-timeline.tsx",
+    "codeSizeBytes": 11998,
+    "lineCount": 299
+  },
+  {
+    "slug": "feature-marketplace-basic",
+    "title": "App Marketplace Grid",
+    "exportName": "FeatureMarketplaceBasic",
+    "description": "Filterable app and plugin card grid with category pills, crisp Lucide icons, install status badges, live search, and empty-state reset.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "marketplace",
+      "integrations",
+      "filter",
+      "search",
+      "grid",
+      "badges"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Integrations Directory\"",
+        "description": "Uppercase eyebrow label rendered above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Connect your stack in minutes\"",
+        "description": "Primary section headline."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "defaultValue": "\"Filter curated plugins by category...\"",
+        "description": "Short introductory copy describing the plugin catalog."
+      },
+      {
+        "name": "apps",
+        "type": "MarketplaceAppItem[]",
+        "defaultValue": "DEFAULT_APPS",
+        "description": "List of integration cards with name, category, description, status badge, setupTime, and Lucide icon."
+      },
+      {
+        "name": "categories",
+        "type": "string[]",
+        "defaultValue": "DEFAULT_CATEGORIES",
+        "description": "Category filter pills displayed above the card grid."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Additional CSS classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { FeatureMarketplaceBasic } from \"@/registry/components/feature-marketplace-basic\";\n\nexport default function PluginsSection() {\n  return (\n    <FeatureMarketplaceBasic\n      eyebrow=\"Extensions\"\n      heading=\"Works with your favorite tools\"\n    />\n  );\n}",
+    "seo": {
+      "title": "Filterable App Marketplace Grid Feature Section",
+      "description": "Build an interactive plugin directory with category filter pills, live search, install status badges, and crisp Lucide icons in Tailwind v4.",
+      "keywords": [
+        "app marketplace grid react",
+        "filterable plugin directory",
+        "tailwind v4 integration cards",
+        "searchable feature grid",
+        "nextjs marketplace component"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-curved-integration",
+      "feature-integration-stack",
+      "feature-card-carousel"
+    ],
+    "promptSpec": {
+      "purpose": "Present a searchable, category-filterable integration directory so prospective buyers can quickly confirm compatibility with their existing stack.",
+      "visualMood": "Crisp SaaS catalog aesthetic with uniform icon tiles, semantic status pills, clean hairline footers, and instant client-side filtering.",
+      "layoutStructure": "Intro header sits above a split filter bar (category pills left, search input right), a tabular result counter, and a responsive 1/2/3-column card grid with a graceful empty-state panel.",
+      "typographyAndColor": "Semantic Tailwind v4 tokens (`bg-background`, `bg-card`, `bg-secondary`, `bg-accent`, `border-border`, `text-brand`, `bg-primary`) ensure consistent contrast across light and dark modes.",
+      "motionSpec": "Zero external animation dependency; relies on subtle border and color transitions for responsive hover and focus feedback.",
+      "responsiveBehavior": "Filter bar stacks cleanly on narrow viewports with wrapping category pills and a full-width search field. Cards arrange 1-up on mobile, 2-up on `sm`, and 3-up on `lg`.",
+      "adaptationNotes": "Supply static Lucide icons in the `apps` prop or adapt the icon tile to render local monochrome SVG marks. Keep descriptions to two concise lines for uniform card heights.",
+      "customizationHooks": [
+        "Provide custom plugins and categories via `apps` and `categories` props",
+        "Turn cards into links or modal triggers to launch install flows",
+        "Extend `STATUS_STYLES` for additional badges such as Beta or Enterprise",
+        "Swap client-side filtering for server-side query parameters on large catalogs"
+      ]
+    },
+    "sourcePath": "src/registry/components/feature-marketplace-basic.tsx",
+    "codeSizeBytes": 11249,
+    "lineCount": 316
+  },
+  {
+    "slug": "feature-offset-checklist",
+    "title": "Offset Sticky Checklist",
+    "exportName": "FeatureOffsetChecklist",
+    "description": "Asymmetric Server Component pairing a sticky left intro headline against a generous right-hand hairline checklist with crisp icons.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "checklist",
+      "server-component",
+      "static",
+      "sticky",
+      "asymmetric",
+      "hairline"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Enterprise Readiness\"",
+        "description": "Uppercase label rendered above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Quiet reliability built into every default\"",
+        "description": "Primary headline anchored in the sticky left column."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Skip months of boilerplate hardening...\"",
+        "description": "Supporting paragraph directly beneath the headline."
+      },
+      {
+        "name": "items",
+        "type": "OffsetChecklistItem[]",
+        "defaultValue": "DEFAULT_ITEMS",
+        "description": "Checklist rows with id, title, description, short mono meta pill, and Lucide icon."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional CSS classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { FeatureOffsetChecklist } from \"@/registry/components/feature-offset-checklist\";\n\nexport default function SecurityChecklist() {\n  return (\n    <FeatureOffsetChecklist\n      eyebrow=\"Security Defaults\"\n      heading=\"Built for calm production releases\"\n    />\n  );\n}",
+    "seo": {
+      "title": "Asymmetric Sticky Checklist Feature Section",
+      "description": "Pair a sticky left intro headline with a generous right-hand hairline checklist and crisp icons in a fast static Next.js Server Component.",
+      "keywords": [
+        "offset checklist component",
+        "sticky left feature section",
+        "react server component checklist",
+        "hairline list tailwind v4",
+        "enterprise feature section"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-dot-navigation-scroll",
+      "feature-curved-integration",
+      "feature-integration-stack"
+    ],
+    "promptSpec": {
+      "purpose": "Present six trust, compliance, or default capability highlights with maximum legibility and zero client-side JavaScript overhead.",
+      "visualMood": "Restrained architectural typography with open whitespace, hairline horizontal dividers, crisp square icon tiles, and calm monospace badges.",
+      "layoutStructure": "Asymmetric 12-column layout: the left 5 columns hold a sticky eyebrow, display heading, summary copy, and safeguard count pill; the right 7 columns display a vertical `divide-y` list of feature rows.",
+      "typographyAndColor": "Built purely on semantic Tailwind v4 tokens (`bg-background`, `bg-card`, `bg-secondary`, `border-border`, `text-foreground`, `text-muted-foreground`, `text-brand`) with native `.dark` mode support.",
+      "motionSpec": "Completely static Server Component with zero client bundle or motion dependencies; subtle row surface hover tint provides gentle reading guidance.",
+      "responsiveBehavior": "Stacks cleanly below `lg` with the intro column above the hairline list; `lg:sticky lg:top-24` activates only on desktop viewports.",
+      "adaptationNotes": "Avoid putting `overflow: hidden` on ancestor wrappers so sticky positioning remains active. Replace `items` with domain-specific guarantees such as SLAs, onboarding perks, or API limits.",
+      "customizationHooks": [
+        "Pass custom checklist rows and static Lucide icons via `items`",
+        "Adjust `lg:top-24` offset to clear fixed navigation headers",
+        "Change `divide-y` spacing (`py-7`) for denser or airier rhythm",
+        "Swap the safeguard count pill for a primary link or documentation button"
+      ]
+    },
+    "sourcePath": "src/registry/components/feature-offset-checklist.tsx",
+    "codeSizeBytes": 5397,
+    "lineCount": 155
+  },
+  {
+    "slug": "feature-order-constellation",
+    "title": "Order Constellation Map",
+    "exportName": "FeatureOrderConstellation",
+    "description": "Interactive circular constellation map positioning six app module pills around a central core with hover highlights and live detail card.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "constellation",
+      "radial",
+      "modules",
+      "interactive",
+      "svg-lines",
+      "diagram"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Modular System\"",
+        "description": "Uppercase pill label rendered above the section heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Every module orbiting one source of truth\"",
+        "description": "Primary section headline."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "defaultValue": "\"Hover or select any module pill...\"",
+        "description": "Supporting paragraph explaining the interactive map."
+      },
+      {
+        "name": "coreLabel",
+        "type": "string",
+        "defaultValue": "\"Order Core\"",
+        "description": "Title inside the central hub node."
+      },
+      {
+        "name": "coreSublabel",
+        "type": "string",
+        "defaultValue": "\"Shared ledger\"",
+        "description": "Subtitle inside the central hub node."
+      },
+      {
+        "name": "modules",
+        "type": "ConstellationModule[]",
+        "defaultValue": "DEFAULT_MODULES",
+        "description": "Six module objects rendered around the orbital map with icons, tags, descriptions, and metrics."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional CSS classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { FeatureOrderConstellation } from \"@/registry/components/feature-order-constellation\";\n\nexport default function EcosystemSection() {\n  return (\n    <FeatureOrderConstellation\n      eyebrow=\"Platform Suite\"\n      coreLabel=\"Unified Core\"\n    />\n  );\n}",
+    "seo": {
+      "title": "Interactive Module Constellation Map Section",
+      "description": "Map six connected app modules around a central core with hover connection highlights, animated SVG links, and a synchronized detail card.",
+      "keywords": [
+        "constellation map component",
+        "circular module diagram react",
+        "interactive radial hub ui",
+        "framer motion svg lines",
+        "saas suite overview section"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-capability-dial",
+      "feature-curved-integration",
+      "feature-integration-stack"
+    ],
+    "promptSpec": {
+      "purpose": "Illustrate how six tightly coupled operational modules connect to a single shared ledger or core platform engine.",
+      "visualMood": "Balanced geometric diagram with hairline dashed rings, crisp pill nodes, restrained indigo signal beams, and a calm summary card.",
+      "layoutStructure": "Centered section header sits above a 12-column grid pairing the square orbital constellation SVG/button map on the left with a synchronized description card and 3×2 module index grid on the right.",
+      "typographyAndColor": "Uses semantic Tailwind v4 tokens (`bg-background`, `bg-card`, `bg-accent`, `bg-brand`, `border-border`, `text-foreground`) with crisp mono badges and full `.dark` mode parity.",
+      "motionSpec": "Hovering, focusing, or clicking any module pill illuminates its SVG spoke with an animated flowing dash beam while the detail panel crossfades via `AnimatePresence`. Respects `useReducedMotion()` by disabling flowing dashes and transition motion.",
+      "responsiveBehavior": "Stacks vertically below `lg` with a centered fluid `max-w-[420px]` square constellation diagram above the description card.",
+      "adaptationNotes": "Pass up to 6 concise module names (`label`) so pill buttons sit comfortably around the 37% radius ring without overlapping on narrow screens.",
+      "customizationHooks": [
+        "Replace `modules` with domain workflows and static Lucide icons",
+        "Customize `coreLabel` and `coreSublabel` to match your product architecture",
+        "Adjust ring `radius` inside the position memo for tighter or wider rings",
+        "Re-theme highlighted beams via the `--brand` CSS variable"
+      ]
+    },
+    "sourcePath": "src/registry/components/feature-order-constellation.tsx",
+    "codeSizeBytes": 12558,
+    "lineCount": 335
+  },
+  {
+    "slug": "feature-phone-use-cases",
+    "title": "Phone Use-Cases Showcase",
+    "exportName": "FeaturePhoneUseCases",
+    "description": "Mobile product showcase pairing interactive use-case cards on left and right with a centered phone frame swapping live preview screens.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "mobile",
+      "phone-mockup",
+      "use-cases",
+      "interactive",
+      "preview",
+      "device"
+    ],
+    "featured": true,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/features/mobile-app-shell.svg",
+      "/media/features/feature-07.webp",
+      "/media/features/feature-08.webp",
+      "/media/features/feature-09.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Mobile Companion\"",
+        "description": "Uppercase eyebrow label with smartphone icon above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Stay in command away from your desk\"",
+        "description": "Primary section headline."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "defaultValue": "\"Select any workflow card beside the phone...\"",
+        "description": "Concise introduction below the headline."
+      },
+      {
+        "name": "useCases",
+        "type": "PhoneUseCaseItem[]",
+        "defaultValue": "DEFAULT_USE_CASES",
+        "description": "Four mobile workflow items rendered around the central device mockup with local preview media and screen highlights."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional CSS classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { FeaturePhoneUseCases } from \"@/registry/components/feature-phone-use-cases\";\n\nexport default function MobileShowcase() {\n  return (\n    <FeaturePhoneUseCases\n      eyebrow=\"iOS & Android\"\n      heading=\"Approve releases from anywhere\"\n    />\n  );\n}",
+    "seo": {
+      "title": "Interactive Phone Use-Cases Showcase Section",
+      "description": "Showcase mobile workflows with flanking use-case cards around a crisp centered phone frame that smoothly swaps live preview screens on click.",
+      "keywords": [
+        "phone mockup feature section",
+        "mobile app use cases react",
+        "interactive device showcase",
+        "framer motion screen switcher",
+        "tailwind v4 mobile preview"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-hotspot-explorer",
+      "feature-horizontal-chapters",
+      "feature-capability-dial"
+    ],
+    "promptSpec": {
+      "purpose": "Present four key mobile workflows symmetrically around an interactive phone mockup so visitors can preview each screen state without cluttering the page.",
+      "visualMood": "Clean hardware-framed SaaS showcase balancing crisp neutral cards, dark bezel contrast, signal indigo highlight bars, and compact mobile typography.",
+      "layoutStructure": "Centered header above a 12-column grid placing two interactive cards on the left (4 columns), the centered phone frame (4 columns), and two cards on the right (4 columns).",
+      "typographyAndColor": "Uses semantic Tailwind v4 tokens (`bg-background`, `bg-card`, `bg-primary`, `bg-brand`, `bg-accent`, `border-border`, `text-foreground`) so both the card rails and phone screen adapt seamlessly to `.dark` mode.",
+      "motionSpec": "Clicking any use-case card crossfades and gently shifts the phone screen content via `AnimatePresence`. Respects `useReducedMotion()` by collapsing slides and fades to instant updates.",
+      "responsiveBehavior": "Stacks into a clean vertical flow below `lg`: first pair of cards, centered phone mockup, and second pair of cards with consistent generous spacing.",
+      "adaptationNotes": "Pass exactly four items in `useCases` to keep the left and right columns balanced. Swap `previewImage` paths for 4:3 mobile screenshots stored under `public/media/`.",
+      "customizationHooks": [
+        "Replace `useCases` with domain-specific mobile screens and static Lucide icons",
+        "Swap the phone bezel color tokens for custom hardware finishes",
+        "Replace the static highlights list with interactive mobile widgets",
+        "Add optional auto-cycling with pause on user click"
+      ]
+    },
+    "sourcePath": "src/registry/components/feature-phone-use-cases.tsx",
+    "codeSizeBytes": 11133,
+    "lineCount": 281
   },
   {
     "slug": "feature-pinned-chapters",
@@ -2363,6 +7654,552 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "lineCount": 274
   },
   {
+    "slug": "feature-premium-saas-showcase",
+    "title": "Tabbed Premium SaaS Showcase",
+    "exportName": "FeaturePremiumSaasShowcase",
+    "description": "High-craft tabbed SaaS product showcase switching copy, checklist bullets, KPI metrics, and 3:2 visual plates with spring pill motion.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "features",
+      "saas",
+      "tabs",
+      "showcase",
+      "interactive",
+      "framer-motion"
+    ],
+    "featured": true,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/features/workflow-canvas.svg",
+      "/media/features/analytics-dashboard.svg",
+      "/media/features/design-tokens.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Platform Showcase\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Built for product teams...\"",
+        "description": "Main section heading."
+      },
+      {
+        "name": "tabs",
+        "type": "SaasShowcaseTab[]",
+        "defaultValue": "DEFAULT_TABS",
+        "description": "Selectable platform tabs with copy, bullets, KPI, and SVG plate."
+      }
+    ],
+    "usageSnippet": "import { FeaturePremiumSaasShowcase } from \"@/registry/components/feature-premium-saas-showcase\";\n\nexport default function Demo() {\n  return <FeaturePremiumSaasShowcase />;\n}",
+    "seo": {
+      "title": "Tabbed Premium SaaS Showcase — Tenon UI",
+      "description": "Interactive React and Tailwind v4 tabbed SaaS feature showcase with spring pill switcher, animated checklist details, KPI metric, and crisp 3:2 UI plates.",
+      "keywords": [
+        "saas feature showcase",
+        "tabbed product section",
+        "framer motion tabs",
+        "tailwind saas ui",
+        "product demo section"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-capability-rail",
+      "feature-horizontal-chapters",
+      "hero-image-bottom",
+      "bento-grid-default"
+    ],
+    "promptSpec": {
+      "purpose": "Present three flagship SaaS pillars inside one interactive frame combining benefits, proof metrics, and high-res UI illustrations.",
+      "visualMood": "Refined Linear-grade product clarity using hairline card containers, subtle muted tab tracks, and calm signal-indigo accents.",
+      "layoutStructure": "Max-w-6xl split header (heading left, segmented tablist right) above a rounded card splitting 5 cols narrative/bullets/metric and 7 cols 3:2 visual plate.",
+      "typographyAndColor": "Semantic tokens with brand icons and links, tabular-nums KPI callout, and elevated active tab card.",
+      "motionSpec": "Shared layoutId spring pill indicator plus AnimatePresence mode=wait crossfade/y panel transition; honors useReducedMotion.",
+      "responsiveBehavior": "Stacks narrative above preview frame on mobile/tablet below lg.",
+      "adaptationNotes": "Swap SVG plates for dark/light product screenshots using CSS theme visibility classes.",
+      "customizationHooks": [
+        "Add keyboard arrow navigation across role=tab buttons",
+        "Auto-advance tabs with pause-on-hover",
+        "Embed live mini-widgets instead of static plates"
+      ]
+    },
+    "sourcePath": "src/registry/components/feature-premium-saas-showcase.tsx",
+    "codeSizeBytes": 8456,
+    "lineCount": 207
+  },
+  {
+    "slug": "feature-prism-3d",
+    "title": "Interactive 3D Prism Feature Cube",
+    "exportName": "FeaturePrism3D",
+    "description": "Rotating CSS 3D four-face prism card showcase revealing architecture pillars smoothly as visitors click quadrant selector tabs.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "features",
+      "3d",
+      "prism",
+      "cube",
+      "interactive",
+      "framer-motion"
+    ],
+    "featured": true,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"3D Architecture\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Four sides of one reliable core\"",
+        "description": "Primary section title."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Rotate the interactive CSS 3D prism...\"",
+        "description": "Lead copy explaining interaction."
+      },
+      {
+        "name": "faces",
+        "type": "PrismFeatureFace[]",
+        "defaultValue": "DEFAULT_FACES",
+        "description": "Four face objects arranged at 90-degree intervals."
+      }
+    ],
+    "usageSnippet": "import { FeaturePrism3D } from \"@/registry/components/feature-prism-3d\";\n\nexport default function Demo() {\n  return <FeaturePrism3D />;\n}",
+    "seo": {
+      "title": "Interactive 3D Prism Feature Cube — Tenon UI",
+      "description": "Interactive React and Tailwind v4 CSS 3D rotating prism cube showcasing four core architecture pillars with Framer Motion spring rotation and dark mode.",
+      "keywords": [
+        "3d prism feature",
+        "css 3d cube react",
+        "interactive rotating card",
+        "framer motion 3d",
+        "tailwind 3d"
+      ]
+    },
+    "relatedSlugs": [
+      "hero-glass-cube",
+      "portfolio-cylinder-gallery",
+      "feature-integration-stack",
+      "feature-capability-dial"
+    ],
+    "promptSpec": {
+      "purpose": "Explain four interconnected product pillars inside a tactile, memorable CSS 3D object requiring zero WebGL overhead.",
+      "visualMood": "Precision technical artifact pairing clean card faces, crisp brand icon chips, and soft 3D depth shadows.",
+      "layoutStructure": "Max-w-6xl 12-column split: 5 cols heading + 2×2 selector tabs, 7 cols centered perspective stage housing a preserve-3d four-sided cube.",
+      "typographyAndColor": "Semantic tokens with elevated card faces, brand-tinted active tab border, and monospace stat footers.",
+      "motionSpec": "Spring rotateY (stiffness 120, damping 20) turning smoothly across 90-degree faces with backface-visibility hidden; switches to flat card swap under useReducedMotion.",
+      "responsiveBehavior": "Stacks controls above prism cleanly on mobile while clamping cube dimensions so zero horizontal overflow occurs.",
+      "adaptationNotes": "Pure CSS preserve-3d runs GPU-composited at 60fps across desktop and mobile browsers.",
+      "customizationHooks": [
+        "Add subtle pointer drag-to-spin interaction",
+        "Enable gentle auto-rotation paused on hover",
+        "Adjust translateZ when resizing cube width"
+      ]
+    },
+    "sourcePath": "src/registry/components/feature-prism-3d.tsx",
+    "codeSizeBytes": 6919,
+    "lineCount": 178
+  },
+  {
+    "slug": "feature-service-detail",
+    "title": "Interactive Service Detail Panel",
+    "exportName": "FeatureServiceDetail",
+    "description": "Selectable capability rail pairing scope cards on the left with a detailed deliverable, timeline, and visual preview panel on the right.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "features",
+      "services",
+      "deliverables",
+      "tabs",
+      "interactive",
+      "framer-motion"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/features/design-tokens.svg",
+      "/media/features/api-metrics.svg",
+      "/media/features/analytics-dashboard.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Capabilities\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Focused engagements built to ship cleanly\"",
+        "description": "Main heading."
+      },
+      {
+        "name": "services",
+        "type": "ServiceDetailItem[]",
+        "defaultValue": "DEFAULT_SERVICES",
+        "description": "Engagement cards with duration, deliverables, idealFor, and visual plate."
+      },
+      {
+        "name": "ctaLabel",
+        "type": "string",
+        "defaultValue": "\"Book a scoping call\"",
+        "description": "Primary action button text."
+      },
+      {
+        "name": "ctaHref",
+        "type": "string",
+        "defaultValue": "\"#contact\"",
+        "description": "Primary CTA link destination."
+      }
+    ],
+    "usageSnippet": "import { FeatureServiceDetail } from \"@/registry/components/feature-service-detail\";\n\nexport default function Demo() {\n  return <FeatureServiceDetail />;\n}",
+    "seo": {
+      "title": "Interactive Service Detail Panel — Tenon UI",
+      "description": "Interactive React and Tailwind v4 service detail showcase pairing selectable scope cards with deliverables, timelines, visual previews, and CTA button.",
+      "keywords": [
+        "service detail ui",
+        "agency capabilities section",
+        "deliverables tabs",
+        "framer motion services",
+        "tailwind capabilities"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-capability-rail",
+      "process-accordion-showcase",
+      "services-editorial-trio",
+      "services-module-grid"
+    ],
+    "promptSpec": {
+      "purpose": "Present productized agency or consulting services with crystal-clear deliverables, pacing, and buyer fit.",
+      "visualMood": "Calm executive specification layout pairing compact indexed selector buttons with a generous visual detail sheet.",
+      "layoutStructure": "Max-w-6xl 12-column grid (4 cols stacked service selector buttons, 8 cols framed detail card with 21:10 image, badges, deliverable grid, and CTA).",
+      "typographyAndColor": "Semantic tokens with brand active borders, checkmarks, and icons; monospace duration tags.",
+      "motionSpec": "AnimatePresence mode=wait fade/y transition (0.25s) on detail card switch respecting useReducedMotion.",
+      "responsiveBehavior": "Stacks selector cards neatly above detail panel below lg.",
+      "adaptationNotes": "Great companion to pricing or contact sections on studio and B2B consultancy websites.",
+      "customizationHooks": [
+        "Add starting price badge per engagement",
+        "Swap visual banner for real client outcome screenshot",
+        "Wire CTA to Cal.com or inline drawer"
+      ]
+    },
+    "sourcePath": "src/registry/components/feature-service-detail.tsx",
+    "codeSizeBytes": 7755,
+    "lineCount": 183
+  },
+  {
+    "slug": "feature-showcase-bridge",
+    "title": "Animated Pipeline Bridge Diagram",
+    "exportName": "FeatureShowcaseBridge",
+    "description": "Balanced input-to-output bridge diagram illustrating how design source tokens compile into standalone code with an animated signal pulse.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "features",
+      "bridge",
+      "pipeline",
+      "diagram",
+      "animated",
+      "framer-motion"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Unified Pipeline\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Bridge raw design tokens...\"",
+        "description": "Main section heading."
+      },
+      {
+        "name": "leftTitle",
+        "type": "string",
+        "defaultValue": "\"Design Source\"",
+        "description": "Source card heading."
+      },
+      {
+        "name": "rightTitle",
+        "type": "string",
+        "defaultValue": "\"Production Output\"",
+        "description": "Destination card heading."
+      },
+      {
+        "name": "bridgeLabel",
+        "type": "string",
+        "defaultValue": "\"Zero-config sync\"",
+        "description": "Label pill inside the center connector."
+      }
+    ],
+    "usageSnippet": "import { FeatureShowcaseBridge } from \"@/registry/components/feature-showcase-bridge\";\n\nexport default function Demo() {\n  return <FeatureShowcaseBridge />;\n}",
+    "seo": {
+      "title": "Animated Pipeline Bridge Diagram — Tenon UI",
+      "description": "Clean React and Tailwind v4 input-to-output bridge diagram with animated glowing signal pulse, monospace token previews, and full dark mode support.",
+      "keywords": [
+        "pipeline bridge ui",
+        "animated connector diagram",
+        "token sync diagram",
+        "framer motion pulse",
+        "developer feature"
+      ]
+    },
+    "relatedSlugs": [
+      "curved-integration-flow",
+      "feature-signal-flow",
+      "feature-integration-stack",
+      "feature-before-after-split-cards"
+    ],
+    "promptSpec": {
+      "purpose": "Explain a two-stage data sync, transformation, or compiler bridge cleanly at a single glance.",
+      "visualMood": "Minimal technical architecture diagram pairing two hairline spec cards with a luminous central signal connector.",
+      "layoutStructure": "Centered header above a 3-track grid (1fr left source card, auto center animated bridge, 1fr right output card).",
+      "typographyAndColor": "Semantic tokens with brand pulse dot, emerald compiled status text, and monospace key/value rows.",
+      "motionSpec": "Continuous infinite horizontal pulse dot traveling along the center hairline (2.2s ease-in-out); hidden under useReducedMotion.",
+      "responsiveBehavior": "Switches horizontal connector to a vertical connector cleanly below lg breakpoint.",
+      "adaptationNotes": "Reuse for ETL pipelines, webhooks, CMS-to-CDN flows, or design-to-code handoffs.",
+      "customizationHooks": [
+        "Replace bottom key/value pairs with real schema snippets",
+        "Add bi-directional return pulse for two-way sync",
+        "Swap icons for database/cloud metaphors"
+      ]
+    },
+    "sourcePath": "src/registry/components/feature-showcase-bridge.tsx",
+    "codeSizeBytes": 5281,
+    "lineCount": 114
+  },
+  {
+    "slug": "feature-signal-flow",
+    "title": "Animated Signal Flow Pipeline",
+    "exportName": "FeatureSignalFlow",
+    "description": "Four-stage telemetry signal flow cards connected by an animated light beam pulse illustrating latency budgets from ingest to audit log.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "features",
+      "signal-flow",
+      "telemetry",
+      "pipeline",
+      "animated",
+      "framer-motion"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Real-Time Signal Flow\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"From raw event to routed action...\"",
+        "description": "Primary section title."
+      },
+      {
+        "name": "nodes",
+        "type": "SignalNode[]",
+        "defaultValue": "DEFAULT_NODES",
+        "description": "Four pipeline stage cards with latency pills and details."
+      }
+    ],
+    "usageSnippet": "import { FeatureSignalFlow } from \"@/registry/components/feature-signal-flow\";\n\nexport default function Demo() {\n  return <FeatureSignalFlow />;\n}",
+    "seo": {
+      "title": "Animated Signal Flow Pipeline — Tenon UI",
+      "description": "Observability-ready React and Tailwind v4 four-stage signal flow featuring latency badges, traveling gradient pulse beam, and dark mode tokens.",
+      "keywords": [
+        "signal flow ui",
+        "event pipeline cards",
+        "telemetry architecture",
+        "framer motion pulse beam",
+        "tailwind pipeline"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-showcase-bridge",
+      "stats-signal-board",
+      "curved-integration-flow",
+      "process-steps"
+    ],
+    "promptSpec": {
+      "purpose": "Illustrate low-latency event ingestion, processing, routing, and persistence visually for developer infrastructure tools.",
+      "visualMood": "Crisp observability console aesthetic with tabular latency badges and a glowing traveling pulse across hairline rails.",
+      "layoutStructure": "Split header with p50 total pill above a 4-column card grid tied together by an absolute horizontal signal line on lg+.",
+      "typographyAndColor": "Semantic tokens with brand icon chips, muted stage tags, and high-contrast latency chips.",
+      "motionSpec": "Infinite linear traveling beam (2.8s) plus staggered whileInView card entrances; honors useReducedMotion.",
+      "responsiveBehavior": "Adapts cleanly to 2×2 tablet and single-column mobile stack without horizontal line overflow.",
+      "adaptationNotes": "Pair nicely beneath developer hero sections or API reliability benchmarks.",
+      "customizationHooks": [
+        "Click any stage card to reveal sample JSON event payload",
+        "Sum latencies dynamically from nodes array",
+        "Swap icon array for domain icons"
+      ]
+    },
+    "sourcePath": "src/registry/components/feature-signal-flow.tsx",
+    "codeSizeBytes": 4878,
+    "lineCount": 111
+  },
+  {
+    "slug": "feature-simple",
+    "title": "Minimal Four-Column Feature Row",
+    "exportName": "FeatureSimple",
+    "description": "Ultra-clean static four-column feature row pairing icon chips, concise titles, and tight descriptions with zero client JavaScript.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "features",
+      "minimal",
+      "four-column",
+      "static",
+      "server-component"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "sm",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Essentials\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Everything needed, nothing extra\"",
+        "description": "Section title."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"A calm four-column feature row...\"",
+        "description": "Short lead sentence."
+      },
+      {
+        "name": "features",
+        "type": "SimpleFeatureItem[]",
+        "defaultValue": "DEFAULT_FEATURES",
+        "description": "Array of four unboxed icon features."
+      }
+    ],
+    "usageSnippet": "import { FeatureSimple } from \"@/registry/components/feature-simple\";\n\nexport default function Demo() {\n  return <FeatureSimple />;\n}",
+    "seo": {
+      "title": "Minimal Four-Column Feature Row — Tenon UI",
+      "description": "Zero-JavaScript React and Tailwind v4 four-column feature strip with crisp Lucide icon chips, hairline top border, and semantic dark mode support.",
+      "keywords": [
+        "simple feature row",
+        "4 column features",
+        "minimal tailwind features",
+        "server component ui",
+        "clean feature grid"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-centered-grid",
+      "feature-offset-checklist",
+      "stats-simple-grid",
+      "process-steps"
+    ],
+    "promptSpec": {
+      "purpose": "Summarize four core product benefits cleanly right below a hero without heavy card boxes or animation overhead.",
+      "visualMood": "Quiet editorial simplicity separated by one top hairline rule and generous column spacing.",
+      "layoutStructure": "Max-w-6xl left header above a responsive 1/2/4-column unboxed row of icon chip + h3 + short description blocks.",
+      "typographyAndColor": "Semantic tokens with brand icon color, bordered square card chip, and muted body copy.",
+      "motionSpec": "Static Server Component with zero JavaScript or hydration cost.",
+      "responsiveBehavior": "Flows 1 → 2 → 4 columns cleanly across mobile, sm, and lg breakpoints.",
+      "adaptationNotes": "Ideal companion immediately under clean SaaS or open-source project heroes.",
+      "customizationHooks": [
+        "Center header for symmetric marketing pages",
+        "Add short anchor link below each description",
+        "Switch to 3 columns for trio highlights"
+      ]
+    },
+    "sourcePath": "src/registry/components/feature-simple.tsx",
+    "codeSizeBytes": 3132,
+    "lineCount": 93
+  },
+  {
     "slug": "feature-split-default",
     "title": "Alternating Split Features",
     "exportName": "FeatureSplitDefault",
@@ -2462,6 +8299,185 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "sourcePath": "src/registry/components/feature-split-default.tsx",
     "codeSizeBytes": 8154,
     "lineCount": 204
+  },
+  {
+    "slug": "feature-split-statement-cards",
+    "title": "Split Statement & Trust Cards",
+    "exportName": "FeatureSplitStatementCards",
+    "description": "Sticky left editorial statement paired with a 2×2 grid of enterprise trust and security cards featuring metric badges.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "features",
+      "trust",
+      "security",
+      "split",
+      "cards",
+      "framer-motion"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Trust Architecture\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "statement",
+        "type": "string",
+        "defaultValue": "\"Security and speed...\"",
+        "description": "Bold sticky left statement."
+      },
+      {
+        "name": "supporting",
+        "type": "string",
+        "defaultValue": "\"Every primitive is engineered...\"",
+        "description": "Supporting paragraph."
+      },
+      {
+        "name": "cards",
+        "type": "StatementTrustCard[]",
+        "defaultValue": "DEFAULT_CARDS",
+        "description": "Four trust/security cards with metric chips."
+      }
+    ],
+    "usageSnippet": "import { FeatureSplitStatementCards } from \"@/registry/components/feature-split-statement-cards\";\n\nexport default function Demo() {\n  return <FeatureSplitStatementCards />;\n}",
+    "seo": {
+      "title": "Split Statement & Trust Cards — Tenon UI",
+      "description": "Enterprise-ready React and Tailwind v4 split feature section pairing a sticky statement with a 2×2 grid of security cards and compliance badges.",
+      "keywords": [
+        "trust cards section",
+        "security features ui",
+        "split statement layout",
+        "tailwind enterprise ui",
+        "framer motion cards"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-trust-cards",
+      "feature-offset-checklist",
+      "content-sticky-default",
+      "stats-simple-grid"
+    ],
+    "promptSpec": {
+      "purpose": "Communicate security, compliance, and reliability guarantees alongside an assertive brand promise.",
+      "visualMood": "Calm enterprise clarity pairing a bold sticky left statement with four compact metric-badged cards.",
+      "layoutStructure": "Max-w-6xl 12-column grid (5 cols sticky statement, 7 cols 2×2 card grid).",
+      "typographyAndColor": "Semantic tokens with brand icon accents, bordered secondary metric chips, and soft card surfaces.",
+      "motionSpec": "Staggered whileInView card reveals (y: 18→0, 60ms delay step) respecting useReducedMotion.",
+      "responsiveBehavior": "Unsticks statement cleanly above cards below lg breakpoint.",
+      "adaptationNotes": "Great placed immediately before Enterprise pricing tiers or procurement CTA blocks.",
+      "customizationHooks": [
+        "Link compliance badges to a public trust portal",
+        "Expand to 6 cards for larger security matrices",
+        "Make static by removing motion wrappers"
+      ]
+    },
+    "sourcePath": "src/registry/components/feature-split-statement-cards.tsx",
+    "codeSizeBytes": 4622,
+    "lineCount": 95
+  },
+  {
+    "slug": "feature-stacked-card-spread",
+    "title": "Interactive Stacked Card Spread",
+    "exportName": "FeatureStackedCardSpread",
+    "description": "Layered fan of product module cards that smoothly springs apart into a balanced horizontal row on hover or button toggle.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "features",
+      "card-spread",
+      "fan",
+      "interactive",
+      "spring",
+      "framer-motion"
+    ],
+    "featured": true,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [
+      "/media/features/api-metrics.svg",
+      "/media/features/analytics-dashboard.svg",
+      "/media/features/workflow-canvas.svg",
+      "/media/features/design-tokens.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Modular Suite\"",
+        "description": "Centered eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Four focused modules...\"",
+        "description": "Section display heading."
+      },
+      {
+        "name": "cards",
+        "type": "SpreadCardItem[]",
+        "defaultValue": "DEFAULT_CARDS",
+        "description": "Four module cards with resting rotation/offset and illustration paths."
+      }
+    ],
+    "usageSnippet": "import { FeatureStackedCardSpread } from \"@/registry/components/feature-stacked-card-spread\";\n\nexport default function Demo() {\n  return <FeatureStackedCardSpread />;\n}",
+    "seo": {
+      "title": "Interactive Stacked Card Spread — Tenon UI",
+      "description": "Tactile React and Tailwind v4 fanned card deck that smoothly springs open into a neat horizontal showcase on hover or toggle click with Framer Motion.",
+      "keywords": [
+        "stacked card spread",
+        "fanning cards react",
+        "hover card deck",
+        "framer motion spring",
+        "tailwind feature deck"
+      ]
+    },
+    "relatedSlugs": [
+      "bento-motion-lab",
+      "testimonial-story-deck",
+      "pricing-deck",
+      "feature-integration-stack"
+    ],
+    "promptSpec": {
+      "purpose": "Showcase four complementary product surfaces with a playful physical fanning interaction that keeps the resting footprint tight.",
+      "visualMood": "Tactile studio card deck combining clean borders, soft elevation shadows, and spring choreography.",
+      "layoutStructure": "Centered header with toggle pill above a desktop 330px relative deck fanning 4 cards horizontally; clean 2×2 grid on mobile.",
+      "typographyAndColor": "Semantic tokens with brand index captions and card surface elevation.",
+      "motionSpec": "Framer Motion spring (stiffness 220, damping 24) interpolating x, rotate, and y between stacked fan and aligned row; static row under useReducedMotion.",
+      "responsiveBehavior": "Switches cleanly to a responsive 1/2-column card grid below md breakpoint.",
+      "adaptationNotes": "Explicit Stack/Spread toggle button ensures touch and keyboard users experience the same reveal as hover users.",
+      "customizationHooks": [
+        "Click any spread card to open its module detail route",
+        "Trigger spread automatically on whileInView",
+        "Swap illustrations for real app screenshots"
+      ]
+    },
+    "sourcePath": "src/registry/components/feature-stacked-card-spread.tsx",
+    "codeSizeBytes": 6085,
+    "lineCount": 132
   },
   {
     "slug": "feature-story-timeline",
@@ -2772,6 +8788,193 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "sourcePath": "src/registry/components/feature-trust-cards.tsx",
     "codeSizeBytes": 7219,
     "lineCount": 201
+  },
+  {
+    "slug": "feature-us-vs-them",
+    "title": "Us vs. Them Comparison Cards",
+    "exportName": "FeatureUsVsThem",
+    "description": "High-contrast side-by-side comparison cards contrasting legacy workflow friction against your clean modern approach criterion by criterion.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "features",
+      "comparison",
+      "us-vs-them",
+      "conversion",
+      "framer-motion"
+    ],
+    "featured": true,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Why Teams Switch\"",
+        "description": "Centered eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Compare the old workflow...\"",
+        "description": "Main comparison heading."
+      },
+      {
+        "name": "themLabel",
+        "type": "string",
+        "defaultValue": "\"Legacy UI Kits\"",
+        "description": "Left card title."
+      },
+      {
+        "name": "usLabel",
+        "type": "string",
+        "defaultValue": "\"Tenon Approach\"",
+        "description": "Right highlighted card title."
+      },
+      {
+        "name": "points",
+        "type": "ComparisonPoint[]",
+        "defaultValue": "DEFAULT_POINTS",
+        "description": "Rows of criterion, legacy drawback, and modern advantage."
+      }
+    ],
+    "usageSnippet": "import { FeatureUsVsThem } from \"@/registry/components/feature-us-vs-them\";\n\nexport default function Demo() {\n  return <FeatureUsVsThem />;\n}",
+    "seo": {
+      "title": "Us vs. Them Comparison Cards — Tenon UI",
+      "description": "Clean side-by-side React and Tailwind v4 comparison section contrasting legacy drawbacks against your product strengths with brand highlights and checkmarks.",
+      "keywords": [
+        "us vs them section",
+        "comparison cards ui",
+        "product comparison tailwind",
+        "saas conversion block",
+        "framer motion comparison"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-before-after-split-cards",
+      "pricing-comparison-table",
+      "pricing-two-tone",
+      "feature-capability-matrix"
+    ],
+    "promptSpec": {
+      "purpose": "Frame buyer switching decisions unmistakably by pairing legacy friction directly alongside your product's clear advantages.",
+      "visualMood": "Subtle contrast hierarchy: recessed muted card on the left vs elevated brand-accented card on the right.",
+      "layoutStructure": "Centered header over a balanced 2-column grid matching criterion rows identically inside both cards.",
+      "typographyAndColor": "Semantic tokens with brand border, brand check circles, and muted X markers; zero harsh red/green clash.",
+      "motionSpec": "Gentle staggered whileInView fade-and-rise (80ms offset) honoring useReducedMotion.",
+      "responsiveBehavior": "Stacks left/right cards cleanly on mobile below md breakpoint.",
+      "adaptationNotes": "Convert seamlessly to a pure Server Component by dropping motion wrappers.",
+      "customizationHooks": [
+        "Place primary CTA button at bottom of the right card",
+        "Add subtle 'Save 12 hrs/week' pill header",
+        "Support 3-column 'DIY vs Legacy vs Us' view"
+      ]
+    },
+    "sourcePath": "src/registry/components/feature-us-vs-them.tsx",
+    "codeSizeBytes": 4778,
+    "lineCount": 111
+  },
+  {
+    "slug": "feature-zoom-explorer",
+    "title": "Interactive UI Zoom Explorer",
+    "exportName": "FeatureZoomExplorer",
+    "description": "Click-to-zoom product inspection viewport smoothly panning and magnifying focused regions of an interface illustration with spring physics.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "features",
+      "zoom",
+      "inspector",
+      "interactive",
+      "product-tour",
+      "framer-motion"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/features/analytics-dashboard.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Interactive Inspection\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Inspect every pixel up close\"",
+        "description": "Main section heading."
+      },
+      {
+        "name": "imageSrc",
+        "type": "string",
+        "defaultValue": "\"/media/features/analytics-dashboard.svg\"",
+        "description": "High-resolution SVG or image plate to zoom into."
+      },
+      {
+        "name": "regions",
+        "type": "ZoomRegion[]",
+        "defaultValue": "DEFAULT_REGIONS",
+        "description": "Focusable regions defined by CSS transformOrigin and scale."
+      }
+    ],
+    "usageSnippet": "import { FeatureZoomExplorer } from \"@/registry/components/feature-zoom-explorer\";\n\nexport default function Demo() {\n  return <FeatureZoomExplorer />;\n}",
+    "seo": {
+      "title": "Interactive UI Zoom Explorer — Tenon UI",
+      "description": "Interactive React and Tailwind v4 zoom inspection viewer smoothly panning into product UI regions with Framer Motion springs and contextual notes.",
+      "keywords": [
+        "zoom explorer ui",
+        "product tour zoom",
+        "interactive screenshot zoom",
+        "framer motion scale",
+        "tailwind inspector"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-hotspot-explorer",
+      "feature-capability-rail",
+      "portfolio-before-after",
+      "feature-premium-saas-showcase"
+    ],
+    "promptSpec": {
+      "purpose": "Walk buyers through fine details inside a complex dashboard or editor screenshot without leaving one clean frame.",
+      "visualMood": "Precision camera inspection lens combining crisp pill controls, smooth zoom motion, and concise caption bar.",
+      "layoutStructure": "Max-w-6xl header with region pills above a rounded 3:2 viewport frame and contextual caption/reset footer.",
+      "typographyAndColor": "Semantic tokens with brand active pill and monospace zoom-factor indicator.",
+      "motionSpec": "Spring scale transform (stiffness 180, damping 26) pivoting around per-region transformOrigin; snaps cleanly under useReducedMotion.",
+      "responsiveBehavior": "Maintains crisp 3:2 aspect crop across mobile and desktop while wrapping pills cleanly.",
+      "adaptationNotes": "Vector SVG illustrations stay razor sharp at 2× zoom; for raster screenshots use 2× source resolution.",
+      "customizationHooks": [
+        "Allow direct click on the image canvas to zoom to cursor",
+        "Add keyboard Left/Right region stepping",
+        "Show subtle bounding box around active region"
+      ]
+    },
+    "sourcePath": "src/registry/components/feature-zoom-explorer.tsx",
+    "codeSizeBytes": 5143,
+    "lineCount": 124
   },
   {
     "slug": "flowing-lines-background",
@@ -3259,6 +9462,327 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "lineCount": 196
   },
   {
+    "slug": "footer-halftone-wordmark",
+    "title": "Halftone Wordmark Footer",
+    "exportName": "FooterHalftoneWordmark",
+    "description": "Bold architectural footer featuring a crisp dotted halftone giant SVG wordmark anchored across the bottom edge.",
+    "category": "footers",
+    "family": "Navigation",
+    "tags": [
+      "footer",
+      "halftone",
+      "wordmark",
+      "svg",
+      "architectural",
+      "static",
+      "server-component"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "wordmark",
+        "type": "string",
+        "defaultValue": "\"MONOLITH\"",
+        "description": "Oversized display text rendered with the halftone dot SVG pattern."
+      },
+      {
+        "name": "tagline",
+        "type": "string",
+        "defaultValue": "\"Precision industrial robotics and fault-tolerant control hardware...\"",
+        "description": "Short mission summary displayed in the left identity column."
+      },
+      {
+        "name": "copyright",
+        "type": "string",
+        "defaultValue": "\"© 2026 Monolith Systems. All rights reserved.\"",
+        "description": "Copyright notice shown above the halftone graphic."
+      },
+      {
+        "name": "patternId",
+        "type": "string",
+        "defaultValue": "\"tenon-halftone-wordmark-dots\"",
+        "description": "Unique SVG pattern identifier; override if mounting multiple instances on one page."
+      },
+      {
+        "name": "columns",
+        "type": "FooterHalftoneColumn[]",
+        "defaultValue": "DEFAULT_COLUMNS",
+        "description": "Structured sitemap columns displayed alongside the brand lockup."
+      }
+    ],
+    "usageSnippet": "import { FooterHalftoneWordmark } from \"@/registry/components/footer-halftone-wordmark\";\n\nexport default function Demo() {\n  return <FooterHalftoneWordmark wordmark=\"MONOLITH\" />;\n}",
+    "seo": {
+      "title": "Halftone Wordmark Footer | Tenon UI",
+      "description": "Bold architectural footer featuring a giant dotted halftone SVG wordmark across the bottom edge, clean sitemap columns, and zero client JavaScript.",
+      "keywords": [
+        "halftone footer",
+        "giant wordmark footer",
+        "svg dot footer",
+        "server component footer",
+        "tailwind footer"
+      ]
+    },
+    "relatedSlugs": [
+      "footer-wordmark-settle",
+      "footer-luxury-editorial",
+      "footer-interactive-bento"
+    ],
+    "promptSpec": {
+      "purpose": "Close industrial, hardware, or architectural web pages with a memorable full-width graphic signature and zero runtime overhead.",
+      "visualMood": "Monolithic Swiss poster meets industrial engineering manual, anchored by crisp halftone dot typography fading toward the bottom frame.",
+      "layoutStructure": "Twelve-column top sitemap grid, thin horizontal meta row, and edge-to-edge SVG halftone wordmark slightly cropped along the bottom baseline.",
+      "typographyAndColor": "Uses currentColor inside an SVG pattern fill so the halftone dots automatically invert between light and dark semantic card surfaces.",
+      "motionSpec": "Pure static React Server Component with zero client JS and subtle CSS color hover transitions on links.",
+      "responsiveBehavior": "Stacks brand summary above a 2-to-3 column link grid while the responsive SVG viewBox scales cleanly at every viewport width.",
+      "adaptationNotes": "If your brand wordmark is longer than 9 characters, reduce inline fontSize on the SVG text node or widen the viewBox width.",
+      "customizationHooks": [
+        "Tune circle radii and pattern spacing inside the SVG <pattern> for finer or coarser halftone grain",
+        "Pass a distinct patternId when rendering two halftone footers on the same route",
+        "Adjust linearGradient stop opacities to deepen or soften the bottom fade",
+        "Swap text-foreground on the SVG for text-brand for an accent-tinted signature"
+      ]
+    },
+    "sourcePath": "src/registry/components/footer-halftone-wordmark.tsx",
+    "codeSizeBytes": 5772,
+    "lineCount": 169
+  },
+  {
+    "slug": "footer-interactive-bento",
+    "title": "Interactive Bento Grid Footer",
+    "exportName": "FooterInteractiveBento",
+    "description": "Modular bento-grid footer with copyable email pill, live availability badge, social tiles, sitemap block, and crisp micro-interactions.",
+    "category": "footers",
+    "family": "Navigation",
+    "tags": [
+      "footer",
+      "bento",
+      "copy-email",
+      "interactive",
+      "status-badge",
+      "framer-motion"
+    ],
+    "featured": true,
+    "trending": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "brandName",
+        "type": "string",
+        "defaultValue": "\"Bramwell\"",
+        "description": "Studio or product wordmark inside the primary bento card."
+      },
+      {
+        "name": "tagline",
+        "type": "string",
+        "defaultValue": "\"Design engineering studio crafting tactile interfaces...\"",
+        "description": "Concise positioning line beneath the brand name."
+      },
+      {
+        "name": "email",
+        "type": "string",
+        "defaultValue": "\"hello@bramwell.studio\"",
+        "description": "Email address copied to the clipboard when clicking the pill button."
+      },
+      {
+        "name": "statusText",
+        "type": "string",
+        "defaultValue": "\"Available for Q2\"",
+        "description": "Live availability label paired with a pulsing indicator."
+      },
+      {
+        "name": "timezoneNote",
+        "type": "string",
+        "defaultValue": "\"CET · Remote friendly\"",
+        "description": "Compact location and timezone label in the bottom bar."
+      },
+      {
+        "name": "socialTiles",
+        "type": "BentoSocialTile[]",
+        "defaultValue": "DEFAULT_SOCIAL_TILES",
+        "description": "Grid of interactive social cards displaying label and handle."
+      },
+      {
+        "name": "sitemapGroups",
+        "type": "BentoSitemapGroup[]",
+        "defaultValue": "DEFAULT_SITEMAP",
+        "description": "Two-column sitemap navigation inside the right-hand bento tile."
+      },
+      {
+        "name": "copyright",
+        "type": "string",
+        "defaultValue": "\"© 2026 Bramwell Studio\"",
+        "description": "Copyright note shown in the bottom meta bar."
+      }
+    ],
+    "usageSnippet": "import { FooterInteractiveBento } from \"@/registry/components/footer-interactive-bento\";\n\nexport default function Demo() {\n  return <FooterInteractiveBento brandName=\"Bramwell\" email=\"hello@bramwell.studio\" />;\n}",
+    "seo": {
+      "title": "Interactive Bento Grid Footer | Tenon UI",
+      "description": "Modular bento-grid footer with a copyable email pill, live studio availability badge, social tiles, sitemap block, and crisp Framer Motion hover details.",
+      "keywords": [
+        "bento footer",
+        "interactive footer",
+        "copy email button",
+        "studio footer",
+        "tailwind bento grid"
+      ]
+    },
+    "relatedSlugs": [
+      "footer-halftone-wordmark",
+      "footer-wordmark-settle",
+      "header-clock-strip"
+    ],
+    "promptSpec": {
+      "purpose": "Turn the bottom of a portfolio, agency, or indie SaaS page into a tactile conversion hub with one-click email copying and scannable social tiles.",
+      "visualMood": "Modular card-based workspace aesthetic with soft rounded geometry, calm muted framing, and tactile spring hover lift.",
+      "layoutStructure": "Twelve-column bento grid: 7-col brand/email card, 5-col sitemap card, full-width 4-tile social row, and compact bottom metadata bar.",
+      "typographyAndColor": "Card surfaces nested inside muted/40 container with monospace email and handles, emerald availability beacon, and accessible aria-live copy feedback.",
+      "motionSpec": "Subtle spring hover lift on social tiles and press scale feedback on the copy pill, all disabled gracefully when useReducedMotion is active.",
+      "responsiveBehavior": "Stacks into a clean single-column flow on mobile, a 2x2 social grid on small tablets, and full 12-column bento composition from md upward.",
+      "adaptationNotes": "The clipboard write includes a safe try/catch fallback so feedback still triggers cleanly inside restricted iframe previews.",
+      "customizationHooks": [
+        "Replace the pulsing green dot with a real-time booking API status",
+        "Swap socialTiles with RSS, changelog, or Discord community links",
+        "Add a compact newsletter form inside a 5th bento card",
+        "Tune border radius across outer shell and tiles to match your design system"
+      ]
+    },
+    "sourcePath": "src/registry/components/footer-interactive-bento.tsx",
+    "codeSizeBytes": 8077,
+    "lineCount": 215
+  },
+  {
+    "slug": "footer-luxury-editorial",
+    "title": "Luxury Editorial Footer",
+    "exportName": "FooterLuxuryEditorial",
+    "description": "Restrained wide-tracking editorial footer with a serif-style display CTA, minimal hairline newsletter input, and calm column hierarchy.",
+    "category": "footers",
+    "family": "Navigation",
+    "tags": [
+      "footer",
+      "editorial",
+      "luxury",
+      "serif",
+      "newsletter",
+      "minimal",
+      "static"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "brandName",
+        "type": "string",
+        "defaultValue": "\"Sable Press\"",
+        "description": "Publishing house or brand name set in refined serif typography."
+      },
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Quarterly Dispatch\"",
+        "description": "Wide-tracked uppercase label above the display headline."
+      },
+      {
+        "name": "headline",
+        "type": "string",
+        "defaultValue": "\"Essays on architecture, quiet craft, and enduring print.\"",
+        "description": "Editorial invitation statement anchored above the hairline rule."
+      },
+      {
+        "name": "newsletterLabel",
+        "type": "string",
+        "defaultValue": "\"Subscribe to the seasonal letter\"",
+        "description": "Accessible label for the minimal bottom-bordered email input."
+      },
+      {
+        "name": "newsletterPlaceholder",
+        "type": "string",
+        "defaultValue": "\"Your email address\"",
+        "description": "Placeholder text inside the email input field."
+      },
+      {
+        "name": "columns",
+        "type": "EditorialFooterColumn[]",
+        "defaultValue": "DEFAULT_COLUMNS",
+        "description": "Navigation column groups rendered across the middle band."
+      },
+      {
+        "name": "copyright",
+        "type": "string",
+        "defaultValue": "\"© 2026 Sable Press\"",
+        "description": "Left-aligned copyright mark."
+      },
+      {
+        "name": "location",
+        "type": "string",
+        "defaultValue": "\"Edinburgh · Kyoto\"",
+        "description": "Centered studio location string."
+      }
+    ],
+    "usageSnippet": "import { FooterLuxuryEditorial } from \"@/registry/components/footer-luxury-editorial\";\n\nexport default function Demo() {\n  return <FooterLuxuryEditorial brandName=\"Sable Press\" location=\"Edinburgh · Kyoto\" />;\n}",
+    "seo": {
+      "title": "Luxury Editorial Footer | Tenon UI",
+      "description": "Restrained wide-tracking editorial footer with a serif-style display CTA, minimal underline newsletter form, calm column hierarchy, and dark mode support.",
+      "keywords": [
+        "editorial footer",
+        "luxury footer",
+        "serif newsletter footer",
+        "minimal footer",
+        "tailwind footer"
+      ]
+    },
+    "relatedSlugs": [
+      "footer-halftone-wordmark",
+      "footer-wordmark-settle",
+      "header-cinematic-immersive"
+    ],
+    "promptSpec": {
+      "purpose": "Deliver an unhurried, gallery-grade closing band for publishers, hospitality brands, architectural firms, and design studios.",
+      "visualMood": "Quiet luxury anchored in generous whitespace, wide uppercase tracking, hairline dividers, and warm classical serif headings.",
+      "layoutStructure": "Three balanced horizontal tiers separated by single-pixel border hairlines: display CTA with underline newsletter form, brand plus 3-column index, and quiet metadata baseline.",
+      "typographyAndColor": "System Georgia serif display stack paired with sans micro-labels over semantic background and border variables supporting light and dark themes cleanly.",
+      "motionSpec": "Pure static React Server Component with zero JavaScript overhead and restrained opacity/color transitions.",
+      "responsiveBehavior": "Stacks the newsletter form under the serif headline below lg and transitions link columns smoothly from 2-column mobile to 3-column desktop.",
+      "adaptationNotes": "Replace the native GET form action with a Server Action or POST API route when connecting to a live mailing list provider.",
+      "customizationHooks": [
+        "Swap inline Georgia fontFamily for your loaded display serif CSS variable (e.g. Playfair or Newsreader)",
+        "Adjust uppercase tracking values for tighter modern editorial tone",
+        "Add an optional language or currency selector to the bottom baseline",
+        "Connect the form element to a Server Action for zero-client-JS signup"
+      ]
+    },
+    "sourcePath": "src/registry/components/footer-luxury-editorial.tsx",
+    "codeSizeBytes": 6298,
+    "lineCount": 172
+  },
+  {
     "slug": "footer-simple",
     "title": "Simple Horizontal Footer",
     "exportName": "FooterSimple",
@@ -3586,6 +10110,108 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "sourcePath": "src/registry/components/footer-wordmark-newsletter.tsx",
     "codeSizeBytes": 8375,
     "lineCount": 225
+  },
+  {
+    "slug": "footer-wordmark-settle",
+    "title": "Scroll-Linked Wordmark Footer",
+    "exportName": "FooterWordmarkSettle",
+    "description": "Scroll-linked reveal footer where an oversized brand wordmark subtly settles upward into crisp alignment along the bottom edge.",
+    "category": "footers",
+    "family": "Navigation",
+    "tags": [
+      "footer",
+      "scroll-reveal",
+      "wordmark",
+      "framer-motion",
+      "useScroll",
+      "oversized-type"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "wordmark",
+        "type": "string",
+        "defaultValue": "\"VERDANT\"",
+        "description": "Monumental brand wordmark animated upward as the footer enters view."
+      },
+      {
+        "name": "summary",
+        "type": "string",
+        "defaultValue": "\"Autonomous software that coordinates distributed clean energy assets...\"",
+        "description": "Concise positioning copy beside the link columns."
+      },
+      {
+        "name": "ctaLabel",
+        "type": "string",
+        "defaultValue": "\"Request briefing\"",
+        "description": "Action pill label above the wordmark."
+      },
+      {
+        "name": "ctaHref",
+        "type": "string",
+        "defaultValue": "\"#contact\"",
+        "description": "Target anchor or URL for the action pill."
+      },
+      {
+        "name": "groups",
+        "type": "WordmarkSettleLinkGroup[]",
+        "defaultValue": "DEFAULT_GROUPS",
+        "description": "Two concise sitemap link groups."
+      },
+      {
+        "name": "copyright",
+        "type": "string",
+        "defaultValue": "\"© 2026 Verdant Grid Inc.\"",
+        "description": "Legal copyright caption anchored in the bottom rail."
+      }
+    ],
+    "usageSnippet": "import { FooterWordmarkSettle } from \"@/registry/components/footer-wordmark-settle\";\n\nexport default function Demo() {\n  return <FooterWordmarkSettle wordmark=\"VERDANT\" />;\n}",
+    "seo": {
+      "title": "Scroll-Linked Wordmark Footer | Tenon UI",
+      "description": "Architectural reveal footer powered by Framer Motion scroll progress where an oversized brand wordmark subtly settles upward into crisp bottom alignment.",
+      "keywords": [
+        "scroll wordmark footer",
+        "reveal footer",
+        "useScroll footer",
+        "oversized typography footer",
+        "framer motion footer"
+      ]
+    },
+    "relatedSlugs": [
+      "footer-halftone-wordmark",
+      "footer-interactive-bento",
+      "footer-luxury-editorial"
+    ],
+    "promptSpec": {
+      "purpose": "Give marketing sites a calm, high-craft scroll payoff as users reach the bottom edge of the page.",
+      "visualMood": "Clean contemporary climate-tech and SaaS aesthetic dominated by tight grotesque display typography and quiet hairline dividers.",
+      "layoutStructure": "Upper flex band with brand summary, CTA pill, and link columns; central clipped wordmark stage; bottom muted copyright strip.",
+      "typographyAndColor": "Fluid clamp-sized font scaling with tight -0.06em tracking and semantic card/muted/primary tokens for light and dark themes.",
+      "motionSpec": "useScroll tracks the footer container from start-end to end-end, mapping scroll progress to a 56px-to-0px translateY settle and gentle opacity rise, skipped under reduced motion.",
+      "responsiveBehavior": "Stacks summary above link columns on compact screens while fluid clamp sizing prevents horizontal overflow across viewports.",
+      "adaptationNotes": "Inside fixed-height scrollable preview containers, the wordmark settles cleanly in place once mounted at the bottom of the scroll range.",
+      "customizationHooks": [
+        "Increase settleY range (e.g. [96, 0]) for a more dramatic reveal",
+        "Wrap wordmark in a subtle brand gradient text clip",
+        "Add a third column to groups for legal or developer docs links",
+        "Set scroll offset to ['start 0.95', 'end end'] to finish settling earlier"
+      ]
+    },
+    "sourcePath": "src/registry/components/footer-wordmark-settle.tsx",
+    "codeSizeBytes": 4992,
+    "lineCount": 149
   },
   {
     "slug": "gradient-line-reveal",
@@ -3944,6 +10570,122 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "lineCount": 213
   },
   {
+    "slug": "header-cinematic-immersive",
+    "title": "Cinematic Immersive Header",
+    "exportName": "HeaderCinematicImmersive",
+    "description": "Dark-capable full-width editorial header with an oversized hairline menu trigger, ambient backdrop panel, and smooth reveal overlay.",
+    "category": "navigation-headers",
+    "family": "Navigation",
+    "tags": [
+      "header",
+      "navigation",
+      "editorial",
+      "overlay",
+      "dark",
+      "framer-motion",
+      "menu"
+    ],
+    "featured": true,
+    "trending": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "brandName",
+        "type": "string",
+        "defaultValue": "\"Kestrel\"",
+        "description": "Uppercase studio or brand wordmark displayed in the left header rail."
+      },
+      {
+        "name": "brandHref",
+        "type": "string",
+        "defaultValue": "\"#top\"",
+        "description": "Destination link for the brand wordmark."
+      },
+      {
+        "name": "tagline",
+        "type": "string",
+        "defaultValue": "\"Moving Image & Spatial Sound\"",
+        "description": "Short subtitle tucked beneath the wordmark."
+      },
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Editorial Navigation\"",
+        "description": "Small uppercase label above the resting canvas headline."
+      },
+      {
+        "name": "headline",
+        "type": "string",
+        "defaultValue": "\"Architectural cinema shaped with restraint, natural grain, and tactile acoustics.\"",
+        "description": "Editorial statement displayed inside the ambient header showcase."
+      },
+      {
+        "name": "navItems",
+        "type": "CinematicNavItem[]",
+        "defaultValue": "DEFAULT_NAV_ITEMS",
+        "description": "Ordered navigation entries with label, href, and optional side note."
+      },
+      {
+        "name": "contactEmail",
+        "type": "string",
+        "defaultValue": "\"commissions@kestrel.studio\"",
+        "description": "Email address anchored to the bottom of the open overlay."
+      },
+      {
+        "name": "locationLabel",
+        "type": "string",
+        "defaultValue": "\"Zurich · London\"",
+        "description": "Studio city caption shown in the top rail and open panel footer."
+      }
+    ],
+    "usageSnippet": "import { HeaderCinematicImmersive } from \"@/registry/components/header-cinematic-immersive\";\n\nexport default function Demo() {\n  return <HeaderCinematicImmersive brandName=\"Kestrel\" locationLabel=\"Zurich · London\" />;\n}",
+    "seo": {
+      "title": "Cinematic Immersive Header | Tenon UI",
+      "description": "Full-width editorial header with an oversized hairline menu trigger, ambient backdrop panel, and smooth reveal overlay built with Framer Motion and Tailwind.",
+      "keywords": [
+        "cinematic header",
+        "editorial navigation",
+        "overlay menu",
+        "react header",
+        "tailwind navbar"
+      ]
+    },
+    "relatedSlugs": [
+      "header-fullscreen-menu",
+      "header-clock-strip",
+      "header-morph-island"
+    ],
+    "promptSpec": {
+      "purpose": "Deliver an atmospheric editorial header and index overlay for film studios, architecture practices, and high-craft creative portfolios.",
+      "visualMood": "Cinematic, restrained, and gallery-dark with subtle ambient radial light pools and razor-thin hairline dividers.",
+      "layoutStructure": "Full-width top rail with brand lockup, location label, and oversized hairline menu pill trigger above an ambient canvas that transitions into a full-area blurred navigation panel.",
+      "typographyAndColor": "Wide-tracked uppercase micro-labels paired with large light-weight navigation links, monospace index numbers, and deep neutral surfaces wired to Tenon semantic tokens.",
+      "motionSpec": "AnimatePresence reveal with subtle vertical translation, staggered link entrance using cubic-bezier [0.22, 1, 0.36, 1], hover dimming focus across sibling links, and reduced-motion fallbacks.",
+      "responsiveBehavior": "Collapses location text and note metadata on compact screens while preserving generous tap targets and clean vertical scrolling inside the overlay.",
+      "adaptationNotes": "Change the overlay wrapper from absolute inset-0 to fixed inset-0 when mounting at the application root over page content.",
+      "customizationHooks": [
+        "Replace DEFAULT_NAV_ITEMS with routes and project counts",
+        "Swap ambient radial gradients for subtle film-grain or product tint colors",
+        "Connect brandHref and links to Next.js Link or client router navigation",
+        "Adjust panelTransition timing to match brand pacing"
+      ]
+    },
+    "sourcePath": "src/registry/components/header-cinematic-immersive.tsx",
+    "codeSizeBytes": 10132,
+    "lineCount": 230
+  },
+  {
     "slug": "header-classic",
     "title": "Classic SaaS Header",
     "exportName": "HeaderClassic",
@@ -4061,6 +10803,114 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "sourcePath": "src/registry/components/header-classic.tsx",
     "codeSizeBytes": 7668,
     "lineCount": 214
+  },
+  {
+    "slug": "header-clock-strip",
+    "title": "Studio Clock Strip Header",
+    "exportName": "HeaderClockStrip",
+    "description": "Studio header pairing an SSR-safe live multi-timezone clock strip with compact navigation links and an availability indicator.",
+    "category": "navigation-headers",
+    "family": "Navigation",
+    "tags": [
+      "header",
+      "clock",
+      "timezone",
+      "studio",
+      "navigation",
+      "ssr-safe",
+      "live"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "sm",
+    "assets": [],
+    "props": [
+      {
+        "name": "brandName",
+        "type": "string",
+        "defaultValue": "\"Meridian\"",
+        "description": "Studio name and initial mark shown on the left side of the navbar."
+      },
+      {
+        "name": "brandHref",
+        "type": "string",
+        "defaultValue": "\"#top\"",
+        "description": "Link target for the studio brand mark."
+      },
+      {
+        "name": "statusLabel",
+        "type": "string",
+        "defaultValue": "\"Accepting Q1 engagements\"",
+        "description": "Availability caption displayed next to the green indicator dot."
+      },
+      {
+        "name": "zones",
+        "type": "StudioClockZone[]",
+        "defaultValue": "NYC, LDN, TYO",
+        "description": "List of city abbreviations and IANA time zones rendered in tabular numerals."
+      },
+      {
+        "name": "navLinks",
+        "type": "ClockStripNavLink[]",
+        "defaultValue": "DEFAULT_NAV_LINKS",
+        "description": "Primary navigation items displayed inline on desktop and scrollable on mobile."
+      },
+      {
+        "name": "ctaLabel",
+        "type": "string",
+        "defaultValue": "\"Book Intro\"",
+        "description": "Primary action pill label."
+      },
+      {
+        "name": "ctaHref",
+        "type": "string",
+        "defaultValue": "\"#contact\"",
+        "description": "Destination URL or anchor for the primary CTA button."
+      }
+    ],
+    "usageSnippet": "import { HeaderClockStrip } from \"@/registry/components/header-clock-strip\";\n\nexport default function Demo() {\n  return <HeaderClockStrip brandName=\"Meridian\" statusLabel=\"Booking Q2 sprints\" />;\n}",
+    "seo": {
+      "title": "Studio Clock Strip Header | Tenon UI",
+      "description": "Minimal studio header featuring an SSR-safe live timezone clock strip powered by useSyncExternalStore, availability status, and crisp navigation links.",
+      "keywords": [
+        "clock header",
+        "studio navbar",
+        "timezone ticker",
+        "useSyncExternalStore clock",
+        "tailwind header"
+      ]
+    },
+    "relatedSlugs": [
+      "header-cinematic-immersive",
+      "header-morph-island",
+      "footer-interactive-bento"
+    ],
+    "promptSpec": {
+      "purpose": "Present global studio availability and real-time city clocks inside a crisp, trustworthy navigation header for agencies and distributed product teams.",
+      "visualMood": "Swiss editorial precision with tabular monospace time readouts, subtle surface separation, and calm contrast.",
+      "layoutStructure": "Stacked two-band header: a thin muted utility strip holding availability and live clocks above a balanced brand-nav-CTA primary bar.",
+      "typographyAndColor": "Monospace tabular-nums for clock digits paired with clean sans-serif links on card/muted semantic surfaces with full dark-mode parity.",
+      "motionSpec": "No heavy motion libraries required; smooth CSS color/opacity transitions keep interaction crisp and hydration-safe.",
+      "responsiveBehavior": "Wraps clock items cleanly on narrow screens and shifts primary links into a horizontally scrollable sub-strip below md.",
+      "adaptationNotes": "Pass any valid IANA timezone strings via the zones prop; invalid identifiers safely fall back to '--:--:--'.",
+      "customizationHooks": [
+        "Adjust the zones array to reflect your team's active studios",
+        "Switch hour12 to true in formatZoneTime for 12-hour AM/PM clocks",
+        "Customize the status dot color for busy vs. available states",
+        "Pin the header with sticky top-0 z-40 when used across long pages"
+      ]
+    },
+    "sourcePath": "src/registry/components/header-clock-strip.tsx",
+    "codeSizeBytes": 6098,
+    "lineCount": 199
   },
   {
     "slug": "header-floating-trio",
@@ -4181,6 +11031,211 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "sourcePath": "src/registry/components/header-floating-trio.tsx",
     "codeSizeBytes": 8870,
     "lineCount": 255
+  },
+  {
+    "slug": "header-fullscreen-menu",
+    "title": "Fullscreen Typographic Menu Header",
+    "exportName": "HeaderFullscreenMenu",
+    "description": "Minimal top bar opening a high-contrast typographic navigation menu with staggered link reveals and contact/social footer.",
+    "category": "navigation-headers",
+    "family": "Navigation",
+    "tags": [
+      "header",
+      "fullscreen-menu",
+      "typography",
+      "navigation",
+      "drawer",
+      "framer-motion"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "brandName",
+        "type": "string",
+        "defaultValue": "\"Alder & Co.\"",
+        "description": "Foundry or brand name in the top-left corner."
+      },
+      {
+        "name": "brandHref",
+        "type": "string",
+        "defaultValue": "\"#top\"",
+        "description": "Anchor or path target for the brand wordmark."
+      },
+      {
+        "name": "menuLinks",
+        "type": "FullscreenMenuLink[]",
+        "defaultValue": "DEFAULT_MENU_LINKS",
+        "description": "Large indexed navigation entries with short supporting descriptions."
+      },
+      {
+        "name": "socialLinks",
+        "type": "FullscreenSocialLink[]",
+        "defaultValue": "DEFAULT_SOCIAL_LINKS",
+        "description": "Footer links rendered along the bottom edge of the open overlay."
+      },
+      {
+        "name": "contactEmail",
+        "type": "string",
+        "defaultValue": "\"desk@alderandco.type\"",
+        "description": "Primary email link inside the menu footer."
+      },
+      {
+        "name": "address",
+        "type": "string",
+        "defaultValue": "\"24 Clerkenwell Rd, London\"",
+        "description": "Compact studio address paired with the email link."
+      }
+    ],
+    "usageSnippet": "import { HeaderFullscreenMenu } from \"@/registry/components/header-fullscreen-menu\";\n\nexport default function Demo() {\n  return <HeaderFullscreenMenu brandName=\"Alder & Co.\" />;\n}",
+    "seo": {
+      "title": "Fullscreen Typographic Menu Header | Tenon UI",
+      "description": "Restrained top bar that expands into a full-viewport typographic navigation menu with staggered Framer Motion link reveals, index numbers, and studio links.",
+      "keywords": [
+        "fullscreen menu",
+        "typographic navigation",
+        "wipe menu overlay",
+        "react header",
+        "tailwind menu"
+      ]
+    },
+    "relatedSlugs": [
+      "header-cinematic-immersive",
+      "header-morph-island",
+      "sidebar-header"
+    ],
+    "promptSpec": {
+      "purpose": "Provide a bold, uncluttered navigation experience where secondary pages tuck cleanly behind a single typographic wipe menu.",
+      "visualMood": "High-contrast inverted ink sheet inspired by independent type foundries and contemporary monograph sites.",
+      "layoutStructure": "Simple two-element header bar toggling a clip-path inverted overlay containing stacked numbered links above a two-column contact and social footer.",
+      "typographyAndColor": "Automatic foreground/background token inversion guarantees crisp legibility in both light and dark themes.",
+      "motionSpec": "Smooth vertical clipPath wipe for the panel container paired with staggered upward reveals for links and keyboard Escape dismissal.",
+      "responsiveBehavior": "Stacks link descriptions neatly beneath headings on mobile and aligns them horizontally along baselines at sm and wider.",
+      "adaptationNotes": "Switch the overlay container to fixed inset-0 when used as a site-wide header so it covers the entire browser viewport.",
+      "customizationHooks": [
+        "Adjust menuLinks descriptions to preview section highlights",
+        "Swap clipPath direction to wipe horizontally from the right edge",
+        "Add active-route highlighting based on current pathname",
+        "Extend the footer with newsletter or language-switcher controls"
+      ]
+    },
+    "sourcePath": "src/registry/components/header-fullscreen-menu.tsx",
+    "codeSizeBytes": 7877,
+    "lineCount": 198
+  },
+  {
+    "slug": "header-morph-island",
+    "title": "Morphing Island Navbar",
+    "exportName": "HeaderMorphIsland",
+    "description": "Compact floating pill navbar that smoothly expands into a wider command and navigation island on hover or toggle.",
+    "category": "navigation-headers",
+    "family": "Navigation",
+    "tags": [
+      "header",
+      "island",
+      "pill",
+      "floating",
+      "command-bar",
+      "framer-motion",
+      "interactive"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "brandName",
+        "type": "string",
+        "defaultValue": "\"Relay\"",
+        "description": "Product name shown beside the circular emblem."
+      },
+      {
+        "name": "brandHref",
+        "type": "string",
+        "defaultValue": "\"#top\"",
+        "description": "Target URL for the logo link."
+      },
+      {
+        "name": "links",
+        "type": "MorphIslandLink[]",
+        "defaultValue": "DEFAULT_LINKS",
+        "description": "Navigation tiles rendered inside the expanded island with optional keycap hints."
+      },
+      {
+        "name": "ctaLabel",
+        "type": "string",
+        "defaultValue": "\"Start Free\"",
+        "description": "Compact right-hand action pill label."
+      },
+      {
+        "name": "ctaHref",
+        "type": "string",
+        "defaultValue": "\"#signup\"",
+        "description": "Destination URL for the action pill."
+      },
+      {
+        "name": "statusHint",
+        "type": "string",
+        "defaultValue": "\"v2.4 live\"",
+        "description": "Small version or status pill hidden on narrow viewports."
+      }
+    ],
+    "usageSnippet": "import { HeaderMorphIsland } from \"@/registry/components/header-morph-island\";\n\nexport default function Demo() {\n  return <HeaderMorphIsland brandName=\"Relay\" statusHint=\"v2.4 live\" />;\n}",
+    "seo": {
+      "title": "Morphing Island Navbar Header | Tenon UI",
+      "description": "Compact floating pill navigation bar that morphs into an expanded command island on hover or toggle, with shortcut hints and smooth Framer Motion springs.",
+      "keywords": [
+        "dynamic island navbar",
+        "morphing pill header",
+        "floating navigation bar",
+        "framer motion navbar",
+        "tailwind pill nav"
+      ]
+    },
+    "relatedSlugs": [
+      "header-clock-strip",
+      "header-cinematic-immersive",
+      "header-fullscreen-menu"
+    ],
+    "promptSpec": {
+      "purpose": "Save vertical viewport height on product landing pages while giving users instant access to rich categorized navigation inside an expanding island.",
+      "visualMood": "Tactile, precision-crafted SaaS chrome inspired by floating command palettes and hardware pills.",
+      "layoutStructure": "Centered floating rounded card transitioning from max-w-md collapsed to max-w-2xl expanded with a two-column link grid and footer shortcut hint bar.",
+      "typographyAndColor": "Clean sans labels paired with crisp monospace shortcut badges over translucent card surfaces and subtle dot-grid backdrop.",
+      "motionSpec": "Framer Motion layout spring (stiffness 380, damping 32) drives width expansion, while AnimatePresence smoothly unfolds height and opacity with reduced-motion support.",
+      "responsiveBehavior": "Expands gracefully within viewport padding and collapses the two-column link grid into a single column below sm.",
+      "adaptationNotes": "Mount with fixed top-4 left-1/2 -translate-x-1/2 z-50 for persistent floating navigation over scrolling pages.",
+      "customizationHooks": [
+        "Disable hover open on touch-heavy pages to use click-only expansion",
+        "Wire global Cmd/Ctrl+K shortcuts to toggle the expanded state",
+        "Replace the footer hint with a live quick-search input",
+        "Adjust spring stiffness and damping for softer or snappier morphing"
+      ]
+    },
+    "sourcePath": "src/registry/components/header-morph-island.tsx",
+    "codeSizeBytes": 8191,
+    "lineCount": 218
   },
   {
     "slug": "header-simple",
@@ -4418,6 +11473,268 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "sourcePath": "src/registry/components/header-spotlight-mega.tsx",
     "codeSizeBytes": 17360,
     "lineCount": 470
+  },
+  {
+    "slug": "hero-3d-carousel",
+    "title": "3D Perspective Carousel Hero",
+    "exportName": "Hero3DCarousel",
+    "description": "Interactive 3D rotating perspective card showcase hero with spring depth transitions, clickable flanking cards, indicator dots, and keyboard arrow controls.",
+    "category": "hero-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "carousel",
+      "3d",
+      "perspective",
+      "portfolio",
+      "keyboard",
+      "interactive"
+    ],
+    "featured": true,
+    "trending": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/portfolios/portfolio-01.webp",
+      "/media/portfolios/portfolio-02.webp",
+      "/media/portfolios/portfolio-03.webp",
+      "/media/portfolios/portfolio-04.webp",
+      "/media/portfolios/portfolio-05.webp"
+    ],
+    "props": [
+      {
+        "name": "badge",
+        "type": "string",
+        "defaultValue": "\"Kestrel Archive\"",
+        "description": "Icon pill displayed above the hero headline."
+      },
+      {
+        "name": "headline",
+        "type": "string",
+        "defaultValue": "\"Selected works staged in spatial depth.\"",
+        "description": "Centered display heading above the 3D carousel stage."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Browse commissioned brand systems...\"",
+        "description": "Supporting summary line below the headline."
+      },
+      {
+        "name": "primaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Explore archive\"",
+        "description": "Primary solid button text."
+      },
+      {
+        "name": "primaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#archive\"",
+        "description": "Primary button URL."
+      },
+      {
+        "name": "secondaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Book a review\"",
+        "description": "Secondary outlined button text."
+      },
+      {
+        "name": "secondaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#contact\"",
+        "description": "Secondary button URL."
+      },
+      {
+        "name": "items",
+        "type": "CarouselCardItem[]",
+        "defaultValue": "[5 portfolio items]",
+        "description": "Array of cards rendered along the circular 3D perspective rail."
+      }
+    ],
+    "usageSnippet": "import Hero3DCarousel from \"@/registry/components/hero-3d-carousel\";\n\nexport default function Page() {\n  return <Hero3DCarousel badge=\"Selected Archive\" headline=\"Work framed in depth.\" />;\n}",
+    "seo": {
+      "title": "3D Perspective Carousel Hero — Tenon UI",
+      "description": "Interactive React and Tailwind CSS v4 3D carousel hero with perspective card depth, Framer Motion springs, keyboard arrow navigation, and dark mode.",
+      "keywords": [
+        "3d carousel hero",
+        "perspective card slider",
+        "framer motion carousel",
+        "portfolio hero section",
+        "interactive hero"
+      ]
+    },
+    "relatedSlugs": [
+      "hero-product-carousel",
+      "hero-thumbnail-slideshow",
+      "hero-scroll-perspective"
+    ],
+    "promptSpec": {
+      "purpose": "Present flagship visual work, launches, or editorial editions in an interactive 3D stack that rewards clicking and keyboard browsing without leaving the hero.",
+      "visualMood": "Curatorial, tactile, luminous, and gallery-grade with deep ambient card shadows and a soft top brand glow.",
+      "layoutStructure": "Centered header block with badge, display title, copy, and dual CTAs over a 1300px CSS perspective stage holding 5 layered cards, finished by a hairline control bar.",
+      "typographyAndColor": "Tight negative tracking on the display heading, crisp white gradient overlays on photography, monospace slide counter, and semantic Tailwind v4 tokens throughout.",
+      "motionSpec": "Framer Motion spring transforms interpolate x, z, rotateY, scale, and opacity by circular offset; flattens rotation and shortens timing under prefers-reduced-motion.",
+      "responsiveBehavior": "Cards resize from 240x300 on mobile to 300x370 on tablet+, and the control bar wraps gracefully below narrow viewports with zero horizontal overflow.",
+      "adaptationNotes": "Use 5 or more portrait or 4:5 images for balanced symmetry across both flanks of the active centerpiece.",
+      "customizationHooks": [
+        "Adjust translateX and rotateY multipliers for tighter or wider card fan spreads",
+        "Swap the bottom control bar for autoplay controls with pause-on-hover",
+        "Wrap card captions in links to route directly to individual case study pages",
+        "Change card aspect ratios to landscape by adjusting container width and height classes"
+      ]
+    },
+    "sourcePath": "src/registry/components/hero-3d-carousel.tsx",
+    "codeSizeBytes": 11801,
+    "lineCount": 299
+  },
+  {
+    "slug": "hero-automation-showcase",
+    "title": "Automation Workflow Showcase Hero",
+    "exportName": "HeroAutomationShowcase",
+    "description": "Split SaaS hero pairing clear automation copy with a live animated workflow node card that cycles steps, highlights active latency, and previews step payloads.",
+    "category": "hero-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "automation",
+      "workflow",
+      "saas",
+      "split",
+      "nodes",
+      "animated"
+    ],
+    "featured": true,
+    "trending": true,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/features/workflow-canvas.svg"
+    ],
+    "props": [
+      {
+        "name": "badge",
+        "type": "string",
+        "defaultValue": "\"Relaykit Automation\"",
+        "description": "Leading pill label above the display headline."
+      },
+      {
+        "name": "headline",
+        "type": "string",
+        "defaultValue": "\"Turn fragile ops scripts into observable workflows.\"",
+        "description": "Primary hero heading on the left column."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Compose branching triggers...\"",
+        "description": "Supporting paragraph beneath the heading."
+      },
+      {
+        "name": "primaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Start building free\"",
+        "description": "Primary CTA button text."
+      },
+      {
+        "name": "primaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#start\"",
+        "description": "Primary CTA destination URL."
+      },
+      {
+        "name": "secondaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Inspect live trace\"",
+        "description": "Secondary outlined button text."
+      },
+      {
+        "name": "secondaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#trace\"",
+        "description": "Secondary button URL."
+      },
+      {
+        "name": "workflowLabel",
+        "type": "string",
+        "defaultValue": "\"ap-invoice-triage.flow\"",
+        "description": "Monospace filename shown in the workflow card header."
+      },
+      {
+        "name": "canvasPreviewSrc",
+        "type": "string",
+        "defaultValue": "\"/media/features/workflow-canvas.svg\"",
+        "description": "Graphic strip displayed across the top of the workflow card."
+      },
+      {
+        "name": "canvasPreviewAlt",
+        "type": "string",
+        "defaultValue": "\"Relaykit visual node workflow canvas diagram\"",
+        "description": "Accessible alternative text for the blueprint strip."
+      },
+      {
+        "name": "steps",
+        "type": "AutomationStepItem[]",
+        "defaultValue": "[4 workflow steps]",
+        "description": "Ordered step nodes with icon key, latency tag, and JSON payload preview."
+      },
+      {
+        "name": "intervalMs",
+        "type": "number",
+        "defaultValue": "2600",
+        "description": "Auto-advance interval in milliseconds when not paused."
+      }
+    ],
+    "usageSnippet": "import HeroAutomationShowcase from \"@/registry/components/hero-automation-showcase\";\n\nexport default function Page() {\n  return <HeroAutomationShowcase workflowLabel=\"lead-routing.flow\" intervalMs={3000} />;\n}",
+    "seo": {
+      "title": "Automation Workflow Showcase Hero — Tenon UI",
+      "description": "Split SaaS hero for React and Tailwind CSS v4 with a live cycling workflow node preview, pause toggle, payload inspector, and Framer Motion highlights.",
+      "keywords": [
+        "workflow hero section",
+        "automation saas hero",
+        "animated node card",
+        "split saas hero",
+        "framer motion hero"
+      ]
+    },
+    "relatedSlugs": [
+      "hero-scroll-perspective",
+      "hero-kinetic-type",
+      "feature-terminal-matrix"
+    ],
+    "promptSpec": {
+      "purpose": "Explain an automation, ETL, or agent pipeline product visually inside the hero by letting visitors watch real execution steps and JSON payloads cycle cleanly.",
+      "visualMood": "Technical, calm, trustworthy SaaS engineering aesthetic with crisp hairline borders and subtle brand-tinted active surfaces.",
+      "layoutStructure": "12-column split layout placing headline, copy, dual CTAs, and proof checks in columns 1–6 and a framed interactive workflow card with header chrome, blueprint strip, step list, and payload drawer in columns 7–12.",
+      "typographyAndColor": "Display sans headline with tight negative tracking paired with monospace identifiers, durations, and payloads; semantic surface tokens adapt seamlessly to dark mode.",
+      "motionSpec": "Auto-advances on intervalMs with Framer Motion layoutId active rail indicator and AnimatePresence payload crossfade; includes a user pause/resume button and honors prefers-reduced-motion.",
+      "responsiveBehavior": "Stacks cleanly to a single column below lg with full-width workflow card and truncating payload code lines to prevent horizontal overflow.",
+      "adaptationNotes": "Replace the 4 default finance steps with your product's actual trigger, transform, decision, and destination nodes.",
+      "customizationHooks": [
+        "Pass custom steps arrays matching onboarding, CI, or webhook use cases",
+        "Swap canvasPreviewSrc with a bespoke node topology SVG",
+        "Adjust intervalMs or default paused state for calmer reading experiences",
+        "Add click handlers on payload rows to jump directly into trace logs"
+      ]
+    },
+    "sourcePath": "src/registry/components/hero-automation-showcase.tsx",
+    "codeSizeBytes": 11821,
+    "lineCount": 302
   },
   {
     "slug": "hero-background-image",
@@ -4807,6 +12124,121 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "lineCount": 185
   },
   {
+    "slug": "hero-globe-showcase",
+    "title": "Dotted Globe Edge Hero",
+    "exportName": "HeroGlobeShowcase",
+    "description": "Technical split hero pairing global-edge messaging and regional latency chips with an interactive Canvas2D dotted rotating globe and glowing routing arcs.",
+    "category": "hero-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "globe",
+      "canvas",
+      "edge",
+      "infrastructure",
+      "technical",
+      "interactive"
+    ],
+    "featured": true,
+    "trending": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "badge",
+        "type": "string",
+        "defaultValue": "\"Edgeport Network\"",
+        "description": "Icon pill displayed above the hero headline."
+      },
+      {
+        "name": "headline",
+        "type": "string",
+        "defaultValue": "\"Global edge routing measured in milliseconds.\"",
+        "description": "Primary technical display headline."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Deploy stateless functions and read replicas...\"",
+        "description": "Supporting paragraph describing infrastructure reach."
+      },
+      {
+        "name": "primaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Deploy globally\"",
+        "description": "Primary solid button label."
+      },
+      {
+        "name": "primaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#deploy\"",
+        "description": "Primary button link destination."
+      },
+      {
+        "name": "secondaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"View network map\"",
+        "description": "Secondary outlined button label."
+      },
+      {
+        "name": "secondaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#network\"",
+        "description": "Secondary button link destination."
+      },
+      {
+        "name": "regions",
+        "type": "EdgeRegionMetric[]",
+        "defaultValue": "[4 edge regions]",
+        "description": "Latency cards displayed in a 2-column grid beneath the CTAs."
+      }
+    ],
+    "usageSnippet": "import HeroGlobeShowcase from \"@/registry/components/hero-globe-showcase\";\n\nexport default function Page() {\n  return <HeroGlobeShowcase badge=\"Global Edge\" />;\n}",
+    "seo": {
+      "title": "Dotted Globe Edge Hero — Tenon UI",
+      "description": "Technical React and Tailwind v4 hero section featuring a drag-to-spin Canvas2D dotted rotating globe, edge routing arcs, and regional latency chips.",
+      "keywords": [
+        "globe hero section",
+        "canvas dotted globe",
+        "edge network hero",
+        "developer landing hero",
+        "rotating globe react"
+      ]
+    },
+    "relatedSlugs": [
+      "interactive-globe",
+      "dotted-world-map",
+      "hero-kinetic-type"
+    ],
+    "promptSpec": {
+      "purpose": "Signal worldwide infrastructure footprint, CDN distribution, or multi-region reliability immediately with zero heavy WebGL dependencies.",
+      "visualMood": "Precision systems engineering, minimal, crisp, high-contrast with calm geometric motion.",
+      "layoutStructure": "12-column split placing badge, headline, copy, CTAs, and 2x2 latency grid on the left opposite a responsive square Canvas2D globe container on the right.",
+      "typographyAndColor": "Clean display sans paired with monospace latency badges; Canvas2D dynamically reads CSS variables (--foreground, --brand, --border) and refreshes via MutationObserver on theme toggle.",
+      "motionSpec": "Continuous gentle yaw rotation inside requestAnimationFrame with pointer drag override; stops continuous looping cleanly under prefers-reduced-motion while preserving drag rendering.",
+      "responsiveBehavior": "Stacks vertically below lg with the globe centered cleanly inside a max-w-[440px] square frame.",
+      "adaptationNotes": "Customize NODE_COORDS latitude/longitude pairs (radians) to highlight your own data centers or customer markets.",
+      "customizationHooks": [
+        "Increase or decrease Fibonacci sphere dot count for denser or airier silhouettes",
+        "Swap regional latency chips for uptime SLA figures or active PoP counters",
+        "Adjust rotation speed or disable drag capture for purely ambient backgrounds",
+        "Tint arcs with an alternate brand accent via CSS custom properties"
+      ]
+    },
+    "sourcePath": "src/registry/components/hero-globe-showcase.tsx",
+    "codeSizeBytes": 11830,
+    "lineCount": 373
+  },
+  {
     "slug": "hero-gradient-default",
     "title": "Gradient SaaS Hero",
     "exportName": "HeroGradientDefault",
@@ -4939,6 +12371,242 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "sourcePath": "src/registry/components/hero-gradient-default.tsx",
     "codeSizeBytes": 5265,
     "lineCount": 114
+  },
+  {
+    "slug": "hero-gradient-line-reveal",
+    "title": "Gradient Hairline Reveal Hero",
+    "exportName": "HeroGradientLineReveal",
+    "description": "Crisp editorial hero framed by animated horizontal and vertical brand gradient hairlines that trace cleanly into place on mount.",
+    "category": "hero-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "editorial",
+      "hairline",
+      "gradient",
+      "minimal",
+      "typography",
+      "animated"
+    ],
+    "featured": false,
+    "trending": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "edition",
+        "type": "string",
+        "defaultValue": "\"ISSUE 04 · SYSTEMS & CRAFT\"",
+        "description": "Monospace eyebrow caption above the headline."
+      },
+      {
+        "name": "headline",
+        "type": "string",
+        "defaultValue": "\"Clarity drawn along a\"",
+        "description": "Primary foreground line of the display heading."
+      },
+      {
+        "name": "accentLine",
+        "type": "string",
+        "defaultValue": "\"single quiet hairline.\"",
+        "description": "Muted second line providing visual contrast."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Cairn Editorial partners with engineering leaders...\"",
+        "description": "Right-column editorial summary paragraph."
+      },
+      {
+        "name": "primaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Start a conversation\"",
+        "description": "Primary button label."
+      },
+      {
+        "name": "primaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#contact\"",
+        "description": "Primary button link destination."
+      },
+      {
+        "name": "secondaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Read case index\"",
+        "description": "Secondary button label."
+      },
+      {
+        "name": "secondaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#index\"",
+        "description": "Secondary button link destination."
+      },
+      {
+        "name": "notes",
+        "type": "string[]",
+        "defaultValue": "[\"Brand Architecture\", \"Design Systems\", \"Interactive Web\"]",
+        "description": "Numbered list of disciplines rendered in the right rail."
+      }
+    ],
+    "usageSnippet": "import HeroGradientLineReveal from \"@/registry/components/hero-gradient-line-reveal\";\n\nexport default function Page() {\n  return <HeroGradientLineReveal edition=\"EDITION 09\" headline=\"Software shaped by\" accentLine=\"precision typography.\" />;\n}",
+    "seo": {
+      "title": "Gradient Hairline Reveal Hero — Tenon UI",
+      "description": "Minimal editorial React and Tailwind v4 hero framed by animated horizontal and vertical brand gradient hairlines using Framer Motion scale transforms.",
+      "keywords": [
+        "editorial hero section",
+        "gradient hairline reveal",
+        "minimal studio hero",
+        "animated border hero",
+        "framer motion editorial"
+      ]
+    },
+    "relatedSlugs": [
+      "gradient-line-reveal",
+      "hero-wordmark-stage",
+      "hero-kinetic-type"
+    ],
+    "promptSpec": {
+      "purpose": "Establish an architectural, print-inspired opening statement for design studios, advisory firms, or documentation flagships with disciplined motion.",
+      "visualMood": "Quiet, editorial, structured, and gallery-crisp with generous negative space and razor-thin gradient rules.",
+      "layoutStructure": "Asymmetric 8/4 desktop grid boxed between top and bottom 1px horizontal rules and divided by a vertical hairline rule.",
+      "typographyAndColor": "Two-tone display headline contrasting foreground and muted-foreground, monospace eyebrow and index numbers, and brand-tinted gradient hairlines.",
+      "motionSpec": "Three staggered GPU-composited scaleX/scaleY hairline reveals (0.85s–0.9s cubic bezier) paired with subtle upward text fades; immediately static under prefers-reduced-motion.",
+      "responsiveBehavior": "Vertical divider hides below lg and switches to a horizontal top border separating the summary column cleanly on mobile and tablet.",
+      "adaptationNotes": "Swap the 3 numbered discipline items for launch dates, office locations, or key release specs.",
+      "customizationHooks": [
+        "Reverse hairline transformOrigin values to alter the drafting sequence direction",
+        "Replace monospace eyebrow with a date stamp or version tag",
+        "Pair the gradient hairlines with a subtle paper dot-grid background",
+        "Adjust editorial vertical padding for compact above-the-fold previews"
+      ]
+    },
+    "sourcePath": "src/registry/components/hero-gradient-line-reveal.tsx",
+    "codeSizeBytes": 6537,
+    "lineCount": 159
+  },
+  {
+    "slug": "hero-growth-path",
+    "title": "Growth Trajectory Hero",
+    "exportName": "HeroGrowthPath",
+    "description": "Metric-driven SaaS hero showcasing an animated SVG upward trajectory curve with interactive quarterly milestone dots and live KPI readout card.",
+    "category": "hero-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "metrics",
+      "growth",
+      "svg",
+      "chart",
+      "fintech",
+      "interactive"
+    ],
+    "featured": false,
+    "trending": true,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "badge",
+        "type": "string",
+        "defaultValue": "\"Harborline Forecasting\"",
+        "description": "Icon pill displayed above the hero headline."
+      },
+      {
+        "name": "headline",
+        "type": "string",
+        "defaultValue": "\"See every compounding inflection before the quarter closes.\"",
+        "description": "Primary hero heading in the left column."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Unify billing cohorts, pipeline velocity...\"",
+        "description": "Supporting summary text."
+      },
+      {
+        "name": "primaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Build your forecast\"",
+        "description": "Primary button label."
+      },
+      {
+        "name": "primaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#forecast\"",
+        "description": "Primary button link destination."
+      },
+      {
+        "name": "secondaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Explore sample model\"",
+        "description": "Secondary button label."
+      },
+      {
+        "name": "secondaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#model\"",
+        "description": "Secondary button link destination."
+      },
+      {
+        "name": "milestones",
+        "type": "GrowthMilestone[]",
+        "defaultValue": "[4 quarterly milestones]",
+        "description": "Interactive data nodes rendered along the SVG trajectory curve."
+      }
+    ],
+    "usageSnippet": "import HeroGrowthPath from \"@/registry/components/hero-growth-path\";\n\nexport default function Page() {\n  return <HeroGrowthPath badge=\"Revenue Telemetry\" />;\n}",
+    "seo": {
+      "title": "Growth Trajectory Hero — Tenon UI",
+      "description": "Metric-driven React and Tailwind v4 hero section with an animated SVG upward growth curve, interactive milestone dots, and live KPI readout card.",
+      "keywords": [
+        "growth chart hero",
+        "svg trajectory hero",
+        "saas metrics hero",
+        "animated curve hero",
+        "fintech landing page"
+      ]
+    },
+    "relatedSlugs": [
+      "hero-automation-showcase",
+      "hero-scroll-perspective",
+      "hero-kinetic-type"
+    ],
+    "promptSpec": {
+      "purpose": "Anchor a finance, analytics, or B2B growth product hero around a tangible compounding trajectory visitors can explore right above the fold.",
+      "visualMood": "Confident, data-literate, calm SaaS polish with crisp card framing and restrained brand gradients.",
+      "layoutStructure": "12-column split placing headline, copy, and CTAs on the left (5 cols) beside a rounded-3xl chart card (7 cols) housing the KPI readout, quarter toggle pills, SVG curve, and annotation bar.",
+      "typographyAndColor": "Tabular monospace KPI figures paired with tight display sans copy; SVG strokes and gradient fills reference CSS custom properties (--brand, --border, --card) directly for instant dark-mode adaptation.",
+      "motionSpec": "Framer Motion animates pathLength 0 -> 1 over 1.1s on mount with fade-in area fill and AnimatePresence crossfade on the active metric readout; renders fully drawn immediately under prefers-reduced-motion.",
+      "responsiveBehavior": "Stacks cleanly below lg while the responsive viewBox SVG scales fluidly across mobile through widescreen.",
+      "adaptationNotes": "Adjust each milestone's x/y coordinates to match your curve path control points if you pass a custom dataset.",
+      "customizationHooks": [
+        "Replace ARR dollar milestones with MAU, throughput, or conversion rates",
+        "Swap quarter pills for yearly horizons or scenario toggles (Base / Upside)",
+        "Add secondary dashed target line inside the SVG for forecast-vs-actual views",
+        "Adjust curve stroke color via the --brand design token"
+      ]
+    },
+    "sourcePath": "src/registry/components/hero-growth-path.tsx",
+    "codeSizeBytes": 11679,
+    "lineCount": 309
   },
   {
     "slug": "hero-image-bottom",
@@ -5076,6 +12744,248 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "lineCount": 166
   },
   {
+    "slug": "hero-kinetic-matrix",
+    "title": "Kinetic Dot Matrix Hero",
+    "exportName": "HeroKineticMatrix",
+    "description": "Developer-focused centered hero set over an animated Canvas2D dot-matrix grid with shimmering wave highlights, pointer proximity glow, and copyable CLI command.",
+    "category": "hero-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "matrix",
+      "canvas",
+      "developer",
+      "cli",
+      "dots",
+      "interactive"
+    ],
+    "featured": true,
+    "trending": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "badge",
+        "type": "string",
+        "defaultValue": "\"Buildforge Compute v3\"",
+        "description": "Leading pill label above the display heading."
+      },
+      {
+        "name": "headline",
+        "type": "string",
+        "defaultValue": "\"Deterministic builds running on a kinetic grid.\"",
+        "description": "Centered display headline."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Execute hermetic CI pipelines...\"",
+        "description": "Supporting developer-focused copy."
+      },
+      {
+        "name": "installCommand",
+        "type": "string",
+        "defaultValue": "\"npx buildforge@latest init\"",
+        "description": "One-click copyable CLI snippet displayed below the buttons."
+      },
+      {
+        "name": "primaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Launch workspace\"",
+        "description": "Primary action button label."
+      },
+      {
+        "name": "primaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#launch\"",
+        "description": "Primary button link destination."
+      },
+      {
+        "name": "secondaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Read benchmarks\"",
+        "description": "Secondary action button label."
+      },
+      {
+        "name": "secondaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#benchmarks\"",
+        "description": "Secondary button link destination."
+      },
+      {
+        "name": "metaItems",
+        "type": "Array<{ value: string; label: string }>",
+        "defaultValue": "[3 performance metrics]",
+        "description": "Monospace benchmark stats shown along the bottom divider."
+      }
+    ],
+    "usageSnippet": "import HeroKineticMatrix from \"@/registry/components/hero-kinetic-matrix\";\n\nexport default function Page() {\n  return <HeroKineticMatrix installCommand=\"npm create my-app@latest\" />;\n}",
+    "seo": {
+      "title": "Kinetic Dot Matrix Hero — Tenon UI",
+      "description": "Developer React and Tailwind CSS v4 hero overlaid on an animated Canvas2D dot-matrix grid with shimmering highlights, pointer reactivity, and CLI copy button.",
+      "keywords": [
+        "dot matrix hero",
+        "developer hero section",
+        "canvas grid background",
+        "cli install hero",
+        "animated matrix react"
+      ]
+    },
+    "relatedSlugs": [
+      "hero-kinetic-type",
+      "hero-globe-showcase",
+      "sparkles-background"
+    ],
+    "promptSpec": {
+      "purpose": "Give developer tools, CI platforms, and SDKs a crisp, energetic opening canvas with immediate CLI onboarding right above the fold.",
+      "visualMood": "Precision technical, sharp, atmospheric, and modern with subtle brand-tinted shimmer waves across a muted dot field.",
+      "layoutStructure": "Centered max-w-5xl stack (badge, large display title, copy, dual CTAs, copyable CLI pill, 3-column benchmark strip) layered above a full-bleed Canvas2D field with a soft center readability scrim.",
+      "typographyAndColor": "Heavy negative-tracked sans heading contrasted with monospace CLI pill and metric numerals; Canvas2D automatically syncs foreground and brand variables on theme changes.",
+      "motionSpec": "Diagonal sine shimmer wave across the 28px dot grid plus smooth pointer proximity radius brightening; pauses RAF animation automatically when prefers-reduced-motion is active.",
+      "responsiveBehavior": "Canvas resizes fluidly via ResizeObserver while benchmark stats collapse cleanly to a single column below sm.",
+      "adaptationNotes": "Change the CLI command string to your package manager snippet and swap benchmarks for latency, throughput, or bundle-size proofs.",
+      "customizationHooks": [
+        "Tune grid spacing (20px–36px) to control dot density and CPU draw cost",
+        "Swap pointer radius (170px) for tighter or broader cursor illumination",
+        "Replace the radial center scrim opacity for stronger or softer text contrast",
+        "Add package-manager tabs (npm / bun / pnpm) above the CLI copy pill"
+      ]
+    },
+    "sourcePath": "src/registry/components/hero-kinetic-matrix.tsx",
+    "codeSizeBytes": 9919,
+    "lineCount": 290
+  },
+  {
+    "slug": "hero-kinetic-timeline",
+    "title": "Kinetic Release Timeline Hero",
+    "exportName": "HeroKineticTimeline",
+    "description": "Product release hero combining clean launch copy with a progressing horizontal timeline rail, clickable version chips, and animated release summary panel.",
+    "category": "hero-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "timeline",
+      "changelog",
+      "releases",
+      "roadmap",
+      "tabs",
+      "animated"
+    ],
+    "featured": false,
+    "trending": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "badge",
+        "type": "string",
+        "defaultValue": "\"Fieldnote Releases\"",
+        "description": "Icon pill displayed above the hero headline."
+      },
+      {
+        "name": "headline",
+        "type": "string",
+        "defaultValue": "\"Ship every release as a clear, living timeline.\"",
+        "description": "Primary hero heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Coordinate engineering milestones...\"",
+        "description": "Supporting paragraph beneath the heading."
+      },
+      {
+        "name": "primaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Start publishing\"",
+        "description": "Primary action button text."
+      },
+      {
+        "name": "primaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#publish\"",
+        "description": "Primary button URL."
+      },
+      {
+        "name": "secondaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Browse changelog\"",
+        "description": "Secondary action button text."
+      },
+      {
+        "name": "secondaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#changelog\"",
+        "description": "Secondary button URL."
+      },
+      {
+        "name": "milestones",
+        "type": "ReleaseMilestoneChip[]",
+        "defaultValue": "[4 version milestones]",
+        "description": "Ordered array of release chips advancing along the horizontal progress bar."
+      },
+      {
+        "name": "intervalMs",
+        "type": "number",
+        "defaultValue": "3200",
+        "description": "Auto-advance interval in milliseconds between milestone chips."
+      }
+    ],
+    "usageSnippet": "import HeroKineticTimeline from \"@/registry/components/hero-kinetic-timeline\";\n\nexport default function Page() {\n  return <HeroKineticTimeline badge=\"Product Roadmap\" intervalMs={4000} />;\n}",
+    "seo": {
+      "title": "Kinetic Release Timeline Hero — Tenon UI",
+      "description": "Product launch hero built with React, Tailwind v4, and Framer Motion featuring an animated horizontal timeline rail, clickable version chips, and impact panel.",
+      "keywords": [
+        "release timeline hero",
+        "changelog hero section",
+        "roadmap hero",
+        "animated milestone chips",
+        "saas launch hero"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-story-timeline",
+      "hero-kinetic-type",
+      "hero-automation-showcase"
+    ],
+    "promptSpec": {
+      "purpose": "Highlight rapid product velocity, quarterly launches, or roadmap evolution right inside the opening viewport without overwhelming the reader.",
+      "visualMood": "Focused, structured, modern product operations aesthetic with crisp card edges and clear active-version signifiers.",
+      "layoutStructure": "Left-aligned intro header above a full-width hairline progress rail, 4-column chip grid, and horizontal release readout card containing version details and impact stat.",
+      "typographyAndColor": "Display sans headline paired with monospace version pills, dates, and impact values; full semantic Tailwind v4 tokens for light and dark surfaces.",
+      "motionSpec": "Spring-animated progress bar width tracks activeIndex alongside AnimatePresence horizontal slide/fade transitions; auto-cycles on intervalMs and freezes under prefers-reduced-motion.",
+      "responsiveBehavior": "Milestone chips flow as 2 columns on compact mobile screens and 4 equal columns from sm+; detail readout stacks cleanly on narrow viewports.",
+      "adaptationNotes": "Use 3–5 chronological milestones with concise 2–4 word titles so chip heights align uniformly.",
+      "customizationHooks": [
+        "Replace version tags with quarter labels or sprint numbers",
+        "Disable auto-advance by passing a high intervalMs or removing the effect",
+        "Add deep-link anchors from each readout panel to full changelog posts",
+        "Extend the progress rail with subtle tick marks at each milestone step"
+      ]
+    },
+    "sourcePath": "src/registry/components/hero-kinetic-timeline.tsx",
+    "codeSizeBytes": 8620,
+    "lineCount": 224
+  },
+  {
     "slug": "hero-kinetic-type",
     "title": "Kinetic Typography Hero",
     "exportName": "HeroKineticType",
@@ -5209,6 +13119,141 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "lineCount": 166
   },
   {
+    "slug": "hero-object-showcase",
+    "title": "Architectural Object Showcase Hero",
+    "exportName": "HeroObjectShowcase",
+    "description": "Luxury minimalist split hero framing a sculptural studio photograph on an architectural plinth with subtle floating depth and a refined specification ledger.",
+    "category": "hero-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "minimalist",
+      "luxury",
+      "hardware",
+      "product",
+      "editorial",
+      "plinth"
+    ],
+    "featured": false,
+    "trending": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/heroes/hero-studio-monolith.jpg"
+    ],
+    "props": [
+      {
+        "name": "collection",
+        "type": "string",
+        "defaultValue": "\"SOLVAY ATELIER · EDITION 07\"",
+        "description": "Tracked uppercase collection caption above the title."
+      },
+      {
+        "name": "headline",
+        "type": "string",
+        "defaultValue": "\"Form carved for quiet listening.\"",
+        "description": "Medium-weight minimalist display heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Machined from a single billet...\"",
+        "description": "Refined material and craft description."
+      },
+      {
+        "name": "primaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Reserve edition\"",
+        "description": "Primary pill button text."
+      },
+      {
+        "name": "primaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#reserve\"",
+        "description": "Primary button URL."
+      },
+      {
+        "name": "secondaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Inspect acoustics\"",
+        "description": "Secondary outlined pill button text."
+      },
+      {
+        "name": "secondaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#specs\"",
+        "description": "Secondary button URL."
+      },
+      {
+        "name": "imageSrc",
+        "type": "string",
+        "defaultValue": "\"/media/heroes/hero-studio-monolith.jpg\"",
+        "description": "Studio object photograph displayed inside the plinth frame."
+      },
+      {
+        "name": "imageAlt",
+        "type": "string",
+        "defaultValue": "\"Sculptural monolithic acoustic object...\"",
+        "description": "Accessible alternative text for the studio photo."
+      },
+      {
+        "name": "plinthLabel",
+        "type": "string",
+        "defaultValue": "\"MONOLITH ONE · ANODIZED SLATE\"",
+        "description": "Tracked caption resting along the plinth base divider."
+      },
+      {
+        "name": "specs",
+        "type": "ObjectSpecItem[]",
+        "defaultValue": "[3 material specifications]",
+        "description": "Hairline key-value rows beneath the action buttons."
+      }
+    ],
+    "usageSnippet": "import HeroObjectShowcase from \"@/registry/components/hero-object-showcase\";\n\nexport default function Page() {\n  return <HeroObjectShowcase collection=\"ARCHIVE · 2026\" headline=\"Precision crafted daily objects.\" />;\n}",
+    "seo": {
+      "title": "Architectural Object Showcase Hero — Tenon UI",
+      "description": "Luxury minimalist React and Tailwind v4 hero showcasing sculptural studio photography on an architectural plinth with subtle floating motion and spec ledger.",
+      "keywords": [
+        "luxury product hero",
+        "minimalist object hero",
+        "hardware launch hero",
+        "plinth showcase",
+        "editorial ecommerce hero"
+      ]
+    },
+    "relatedSlugs": [
+      "hero-split-inset-review",
+      "hero-glass-cube",
+      "hero-background-image"
+    ],
+    "promptSpec": {
+      "purpose": "Present flagship hardware, furniture, audio gear, or limited editions with calm gallery poise and zero visual noise.",
+      "visualMood": "Quiet luxury, sculptural, museum-lit, refined industrial design.",
+      "layoutStructure": "Balanced 5/7 asymmetric split pairing tracked eyebrow, medium display title, pill CTAs, and hairline spec rows opposite a padded muted plinth framing a 4:3 studio photograph.",
+      "typographyAndColor": "Medium-weight tight-tracked sans headline, wide-tracked monospace captions, full-pill buttons, and restrained neutral tokens adapting smoothly between light alabaster and deep obsidian themes.",
+      "motionSpec": "Gentle 6-second infinite vertical float (-8px) on the framed photograph plate only; completely still under prefers-reduced-motion.",
+      "responsiveBehavior": "Stacks cleanly below lg with generous plinth padding stepping from p-4 on mobile to p-8 on tablet+.",
+      "adaptationNotes": "Use crisp studio lighting photography with consistent neutral backdrops to keep the architectural plinth calm and sculptural.",
+      "customizationHooks": [
+        "Swap aspect-[4/3] to aspect-square or aspect-[4/5] for tall sculptural pieces",
+        "Replace the spec rows with edition pricing and shipping window metadata",
+        "Add finish swatch buttons beneath the plinth base to swap imageSrc live",
+        "Adjust float amplitude or duration for even calmer museum stillness"
+      ]
+    },
+    "sourcePath": "src/registry/components/hero-object-showcase.tsx",
+    "codeSizeBytes": 5381,
+    "lineCount": 139
+  },
+  {
     "slug": "hero-parallax-gallery",
     "title": "Parallax Gallery Hero",
     "exportName": "HeroParallaxGallery",
@@ -5337,6 +13382,121 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "sourcePath": "src/registry/components/hero-parallax-gallery.tsx",
     "codeSizeBytes": 6607,
     "lineCount": 163
+  },
+  {
+    "slug": "hero-particle-morph",
+    "title": "Particle Morph Field Hero",
+    "exportName": "HeroParticleMorph",
+    "description": "Interactive Canvas2D particle drift hero whose subtle filaments and brand-tinted nodes smoothly coalesce around cursor movement behind centered headline copy.",
+    "category": "hero-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "particles",
+      "canvas",
+      "cursor",
+      "interactive",
+      "ai",
+      "ambient"
+    ],
+    "featured": true,
+    "trending": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "badge",
+        "type": "string",
+        "defaultValue": "\"Lathe Compute\"",
+        "description": "Icon pill displayed above the hero headline."
+      },
+      {
+        "name": "headline",
+        "type": "string",
+        "defaultValue": "\"Models that coalesce around real signal.\"",
+        "description": "Centered display heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Run low-latency spatial inference...\"",
+        "description": "Supporting paragraph beneath the display heading."
+      },
+      {
+        "name": "primaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Start a cluster\"",
+        "description": "Primary action button label."
+      },
+      {
+        "name": "primaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#cluster\"",
+        "description": "Primary button link destination."
+      },
+      {
+        "name": "secondaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Read architecture\"",
+        "description": "Secondary action button label."
+      },
+      {
+        "name": "secondaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#architecture\"",
+        "description": "Secondary button link destination."
+      },
+      {
+        "name": "particleCount",
+        "type": "number",
+        "defaultValue": "110",
+        "description": "Total number of orbiting particles clamped between 40 and 200."
+      }
+    ],
+    "usageSnippet": "import HeroParticleMorph from \"@/registry/components/hero-particle-morph\";\n\nexport default function Page() {\n  return <HeroParticleMorph particleCount={90} badge=\"Inference Lab\" />;\n}",
+    "seo": {
+      "title": "Particle Morph Field Hero — Tenon UI",
+      "description": "Interactive React and Tailwind v4 hero backed by a lightweight Canvas2D particle drift field that coalesces smoothly around cursor movement with dark mode.",
+      "keywords": [
+        "particle hero section",
+        "canvas particle morph",
+        "cursor reactive hero",
+        "ai landing page hero",
+        "interactive canvas react"
+      ]
+    },
+    "relatedSlugs": [
+      "hero-kinetic-matrix",
+      "sparkles-background",
+      "hero-wave-field"
+    ],
+    "promptSpec": {
+      "purpose": "Evoke intelligence, spatial networks, or real-time computation without heavy WebGL bundles or distracting neon clutter.",
+      "visualMood": "Atmospheric, intelligent, calm, and responsive with fine hairlines linking drifting nodes.",
+      "layoutStructure": "Centered max-w-4xl typographic stack over a full-bleed Canvas2D particle field softened by a radial background readability mask.",
+      "typographyAndColor": "High-weight negative-tracked display heading with muted supporting copy; Canvas2D observes dark mode toggles via MutationObserver and tints every third node with --brand.",
+      "motionSpec": "Golden-angle seeded particles gently circle home coordinates with damped spring velocity toward pointer proximity; freezes cleanly at rest under prefers-reduced-motion.",
+      "responsiveBehavior": "ResizeObserver recalculates canvas DPR scaling and re-seeds particle distribution smoothly across mobile and widescreen viewports.",
+      "adaptationNotes": "Keep particleCount under 140 on dense pages to guarantee low CPU usage during rapid pointer movement.",
+      "customizationHooks": [
+        "Adjust particleCount (40–200) for sparser or denser constellation webs",
+        "Increase filament distance threshold (86px) for richer mesh geometry",
+        "Replace the swirl equation with a tight magnetic ring or repulsion field",
+        "Customize the bottom monospace hint or remove it for an ultra-minimal layout"
+      ]
+    },
+    "sourcePath": "src/registry/components/hero-particle-morph.tsx",
+    "codeSizeBytes": 9621,
+    "lineCount": 298
   },
   {
     "slug": "hero-product-carousel",
@@ -5594,6 +13754,125 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "lineCount": 136
   },
   {
+    "slug": "hero-scroll-showcase",
+    "title": "Pinned Scroll Showcase Hero",
+    "exportName": "HeroScrollShowcase",
+    "description": "Two-column scroll-linked hero pairing a sticky headline, CTAs, and progress rail with rising stacked visual preview cards driven by Framer Motion useScroll.",
+    "category": "hero-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "scroll",
+      "sticky",
+      "showcase",
+      "split",
+      "cards",
+      "animated"
+    ],
+    "featured": false,
+    "trending": true,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/heroes/hero-02.webp",
+      "/media/heroes/hero-04.webp",
+      "/media/heroes/hero-06.webp"
+    ],
+    "props": [
+      {
+        "name": "badge",
+        "type": "string",
+        "defaultValue": "\"Canopy Workspace\"",
+        "description": "Icon pill displayed above the pinned headline."
+      },
+      {
+        "name": "headline",
+        "type": "string",
+        "defaultValue": "\"Write calmly. Review together. Ship without thrash.\"",
+        "description": "Sticky left-column display heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"A quiet document operating system...\"",
+        "description": "Supporting summary below the headline."
+      },
+      {
+        "name": "primaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Create workspace\"",
+        "description": "Primary action button label."
+      },
+      {
+        "name": "primaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#create\"",
+        "description": "Primary button URL."
+      },
+      {
+        "name": "secondaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"See templates\"",
+        "description": "Secondary action button label."
+      },
+      {
+        "name": "secondaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#templates\"",
+        "description": "Secondary button URL."
+      },
+      {
+        "name": "cards",
+        "type": "ScrollShowcaseCard[]",
+        "defaultValue": "[3 visual showcase cards]",
+        "description": "Right-column stacked cards animated subtly on vertical scroll."
+      }
+    ],
+    "usageSnippet": "import HeroScrollShowcase from \"@/registry/components/hero-scroll-showcase\";\n\nexport default function Page() {\n  return <HeroScrollShowcase badge=\"Async Docs\" />;\n}",
+    "seo": {
+      "title": "Pinned Scroll Showcase Hero — Tenon UI",
+      "description": "Two-part scroll-linked React and Tailwind v4 hero pairing sticky headline and CTAs with rising stacked preview cards using Framer Motion useScroll.",
+      "keywords": [
+        "scroll showcase hero",
+        "sticky split hero",
+        "framer motion useScroll",
+        "stacked cards hero",
+        "saas storytelling hero"
+      ]
+    },
+    "relatedSlugs": [
+      "hero-scroll-perspective",
+      "hero-tablet-scroll",
+      "feature-pinned-chapters"
+    ],
+    "promptSpec": {
+      "purpose": "Walk visitors through three sequential product pillars inside an editorial hero without forcing clicks or tab switching.",
+      "visualMood": "Calm, editorial, purposeful productivity SaaS with generous vertical breathing room and crisp card shadows.",
+      "layoutStructure": "12-column split using overflow-x-clip so the left 5-column intro stays sticky while 3 rounded-3xl 16:10 cards scroll past in the right 7 columns.",
+      "typographyAndColor": "Balanced display sans heading, monospace eyebrow indexes and tour counter, hairline progress bar, and semantic Tailwind v4 tokens.",
+      "motionSpec": "useScroll + useTransform smoothly shifts each card vertically and subtly scales from 0.96 -> 1 while updating the left progress hairline; static under prefers-reduced-motion.",
+      "responsiveBehavior": "Unpins automatically below lg and renders a clean vertical stack of headline followed by full-width showcase cards.",
+      "adaptationNotes": "Avoid wrapping this component in an ancestor with overflow: hidden or CSS sticky positioning will be disabled on desktop.",
+      "customizationHooks": [
+        "Add or remove showcase cards to tighten or extend the narrative tour",
+        "Swap static hero images for embedded UI mockups inside each card header",
+        "Adjust vertical translate offsets for subtler or more pronounced parallax drift",
+        "Link each card directly to dedicated feature deep-dive pages"
+      ]
+    },
+    "sourcePath": "src/registry/components/hero-scroll-showcase.tsx",
+    "codeSizeBytes": 6963,
+    "lineCount": 194
+  },
+  {
     "slug": "hero-split-inset-review",
     "title": "Split Inset Review Hero",
     "exportName": "HeroSplitInsetReview",
@@ -5760,6 +14039,250 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "lineCount": 173
   },
   {
+    "slug": "hero-staggered-wordmark",
+    "title": "Staggered Wordmark Hero",
+    "exportName": "HeroStaggeredWordmark",
+    "description": "Monumental split-line typographic hero revealing words with crisp spring mask clip transitions, hairline metadata bar, brand accent line, and replay button.",
+    "category": "hero-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "wordmark",
+      "typography",
+      "stagger",
+      "mask",
+      "foundry",
+      "editorial"
+    ],
+    "featured": true,
+    "trending": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"MARROW PRESS · FOUNDRY & ARCHIVE\"",
+        "description": "Left metadata label in the top hairline rule."
+      },
+      {
+        "name": "lines",
+        "type": "string[]",
+        "defaultValue": "[\"TYPOGRAPHY\", \"SHAPED FOR\", \"PERMANENCE\"]",
+        "description": "Array of display lines split and animated word by word."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Independent typefaces, architectural monographs...\"",
+        "description": "Editorial summary anchored along the bottom divider."
+      },
+      {
+        "name": "primaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"License typefaces\"",
+        "description": "Primary pill button label."
+      },
+      {
+        "name": "primaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#typefaces\"",
+        "description": "Primary button link destination."
+      },
+      {
+        "name": "secondaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"View specimens\"",
+        "description": "Secondary outlined pill button label."
+      },
+      {
+        "name": "secondaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#specimens\"",
+        "description": "Secondary button link destination."
+      },
+      {
+        "name": "locationLabel",
+        "type": "string",
+        "defaultValue": "\"ZÜRICH · EST. 2019\"",
+        "description": "Right metadata caption hidden on narrow viewports."
+      }
+    ],
+    "usageSnippet": "import HeroStaggeredWordmark from \"@/registry/components/hero-staggered-wordmark\";\n\nexport default function Page() {\n  return <HeroStaggeredWordmark lines={[\"BUILT\", \"FOR MODERN\", \"SYSTEMS\"]} />;\n}",
+    "seo": {
+      "title": "Staggered Wordmark Hero — Tenon UI",
+      "description": "Monumental React and Tailwind CSS v4 split-line typographic hero with spring mask clip word reveals, brand accent line, replay toggle, and dark mode.",
+      "keywords": [
+        "wordmark hero section",
+        "staggered text reveal",
+        "typographic hero",
+        "spring mask animation",
+        "foundry landing page"
+      ]
+    },
+    "relatedSlugs": [
+      "hero-wordmark-stage",
+      "hero-kinetic-type",
+      "hero-gradient-line-reveal"
+    ],
+    "promptSpec": {
+      "purpose": "Make an unforgettable pure-type opening statement for creative studios, type foundries, architecture practices, or flagship product launches.",
+      "visualMood": "Bold Swiss editorial, architectural, poster-scale confidence with crisp hairline anchors.",
+      "layoutStructure": "Max-w-6xl frame bounded by top metadata rule and bottom copy/CTA rule, giving full visual dominance to the fluid clamp() three-line uppercase wordmark.",
+      "typographyAndColor": "Fluid clamp(2.8rem, 9.2vw, 7.4rem) bold uppercase type at -0.055em tracking and 0.9 line height; middle line highlights with --brand token.",
+      "motionSpec": "Each word rises from y: 108% inside an overflow-hidden mask via staggered Framer Motion springs (stiffness 260, damping 28); includes an interactive replay button and respects prefers-reduced-motion.",
+      "responsiveBehavior": "Fluid clamp sizing keeps all lines balanced from 375px phones to ultrawide monitors while bottom summary and CTAs stack gracefully below lg.",
+      "adaptationNotes": "Keep each line to 1–2 concise words for monumental poster density without excessive vertical height.",
+      "customizationHooks": [
+        "Switch accent targeting from line index 1 to any word or remove for pure monochrome",
+        "Swap uppercase for sentence-case tight sans for softer SaaS brand voices",
+        "Add subtle horizontal cursor parallax across individual lines",
+        "Replace the replay trigger with a live specimen theme toggle"
+      ]
+    },
+    "sourcePath": "src/registry/components/hero-staggered-wordmark.tsx",
+    "codeSizeBytes": 5580,
+    "lineCount": 142
+  },
+  {
+    "slug": "hero-tablet-scroll",
+    "title": "Tablet Scroll Tilt Hero",
+    "exportName": "HeroTabletScroll",
+    "description": "Centered analytics hero framing a sleek tablet hardware bezel that smoothly tilts flat and scales into view on scroll using Framer Motion useScroll.",
+    "category": "hero-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "tablet",
+      "scroll",
+      "device",
+      "analytics",
+      "3d",
+      "animated"
+    ],
+    "featured": false,
+    "trending": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/features/analytics-dashboard.svg"
+    ],
+    "props": [
+      {
+        "name": "badge",
+        "type": "string",
+        "defaultValue": "\"Trellis Analytics\"",
+        "description": "Icon pill displayed above the hero headline."
+      },
+      {
+        "name": "headline",
+        "type": "string",
+        "defaultValue": "\"Executive notebooks built to travel smoothly...\"",
+        "description": "Centered display heading above the tablet stage."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Query live warehouse tables...\"",
+        "description": "Supporting paragraph beneath the heading."
+      },
+      {
+        "name": "primaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Open workspace\"",
+        "description": "Primary solid button label."
+      },
+      {
+        "name": "primaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#workspace\"",
+        "description": "Primary button URL."
+      },
+      {
+        "name": "secondaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Explore demo\"",
+        "description": "Secondary outlined button label."
+      },
+      {
+        "name": "secondaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#demo\"",
+        "description": "Secondary button URL."
+      },
+      {
+        "name": "screenSrc",
+        "type": "string",
+        "defaultValue": "\"/media/features/analytics-dashboard.svg\"",
+        "description": "Dashboard image or SVG rendered inside the tablet screen."
+      },
+      {
+        "name": "screenAlt",
+        "type": "string",
+        "defaultValue": "\"Trellis Analytics dashboard inside a sleek tablet frame...\"",
+        "description": "Accessible alternative text for the screen image."
+      },
+      {
+        "name": "deviceLabel",
+        "type": "string",
+        "defaultValue": "\"trellis.app/workspace/q4-review\"",
+        "description": "Subtle route caption shown in the inner browser bar."
+      }
+    ],
+    "usageSnippet": "import HeroTabletScroll from \"@/registry/components/hero-tablet-scroll\";\n\nexport default function Page() {\n  return <HeroTabletScroll deviceLabel=\"app.example.com/overview\" />;\n}",
+    "seo": {
+      "title": "Tablet Scroll Tilt Hero — Tenon UI",
+      "description": "Centered React and Tailwind v4 hero showcasing a sleek tablet bezel frame that flattens smoothly on scroll with Framer Motion 3D transforms and dark mode.",
+      "keywords": [
+        "tablet scroll hero",
+        "device bezel hero",
+        "3d tilt scroll react",
+        "analytics dashboard hero",
+        "framer motion tablet"
+      ]
+    },
+    "relatedSlugs": [
+      "hero-scroll-perspective",
+      "hero-video-scroll-scale",
+      "hero-image-bottom"
+    ],
+    "promptSpec": {
+      "purpose": "Present BI dashboards, mobile-first SaaS workspaces, or collaborative notebooks inside a recognizable tactile hardware silhouette.",
+      "visualMood": "Sleek, executive, luminous hardware-product presentation with balanced bezels and deep grounded shadows.",
+      "layoutStructure": "Centered header stack above a 1350px perspective stage holding a max-w-4xl rounded tablet frame with top camera bezel, inner URL bar, screen asset, and bottom home indicator.",
+      "typographyAndColor": "Clean negative-tracked sans heading, monospace URL bar caption, subtle radial brand glow, and semantic surface tokens across both themes.",
+      "motionSpec": "useScroll + useTransform smoothly drives rotateX (22deg -> 0deg), scale (0.92 -> 1), and y (30 -> 0) from start start to center center; flat immediately when prefers-reduced-motion is active.",
+      "responsiveBehavior": "Tablet bezel corner radii and padding scale down smoothly from sm+ to mobile without horizontal overflow.",
+      "adaptationNotes": "Swap screenSrc for any 16:10 or 4:3 product screenshot, SVG mockup, or interactive component preview.",
+      "customizationHooks": [
+        "Dial starting rotateX angle between 12deg and 26deg for desired drama",
+        "Replace the camera dot with a status badge for kiosk or POS demos",
+        "Remove the inner browser bar for native iPad app showcases",
+        "Tint the top brand radial wash via the --brand token"
+      ]
+    },
+    "sourcePath": "src/registry/components/hero-tablet-scroll.tsx",
+    "codeSizeBytes": 5996,
+    "lineCount": 146
+  },
+  {
     "slug": "hero-thumbnail-slideshow",
     "title": "Thumbnail Slideshow Hero",
     "exportName": "HeroThumbnailSlideshow",
@@ -5854,6 +14377,524 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "sourcePath": "src/registry/components/hero-thumbnail-slideshow.tsx",
     "codeSizeBytes": 9649,
     "lineCount": 237
+  },
+  {
+    "slug": "hero-type-window",
+    "title": "Type Window Crossfade Hero",
+    "exportName": "HeroTypeWindow",
+    "description": "Focused editorial hero framing rotating key value phrases inside a hairline rounded pill window with smooth blur-crossfade transitions and selectable tabs.",
+    "category": "hero-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "editorial",
+      "typography",
+      "window",
+      "blur",
+      "rotating",
+      "minimal"
+    ],
+    "featured": false,
+    "trending": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "badge",
+        "type": "string",
+        "defaultValue": "\"Quarry Research Studio\"",
+        "description": "Icon pill displayed above the editorial headline."
+      },
+      {
+        "name": "leadText",
+        "type": "string",
+        "defaultValue": "\"Turn scattered\"",
+        "description": "Static phrase leading into the animated window pill."
+      },
+      {
+        "name": "phrases",
+        "type": "string[]",
+        "defaultValue": "[4 research input phrases]",
+        "description": "Array of value phrases cycled inside the rounded window pill."
+      },
+      {
+        "name": "trailText",
+        "type": "string",
+        "defaultValue": "\"into decisions teams trust.\"",
+        "description": "Closing line following the animated window pill."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Cluster qualitative notes...\"",
+        "description": "Supporting summary below the headline."
+      },
+      {
+        "name": "primaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Start synthesizing\"",
+        "description": "Primary pill button text."
+      },
+      {
+        "name": "primaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#start\"",
+        "description": "Primary button URL."
+      },
+      {
+        "name": "secondaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Explore sample brief\"",
+        "description": "Secondary outlined pill button text."
+      },
+      {
+        "name": "secondaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#sample\"",
+        "description": "Secondary button URL."
+      },
+      {
+        "name": "intervalMs",
+        "type": "number",
+        "defaultValue": "2800",
+        "description": "Auto-rotation duration in milliseconds between phrases."
+      }
+    ],
+    "usageSnippet": "import HeroTypeWindow from \"@/registry/components/hero-type-window\";\n\nexport default function Page() {\n  return <HeroTypeWindow phrases={[\"raw metrics\", \"user feedback\", \"team notes\"]} />;\n}",
+    "seo": {
+      "title": "Type Window Crossfade Hero — Tenon UI",
+      "description": "Focused editorial React and Tailwind v4 hero framing rotating phrases inside a hairline rounded pill window with Framer Motion blur crossfade.",
+      "keywords": [
+        "type window hero",
+        "blur crossfade text",
+        "rotating phrase hero",
+        "editorial saas hero",
+        "minimal pill headline"
+      ]
+    },
+    "relatedSlugs": [
+      "hero-kinetic-type",
+      "hero-staggered-wordmark",
+      "hero-gradient-line-reveal"
+    ],
+    "promptSpec": {
+      "purpose": "Articulate multiple product inputs, audiences, or workflows inside one calm, instantly scannable editorial sentence.",
+      "visualMood": "Quiet, intelligent, refined software journalism with soft ambient warmth and tactile hairline pill framing.",
+      "layoutStructure": "Centered max-w-5xl single column pairing icon badge, multi-line headline with inline pill window, description, dual pill CTAs, and clickable phrase selector tabs.",
+      "typographyAndColor": "Medium-weight display sans with -0.035em tracking contrasted against a semibold brand-colored rotating phrase inside a crisp card-surface pill.",
+      "motionSpec": "AnimatePresence mode=\"wait\" crossfades opacity, subtle vertical offset (8px), and soft 6px blur over 0.34s; auto-cycles on intervalMs and freezes under prefers-reduced-motion.",
+      "responsiveBehavior": "Window pill wraps smoothly onto its own line when needed on compact 375px screens without clipping phrase text.",
+      "adaptationNotes": "Choose phrases of roughly equal length (2–3 words) so surrounding headline rhythm remains calm during transitions.",
+      "customizationHooks": [
+        "Tune intervalMs between 2200ms and 4500ms for preferred reading pace",
+        "Swap rounded-full on the window container for rounded-xl for a sharper technical feel",
+        "Replace the blur filter with a pure vertical slide for zero GPU filter cost",
+        "Add subtle icon prefixes inside each rotating phrase state"
+      ]
+    },
+    "sourcePath": "src/registry/components/hero-type-window.tsx",
+    "codeSizeBytes": 5850,
+    "lineCount": 150
+  },
+  {
+    "slug": "hero-video-bg-cinematic",
+    "title": "Cinematic Video Backdrop Hero",
+    "exportName": "HeroVideoBgCinematic",
+    "description": "Atmospheric dark hero backed by a local poster with subtle Ken Burns drift, optional videoSrc streaming prop, high-contrast scrims, and showreel modal.",
+    "category": "hero-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "video",
+      "cinematic",
+      "dark",
+      "modal",
+      "ken-burns",
+      "film"
+    ],
+    "featured": true,
+    "trending": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/heroes/hero-dark-01.webp"
+    ],
+    "props": [
+      {
+        "name": "badge",
+        "type": "string",
+        "defaultValue": "\"Nocturne Film · Reel 2026\"",
+        "description": "Translucent glass eyebrow pill above the headline."
+      },
+      {
+        "name": "headline",
+        "type": "string",
+        "defaultValue": "\"Stories graded for the dark room and the big frame.\"",
+        "description": "Large high-contrast display heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Boutique cinematography, color science...\"",
+        "description": "Supporting narrative paragraph."
+      },
+      {
+        "name": "posterSrc",
+        "type": "string",
+        "defaultValue": "\"/media/heroes/hero-dark-01.webp\"",
+        "description": "Default still backdrop image and video poster path."
+      },
+      {
+        "name": "posterAlt",
+        "type": "string",
+        "defaultValue": "\"Atmospheric cinematic still backdrop...\"",
+        "description": "Accessible alt text for the backdrop poster."
+      },
+      {
+        "name": "videoSrc",
+        "type": "string | undefined",
+        "defaultValue": "undefined",
+        "description": "Optional video URL; when provided, auto-renders a looping muted video backdrop and playable modal."
+      },
+      {
+        "name": "primaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Commission a film\"",
+        "description": "Secondary frosted action button label."
+      },
+      {
+        "name": "primaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#commission\"",
+        "description": "Secondary action link destination."
+      },
+      {
+        "name": "playButtonLabel",
+        "type": "string",
+        "defaultValue": "\"Watch showreel\"",
+        "description": "Label on the modal trigger button."
+      },
+      {
+        "name": "reelDuration",
+        "type": "string",
+        "defaultValue": "\"02:14\"",
+        "description": "Monospace runtime shown inside the play trigger."
+      },
+      {
+        "name": "modalTitle",
+        "type": "string",
+        "defaultValue": "\"Nocturne Film — Director's Reel 2026\"",
+        "description": "Dialog header label when the preview modal opens."
+      }
+    ],
+    "usageSnippet": "import HeroVideoBgCinematic from \"@/registry/components/hero-video-bg-cinematic\";\n\nexport default function Page() {\n  return <HeroVideoBgCinematic posterSrc=\"/media/heroes/hero-dark-01.webp\" videoSrc=\"/videos/reel.mp4\" />;\n}",
+    "seo": {
+      "title": "Cinematic Video Backdrop Hero — Tenon UI",
+      "description": "Atmospheric dark React and Tailwind v4 hero with Ken Burns backdrop drift, optional videoSrc streaming prop, high-contrast scrim, and preview modal.",
+      "keywords": [
+        "cinematic video hero",
+        "dark backdrop hero",
+        "ken burns hero",
+        "showreel modal hero",
+        "film studio landing page"
+      ]
+    },
+    "relatedSlugs": [
+      "hero-background-image",
+      "hero-video-scroll-scale",
+      "hero-object-showcase"
+    ],
+    "promptSpec": {
+      "purpose": "Open film houses, hardware flagships, or luxury launches with widescreen cinema atmosphere while remaining zero-bloat when no video file is loaded yet.",
+      "visualMood": "Moody, widescreen, theatrical, high-contrast dark studio presentation with crisp frosted glass controls.",
+      "layoutStructure": "Bottom-anchored editorial stack inside a min-h-[680px] full-bleed dark frame with dual directional gradient scrims and an accessible full-screen modal dialog.",
+      "typographyAndColor": "Deliberately dark cinema canvas with white display type, muted zinc copy, translucent white pill controls, and subtle brand icon accent.",
+      "motionSpec": "24-second gentle Ken Burns scale/pan loop (1 -> 1.07) powered by Framer Motion plus smooth modal opacity/scale transitions; pauses completely under prefers-reduced-motion.",
+      "responsiveBehavior": "Adapts from min-h-[600px] on mobile to min-h-[680px] on sm+ with wrapped action buttons and responsive 16:9 modal sizing.",
+      "adaptationNotes": "Only pass videoSrc once you have an optimized compressed MP4/WebM; by default the poster image delivers full visual impact with zero video download weight.",
+      "customizationHooks": [
+        "Supply a compressed WebM/MP4 via videoSrc for live ambient motion and modal playback",
+        "Swap gradient scrim stops to center-align headlines over symmetric frames",
+        "Change reelDuration and modalTitle to match product demo walkthroughs",
+        "Add subtle film-grain overlay texture for analog editorial warmth"
+      ]
+    },
+    "sourcePath": "src/registry/components/hero-video-bg-cinematic.tsx",
+    "codeSizeBytes": 8863,
+    "lineCount": 223
+  },
+  {
+    "slug": "hero-video-scroll-scale",
+    "title": "Scroll-Scale Media Launch Hero",
+    "exportName": "HeroVideoScrollScale",
+    "description": "Centered product launch hero where a rounded 16:9 media frame backed by a prism poster or optional videoSrc smoothly scales wider as the page scrolls.",
+    "category": "hero-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "video",
+      "scroll",
+      "scale",
+      "launch",
+      "media",
+      "animated"
+    ],
+    "featured": true,
+    "trending": true,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/heroes/hero-glass-prism.jpg"
+    ],
+    "props": [
+      {
+        "name": "badge",
+        "type": "string",
+        "defaultValue": "\"Prism Optics Engine\"",
+        "description": "Icon pill displayed above the launch headline."
+      },
+      {
+        "name": "headline",
+        "type": "string",
+        "defaultValue": "\"Color fidelity built to expand with the frame.\"",
+        "description": "Centered display heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Real-time HDR grading, spectral lens emulation...\"",
+        "description": "Supporting summary beneath the heading."
+      },
+      {
+        "name": "primaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Try Prism free\"",
+        "description": "Primary pill button label."
+      },
+      {
+        "name": "primaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#try\"",
+        "description": "Primary button URL."
+      },
+      {
+        "name": "secondaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Watch keynote\"",
+        "description": "Secondary outlined pill button label."
+      },
+      {
+        "name": "secondaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#keynote\"",
+        "description": "Secondary button URL."
+      },
+      {
+        "name": "posterUrl",
+        "type": "string",
+        "defaultValue": "\"/media/heroes/hero-glass-prism.jpg\"",
+        "description": "Default still preview image and video poster."
+      },
+      {
+        "name": "posterAlt",
+        "type": "string",
+        "defaultValue": "\"Refracted glass prism showcase still...\"",
+        "description": "Accessible alt text for the preview image."
+      },
+      {
+        "name": "videoSrc",
+        "type": "string | undefined",
+        "defaultValue": "undefined",
+        "description": "Optional MP4/WebM source; renders a muted looping video element only when passed."
+      },
+      {
+        "name": "caption",
+        "type": "string",
+        "defaultValue": "\"PRISM 4.0 · REAL-TIME SPECTRAL PIPELINE\"",
+        "description": "Tracked uppercase label inside the bottom overlay strip."
+      },
+      {
+        "name": "durationLabel",
+        "type": "string",
+        "defaultValue": "\"01:48 PREVIEW\"",
+        "description": "Monospace runtime pill on the bottom right corner."
+      }
+    ],
+    "usageSnippet": "import HeroVideoScrollScale from \"@/registry/components/hero-video-scroll-scale\";\n\nexport default function Page() {\n  return <HeroVideoScrollScale posterUrl=\"/media/heroes/hero-glass-prism.jpg\" />;\n}",
+    "seo": {
+      "title": "Scroll-Scale Media Launch Hero — Tenon UI",
+      "description": "Centered React and Tailwind v4 launch hero where a rounded 16:9 media frame scales wider on scroll using Framer Motion useScroll and optional videoSrc.",
+      "keywords": [
+        "scroll scale hero",
+        "video launch hero",
+        "framer motion scale",
+        "product reveal hero",
+        "media preview hero"
+      ]
+    },
+    "relatedSlugs": [
+      "hero-video-bg-cinematic",
+      "hero-tablet-scroll",
+      "hero-scroll-perspective"
+    ],
+    "promptSpec": {
+      "purpose": "Deliver a tactile keynote-style product reveal where the hero media canvas swells gracefully wider as the reader begins scrolling.",
+      "visualMood": "Luminous, focused, cinematic launch presentation with crisp rounded corners and restrained overlay metadata.",
+      "layoutStructure": "Centered header block above a max-w-5xl rounded-[2rem] 16:9 media container holding either an image poster or optional looping video with a bottom play badge overlay.",
+      "typographyAndColor": "High-weight negative-tracked sans heading, pill action buttons, white glass overlay badges, and semantic light/dark surface variables.",
+      "motionSpec": "useScroll + useTransform smoothly expands scale (0.84 -> 1) and lifts y (28 -> 0) over the opening scroll segment; flat full scale under prefers-reduced-motion.",
+      "responsiveBehavior": "Aspect ratio stays locked at 16:9 across mobile through wide desktop while bottom metadata wraps cleanly on narrow screens.",
+      "adaptationNotes": "Pass videoSrc to enable silent looping background footage while keeping posterUrl for instant first paint.",
+      "customizationHooks": [
+        "Adjust initial scale (0.78–0.92) for stronger or calmer zoom expansion",
+        "Attach an onClick handler to open the full keynote inside a lightbox modal",
+        "Swap aspect-[16/9] for aspect-[21/9] to achieve an anamorphic trailer frame",
+        "Replace the play overlay with live product telemetry chips"
+      ]
+    },
+    "sourcePath": "src/registry/components/hero-video-scroll-scale.tsx",
+    "codeSizeBytes": 5761,
+    "lineCount": 151
+  },
+  {
+    "slug": "hero-wave-field",
+    "title": "Sine Wave Field Hero",
+    "exportName": "HeroWaveField",
+    "description": "Atmospheric hero backed by a smooth lightweight Canvas2D sine-wave ribbon field that adapts automatically to light and dark themes with zero WebGL overhead.",
+    "category": "hero-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "wave",
+      "canvas",
+      "audio",
+      "ambient",
+      "minimal",
+      "animated"
+    ],
+    "featured": false,
+    "trending": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "badge",
+        "type": "string",
+        "defaultValue": "\"Tidewater Spatial Audio\"",
+        "description": "Icon pill displayed above the hero headline."
+      },
+      {
+        "name": "headline",
+        "type": "string",
+        "defaultValue": "\"Adaptive acoustics sculpted in real time.\"",
+        "description": "Centered display heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Low-latency DSP engines...\"",
+        "description": "Supporting paragraph beneath the display heading."
+      },
+      {
+        "name": "primaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Download SDK\"",
+        "description": "Primary pill button label."
+      },
+      {
+        "name": "primaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#sdk\"",
+        "description": "Primary button URL."
+      },
+      {
+        "name": "secondaryCtaLabel",
+        "type": "string",
+        "defaultValue": "\"Audition demos\"",
+        "description": "Secondary outlined pill button label."
+      },
+      {
+        "name": "secondaryCtaHref",
+        "type": "string",
+        "defaultValue": "\"#demos\"",
+        "description": "Secondary button URL."
+      },
+      {
+        "name": "specs",
+        "type": "Array<{ label: string; value: string }>",
+        "defaultValue": "[3 audio DSP specs]",
+        "description": "Compact frosted metrics bar anchored beneath the buttons."
+      }
+    ],
+    "usageSnippet": "import HeroWaveField from \"@/registry/components/hero-wave-field\";\n\nexport default function Page() {\n  return <HeroWaveField badge=\"Acoustic Engine\" />;\n}",
+    "seo": {
+      "title": "Sine Wave Field Hero — Tenon UI",
+      "description": "Atmospheric React and Tailwind CSS v4 hero backed by a smooth Canvas2D sine-wave ribbon field adapting automatically to light and dark mode themes.",
+      "keywords": [
+        "wave field hero",
+        "canvas sine wave",
+        "audio landing hero",
+        "ambient hero background",
+        "lightweight canvas react"
+      ]
+    },
+    "relatedSlugs": [
+      "flowing-lines-background",
+      "hero-particle-morph",
+      "soft-aurora-background"
+    ],
+    "promptSpec": {
+      "purpose": "Frame audio tools, signal-processing SDKs, wellness products, or calm developer platforms with fluid harmonic motion and minimal visual weight.",
+      "visualMood": "Serene, harmonic, technical, luminous, effortlessly modern across both light and dark canvases.",
+      "layoutStructure": "Centered max-w-5xl typographic stack and frosted bottom specification pill floating above a full-bleed Canvas2D field with 7 overlapping sine ribbons.",
+      "typographyAndColor": "High-weight negative-tracked sans heading, pill buttons, monospace spec figures; Canvas2D observes .dark class changes via MutationObserver to re-tint --brand and --foreground strokes instantly.",
+      "motionSpec": "Enveloped dual-harmonic sine equations flow continuously in requestAnimationFrame with edge damping; stops cleanly on a crisp static chord when prefers-reduced-motion is active.",
+      "responsiveBehavior": "ResizeObserver scales DPR up to 2x and adapts ribbon step resolution smoothly from compact mobile screens to ultrawide monitors.",
+      "adaptationNotes": "Increase ribbonCount slightly or add subtle stroke fill gradients beneath the center ribbon for a fuller liquid look.",
+      "customizationHooks": [
+        "Adjust ribbonCount (5–12) and amplitude multiplier for calmer or livelier motion",
+        "Swap the center icon badge for music, voice, or telemetry symbols",
+        "Add subtle pointer-Y modulation to bend wave amplitude live on hover",
+        "Change --brand CSS variable to re-harmonize the core ribbons instantaneously"
+      ]
+    },
+    "sourcePath": "src/registry/components/hero-wave-field.tsx",
+    "codeSizeBytes": 7750,
+    "lineCount": 224
   },
   {
     "slug": "hero-wordmark-stage",
@@ -5985,6 +15026,90 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "lineCount": 122
   },
   {
+    "slug": "horizon-grid-panel",
+    "title": "Architectural Horizon Grid Panel",
+    "exportName": "HorizonGridPanel",
+    "description": "Four-column hairline-joined feature panel set above a subtle CSS perspective horizon grid backdrop with staggered entrance reveals.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "features",
+      "horizon",
+      "grid",
+      "perspective",
+      "architectural",
+      "framer-motion"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Horizon Grid\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Engineered for speed across every layer\"",
+        "description": "Main section heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"A crisp architectural grid panel...\"",
+        "description": "Supporting paragraph."
+      }
+    ],
+    "usageSnippet": "import { HorizonGridPanel } from \"@/registry/components/horizon-grid-panel\";\n\nexport default function Demo() {\n  return <HorizonGridPanel />;\n}",
+    "seo": {
+      "title": "Architectural Horizon Grid Panel — Tenon UI",
+      "description": "Developer-focused React and Tailwind v4 feature panel with a subtle CSS 3D perspective horizon grid backdrop and hairline-joined metric cells.",
+      "keywords": [
+        "horizon grid panel",
+        "perspective grid css",
+        "hairline feature grid",
+        "tailwind developer ui",
+        "framer motion panel"
+      ]
+    },
+    "relatedSlugs": [
+      "stats-simple-grid",
+      "feature-centered-grid",
+      "feature-signal-flow",
+      "cta-builder-stage"
+    ],
+    "promptSpec": {
+      "purpose": "Frame four headline engineering metrics above an understated architectural depth floor.",
+      "visualMood": "Precision technical horizon using faint masked perspective grid lines and 1px gap-joined card cells.",
+      "layoutStructure": "Max-w-6xl header over a 4-column gap-px bg-border panel resting above a masked CSS rotateX(55deg) grid floor.",
+      "typographyAndColor": "Semantic tokens keeping the grid whisper-quiet across light and dark mode with brand icons and tabular values.",
+      "motionSpec": "Staggered whileInView fade-and-rise (60ms offset) honoring useReducedMotion.",
+      "responsiveBehavior": "Flows from 1 → 2 → 4 columns cleanly across mobile, sm, and lg breakpoints.",
+      "adaptationNotes": "Zero canvas or WebGL cost—perspective horizon uses pure CSS linear gradients and mask-image.",
+      "customizationHooks": [
+        "Accept items prop for dynamic KPI injection",
+        "Tint horizon lines subtly with --brand",
+        "Flip perspective origin to top for header bands"
+      ]
+    },
+    "sourcePath": "src/registry/components/horizon-grid-panel.tsx",
+    "codeSizeBytes": 4213,
+    "lineCount": 95
+  },
+  {
     "slug": "hover-ripple-field",
     "title": "Hover Ripple Field",
     "exportName": "HoverRippleField",
@@ -6094,6 +15219,112 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "sourcePath": "src/registry/components/hover-ripple-field.tsx",
     "codeSizeBytes": 11187,
     "lineCount": 323
+  },
+  {
+    "slug": "integrations-grid",
+    "title": "Integrations Grid",
+    "exportName": "IntegrationsGrid",
+    "description": "Clean 4x2 hairline-bordered integration tile grid featuring Lucide icons, tool category tags, status badges, and hover arrow cues.",
+    "category": "logo-clouds",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "integrations",
+      "logo-cloud",
+      "grid",
+      "directory",
+      "server-component",
+      "badges"
+    ],
+    "featured": true,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Integrations\"",
+        "description": "Short uppercase label rendered above the main heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Connect the stack your team already runs\"",
+        "description": "Section title describing the integration ecosystem."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Drop-in connectors for CI pipelines, warehouses, identity providers, and billing systems with zero glue scripts.\"",
+        "description": "Concise supporting paragraph below the heading."
+      },
+      {
+        "name": "actionLabel",
+        "type": "string",
+        "defaultValue": "\"Browse directory\"",
+        "description": "Label for the top-right outlined action button."
+      },
+      {
+        "name": "actionHref",
+        "type": "string",
+        "defaultValue": "\"#directory\"",
+        "description": "Destination link for the top-right action button."
+      },
+      {
+        "name": "items",
+        "type": "IntegrationItem[]",
+        "defaultValue": "8 default connector items",
+        "description": "Array of integration objects with icon key, status badge, category tag, description, and optional href."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional extra Tailwind classes merged on the outer section."
+      }
+    ],
+    "usageSnippet": "import { IntegrationsGrid } from \"@/components/integrations-grid\";\n\nexport default function Page() {\n  return <IntegrationsGrid />;\n}",
+    "seo": {
+      "title": "Integrations Grid 4x2 Section | Tenon UI",
+      "description": "A hairline-bordered 4x2 integration directory grid with Lucide icons, status badges, category labels, and hover arrows for Next.js and Tailwind CSS v4.",
+      "keywords": [
+        "integrations grid",
+        "tailwind integration cards",
+        "react logo cloud",
+        "saas connector grid"
+      ]
+    },
+    "relatedSlugs": [
+      "logos-integration-tiles",
+      "logos-tiered-board",
+      "logos-split"
+    ],
+    "promptSpec": {
+      "purpose": "Present eight core product integrations in a scannable, hairline-bordered directory grid that signals ecosystem breadth and maturity.",
+      "visualMood": "Crisp, technical, architectural, and understated with zero visual noise or drop-shadow clutter.",
+      "layoutStructure": "Centered max-w-6xl container with a split header (eyebrow, heading, description on the left; outlined directory button on the right) over a seamless 4x2 grid constructed with 1px gap-px border dividers.",
+      "typographyAndColor": "Uses semantic Tailwind v4 tokens (bg-background, bg-card, bg-border, text-foreground, text-muted-foreground) with mono uppercase micro-labels for categories and subtle brand-tinted pills for Native status badges.",
+      "motionSpec": "Static Server Component with no JS animation runtime; hover states use lightweight CSS background transitions and diagonal ArrowUpRight icon nudges.",
+      "responsiveBehavior": "Collapses cleanly from 4 columns on desktop (lg) to 2 columns on tablet (sm) and a single vertical stack on mobile viewports.",
+      "adaptationNotes": "Swap the items prop and ICON_MAP entries to showcase any connector catalog, API ecosystem, or partner module set.",
+      "customizationHooks": [
+        "Replace STATUS_CLASS_MAP to add custom status tiers like Enterprise or Deprecated.",
+        "Extend IntegrationIconName and ICON_MAP with additional Lucide icons.",
+        "Adjust lg:grid-cols-4 to lg:grid-cols-3 when displaying six or nine integrations.",
+        "Pass empty actionLabel to omit the top-right directory button."
+      ]
+    },
+    "sourcePath": "src/registry/components/integrations-grid.tsx",
+    "codeSizeBytes": 7766,
+    "lineCount": 235
   },
   {
     "slug": "interactive-globe",
@@ -6216,6 +15447,1632 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "lineCount": 631
   },
   {
+    "slug": "kinetic-features-panel",
+    "title": "Kinetic Interactive Features Panel",
+    "exportName": "KineticFeaturesPanel",
+    "description": "Animated split feature panel with a shared layoutId vertical accent bar driving smooth horizontal content slides and ambient glow.",
+    "category": "feature-sections",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "features",
+      "kinetic",
+      "tabs",
+      "interactive",
+      "framer-motion",
+      "accent-bar"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Kinetic Panel\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Fluid interaction meets disciplined engineering\"",
+        "description": "Section title."
+      },
+      {
+        "name": "items",
+        "type": "KineticFeatureItem[]",
+        "defaultValue": "DEFAULT_ITEMS",
+        "description": "Selectable feature tabs with headline, body, badge, and benchmark stat."
+      }
+    ],
+    "usageSnippet": "import { KineticFeaturesPanel } from \"@/registry/components/kinetic-features-panel\";\n\nexport default function Demo() {\n  return <KineticFeaturesPanel />;\n}",
+    "seo": {
+      "title": "Kinetic Interactive Features Panel — Tenon UI",
+      "description": "Sleek React and Tailwind v4 interactive feature switcher featuring a spring layoutId accent bar, sliding Framer Motion detail cards, and ambient glow.",
+      "keywords": [
+        "kinetic features panel",
+        "animated tab panel",
+        "layoutId accent bar",
+        "framer motion features",
+        "tailwind tabs"
+      ]
+    },
+    "relatedSlugs": [
+      "feature-capability-rail",
+      "feature-premium-saas-showcase",
+      "feature-glow-card-grid",
+      "horizon-grid-panel"
+    ],
+    "promptSpec": {
+      "purpose": "Present four technical differentiators cleanly with crisp tactile feedback and subtle corner ambient light.",
+      "visualMood": "Precision modern SaaS panel pairing quiet stacked tabs with a softly illuminated display card.",
+      "layoutStructure": "Max-w-6xl 12-column grid (5 cols vertical tab buttons with layoutId bar, 7 cols relative glow card with AnimatePresence content).",
+      "typographyAndColor": "Semantic tokens with brand icon/bar highlights, subtle blurred brand radial orb, and primary action CTA.",
+      "motionSpec": "Spring layoutId left bar plus AnimatePresence mode=wait horizontal slide (x: 14→0 / 0→-14, 0.24s); respects useReducedMotion.",
+      "responsiveBehavior": "Stacks tablist cleanly above detail card below lg breakpoint.",
+      "adaptationNotes": "Great lightweight alternative to heavy screenshot carousels on developer tool homepages.",
+      "customizationHooks": [
+        "Add auto-advance timer with pause-on-hover",
+        "Embed compact code block inside each detail view",
+        "Add keyboard Up/Down arrow tab switching"
+      ]
+    },
+    "sourcePath": "src/registry/components/kinetic-features-panel.tsx",
+    "codeSizeBytes": 7529,
+    "lineCount": 155
+  },
+  {
+    "slug": "listing-amenity-grid",
+    "title": "Property & Space Amenity Grid",
+    "exportName": "ListingAmenityGrid",
+    "description": "Four-column listing amenity checklist pairing crisp Lucide icon tiles, concise descriptions, and Included vs. Add-on status pills.",
+    "category": "articles-case-studies",
+    "family": "Dynamic & Media",
+    "tags": [
+      "listing",
+      "amenities",
+      "property",
+      "coworking",
+      "icons",
+      "grid"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "sm",
+    "assets": [],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Workspace amenities\"",
+        "description": "Section title."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "defaultValue": "\"Everything required for...\"",
+        "description": "Short supporting copy."
+      },
+      {
+        "name": "amenities",
+        "type": "AmenityItem[]",
+        "defaultValue": "DEFAULT_AMENITIES",
+        "description": "List of amenity entries with included status."
+      }
+    ],
+    "usageSnippet": "import { ListingAmenityGrid } from \"@/registry/components/listing-amenity-grid\";\n\nexport default function Demo() {\n  return <ListingAmenityGrid />;\n}",
+    "seo": {
+      "title": "Property & Space Amenity Grid — Tenon UI",
+      "description": "Four-column React amenity grid for real estate, coworking, and hospitality listings with status badges and dark mode in Tailwind CSS v4.",
+      "keywords": [
+        "amenity grid ui",
+        "property listing amenities",
+        "tailwind icon checklist",
+        "coworking features react",
+        "nextjs listing"
+      ]
+    },
+    "relatedSlugs": [
+      "listing-detail",
+      "listing-grid",
+      "services-module-grid",
+      "feature-centered-grid"
+    ],
+    "promptSpec": {
+      "purpose": "Summarize physical space or rental perks clearly with immediate visual distinction between standard and optional add-ons.",
+      "visualMood": "Clean hospitality and workspace specification grid using soft card borders and subtle emerald availability badges.",
+      "layoutStructure": "Intro header above a 4-column responsive grid of rounded-2xl cards with icon chip, status badge, label, and short detail line.",
+      "typographyAndColor": "Semantic tokens, static Lucide icons colored with brand token, emerald/muted status pills with dark-mode overrides.",
+      "motionSpec": "Static Server Component with crisp border hover state.",
+      "responsiveBehavior": "Flows 1 column (mobile) → 2 columns (sm) → 4 columns (lg).",
+      "adaptationNotes": "Maintain explicit icon union switching so bundlers tree-shake unused icons cleanly.",
+      "customizationHooks": [
+        "Filter between Included and Add-on items",
+        "Add tooltip details for capacity or pricing",
+        "Pair directly below ListingDetail"
+      ]
+    },
+    "sourcePath": "src/registry/components/listing-amenity-grid.tsx",
+    "codeSizeBytes": 4325,
+    "lineCount": 105
+  },
+  {
+    "slug": "listing-careers-board",
+    "title": "Searchable Careers Job Board",
+    "exportName": "ListingCareersBoard",
+    "description": "Filterable open-roles directory with department tabs, live search input, compensation column, and clean empty-state recovery.",
+    "category": "articles-case-studies",
+    "family": "Dynamic & Media",
+    "tags": [
+      "careers",
+      "jobs",
+      "board",
+      "search",
+      "filter",
+      "directory"
+    ],
+    "featured": true,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Open roles\"",
+        "description": "Primary title above the careers board."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "defaultValue": "\"Small senior teams...\"",
+        "description": "Short culture description."
+      },
+      {
+        "name": "openings",
+        "type": "JobOpening[]",
+        "defaultValue": "DEFAULT_OPENINGS",
+        "description": "Array of open position rows."
+      }
+    ],
+    "usageSnippet": "import { ListingCareersBoard } from \"@/registry/components/listing-careers-board\";\n\nexport default function Demo() {\n  return <ListingCareersBoard />;\n}",
+    "seo": {
+      "title": "Searchable Careers Job Board Component — Tenon UI",
+      "description": "Clean React and Tailwind CSS v4 careers job board featuring department tabs, live title/location search, salary bands, and empty-state reset.",
+      "keywords": [
+        "careers job board ui",
+        "tailwind job listing",
+        "searchable roles react",
+        "hiring page section",
+        "nextjs careers"
+      ]
+    },
+    "relatedSlugs": [
+      "team-grid-default",
+      "article-event-cards",
+      "listing-grid",
+      "content-category-filter"
+    ],
+    "promptSpec": {
+      "purpose": "Help candidates quickly filter open positions by team or location and scan transparent salary bands.",
+      "visualMood": "Focused high-signal product hiring board with pill tabs, rounded search bar, and clean divided list rows.",
+      "layoutStructure": "Header with live count badge, filter toolbar (department tabs + search input), and rounded bordered list table of clickable role rows.",
+      "typographyAndColor": "Semantic tokens, tabular compensation numbers, brand hover accent, and accessible focus outline.",
+      "motionSpec": "Subtle hover background tint and arrow shift; zero heavy animation dependencies.",
+      "responsiveBehavior": "Department tabs wrap above full-width search below lg; table collapses cleanly into stacked cards on mobile.",
+      "adaptationNotes": "Include a dedicated empty state with a one-click reset button when filters return zero roles.",
+      "customizationHooks": [
+        "Add remote-only toggle switch",
+        "Fetch openings from Ashby, Greenhouse, or Lever API",
+        "Group rows under department headers"
+      ]
+    },
+    "sourcePath": "src/registry/components/listing-careers-board.tsx",
+    "codeSizeBytes": 7854,
+    "lineCount": 175
+  },
+  {
+    "slug": "listing-detail",
+    "title": "Interactive Space Listing Detail",
+    "exportName": "ListingDetail",
+    "description": "Two-column property or venue detail view with clickable thumbnail gallery, rating chip, checklist highlights, and booking CTA panel.",
+    "category": "articles-case-studies",
+    "family": "Dynamic & Media",
+    "tags": [
+      "listing",
+      "detail",
+      "gallery",
+      "booking",
+      "venue",
+      "real-estate"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/heroes/hero-01.webp",
+      "/media/heroes/hero-02.webp",
+      "/media/heroes/hero-03.webp",
+      "/media/heroes/hero-08.webp"
+    ],
+    "props": [
+      {
+        "name": "title",
+        "type": "string",
+        "defaultValue": "\"Northlight Glass Studio...\"",
+        "description": "Listing headline."
+      },
+      {
+        "name": "location",
+        "type": "string",
+        "defaultValue": "\"Copenhagen · Vesterbro...\"",
+        "description": "City and neighborhood line."
+      },
+      {
+        "name": "pricePerDay",
+        "type": "number",
+        "defaultValue": "640",
+        "description": "Daily booking rate."
+      },
+      {
+        "name": "images",
+        "type": "string[]",
+        "defaultValue": "DEFAULT_IMAGES",
+        "description": "Gallery image URLs."
+      },
+      {
+        "name": "highlights",
+        "type": "string[]",
+        "defaultValue": "DEFAULT_HIGHLIGHTS",
+        "description": "Checklist of space features."
+      }
+    ],
+    "usageSnippet": "import { ListingDetail } from \"@/registry/components/listing-detail\";\n\nexport default function Demo() {\n  return <ListingDetail />;\n}",
+    "seo": {
+      "title": "Interactive Space Listing Detail — Tenon UI",
+      "description": "Split React venue and property detail page with thumbnail switcher, star rating, highlights checklist, and booking summary card in Tailwind CSS v4.",
+      "keywords": [
+        "listing detail page",
+        "property gallery ui",
+        "venue booking card",
+        "tailwind real estate",
+        "nextjs listing"
+      ]
+    },
+    "relatedSlugs": [
+      "listing-amenity-grid",
+      "listing-grid",
+      "portfolio-item-shelf",
+      "listing-product-collection"
+    ],
+    "promptSpec": {
+      "purpose": "Convert browsers evaluating a studio, rental space, or venue with high-resolution gallery exploration and transparent pricing.",
+      "visualMood": "Minimal Scandinavian hospitality aesthetic combining airy architectural photography with a crisp structured booking card.",
+      "layoutStructure": "12-column grid: 7-column main photo + 4-up thumbnail switcher; 5-column card with rating, copy, checklist, rate, and full-width button.",
+      "typographyAndColor": "Semantic tokens, amber star icon, tabular daily price, emerald availability indicator.",
+      "motionSpec": "Instant state swap on gallery thumbnails with active ring highlight.",
+      "responsiveBehavior": "Stacks gallery cleanly above booking panel below lg breakpoint.",
+      "adaptationNotes": "Thumbnails carry aria-label and aria-pressed attributes for keyboard accessibility.",
+      "customizationHooks": [
+        "Add date-range picker above booking button",
+        "Open fullscreen lightbox on main photo click",
+        "Show host profile chip below price"
+      ]
+    },
+    "sourcePath": "src/registry/components/listing-detail.tsx",
+    "codeSizeBytes": 6037,
+    "lineCount": 160
+  },
+  {
+    "slug": "listing-grid",
+    "title": "Architectural Space Listing Grid",
+    "exportName": "ListingGrid",
+    "description": "Six-card responsive directory grid with 4:3 room photography, frosted category pills, ratings, city labels, and tabular pricing.",
+    "category": "articles-case-studies",
+    "family": "Dynamic & Media",
+    "tags": [
+      "listing",
+      "directory",
+      "grid",
+      "spaces",
+      "ratings",
+      "cards"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/heroes/hero-04.webp",
+      "/media/heroes/hero-05.webp",
+      "/media/heroes/hero-06.webp",
+      "/media/heroes/hero-07.webp",
+      "/media/heroes/hero-08.webp",
+      "/media/heroes/hero-01.webp"
+    ],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Featured spaces\"",
+        "description": "Grid section headline."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "defaultValue": "\"Hand-picked architectural...\"",
+        "description": "Intro description."
+      },
+      {
+        "name": "items",
+        "type": "DirectoryListingItem[]",
+        "defaultValue": "DEFAULT_ITEMS",
+        "description": "Directory cards array."
+      }
+    ],
+    "usageSnippet": "import { ListingGrid } from \"@/registry/components/listing-grid\";\n\nexport default function Demo() {\n  return <ListingGrid />;\n}",
+    "seo": {
+      "title": "Architectural Space Listing Grid — Tenon UI",
+      "description": "Three-column React marketplace listing grid with frosted category chips, star ratings, location pins, and daily rates in Tailwind CSS v4.",
+      "keywords": [
+        "marketplace listing grid",
+        "space rental cards",
+        "tailwind directory ui",
+        "property grid react",
+        "nextjs listings"
+      ]
+    },
+    "relatedSlugs": [
+      "listing-detail",
+      "listing-amenity-grid",
+      "listing-product-collection",
+      "portfolio-project-showcase"
+    ],
+    "promptSpec": {
+      "purpose": "Present rentable spaces, properties, or curated directory entries cleanly for rapid browsing and comparison.",
+      "visualMood": "Editorial marketplace aesthetic pairing warm natural interior photography with crisp hairline card borders.",
+      "layoutStructure": "Split header above a 3-column grid of rounded-2xl cards: 4:3 photo with top-left frosted badge, title/rating row, city pin, price footer.",
+      "typographyAndColor": "Tabular price figures, amber star indicator, semantic dark-mode card tokens.",
+      "motionSpec": "CSS-only image scale and headline color transition on hover; Server Component compatible.",
+      "responsiveBehavior": "Flows 1 column (mobile) → 2 columns (sm) → 3 columns (lg).",
+      "adaptationNotes": "Use unique local photography across every card so the catalog feels authentically curated.",
+      "customizationHooks": [
+        "Add heart/bookmark toggle button in top-right photo corner",
+        "Wire city filter pills above grid",
+        "Include pagination or load-more button"
+      ]
+    },
+    "sourcePath": "src/registry/components/listing-grid.tsx",
+    "codeSizeBytes": 5042,
+    "lineCount": 110
+  },
+  {
+    "slug": "listing-product-collection",
+    "title": "Minimal E-Commerce Product Collection",
+    "exportName": "ListingProductCollection",
+    "description": "Four-column shop collection featuring 4:5 studio product cards, subtle status tags, live bag counter, and inline add-to-bag state.",
+    "category": "articles-case-studies",
+    "family": "Dynamic & Media",
+    "tags": [
+      "ecommerce",
+      "products",
+      "collection",
+      "shop",
+      "cart",
+      "listing"
+    ],
+    "featured": true,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [
+      "/media/portfolios/portfolio-07.webp",
+      "/media/portfolios/portfolio-08.webp",
+      "/media/portfolios/portfolio-09.webp",
+      "/media/portfolios/portfolio-10.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Autumn Edition\"",
+        "description": "Collection label above headline."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Objects for quiet workspaces\"",
+        "description": "Main collection heading."
+      },
+      {
+        "name": "products",
+        "type": "ProductCollectionItem[]",
+        "defaultValue": "DEFAULT_PRODUCTS",
+        "description": "Product cards with finish and price."
+      }
+    ],
+    "usageSnippet": "import { ListingProductCollection } from \"@/registry/components/listing-product-collection\";\n\nexport default function Demo() {\n  return <ListingProductCollection />;\n}",
+    "seo": {
+      "title": "Minimal E-Commerce Product Collection — Tenon UI",
+      "description": "Four-column React product shelf with 4:5 photography, optional New/Bestseller badges, live bag count, and add-to-bag toggles in Tailwind CSS v4.",
+      "keywords": [
+        "ecommerce product grid",
+        "tailwind shop section",
+        "product collection react",
+        "add to bag card",
+        "nextjs storefront"
+      ]
+    },
+    "relatedSlugs": [
+      "listing-grid",
+      "listing-detail",
+      "portfolio-item-shelf",
+      "hero-product-carousel"
+    ],
+    "promptSpec": {
+      "purpose": "Showcase a curated product drop or studio store line with instant, low-friction bag interaction.",
+      "visualMood": "Quiet industrial design storefront featuring tall portrait frames, frosted action overlays, and clean tabular pricing.",
+      "layoutStructure": "Bordered header with live Bag (n) pill above a 4-column grid of 4:5 rounded-2xl product cards and name/price metadata rows.",
+      "typographyAndColor": "Semantic tokens, frosted button overlays with emerald Added confirmation, crisp muted finish subtitles.",
+      "motionSpec": "Slow 700ms hover zoom on studio imagery and smooth button color transition.",
+      "responsiveBehavior": "Flows 1 column (mobile) → 2 columns (sm) → 4 columns (lg).",
+      "adaptationNotes": "Keep Add to bag buttons always visible (not hover-only) so touch devices can interact seamlessly.",
+      "customizationHooks": [
+        "Connect bag state to Zustand or React Context drawer",
+        "Add color-swatch selector below finish text",
+        "Link product title to PDP route"
+      ]
+    },
+    "sourcePath": "src/registry/components/listing-product-collection.tsx",
+    "codeSizeBytes": 4823,
+    "lineCount": 119
+  },
+  {
+    "slug": "logos-award-cabinet",
+    "title": "Award Cabinet",
+    "exportName": "LogosAwardCabinet",
+    "description": "Refined editorial awards and recognition strip featuring minimal laurel crest SVG badges, award titles, and year captions.",
+    "category": "logo-clouds",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "awards",
+      "laurel",
+      "recognition",
+      "logo-cloud",
+      "animated",
+      "editorial"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Recognition\"",
+        "description": "Short uppercase mono eyebrow above the section heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Selected by independent juries\"",
+        "description": "Centered editorial heading introducing the awards row."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Built with attention to clarity, restraint, and durable engineering across every surface.\"",
+        "description": "Supporting line centered under the heading."
+      },
+      {
+        "name": "awards",
+        "type": "AwardItem[]",
+        "defaultValue": "4 default jury award entries",
+        "description": "List of awards containing id, title, organization, year, and rank badge text."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional extra Tailwind classes applied to the section element."
+      }
+    ],
+    "usageSnippet": "import { LogosAwardCabinet } from \"@/components/logos-award-cabinet\";\n\nexport default function Page() {\n  return <LogosAwardCabinet />;\n}",
+    "seo": {
+      "title": "Award Cabinet Laurel Strip | Tenon UI",
+      "description": "Editorial awards cabinet showcasing minimalist laurel wreath SVG crests, honors, and year captions with subtle Framer Motion reveals and dark mode.",
+      "keywords": [
+        "award cabinet",
+        "laurel wreath svg",
+        "recognition strip",
+        "framer motion awards"
+      ]
+    },
+    "relatedSlugs": [
+      "logos-awards-press",
+      "logos-cloud-default",
+      "logos-split"
+    ],
+    "promptSpec": {
+      "purpose": "Highlight third-party honors, jury selections, and industry distinctions in a calm cabinet layout that builds credibility without loud badges.",
+      "visualMood": "Editorial, restrained, museum-like, and balanced with crisp hairline partitions.",
+      "layoutStructure": "Centered header block above a rounded card frame divided into four equal columns on desktop using responsive internal hairline borders.",
+      "typographyAndColor": "Inline geometric laurel wreath SVGs inherit currentColor for exact light and dark theme fidelity, paired with tabular mono years and muted organization captions.",
+      "motionSpec": "Staggered Framer Motion scroll-in entrance (opacity + slight upward settle) and subtle hover lift; degrades cleanly to static visibility under prefers-reduced-motion.",
+      "responsiveBehavior": "Stacks as a single vertical divided list on mobile, shifts to a 2x2 grid on tablet (sm), and forms a unified 4-column cabinet strip on desktop (lg).",
+      "adaptationNotes": "Use for design awards, security certifications, annual rankings, or milestone recognitions by updating the awards prop.",
+      "customizationHooks": [
+        "Replace the inline LaurelCrest SVG to render shields, stars, or custom emblem marks.",
+        "Swap rank pills to highlight Winner, Honoree, or Certified labels.",
+        "Adjust stagger delay inside whileInView transition for faster or slower cadence.",
+        "Change lg:grid-cols-4 when displaying three or five honors."
+      ]
+    },
+    "sourcePath": "src/registry/components/logos-award-cabinet.tsx",
+    "codeSizeBytes": 5742,
+    "lineCount": 182
+  },
+  {
+    "slug": "logos-awards-press",
+    "title": "Press Mentions Strip",
+    "exportName": "LogosAwardsPress",
+    "description": "As featured in press mention strip combining monochrome partner wordmarks with clickable pull-quote excerpts.",
+    "category": "logo-clouds",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "press",
+      "mentions",
+      "quotes",
+      "logo-cloud",
+      "server-component",
+      "editorial"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [
+      "/media/logos/fieldnote.svg",
+      "/media/logos/meridian.svg",
+      "/media/logos/halcyon.svg",
+      "/media/logos/cairn.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"As featured in\"",
+        "description": "Small uppercase label above the press heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Press notes and editorial reviews\"",
+        "description": "Section title positioned along the left edge of the header rule."
+      },
+      {
+        "name": "pressKitLabel",
+        "type": "string",
+        "defaultValue": "\"Download press kit\"",
+        "description": "Optional right-aligned link label for press assets."
+      },
+      {
+        "name": "pressKitHref",
+        "type": "string",
+        "defaultValue": "\"#press-kit\"",
+        "description": "Target URL for the press kit action link."
+      },
+      {
+        "name": "mentions",
+        "type": "PressMention[]",
+        "defaultValue": "4 default press pull-quote cards",
+        "description": "Array of publication entries with logoSrc, quote excerpt, section label, date, and href."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional extra Tailwind classes applied to the section."
+      }
+    ],
+    "usageSnippet": "import { LogosAwardsPress } from \"@/components/logos-awards-press\";\n\nexport default function Page() {\n  return <LogosAwardsPress />;\n}",
+    "seo": {
+      "title": "Press Mentions & Pull-Quote Strip | Tenon UI",
+      "description": "An editorial press mention section pairing monochrome SVG wordmarks with clickable pull-quote excerpts and dates as a zero-JS Server Component.",
+      "keywords": [
+        "press mentions",
+        "as featured in section",
+        "pull quote logo cloud",
+        "editorial social proof"
+      ]
+    },
+    "relatedSlugs": [
+      "logos-award-cabinet",
+      "logos-cloud-default",
+      "logos-split"
+    ],
+    "promptSpec": {
+      "purpose": "Combine publication recognition with substantive editorial pull-quotes so visitors can click straight through to reviews and features.",
+      "visualMood": "Publication-grade, calm, literary, and high-trust with balanced card whitespace.",
+      "layoutStructure": "Top header row bounded by a bottom hairline rule above a spacious 2x2 grid of clickable anchor cards, each pairing a monochrome SVG wordmark and date with a blockquote and footer link cue.",
+      "typographyAndColor": "Uses semantic surface tokens (bg-card, border-border, text-foreground, text-muted-foreground) and applies dark:invert to monochrome SVG wordmarks for sharp contrast in both themes.",
+      "motionSpec": "Zero JavaScript runtime; relies on subtle CSS border, background tint, logo opacity, and arrow translation transitions on hover.",
+      "responsiveBehavior": "Stacks neatly into a single column on mobile viewports and expands into a comfortable 2x2 grid from md upward for ideal quote reading measure.",
+      "adaptationNotes": "Connect each mention href to external press articles, case studies, or internal newsroom posts.",
+      "customizationHooks": [
+        "Switch md:grid-cols-2 to lg:grid-cols-4 if using shorter one-sentence quotes.",
+        "Replace publication SVG paths in mentions with your own dark-on-transparent marks.",
+        "Hide the press kit link by passing an empty pressKitLabel.",
+        "Customize the Read excerpt footer cue text per publication type."
+      ]
+    },
+    "sourcePath": "src/registry/components/logos-awards-press.tsx",
+    "codeSizeBytes": 5467,
+    "lineCount": 156
+  },
+  {
+    "slug": "logos-cloud-default",
+    "title": "Logo Cloud Default",
+    "exportName": "LogosCloudDefault",
+    "description": "Classic balanced centered logo strip displaying monochrome dark-aware local SVG wordmarks with subtle resting opacity.",
+    "category": "logo-clouds",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "logo-cloud",
+      "minimal",
+      "monochrome",
+      "server-component",
+      "social-proof"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "sm",
+    "assets": [
+      "/media/logos/kestrel.svg",
+      "/media/logos/gridline.svg",
+      "/media/logos/northwind.svg",
+      "/media/logos/ledgerly.svg",
+      "/media/logos/trellis.svg",
+      "/media/logos/harbor.svg"
+    ],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Trusted by engineering teams shipping reliable software\"",
+        "description": "Primary centered social-proof line above the logo row."
+      },
+      {
+        "name": "sublabel",
+        "type": "string",
+        "defaultValue": "\"Powering internal tools, design systems, and customer portals worldwide\"",
+        "description": "Optional muted secondary caption below the heading."
+      },
+      {
+        "name": "logos",
+        "type": "LogoItem[]",
+        "defaultValue": "6 default SVG wordmarks",
+        "description": "Array of logo items containing name, src path, and optional alt label."
+      },
+      {
+        "name": "bordered",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Toggles top and bottom hairline divider rules on the section."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional extra Tailwind classes merged on the outer section."
+      }
+    ],
+    "usageSnippet": "import { LogosCloudDefault } from \"@/components/logos-cloud-default\";\n\nexport default function Page() {\n  return <LogosCloudDefault />;\n}",
+    "seo": {
+      "title": "Centered Monochrome Logo Cloud | Tenon UI",
+      "description": "A balanced centered logo cloud displaying monochrome dark-aware SVG wordmarks inside a responsive hairline strip built for Next.js and Tailwind v4.",
+      "keywords": [
+        "logo cloud",
+        "trusted by logos",
+        "monochrome logo strip",
+        "react tailwind logos"
+      ]
+    },
+    "relatedSlugs": [
+      "logos-split",
+      "logos-cycling-wall",
+      "logos-crossing-ribbons"
+    ],
+    "promptSpec": {
+      "purpose": "Establish immediate customer trust beneath a hero section using a quiet, zero-dependency row of monochrome partner wordmarks.",
+      "visualMood": "Minimal, balanced, calm, and evergreen—designed to complement any landing page hero without competing for attention.",
+      "layoutStructure": "Centered text stack above a single 6-column horizontal logo row bounded by optional top and bottom hairline rules.",
+      "typographyAndColor": "Neutral background with muted caption text and dark:invert SVG marks resting at 65% opacity and brightening cleanly on hover.",
+      "motionSpec": "Static Server Component with zero dependencies; uses only a subtle CSS opacity transition on logo hover.",
+      "responsiveBehavior": "Reflows cleanly from 6 columns on desktop (lg) to 3 columns on tablet (sm) and 2 columns on mobile screens.",
+      "adaptationNotes": "Pass bordered={false} when nesting directly inside a hero band or colored surface wrapper.",
+      "customizationHooks": [
+        "Toggle bordered to add or remove top and bottom border-y dividers.",
+        "Swap lg:grid-cols-6 to lg:grid-cols-5 or lg:grid-cols-4 to match logo count.",
+        "Adjust h-7 on the img element to tune visual mark density.",
+        "Omit sublabel for an even tighter single-line hero companion strip."
+      ]
+    },
+    "sourcePath": "src/registry/components/logos-cloud-default.tsx",
+    "codeSizeBytes": 2265,
+    "lineCount": 71
+  },
+  {
+    "slug": "logos-crossing-ribbons",
+    "title": "Crossing Logo Ribbons",
+    "exportName": "LogosCrossingRibbons",
+    "description": "Dynamic dual angled crossing marquee ribbons scrolling monochrome SVG wordmarks smoothly in opposite directions with edge fades.",
+    "category": "logo-clouds",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "marquee",
+      "ribbons",
+      "logo-cloud",
+      "animated",
+      "framer-motion",
+      "kinetic"
+    ],
+    "featured": true,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [
+      "/media/logos/kestrel.svg",
+      "/media/logos/fieldnote.svg",
+      "/media/logos/gridline.svg",
+      "/media/logos/northwind.svg",
+      "/media/logos/pebble.svg",
+      "/media/logos/halcyon.svg",
+      "/media/logos/bramble.svg",
+      "/media/logos/cairn.svg",
+      "/media/logos/ledgerly.svg",
+      "/media/logos/meridian.svg",
+      "/media/logos/trellis.svg",
+      "/media/logos/quarry.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Trusted network\"",
+        "description": "Short uppercase label above the crossing ribbon heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Adopted by fast-moving product teams\"",
+        "description": "Centered title introducing the dual scrolling logo bands."
+      },
+      {
+        "name": "topLogos",
+        "type": "RibbonLogo[]",
+        "defaultValue": "6 default SVG wordmarks",
+        "description": "Logos scrolling leftward on the foreground ribbon."
+      },
+      {
+        "name": "bottomLogos",
+        "type": "RibbonLogo[]",
+        "defaultValue": "6 default SVG wordmarks",
+        "description": "Logos scrolling rightward on the background ribbon."
+      },
+      {
+        "name": "durationSeconds",
+        "type": "number",
+        "defaultValue": "26",
+        "description": "Duration in seconds for one seamless loop cycle on the foreground track."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional extra Tailwind classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { LogosCrossingRibbons } from \"@/components/logos-crossing-ribbons\";\n\nexport default function Page() {\n  return <LogosCrossingRibbons durationSeconds={26} />;\n}",
+    "seo": {
+      "title": "Crossing Marquee Logo Ribbons | Tenon UI",
+      "description": "Dual angled crossing marquee ribbons scrolling monochrome SVG wordmarks in opposite directions with edge fades, Framer Motion, and reduced motion.",
+      "keywords": [
+        "logo marquee",
+        "crossing ribbons",
+        "animated logo ticker",
+        "framer motion marquee"
+      ]
+    },
+    "relatedSlugs": [
+      "logos-cycling-wall",
+      "logos-cloud-default",
+      "logos-integration-tiles"
+    ],
+    "promptSpec": {
+      "purpose": "Add kinetic editorial energy to a social-proof band by showcasing twelve customer logos along two intersecting marquee ribbons.",
+      "visualMood": "Dynamic, modern, graphic, and crisp—monochrome contrast keeps the angled crossing energetic without visual clutter.",
+      "layoutStructure": "Centered header above a full-bleed overflow-hidden stage holding two tilted horizontal ribbons (bg-secondary rotated +2.4deg behind bg-card rotated -2.4deg) framed by soft left/right background gradient fades.",
+      "typographyAndColor": "High-contrast monochrome SVG marks with dark:invert, semantic bg-card and bg-secondary ribbon surfaces, and crisp hairline top/bottom borders.",
+      "motionSpec": "Infinite linear Framer Motion x-axis marquee translation running in opposite directions across duplicated seamless tracks; automatically switches to calm static centered rows when prefers-reduced-motion is enabled.",
+      "responsiveBehavior": "Oversized w-[112%] ribbons prevent corner clipping across mobile, tablet, and desktop widths; gradient edge fades tighten smoothly on smaller viewports.",
+      "adaptationNotes": "Lower durationSeconds for a brisker launch-page feel or raise it to 36–45s for a quiet ambient pace.",
+      "customizationHooks": [
+        "Tune rotate-[2.4deg] / -rotate-[2.4deg] for sharper or subtler crossing geometry.",
+        "Swap topLogos and bottomLogos with custom partner or press SVGs.",
+        "Adjust ribbon padding and gap-12 spacing to alter wordmark cadence.",
+        "Change bg-card/bg-secondary tokens to add a bold brand-colored ribbon layer."
+      ]
+    },
+    "sourcePath": "src/registry/components/logos-crossing-ribbons.tsx",
+    "codeSizeBytes": 5374,
+    "lineCount": 183
+  },
+  {
+    "slug": "logos-cycling-wall",
+    "title": "Cycling Logo Wall",
+    "exportName": "LogosCyclingWall",
+    "description": "Structured 3x2 logo wall that periodically cross-fades between two curated groups of customer wordmarks with pause and tab controls.",
+    "category": "logo-clouds",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "logo-wall",
+      "cycling",
+      "cross-fade",
+      "interactive",
+      "framer-motion",
+      "logo-cloud"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [
+      "/media/logos/kestrel.svg",
+      "/media/logos/fieldnote.svg",
+      "/media/logos/gridline.svg",
+      "/media/logos/northwind.svg",
+      "/media/logos/pebble.svg",
+      "/media/logos/halcyon.svg",
+      "/media/logos/bramble.svg",
+      "/media/logos/cairn.svg",
+      "/media/logos/ledgerly.svg",
+      "/media/logos/meridian.svg",
+      "/media/logos/trellis.svg",
+      "/media/logos/quarry.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Customer wall\"",
+        "description": "Short uppercase label rendered above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Teams standardizing on clean foundations\"",
+        "description": "Main heading introducing the rotating customer cohorts."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Hover to pause or switch cohorts to browse teams across product and infrastructure.\"",
+        "description": "Helper copy explaining interactive controls."
+      },
+      {
+        "name": "groups",
+        "type": "LogoGroup[]",
+        "defaultValue": "2 cohorts of 6 SVG wordmarks each",
+        "description": "Ordered cohorts of logos cycled inside the 3x2 grid slots."
+      },
+      {
+        "name": "intervalMs",
+        "type": "number",
+        "defaultValue": "4200",
+        "description": "Auto-advance interval duration in milliseconds."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional extra Tailwind classes merged on the outer section."
+      }
+    ],
+    "usageSnippet": "import { LogosCyclingWall } from \"@/components/logos-cycling-wall\";\n\nexport default function Page() {\n  return <LogosCyclingWall intervalMs={4200} />;\n}",
+    "seo": {
+      "title": "Cycling Customer Logo Wall | Tenon UI",
+      "description": "Interactive 3x2 customer logo wall that cross-fades between curated wordmark cohorts with pause controls, progress bars, and full dark mode support.",
+      "keywords": [
+        "cycling logo wall",
+        "rotating logo grid",
+        "interactive logo cloud",
+        "framer motion logo swap"
+      ]
+    },
+    "relatedSlugs": [
+      "logos-crossing-ribbons",
+      "logos-split",
+      "logos-cloud-default"
+    ],
+    "promptSpec": {
+      "purpose": "Present twelve or more customer logos in a calm, compact 3x2 footprint without overwhelming visitors or relying on a continuous ticker.",
+      "visualMood": "Poised, structured, precise, and quietly interactive with crisp hairline cell geometry.",
+      "layoutStructure": "Split header pairing title copy on the left with a segmented cohort tablist and pause/play button on the right, sitting above a bordered 3x2 gap-px grid.",
+      "typographyAndColor": "Semantic card and border tokens frame dark:invert monochrome SVG wordmarks; active tab displays a slim bg-brand progress bar synchronized to the rotation timer.",
+      "motionSpec": "Per-cell staggered AnimatePresence cross-fade with subtle y-shift and blur; auto-rotation pauses on hover, focus, manual pause toggle, or prefers-reduced-motion.",
+      "responsiveBehavior": "Reflows cleanly from 3 columns (md) to 2 columns on compact mobile widths while keeping the cohort switcher accessible and left-aligned.",
+      "adaptationNotes": "Add a third or fourth cohort to the groups array to cycle through regions, verticals, or product lines.",
+      "customizationHooks": [
+        "Adjust intervalMs to slow down or speed up automatic cohort transitions.",
+        "Remove blur from the AnimatePresence transition for a strictly planar fade.",
+        "Change grid columns or cohort array sizes for 4x2 or 2x2 walls.",
+        "Customize tablist labels to segment logos by Startup, Enterprise, or Global."
+      ]
+    },
+    "sourcePath": "src/registry/components/logos-cycling-wall.tsx",
+    "codeSizeBytes": 8334,
+    "lineCount": 224
+  },
+  {
+    "slug": "logos-integration-tiles",
+    "title": "Integration Tiles",
+    "exportName": "LogosIntegrationTiles",
+    "description": "Elevated interactive tile grid pairing local SVG brand marks with concise integration descriptions, category filters, and animated hover spotlight borders.",
+    "category": "logo-clouds",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "integrations",
+      "spotlight",
+      "filterable",
+      "interactive",
+      "framer-motion",
+      "logo-cloud"
+    ],
+    "featured": true,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/logos/kestrel.svg",
+      "/media/logos/ledgerly.svg",
+      "/media/logos/gridline.svg",
+      "/media/logos/quarry.svg",
+      "/media/logos/harbor.svg",
+      "/media/logos/anvil.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Ecosystem\"",
+        "description": "Small uppercase label above the main heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Integrations built for reliability at scale\"",
+        "description": "Section title introducing the interactive connector tiles."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Filter by category and hover any connector tile to inspect its sync pattern.\"",
+        "description": "Short guidance text below the heading."
+      },
+      {
+        "name": "items",
+        "type": "IntegrationTileItem[]",
+        "defaultValue": "6 default connector tiles across Workflows, Data, and Security",
+        "description": "Array of integration tile records with logoSrc, category, connectionType, description, and optional href."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional extra Tailwind classes merged on the section wrapper."
+      }
+    ],
+    "usageSnippet": "import { LogosIntegrationTiles } from \"@/components/logos-integration-tiles\";\n\nexport default function Page() {\n  return <LogosIntegrationTiles />;\n}",
+    "seo": {
+      "title": "Spotlight Integration Logo Tiles | Tenon UI",
+      "description": "Filterable integration logo tile grid with brand wordmarks, sync descriptions, category tabs, and cursor-tracked Framer Motion spotlight borders.",
+      "keywords": [
+        "spotlight border cards",
+        "integration logo tiles",
+        "filterable integrations",
+        "framer motion spotlight"
+      ]
+    },
+    "relatedSlugs": [
+      "integrations-grid",
+      "logos-tiered-board",
+      "logos-crossing-ribbons"
+    ],
+    "promptSpec": {
+      "purpose": "Showcase flagship ecosystem partners with richer context than a bare logo strip, letting visitors filter by domain and explore each tile interactively.",
+      "visualMood": "Tactile, elevated, modern, and sharp—subtle radial spotlights illuminate hairlines on hover without neon distraction.",
+      "layoutStructure": "Split header with an animated segmented category filter rail on the right above a 3-column grid of padded 1px-shell spotlight tiles.",
+      "typographyAndColor": "Uses color-mix with --brand for the cursor spotlight border and inner ambient tint, crisp bg-card interiors, dark:invert SVG wordmarks, and mono category pills.",
+      "motionSpec": "Pointer coordinates are stored in Framer Motion useMotionValue + useMotionTemplate for zero-rerender spotlight borders, paired with a scoped layoutId spring indicator on filter tabs; honors prefers-reduced-motion.",
+      "responsiveBehavior": "Adapts from 3 columns (lg) to 2 columns (md) and 1 column on mobile, wrapping filter tabs gracefully when needed.",
+      "adaptationNotes": "Extend TileCategory and FILTER_OPTIONS to match your own connector domains such as Analytics, CRM, or Payments.",
+      "customizationHooks": [
+        "Change radial-gradient radius or color-mix opacity inside SpotlightTile for stronger or subtler glow.",
+        "Replace Configure cue text and href targets to route into integration setup drawers.",
+        "Adjust grid-cols-3 to grid-cols-2 for wider integration descriptions.",
+        "Pass a custom items array featuring your own monochrome SVG marks."
+      ]
+    },
+    "sourcePath": "src/registry/components/logos-integration-tiles.tsx",
+    "codeSizeBytes": 10102,
+    "lineCount": 305
+  },
+  {
+    "slug": "logos-split",
+    "title": "Logos Split",
+    "exportName": "LogosSplit",
+    "description": "Asymmetric two-column strip with a concise social-proof headline on the left and a crisp 3x2 bordered monochrome logo grid on the right.",
+    "category": "logo-clouds",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "logo-cloud",
+      "split",
+      "asymmetric",
+      "monochrome",
+      "server-component",
+      "grid"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "sm",
+    "assets": [
+      "/media/logos/lumen.svg",
+      "/media/logos/sable.svg",
+      "/media/logos/harbor.svg",
+      "/media/logos/anvil.svg",
+      "/media/logos/bramble.svg",
+      "/media/logos/cairn.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Customer proof\"",
+        "description": "Short uppercase mono eyebrow above the headline."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Chosen by teams that care about every pixel\"",
+        "description": "Concise social-proof headline on the left column."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Independent studios and global engineering organizations rely on consistent, accessible primitives to ship faster.\"",
+        "description": "Supporting paragraph directly beneath the headline."
+      },
+      {
+        "name": "statValue",
+        "type": "string",
+        "defaultValue": "\"140+\"",
+        "description": "Optional tabular metric displayed below the divider line."
+      },
+      {
+        "name": "statLabel",
+        "type": "string",
+        "defaultValue": "\"production workspaces running weekly\"",
+        "description": "Caption accompanying the optional metric."
+      },
+      {
+        "name": "logos",
+        "type": "SplitLogoItem[]",
+        "defaultValue": "6 default SVG wordmarks",
+        "description": "Array of logo entries populating the right-side 3x2 grid."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional extra Tailwind classes merged on the outer section."
+      }
+    ],
+    "usageSnippet": "import { LogosSplit } from \"@/components/logos-split\";\n\nexport default function Page() {\n  return <LogosSplit />;\n}",
+    "seo": {
+      "title": "Asymmetric Split Logo Grid | Tenon UI",
+      "description": "Asymmetric two-column logo cloud pairing a concise social-proof headline and metric on the left with a bordered 3x2 monochrome grid on the right.",
+      "keywords": [
+        "split logo cloud",
+        "asymmetric logo grid",
+        "bordered logos",
+        "tailwind social proof"
+      ]
+    },
+    "relatedSlugs": [
+      "logos-cloud-default",
+      "logos-tiered-board",
+      "logos-cycling-wall"
+    ],
+    "promptSpec": {
+      "purpose": "Pair narrative social proof and a headline adoption metric directly beside a crisp 3x2 grid of customer logos.",
+      "visualMood": "Editorial, asymmetric, structured, and calm—suits B2B SaaS, design studios, and developer platforms.",
+      "layoutStructure": "12-column grid splitting a 5-column text and metric stack on the left from a 7-column gap-px rounded hairline 3x2 logo grid on the right.",
+      "typographyAndColor": "Balanced dark-aware monochrome SVG wordmarks (dark:invert) inside bg-card tiles with soft bg-accent hover shading and tabular numerals for statValue.",
+      "motionSpec": "Static Server Component with zero animation libraries; relies on subtle CSS background and opacity transitions on tile hover.",
+      "responsiveBehavior": "Stacks vertically below lg with copy on top and a 2x3 logo grid expanding to 3x2 at sm before locking into the 5/7 asymmetric split on desktop.",
+      "adaptationNotes": "Pass an empty statValue to keep the left column purely editorial without a metric footer.",
+      "customizationHooks": [
+        "Flip lg:order-first/last to place the logo grid on the left instead.",
+        "Switch sm:grid-cols-3 to sm:grid-cols-2 when presenting four featured customers.",
+        "Replace the metric divider block with a quiet CTA link to customer stories.",
+        "Swap cell height classes (h-24 sm:h-28) for tighter or airier tile proportions."
+      ]
+    },
+    "sourcePath": "src/registry/components/logos-split.tsx",
+    "codeSizeBytes": 3435,
+    "lineCount": 97
+  },
+  {
+    "slug": "logos-tiered-board",
+    "title": "Tiered Partner Board",
+    "exportName": "LogosTieredBoard",
+    "description": "Structured partner board grouping Founding Partners, Technology Allies, and Community Sponsors into tiered rows with hairline rules.",
+    "category": "logo-clouds",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "partners",
+      "sponsors",
+      "tiered",
+      "logo-cloud",
+      "server-component",
+      "directory"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/logos/meridian.svg",
+      "/media/logos/northwind.svg",
+      "/media/logos/halcyon.svg",
+      "/media/logos/kestrel.svg",
+      "/media/logos/gridline.svg",
+      "/media/logos/ledgerly.svg",
+      "/media/logos/quarry.svg",
+      "/media/logos/fieldnote.svg",
+      "/media/logos/trellis.svg",
+      "/media/logos/pebble.svg",
+      "/media/logos/bramble.svg",
+      "/media/logos/cairn.svg",
+      "/media/logos/lumen.svg",
+      "/media/logos/sable.svg",
+      "/media/logos/harbor.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Partner directory\"",
+        "description": "Short uppercase mono label above the board title."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Backed by an independent ecosystem\"",
+        "description": "Primary heading describing the tiered partner program."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Organized by commitment tier across founding infrastructure partners, technology allies, and community sponsors.\"",
+        "description": "Introductory sentence below the main heading."
+      },
+      {
+        "name": "tiers",
+        "type": "PartnerTier[]",
+        "defaultValue": "3 default tiers totaling 15 SVG partner marks",
+        "description": "Ordered tier definitions each specifying label, description, size scale (lg, md, sm), and partners."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional extra Tailwind classes merged on the outer section."
+      }
+    ],
+    "usageSnippet": "import { LogosTieredBoard } from \"@/components/logos-tiered-board\";\n\nexport default function Page() {\n  return <LogosTieredBoard />;\n}",
+    "seo": {
+      "title": "Tiered Partner Logo Board | Tenon UI",
+      "description": "Structured partner logo board organizing Founding Partners, Technology Allies, and Community Sponsors into clean tiered rows with hairline rules.",
+      "keywords": [
+        "tiered sponsor board",
+        "partner logo grid",
+        "conference sponsors",
+        "open source backers"
+      ]
+    },
+    "relatedSlugs": [
+      "logos-split",
+      "integrations-grid",
+      "logos-cloud-default"
+    ],
+    "promptSpec": {
+      "purpose": "Present sponsors, investors, or ecosystem partners in clear visual hierarchy where tile scale and row prominence reflect commitment level.",
+      "visualMood": "Swiss editorial, methodical, transparent, and trustworthy with crisp horizontal ledger rules.",
+      "layoutStructure": "Editorial header above stacked border-y tier rows; each row puts tier label and description in 3 left columns and a rounded gap-px logo grid in 9 right columns scaled across lg (3-col), md (4-col), and sm (4-col x 2).",
+      "typographyAndColor": "Semantic hairline rules and bg-card tiles pair with dark:invert monochrome SVG wordmarks scaled proportionally by tier (h-7, h-6, h-5) and optional mono role labels on Founding Partners.",
+      "motionSpec": "Static Server Component with zero JS runtime; lightweight CSS hover shifts brighten logo opacity and tint tile surfaces.",
+      "responsiveBehavior": "Stacks tier headers neatly above their respective logo grids below lg; Founding rows reflow 3-to-1 on narrow phones while Allies and Sponsors cleanly wrap into 2-column grids.",
+      "adaptationNotes": "Ideal for open-source sponsor walls, conference partner pages, accelerator cohorts, or investor directories.",
+      "customizationHooks": [
+        "Extend TIER_GRID_CLASSES, TIER_CELL_CLASSES, and TIER_IMG_CLASSES for a fourth micro-tier.",
+        "Add optional role captions to Allies or Sponsors to clarify focus areas.",
+        "Wrap partner cells in anchor links to navigate to sponsor announcements.",
+        "Adjust lg:col-span-3 / lg:col-span-9 ratio if tier descriptions need wider measure."
+      ]
+    },
+    "sourcePath": "src/registry/components/logos-tiered-board.tsx",
+    "codeSizeBytes": 5623,
+    "lineCount": 174
+  },
+  {
+    "slug": "map-location-finder",
+    "title": "Searchable Store & Studio Locator",
+    "exportName": "MapLocationFinder",
+    "description": "Split location finder pairing a searchable city directory with interactive map pins and a floating address detail card.",
+    "category": "utility-pages",
+    "family": "Navigation",
+    "tags": [
+      "map",
+      "locator",
+      "stores",
+      "search",
+      "pins",
+      "directory"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Find a showroom near you\"",
+        "description": "Primary title above locator."
+      },
+      {
+        "name": "locations",
+        "type": "StoreLocation[]",
+        "defaultValue": "DEFAULT_LOCATIONS",
+        "description": "Array of showroom entries with percent coordinates."
+      }
+    ],
+    "usageSnippet": "import { MapLocationFinder } from \"@/registry/components/map-location-finder\";\n\nexport default function Demo() {\n  return <MapLocationFinder />;\n}",
+    "seo": {
+      "title": "Searchable Store & Studio Locator — Tenon UI",
+      "description": "Two-column React store locator with live search filtering, clickable percentage-positioned map pins, and dark mode in Tailwind CSS v4.",
+      "keywords": [
+        "store locator react",
+        "map location finder",
+        "tailwind branch finder",
+        "interactive map pins",
+        "nextjs locator"
+      ]
+    },
+    "relatedSlugs": [
+      "content-map-location",
+      "content-world-map",
+      "listing-grid",
+      "content-globe-network"
+    ],
+    "promptSpec": {
+      "purpose": "Help customers search physical retail stores, studios, or offices and view opening hours and contact details instantly.",
+      "visualMood": "Clean split utility panel pairing crisp directory rows with a stylized abstract street map and floating frosted info card.",
+      "layoutStructure": "12-column rounded-3xl container: 5-column search+list panel and 7-column map stage with positioned pin buttons and bottom overlay card.",
+      "typographyAndColor": "Semantic tokens, brand active pin scaling, backdrop-blurred detail card.",
+      "motionSpec": "Crisp CSS scale/color highlight when selecting a location pin or list row.",
+      "responsiveBehavior": "Stacks list cleanly above map stage below lg breakpoint.",
+      "adaptationNotes": "Abstract SVG street grid avoids external map keys; swap with Mapbox GL or Leaflet while preserving sidebar contract.",
+      "customizationHooks": [
+        "Swap abstract SVG with live Leaflet/Mapbox map",
+        "Add Open Now indicator from local timezone",
+        "Link Directions button to Google/Apple Maps"
+      ]
+    },
+    "sourcePath": "src/registry/components/map-location-finder.tsx",
+    "codeSizeBytes": 7950,
+    "lineCount": 182
+  },
+  {
+    "slug": "menu-split-overlap",
+    "title": "Overlapping Editorial Dining Menu",
+    "exportName": "MenuSplitOverlap",
+    "description": "Hospitality menu layout overlapping a structured tasting-plate card gracefully over a tall 4:5 editorial photograph.",
+    "category": "utility-pages",
+    "family": "Navigation",
+    "tags": [
+      "menu",
+      "restaurant",
+      "overlap",
+      "editorial",
+      "dining",
+      "hospitality"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/articles/article-03.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Seasonal Menu\"",
+        "description": "Small uppercase eyebrow."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Evening tasting plates\"",
+        "description": "Menu card headline."
+      },
+      {
+        "name": "intro",
+        "type": "string",
+        "defaultValue": "\"Small plates designed...\"",
+        "description": "Short culinary note."
+      },
+      {
+        "name": "items",
+        "type": "MenuEntry[]",
+        "defaultValue": "DEFAULT_ITEMS",
+        "description": "Array of dishes with dietary tag and price."
+      }
+    ],
+    "usageSnippet": "import { MenuSplitOverlap } from \"@/registry/components/menu-split-overlap\";\n\nexport default function Demo() {\n  return <MenuSplitOverlap />;\n}",
+    "seo": {
+      "title": "Overlapping Editorial Dining Menu — Tenon UI",
+      "description": "Zero-dependency React restaurant menu card overlapping a 4:5 editorial photograph with dietary badges and tabular prices in Tailwind CSS v4.",
+      "keywords": [
+        "restaurant menu ui",
+        "overlapping card menu",
+        "tailwind dining menu",
+        "editorial cafe menu",
+        "nextjs hospitality"
+      ]
+    },
+    "relatedSlugs": [
+      "menu-two-column-bistro",
+      "article-cover-story",
+      "listing-detail",
+      "content-weekly-timetable"
+    ],
+    "promptSpec": {
+      "purpose": "Present a seasonal restaurant, bakery, or cafe menu with refined editorial framing and crisp scannability.",
+      "visualMood": "Boutique hospitality print piece featuring overlapping layered cards, hairline dividers, and tabular prices.",
+      "layoutStructure": "12-column grid where the 7-column menu card overlaps the left 6-column portrait photo using negative margin at lg+.",
+      "typographyAndColor": "Semantic tokens, mono dietary pills (V/GF), tabular mono pricing aligned flush right.",
+      "motionSpec": "Static Server Component with zero client JS.",
+      "responsiveBehavior": "Menu card overlaps slightly upward (-mt-10) below the photo on mobile.",
+      "adaptationNotes": "Maintain high border contrast on the overlapping card so light/dark modes stay clearly separated.",
+      "customizationHooks": [
+        "Add Lunch / Dinner / Wine tab switcher",
+        "Add PDF print menu button",
+        "Pair dietary legend below list"
+      ]
+    },
+    "sourcePath": "src/registry/components/menu-split-overlap.tsx",
+    "codeSizeBytes": 3652,
+    "lineCount": 90
+  },
+  {
+    "slug": "menu-two-column-bistro",
+    "title": "Two-Column Dotted Leader Bistro Menu",
+    "exportName": "MenuTwoColumnBistro",
+    "description": "Classic print-inspired bistro menu card featuring dotted price leaders, dual columns, section hours, and allergen footer.",
+    "category": "utility-pages",
+    "family": "Navigation",
+    "tags": [
+      "menu",
+      "bistro",
+      "cafe",
+      "two-column",
+      "print",
+      "hospitality"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "brandName",
+        "type": "string",
+        "defaultValue": "\"Bramble Kitchen\"",
+        "description": "Centered menu title."
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "defaultValue": "\"All-Day Bistro & Roastery...\"",
+        "description": "Uppercase subtitle above title."
+      },
+      {
+        "name": "leftColumn",
+        "type": "BistroSection[]",
+        "defaultValue": "DEFAULT_LEFT",
+        "description": "Menu sections rendered in left column."
+      },
+      {
+        "name": "rightColumn",
+        "type": "BistroSection[]",
+        "defaultValue": "DEFAULT_RIGHT",
+        "description": "Menu sections rendered in right column."
+      }
+    ],
+    "usageSnippet": "import { MenuTwoColumnBistro } from \"@/registry/components/menu-two-column-bistro\";\n\nexport default function Demo() {\n  return <MenuTwoColumnBistro />;\n}",
+    "seo": {
+      "title": "Two-Column Dotted Leader Bistro Menu — Tenon UI",
+      "description": "Zero-dependency print-style React bistro and cafe menu with CSS dotted price leaders and dark mode built in Tailwind CSS v4.",
+      "keywords": [
+        "bistro menu component",
+        "dotted leader menu css",
+        "tailwind cafe menu",
+        "two column restaurant menu",
+        "nextjs hospitality"
+      ]
+    },
+    "relatedSlugs": [
+      "menu-split-overlap",
+      "content-weekly-timetable",
+      "pricing-comparison-table",
+      "content-legal-toc"
+    ],
+    "promptSpec": {
+      "purpose": "Recreate the elegance of a printed neighborhood bistro or coffee roastery menu cleanly on the web.",
+      "visualMood": "Timeless typographic print card with subtle dotted horizontal leaders linking dish names to right-aligned prices.",
+      "layoutStructure": "Centered rounded-3xl card with centered header, 2-column grid of titled menu sections, and subtle allergen footnote.",
+      "typographyAndColor": "Semantic tokens, monospace tabular pricing, dotted flex-1 separator border.",
+      "motionSpec": "Static Server Component with zero JS overhead.",
+      "responsiveBehavior": "Stacks right column smoothly beneath left column below md breakpoint.",
+      "adaptationNotes": "Print-friendly contrast works cleanly on both light paper and dark evening palettes.",
+      "customizationHooks": [
+        "Swap title to display serif font",
+        "Add print stylesheet button for table copies",
+        "Add dietary icon legend in footer"
+      ]
+    },
+    "sourcePath": "src/registry/components/menu-two-column-bistro.tsx",
+    "codeSizeBytes": 4944,
+    "lineCount": 135
+  },
+  {
     "slug": "molten-metal-background",
     "title": "Molten Metal Background",
     "exportName": "MoltenMetalBackground",
@@ -6316,6 +17173,2279 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "sourcePath": "src/registry/components/molten-metal-background.tsx",
     "codeSizeBytes": 10973,
     "lineCount": 338
+  },
+  {
+    "slug": "newsletter-centered-card",
+    "title": "Centered Dot-Grid Newsletter Card",
+    "exportName": "NewsletterCenteredCard",
+    "description": "Centered newsletter signup card with dot-grid backdrop, email validation, accessible error message, and confirmation pill.",
+    "category": "forms-newsletters",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "newsletter",
+      "signup",
+      "centered",
+      "email",
+      "dot-grid",
+      "validation"
+    ],
+    "featured": true,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "sm",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Weekly Dispatch\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"UI patterns worth reading...\"",
+        "description": "Card heading."
+      },
+      {
+        "name": "placeholder",
+        "type": "string",
+        "defaultValue": "\"you@domain.com\"",
+        "description": "Email input placeholder."
+      },
+      {
+        "name": "buttonLabel",
+        "type": "string",
+        "defaultValue": "\"Subscribe\"",
+        "description": "Submit button label."
+      },
+      {
+        "name": "footnote",
+        "type": "string",
+        "defaultValue": "\"Joined by 14,000+...\"",
+        "description": "Social proof and unsubscribe note."
+      }
+    ],
+    "usageSnippet": "import { NewsletterCenteredCard } from \"@/registry/components/newsletter-centered-card\";\n\nexport default function Demo() {\n  return <NewsletterCenteredCard />;\n}",
+    "seo": {
+      "title": "Centered Dot-Grid Newsletter Card — Tenon UI",
+      "description": "Clean React and Tailwind v4 centered newsletter signup card with subtle dot-grid texture, inline email validation, and dark mode support.",
+      "keywords": [
+        "newsletter signup card",
+        "tailwind newsletter",
+        "email capture ui",
+        "centered subscribe box",
+        "nextjs newsletter"
+      ]
+    },
+    "relatedSlugs": [
+      "newsletter-side-by-side",
+      "newsletter-features-default",
+      "cta-lead-magnet",
+      "footer-wordmark-newsletter"
+    ],
+    "promptSpec": {
+      "purpose": "Grow blog, release-note, or developer newsletter readership with a focused low-friction inline signup card.",
+      "visualMood": "Crisp developer dispatch card combining subtle dot-grid texture, rounded brand icon chip, and calm centered form.",
+      "layoutStructure": "Max-w-3xl rounded-2xl card containing icon chip, eyebrow, heading, copy, max-w-md inline email+button form, and trust footnote.",
+      "typographyAndColor": "Semantic tokens with brand accent chip and emerald confirmation badge post-submit.",
+      "motionSpec": "Minimal CSS hover/focus transitions; zero animation library dependency.",
+      "responsiveBehavior": "Stacks email input and button vertically on mobile and side-by-side from sm+.",
+      "adaptationNotes": "Note sr-only label for screen-reader accessibility on the compact inline input.",
+      "customizationHooks": [
+        "Connect to ConvertKit, Buttondown, or Resend API",
+        "Replace dot-grid class with radial gradient glow",
+        "Add latest issue preview link below footnote"
+      ]
+    },
+    "sourcePath": "src/registry/components/newsletter-centered-card.tsx",
+    "codeSizeBytes": 3795,
+    "lineCount": 94
+  },
+  {
+    "slug": "newsletter-features-default",
+    "title": "Newsletter Signup with Perks",
+    "exportName": "NewsletterFeaturesDefault",
+    "description": "Horizontal newsletter band pairing an email capture form on the left with two concise subscriber value cards on the right.",
+    "category": "forms-newsletters",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "newsletter",
+      "signup",
+      "perks",
+      "split",
+      "email",
+      "dark-mode"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "sm",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Changelog Notes\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Stay ahead of every release\"",
+        "description": "Primary heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Subscribe for monthly engineering notes...\"",
+        "description": "Short value statement."
+      }
+    ],
+    "usageSnippet": "import { NewsletterFeaturesDefault } from \"@/registry/components/newsletter-features-default\";\n\nexport default function Demo() {\n  return <NewsletterFeaturesDefault />;\n}",
+    "seo": {
+      "title": "Newsletter Signup with Perks — Tenon UI",
+      "description": "Two-column React and Tailwind v4 newsletter signup section pairing an inline email form with two concise cadence and early-access benefit tiles.",
+      "keywords": [
+        "newsletter with features",
+        "email signup section",
+        "tailwind subscribe band",
+        "saas newsletter ui",
+        "nextjs form"
+      ]
+    },
+    "relatedSlugs": [
+      "newsletter-centered-card",
+      "newsletter-side-by-side",
+      "footer-wordmark-newsletter",
+      "cta-lead-magnet"
+    ],
+    "promptSpec": {
+      "purpose": "Increase newsletter signups by pairing the email input directly with clear cadence and subscriber expectations.",
+      "visualMood": "Structured SaaS footer band using subtle card elevation and two clean semantic icon tiles.",
+      "layoutStructure": "Full-bleed border-y bg-card section holding max-w-6xl 12-column grid (7 cols copy+form, 5 cols 2-up perk <dl> cards).",
+      "typographyAndColor": "Semantic tokens contrasting bg-card outer band with bg-background perk cards and brand icon chips.",
+      "motionSpec": "Minimal CSS hover/focus transitions; zero animation library overhead.",
+      "responsiveBehavior": "Stacks form above perk cards below lg breakpoint.",
+      "adaptationNotes": "Ideal positioned just above the global footer on docs and blog hubs.",
+      "customizationHooks": [
+        "Swap perks to match spam-free/open-source promises",
+        "Add live subscriber count pill",
+        "Wire API submit handler"
+      ]
+    },
+    "sourcePath": "src/registry/components/newsletter-features-default.tsx",
+    "codeSizeBytes": 4090,
+    "lineCount": 93
+  },
+  {
+    "slug": "newsletter-side-by-side",
+    "title": "Side-by-Side Inline Newsletter Bar",
+    "exportName": "NewsletterSideBySide",
+    "description": "Compact horizontal newsletter bar placing heading and short copy on the left against a single-row brand-accent signup form on the right.",
+    "category": "forms-newsletters",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "newsletter",
+      "inline",
+      "compact",
+      "bar",
+      "side-by-side",
+      "dark-mode"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "sm",
+    "assets": [],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Get product notes in your inbox\"",
+        "description": "Compact bar heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Short, high-signal updates...\"",
+        "description": "Supporting subcopy."
+      },
+      {
+        "name": "buttonLabel",
+        "type": "string",
+        "defaultValue": "\"Join list\"",
+        "description": "Accent submit button text."
+      },
+      {
+        "name": "privacyNote",
+        "type": "string",
+        "defaultValue": "\"No spam...\"",
+        "description": "Microcopy beneath the form."
+      }
+    ],
+    "usageSnippet": "import { NewsletterSideBySide } from \"@/registry/components/newsletter-side-by-side\";\n\nexport default function Demo() {\n  return <NewsletterSideBySide />;\n}",
+    "seo": {
+      "title": "Side-by-Side Inline Newsletter Bar — Tenon UI",
+      "description": "Compact React and Tailwind v4 horizontal newsletter signup strip featuring a side-by-side heading and brand-accent inline email form.",
+      "keywords": [
+        "inline newsletter bar",
+        "compact subscribe strip",
+        "side by side newsletter",
+        "tailwind email bar",
+        "nextjs subscribe"
+      ]
+    },
+    "relatedSlugs": [
+      "newsletter-centered-card",
+      "newsletter-features-default",
+      "footer-columns",
+      "footer-simple"
+    ],
+    "promptSpec": {
+      "purpose": "Capture email subscribers cleanly without taking vertical height away from main landing page or blog content.",
+      "visualMood": "Tight modern utility bar with crisp hairline card framing and a decisive signal-indigo button.",
+      "layoutStructure": "Max-w-6xl rounded-2xl bordered flex container placing title/copy left and max-w-md email+button right on lg+.",
+      "typographyAndColor": "Semantic tokens featuring bg-brand text-brand-foreground primary action button.",
+      "motionSpec": "Minimal CSS hover/focus transitions; zero animation library overhead.",
+      "responsiveBehavior": "Stacks heading above full-width form neatly on mobile/tablet.",
+      "adaptationNotes": "Great embedded inline midway through documentation or at the end of blog articles.",
+      "customizationHooks": [
+        "Toggle border to full-bleed strip without outer rounding",
+        "Wire submit handler to mailing list endpoint",
+        "Add optional first-name input"
+      ]
+    },
+    "sourcePath": "src/registry/components/newsletter-side-by-side.tsx",
+    "codeSizeBytes": 2886,
+    "lineCount": 76
+  },
+  {
+    "slug": "not-found-cable-crew",
+    "title": "Interactive Patch Cable 404 Page",
+    "exportName": "NotFoundCableCrew",
+    "description": "Playful 404 error view with a clickable SVG patch cable that snaps together and turns emerald when reconnected.",
+    "category": "utility-pages",
+    "family": "Navigation",
+    "tags": [
+      "404",
+      "not-found",
+      "interactive",
+      "svg",
+      "cable",
+      "error-page"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "code",
+        "type": "string",
+        "defaultValue": "\"404\"",
+        "description": "HTTP error code badge."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Looks like someone tripped...\"",
+        "description": "Main error headline."
+      },
+      {
+        "name": "message",
+        "type": "string",
+        "defaultValue": "\"This route isn't connected...\"",
+        "description": "Helpful recovery message."
+      },
+      {
+        "name": "homeHref",
+        "type": "string",
+        "defaultValue": "\"/\"",
+        "description": "Destination for the primary button."
+      }
+    ],
+    "usageSnippet": "import { NotFoundCableCrew } from \"@/registry/components/not-found-cable-crew\";\n\nexport default function NotFound() {\n  return <NotFoundCableCrew />;\n}",
+    "seo": {
+      "title": "Interactive Patch Cable 404 Page — Tenon UI",
+      "description": "Playful React and Tailwind CSS v4 404 error page featuring an interactive SVG patch cable toggle and crisp recovery actions.",
+      "keywords": [
+        "404 page react",
+        "interactive error page",
+        "tailwind not found",
+        "svg patch cable 404",
+        "nextjs not-found"
+      ]
+    },
+    "relatedSlugs": [
+      "not-found-unplugged",
+      "not-found-lamp",
+      "not-found-simple",
+      "not-found-split-links"
+    ],
+    "promptSpec": {
+      "purpose": "Turn dead links into a memorable, lightweight moment with clear recovery navigation.",
+      "visualMood": "Hardware-inspired developer wit combining minimal SVG line art with tactile emerald/indigo status indicators.",
+      "layoutStructure": "Centered stack containing framed SVG cable card with reconnect button, mono ERROR 404 code, headline, copy, and dual pill actions.",
+      "typographyAndColor": "Semantic tokens, monospace error eyebrow, emerald connected state with dark-mode legibility.",
+      "motionSpec": "CSS transition-all path reconnect state change on click; zero heavy animation runtime.",
+      "responsiveBehavior": "Scales smoothly down to 375px with wrapping action pills.",
+      "adaptationNotes": "Use inside Next.js app/not-found.tsx with Link replacing the anchor tag.",
+      "customizationHooks": [
+        "Auto-redirect home after reconnecting cable",
+        "Add search box for finding docs pages",
+        "Customize cable color to match brand"
+      ]
+    },
+    "sourcePath": "src/registry/components/not-found-cable-crew.tsx",
+    "codeSizeBytes": 4828,
+    "lineCount": 126
+  },
+  {
+    "slug": "not-found-code-wheel",
+    "title": "Interactive 404 Combination Dial",
+    "exportName": "NotFoundCodeWheel",
+    "description": "Tactile three-digit HTTP status wheel letting visitors spin tumblers from 404 to 200 with instant feedback and home link.",
+    "category": "utility-pages",
+    "family": "Navigation",
+    "tags": [
+      "404",
+      "dial",
+      "wheel",
+      "interactive",
+      "http",
+      "error-page"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Wrong combination\"",
+        "description": "Headline beneath the tumbler dials."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"You dialed a route...\"",
+        "description": "Supporting recovery copy."
+      },
+      {
+        "name": "homeHref",
+        "type": "string",
+        "defaultValue": "\"/\"",
+        "description": "Primary recovery link URL."
+      }
+    ],
+    "usageSnippet": "import { NotFoundCodeWheel } from \"@/registry/components/not-found-code-wheel\";\n\nexport default function NotFound() {\n  return <NotFoundCodeWheel />;\n}",
+    "seo": {
+      "title": "Interactive 404 Combination Dial — Tenon UI",
+      "description": "Clever React and Tailwind CSS v4 404 error screen with clickable HTTP status code tumblers and an easter-egg 200 OK state.",
+      "keywords": [
+        "404 dial ui",
+        "interactive 404 react",
+        "status code wheel",
+        "tailwind error page",
+        "creative not found"
+      ]
+    },
+    "relatedSlugs": [
+      "not-found-simple",
+      "not-found-maze",
+      "not-found-cable-crew",
+      "not-found-newton-cradle"
+    ],
+    "promptSpec": {
+      "purpose": "Add lighthearted developer personality to 404 pages while keeping the home action unmistakably clear.",
+      "visualMood": "Precision mechanical combination lock styled with crisp hairline borders and bold monospace numerals.",
+      "layoutStructure": "Three equal vertical tumbler cards with increment/decrement buttons above hint text, headline, copy, and action pills.",
+      "typographyAndColor": "Tabular mono digits, semantic card surfaces, emerald highlight when dialed to 200.",
+      "motionSpec": "Crisp button hover transitions and instant numeral updates; zero heavy JS.",
+      "responsiveBehavior": "Compact w-20 wheels fit comfortably at 375px and expand to w-24 on sm+.",
+      "adaptationNotes": "Every increment/decrement button carries an explicit aria-label for keyboard and assistive tech users.",
+      "customizationHooks": [
+        "Trigger router.push('/') automatically on 200",
+        "Add scroll-wheel gesture support",
+        "Map 418/500 easter-egg messages"
+      ]
+    },
+    "sourcePath": "src/registry/components/not-found-code-wheel.tsx",
+    "codeSizeBytes": 3951,
+    "lineCount": 98
+  },
+  {
+    "slug": "not-found-dot-vortex",
+    "title": "Interactive Dot Vortex 404 Canvas",
+    "exportName": "NotFoundDotVortex",
+    "description": "Theme-aware Canvas2D dot lattice that swirls smoothly around the pointer behind a frosted 404 recovery card.",
+    "category": "utility-pages",
+    "family": "Navigation",
+    "tags": [
+      "404",
+      "canvas",
+      "dots",
+      "vortex",
+      "cursor",
+      "interactive"
+    ],
+    "featured": true,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Lost in the dot field\"",
+        "description": "Heading inside frosted card."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Move your cursor...\"",
+        "description": "Supporting recovery note."
+      },
+      {
+        "name": "homeHref",
+        "type": "string",
+        "defaultValue": "\"/\"",
+        "description": "Home button URL."
+      },
+      {
+        "name": "exploreHref",
+        "type": "string",
+        "defaultValue": "\"/components\"",
+        "description": "Secondary browse link URL."
+      }
+    ],
+    "usageSnippet": "import { NotFoundDotVortex } from \"@/registry/components/not-found-dot-vortex\";\n\nexport default function NotFound() {\n  return <NotFoundDotVortex />;\n}",
+    "seo": {
+      "title": "Interactive Dot Vortex 404 Page — Tenon UI",
+      "description": "Zero-dependency Canvas2D dot vortex 404 page with cursor swirl physics, dark-mode adaptation, and frosted card UI in Tailwind CSS v4.",
+      "keywords": [
+        "canvas 404 page",
+        "dot vortex react",
+        "cursor effect error page",
+        "tailwind 404",
+        "interactive not found"
+      ]
+    },
+    "relatedSlugs": [
+      "not-found-isometric",
+      "not-found-lamp",
+      "hover-ripple-field",
+      "sparkles-background"
+    ],
+    "promptSpec": {
+      "purpose": "Deliver an elevated, interactive 404 screen using pure Canvas2D with zero external graphics packages.",
+      "visualMood": "Subtle architectural dot grid turning electric indigo near the cursor beneath a crisp glassmorphic center card.",
+      "layoutStructure": "Full-bleed relative section with absolute canvas behind a centered rounded-3xl blurred card.",
+      "typographyAndColor": "Automatic .dark class inspection inside canvas draw loop plus semantic card and button tokens.",
+      "motionSpec": "60fps requestAnimationFrame swirl displacement; halts loop and renders static grid under prefers-reduced-motion.",
+      "responsiveBehavior": "Canvas resizes via window listener with devicePixelRatio capped at 2.",
+      "adaptationNotes": "Cleanly cancels RAF and removes event listeners on unmount to prevent leaks.",
+      "customizationHooks": [
+        "Adjust dot gap and influence radius",
+        "Replace indigo highlight with CSS variable color",
+        "Add search input inside center card"
+      ]
+    },
+    "sourcePath": "src/registry/components/not-found-dot-vortex.tsx",
+    "codeSizeBytes": 5013,
+    "lineCount": 144
+  },
+  {
+    "slug": "not-found-falling-cards",
+    "title": "Spring-Dropped Draggable 404 Cards",
+    "exportName": "NotFoundFallingCards",
+    "description": "Playful 404 stage where four draggable token cards tumble into place with Framer Motion springs and a replay button.",
+    "category": "utility-pages",
+    "family": "Navigation",
+    "tags": [
+      "404",
+      "draggable",
+      "framer-motion",
+      "spring",
+      "cards",
+      "interactive"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"That page slipped off...\"",
+        "description": "Primary headline under the card stage."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Click Scatter to toss...\"",
+        "description": "Supporting recovery copy."
+      },
+      {
+        "name": "homeHref",
+        "type": "string",
+        "defaultValue": "\"/\"",
+        "description": "URL for the back-to-home action."
+      }
+    ],
+    "usageSnippet": "import { NotFoundFallingCards } from \"@/registry/components/not-found-falling-cards\";\n\nexport default function NotFound() {\n  return <NotFoundFallingCards />;\n}",
+    "seo": {
+      "title": "Draggable Falling Cards 404 Page — Tenon UI",
+      "description": "Playful Framer Motion 404 error screen with spring-dropped draggable UI cards and a one-click replay control in Tailwind CSS v4.",
+      "keywords": [
+        "falling cards 404",
+        "draggable 404 react",
+        "framer motion not found",
+        "spring error page",
+        "tailwind 404"
+      ]
+    },
+    "relatedSlugs": [
+      "not-found-newton-cradle",
+      "not-found-code-wheel",
+      "not-found-dot-vortex",
+      "not-found-marquee"
+    ],
+    "promptSpec": {
+      "purpose": "Add tactile physics-like delight to 404 pages without installing a full 2D physics engine.",
+      "visualMood": "Playful graphic design studio aesthetic with tilted monochrome and brand cards casting soft elevation shadows.",
+      "layoutStructure": "Centered stage with four overlapping absolutely positioned motion cards above headline, copy, and dual pill actions.",
+      "typographyAndColor": "Bold mono labels, brand/primary/card semantic tokens, full light and dark contrast.",
+      "motionSpec": "Staggered Framer Motion spring entrance plus bounded drag constraints; disabled under useReducedMotion().",
+      "responsiveBehavior": "Cards stay centered inside an overflow-hidden stage across mobile and desktop.",
+      "adaptationNotes": "Changing dropSeed key replays the spring drop cleanly without DOM refs.",
+      "customizationHooks": [
+        "Swap card labels for quick links to popular pages",
+        "Increase card count and widen spread on desktop",
+        "Pair with subtle dot-grid backdrop"
+      ]
+    },
+    "sourcePath": "src/registry/components/not-found-falling-cards.tsx",
+    "codeSizeBytes": 3647,
+    "lineCount": 91
+  },
+  {
+    "slug": "not-found-isometric",
+    "title": "Isometric Blueprint 404 Page",
+    "exportName": "NotFoundIsometric",
+    "description": "Split architectural 404 layout pairing concise recovery copy with a crisp inline SVG isometric block stack and dashed missing floor.",
+    "category": "utility-pages",
+    "family": "Navigation",
+    "tags": [
+      "404",
+      "isometric",
+      "blueprint",
+      "svg",
+      "architecture",
+      "split"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Missing floor on the blueprint\"",
+        "description": "Primary error headline."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"We checked every level...\"",
+        "description": "Short recovery paragraph."
+      },
+      {
+        "name": "homeHref",
+        "type": "string",
+        "defaultValue": "\"/\"",
+        "description": "Primary action link."
+      },
+      {
+        "name": "backHref",
+        "type": "string",
+        "defaultValue": "\"/components\"",
+        "description": "Secondary browse link."
+      }
+    ],
+    "usageSnippet": "import { NotFoundIsometric } from \"@/registry/components/not-found-isometric\";\n\nexport default function NotFound() {\n  return <NotFoundIsometric />;\n}",
+    "seo": {
+      "title": "Isometric Blueprint 404 Page — Tenon UI",
+      "description": "Server-rendered split 404 page featuring a crisp inline SVG isometric architectural diagram and dark-mode semantic tokens in Tailwind CSS v4.",
+      "keywords": [
+        "isometric 404 page",
+        "svg error illustration",
+        "tailwind not found split",
+        "architectural 404 react",
+        "nextjs error"
+      ]
+    },
+    "relatedSlugs": [
+      "not-found-simple",
+      "not-found-split-links",
+      "not-found-dot-vortex",
+      "not-found-cable-crew"
+    ],
+    "promptSpec": {
+      "purpose": "Present a refined, zero-JS architectural 404 screen suited for developer platforms, agencies, and SaaS apps.",
+      "visualMood": "Precision technical blueprint pairing clean split typography with dashed brand-colored wireframe geometry.",
+      "layoutStructure": "12-column grid with copy/buttons on the left and a scalable inline SVG isometric block stack on the right.",
+      "typographyAndColor": "Semantic tokens, mono STATUS 404 badge, dashed brand stroke highlighting the missing slab.",
+      "motionSpec": "Static Server Component with subtle button hover states.",
+      "responsiveBehavior": "Stacks illustration below text on mobile viewports.",
+      "adaptationNotes": "Zero external asset dependencies; renders identically in SSR and dark mode.",
+      "customizationHooks": [
+        "Animate the floating slab slowly with CSS keyframes",
+        "Add quick search input below actions",
+        "Swap dashed color token"
+      ]
+    },
+    "sourcePath": "src/registry/components/not-found-isometric.tsx",
+    "codeSizeBytes": 4040,
+    "lineCount": 93
+  },
+  {
+    "slug": "not-found-lamp",
+    "title": "Toggleable Spotlight Lamp 404 Page",
+    "exportName": "NotFoundLamp",
+    "description": "Atmospheric dark-stage 404 page featuring an overhead pendant lamp casting a toggleable indigo volumetric cone.",
+    "category": "utility-pages",
+    "family": "Navigation",
+    "tags": [
+      "404",
+      "lamp",
+      "spotlight",
+      "dark",
+      "toggle",
+      "atmospheric"
+    ],
+    "featured": true,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Nothing in the spotlight...\"",
+        "description": "Headline centered under the light cone."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Flip the overhead lamp...\"",
+        "description": "Short recovery note."
+      },
+      {
+        "name": "homeHref",
+        "type": "string",
+        "defaultValue": "\"/\"",
+        "description": "Primary link destination."
+      }
+    ],
+    "usageSnippet": "import { NotFoundLamp } from \"@/registry/components/not-found-lamp\";\n\nexport default function NotFound() {\n  return <NotFoundLamp />;\n}",
+    "seo": {
+      "title": "Spotlight Lamp 404 Error Page — Tenon UI",
+      "description": "Dramatic dark-mode React 404 page with a pure-CSS volumetric pendant lamp beam and interactive light switch built in Tailwind CSS v4.",
+      "keywords": [
+        "spotlight 404 page",
+        "lamp effect react",
+        "dark mode not found",
+        "tailwind volumetric beam",
+        "nextjs 404"
+      ]
+    },
+    "relatedSlugs": [
+      "not-found-dot-vortex",
+      "not-found-unplugged",
+      "cta-aurora-beam",
+      "beams-background"
+    ],
+    "promptSpec": {
+      "purpose": "Create a moody, cinematic 404 screen suited for developer tools, creative portfolios, and dark-first products.",
+      "visualMood": "Minimal noir stage illuminated by a single soft indigo radial cone descending from a hairline pendant chord.",
+      "layoutStructure": "Centered dark container with top-anchored absolute lamp/beam behind bold glowing 404 numerals, copy, and two pill buttons.",
+      "typographyAndColor": "Intentional dark stage (bg-zinc-950) with soft indigo radial light cone and crisp white primary pill button.",
+      "motionSpec": "Smooth 500ms CSS opacity and text-shadow fade when toggling the lamp button.",
+      "responsiveBehavior": "Centered beam clip-path stays aligned cleanly across mobile and wide viewports.",
+      "adaptationNotes": "Button carries aria-pressed state to communicate lamp toggle status to screen readers.",
+      "customizationHooks": [
+        "Swap indigo cone hue for amber or cyan",
+        "Tie lamp toggle to global dark-mode theme switcher",
+        "Add subtle dust mote particles"
+      ]
+    },
+    "sourcePath": "src/registry/components/not-found-lamp.tsx",
+    "codeSizeBytes": 2965,
+    "lineCount": 76
+  },
+  {
+    "slug": "not-found-marquee",
+    "title": "Dual Kinetic Marquee 404 Page",
+    "exportName": "NotFoundMarquee",
+    "description": "High-impact editorial 404 view framed by two opposing infinite Framer Motion typography ribbons and clean recovery CTAs.",
+    "category": "utility-pages",
+    "family": "Navigation",
+    "tags": [
+      "404",
+      "marquee",
+      "kinetic",
+      "typography",
+      "framer-motion",
+      "ticker"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "tickerText",
+        "type": "string",
+        "defaultValue": "\"PAGE NOT FOUND · 404...\"",
+        "description": "Repeated marquee ribbon text."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"You wandered outside the grid\"",
+        "description": "Center headline."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"The address may have moved...\"",
+        "description": "Recovery description."
+      },
+      {
+        "name": "homeHref",
+        "type": "string",
+        "defaultValue": "\"/\"",
+        "description": "Primary link target."
+      }
+    ],
+    "usageSnippet": "import { NotFoundMarquee } from \"@/registry/components/not-found-marquee\";\n\nexport default function NotFound() {\n  return <NotFoundMarquee />;\n}",
+    "seo": {
+      "title": "Kinetic Marquee Ticker 404 Page — Tenon UI",
+      "description": "Bold typographic 404 page framed by opposing Framer Motion ticker bands, reduced-motion safety, and dark mode in Tailwind CSS v4.",
+      "keywords": [
+        "marquee 404 page",
+        "kinetic typography error",
+        "tailwind ticker not found",
+        "framer motion 404",
+        "nextjs error"
+      ]
+    },
+    "relatedSlugs": [
+      "content-marquee-ticker",
+      "not-found-simple",
+      "not-found-falling-cards",
+      "not-found-split-links"
+    ],
+    "promptSpec": {
+      "purpose": "Give creative studios, SaaS launches, and editorial publications an expressive kinetic 404 page.",
+      "visualMood": "Graphic poster layout combining giant translucent display ribbons with crisp centered sans-serif copy.",
+      "layoutStructure": "Flex-column full-height section: top marquee band, centered message and button pair, bottom opposing marquee band.",
+      "typographyAndColor": "Semantic tokens, mono display ticker tracks, subtle brand-tinted bottom band.",
+      "motionSpec": "Seamless -50% infinite linear Framer Motion loops; completely paused under useReducedMotion().",
+      "responsiveBehavior": "Marquee scales smoothly from text-2xl to text-4xl; buttons wrap below sm.",
+      "adaptationNotes": "Duplicate span inside flex track carries aria-hidden='true' so screen readers only announce text once.",
+      "customizationHooks": [
+        "Adjust scroll duration for faster or calmer tempo",
+        "Pause ribbons on hover",
+        "Replace bottom band with quick links"
+      ]
+    },
+    "sourcePath": "src/registry/components/not-found-marquee.tsx",
+    "codeSizeBytes": 3414,
+    "lineCount": 93
+  },
+  {
+    "slug": "not-found-maze",
+    "title": "Playable Mini Maze 404 Page",
+    "exportName": "NotFoundMaze",
+    "description": "Two-column interactive 404 page featuring a clickable 5×5 CSS grid maze with highlighted adjacent steps and a win state.",
+    "category": "utility-pages",
+    "family": "Navigation",
+    "tags": [
+      "404",
+      "maze",
+      "game",
+      "interactive",
+      "grid",
+      "mini-game"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Dead end in the maze\"",
+        "description": "Default headline before solving."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Click any adjacent open tile...\"",
+        "description": "Game instructions and recovery copy."
+      },
+      {
+        "name": "homeHref",
+        "type": "string",
+        "defaultValue": "\"/\"",
+        "description": "Direct link back home."
+      }
+    ],
+    "usageSnippet": "import { NotFoundMaze } from \"@/registry/components/not-found-maze\";\n\nexport default function NotFound() {\n  return <NotFoundMaze />;\n}",
+    "seo": {
+      "title": "Playable Mini Maze 404 Page — Tenon UI",
+      "description": "Interactive React and Tailwind CSS v4 404 error page with a playable 5×5 clickable tile maze and instant recovery actions.",
+      "keywords": [
+        "playable 404 page",
+        "maze error page react",
+        "interactive grid game",
+        "tailwind 404 game",
+        "nextjs not found"
+      ]
+    },
+    "relatedSlugs": [
+      "not-found-code-wheel",
+      "not-found-falling-cards",
+      "not-found-newton-cradle",
+      "not-found-simple"
+    ],
+    "promptSpec": {
+      "purpose": "Delight curious visitors with a lightweight zero-dependency puzzle while keeping direct escape links prominent.",
+      "visualMood": "Minimal tactile board game aesthetic built solely from semantic bordered grid buttons and crisp emerald/brand states.",
+      "layoutStructure": "12-column split with status copy and buttons on the left and a 5×5 square tile grid inside a rounded card on the right.",
+      "typographyAndColor": "Semantic tokens, brand player dot, dashed/tinted adjacent move hints, emerald exit tile.",
+      "motionSpec": "Crisp CSS transitions on active tile movement and button hover.",
+      "responsiveBehavior": "Maze grid stacks cleanly beneath copy on narrow screens using compact h-12 tiles.",
+      "adaptationNotes": "Only orthogonally adjacent open cells are enabled, keeping keyboard tab navigation fast and intuitive.",
+      "customizationHooks": [
+        "Add arrow-key listener for keyboard play",
+        "Show move counter and best score",
+        "Auto-navigate home after solving maze"
+      ]
+    },
+    "sourcePath": "src/registry/components/not-found-maze.tsx",
+    "codeSizeBytes": 4681,
+    "lineCount": 121
+  },
+  {
+    "slug": "not-found-newton-cradle",
+    "title": "Newton's Cradle Kinetic 404 Page",
+    "exportName": "NotFoundNewtonCradle",
+    "description": "Hypnotic 404 screen featuring a pure CSS/Framer Motion swinging Newton's cradle with brand-accented outer pendulums.",
+    "category": "utility-pages",
+    "family": "Navigation",
+    "tags": [
+      "404",
+      "physics",
+      "pendulum",
+      "newton-cradle",
+      "framer-motion",
+      "minimal"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Momentum stalled at 404\"",
+        "description": "Headline beneath the pendulum frame."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"This link didn't carry...\"",
+        "description": "Short recovery paragraph."
+      },
+      {
+        "name": "homeHref",
+        "type": "string",
+        "defaultValue": "\"/\"",
+        "description": "Home button destination."
+      },
+      {
+        "name": "exploreHref",
+        "type": "string",
+        "defaultValue": "\"/components\"",
+        "description": "Secondary browse destination."
+      }
+    ],
+    "usageSnippet": "import { NotFoundNewtonCradle } from \"@/registry/components/not-found-newton-cradle\";\n\nexport default function NotFound() {\n  return <NotFoundNewtonCradle />;\n}",
+    "seo": {
+      "title": "Newton's Cradle Animated 404 Page — Tenon UI",
+      "description": "Minimal animated React 404 screen with a looping Framer Motion Newton's cradle and full dark-mode support in Tailwind CSS v4.",
+      "keywords": [
+        "newton cradle 404",
+        "animated error page",
+        "framer motion pendulum",
+        "minimal 404 react",
+        "nextjs not found"
+      ]
+    },
+    "relatedSlugs": [
+      "not-found-falling-cards",
+      "not-found-lamp",
+      "not-found-simple",
+      "not-found-code-wheel"
+    ],
+    "promptSpec": {
+      "purpose": "Present a calm, clever kinetic centerpiece for 404 error routes using pure DOM transforms.",
+      "visualMood": "Minimal industrial desk sculpture pairing brushed neutral spheres with accented outer pendulum bobs.",
+      "layoutStructure": "Centered top crossbar suspending five hairlines and spherical divs above 404 mono label, headline, copy, and pill CTAs.",
+      "typographyAndColor": "Semantic tokens, brand gradient outer spheres, soft muted inner spheres for light/dark harmony.",
+      "motionSpec": "Synchronized keyframe rotation on outer pendulums pivoted from top center; pauses under useReducedMotion().",
+      "responsiveBehavior": "Fixed compact crossbar fits comfortably on 375px mobile screens.",
+      "adaptationNotes": "Decorative cradle container uses aria-hidden='true' so screen readers focus straight on the error heading and actions.",
+      "customizationHooks": [
+        "Stamp '4' '0' '4' subtly on the center three spheres",
+        "Adjust swing angle and duration",
+        "Add click-to-pause toggle"
+      ]
+    },
+    "sourcePath": "src/registry/components/not-found-newton-cradle.tsx",
+    "codeSizeBytes": 3819,
+    "lineCount": 104
+  },
+  {
+    "slug": "not-found-simple",
+    "title": "Minimal Centered 404 Page",
+    "exportName": "NotFoundSimple",
+    "description": "Zero-JavaScript centered 404 error view with monospace code label, crisp headline, reassuring copy, and dual pill recovery buttons.",
+    "category": "utility-pages",
+    "family": "Navigation",
+    "tags": [
+      "404",
+      "simple",
+      "minimal",
+      "centered",
+      "ssr",
+      "error-page"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "sm",
+    "assets": [],
+    "props": [
+      {
+        "name": "code",
+        "type": "string",
+        "defaultValue": "\"404\"",
+        "description": "Displayed status code."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Page not found\"",
+        "description": "Main heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Sorry, we couldn't find...\"",
+        "description": "Short explanation."
+      },
+      {
+        "name": "primaryHref",
+        "type": "string",
+        "defaultValue": "\"/\"",
+        "description": "Home action URL."
+      }
+    ],
+    "usageSnippet": "import { NotFoundSimple } from \"@/registry/components/not-found-simple\";\n\nexport default function NotFound() {\n  return <NotFoundSimple />;\n}",
+    "seo": {
+      "title": "Minimal Centered 404 Error Page — Tenon UI",
+      "description": "Clean Server Component 404 page with crisp typography, monospace status code, and dark-mode semantic tokens built in Tailwind CSS v4.",
+      "keywords": [
+        "simple 404 page",
+        "minimal not found react",
+        "tailwind error page",
+        "ssr 404 component",
+        "nextjs not-found"
+      ]
+    },
+    "relatedSlugs": [
+      "not-found-split-links",
+      "not-found-isometric",
+      "not-found-lamp",
+      "not-found-cable-crew"
+    ],
+    "promptSpec": {
+      "purpose": "Provide a timeless, zero-hydration 404 fallback that blends seamlessly into any SaaS or documentation site.",
+      "visualMood": "Quiet typographic minimalism with high legibility and balanced vertical breathing room.",
+      "layoutStructure": "Centered max-w-lg column containing mono code eyebrow, h1 headline, description, and wrapping pill button pair.",
+      "typographyAndColor": "Semantic tokens with brand-colored status code and high-contrast primary pill button.",
+      "motionSpec": "Static Server Component with subtle CSS hover transitions.",
+      "responsiveBehavior": "Buttons wrap gracefully on narrow viewports with consistent spacing.",
+      "adaptationNotes": "Swap anchor tags for next/link Link in Next.js App Router projects.",
+      "customizationHooks": [
+        "Add contact-support link beneath buttons",
+        "Reuse for 500 or maintenance pages by changing code prop",
+        "Overlay on subtle dot-grid background"
+      ]
+    },
+    "sourcePath": "src/registry/components/not-found-simple.tsx",
+    "codeSizeBytes": 1984,
+    "lineCount": 57
+  },
+  {
+    "slug": "not-found-split-links",
+    "title": "Split Directory Recovery 404 Page",
+    "exportName": "NotFoundSplitLinks",
+    "description": "High-utility 404 page pairing concise left-aligned messaging with a four-row bordered directory of helpful destinations.",
+    "category": "utility-pages",
+    "family": "Navigation",
+    "tags": [
+      "404",
+      "split",
+      "directory",
+      "links",
+      "navigation",
+      "ssr"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"We couldn't find that route\"",
+        "description": "Left column heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Here are four popular...\"",
+        "description": "Supporting recovery explanation."
+      },
+      {
+        "name": "homeHref",
+        "type": "string",
+        "defaultValue": "\"/\"",
+        "description": "Destination URL for the homepage recovery link."
+      },
+      {
+        "name": "links",
+        "type": "QuickRecoveryLink[]",
+        "defaultValue": "DEFAULT_LINKS",
+        "description": "Array of quick destination rows."
+      }
+    ],
+    "usageSnippet": "import { NotFoundSplitLinks } from \"@/registry/components/not-found-split-links\";\n\nexport default function NotFound() {\n  return <NotFoundSplitLinks />;\n}",
+    "seo": {
+      "title": "Split Directory Recovery 404 Page — Tenon UI",
+      "description": "Practical React and Tailwind CSS v4 404 page featuring a divided list of popular site destinations to keep visitors engaged.",
+      "keywords": [
+        "404 recovery links",
+        "split not found page",
+        "tailwind docs 404",
+        "useful error page",
+        "nextjs not-found"
+      ]
+    },
+    "relatedSlugs": [
+      "not-found-simple",
+      "not-found-isometric",
+      "services-numbered-rows",
+      "not-found-cable-crew"
+    ],
+    "promptSpec": {
+      "purpose": "Reduce bounce rate on broken documentation and marketing URLs by surfacing top destinations right beside the error notice.",
+      "visualMood": "Clean developer docs recovery layout with crisp hairline dividers and balanced icon tiles.",
+      "layoutStructure": "12-column grid: 5-column error intro and homepage link; 7-column rounded card containing divided clickable destination rows.",
+      "typographyAndColor": "Semantic tokens, mono 404 badge, brand icon accents, subtle hover background tint.",
+      "motionSpec": "Static Server Component with subtle diagonal arrow nudge on hover.",
+      "responsiveBehavior": "Stacks directory card cleanly beneath error summary below lg breakpoint.",
+      "adaptationNotes": "Explicit icon union switch preserves strict tree-shaking across bundlers.",
+      "customizationHooks": [
+        "Add live search input inside left column",
+        "Pass dynamic popular pages from analytics",
+        "Swap anchors for next/link"
+      ]
+    },
+    "sourcePath": "src/registry/components/not-found-split-links.tsx",
+    "codeSizeBytes": 3989,
+    "lineCount": 98
+  },
+  {
+    "slug": "not-found-unplugged",
+    "title": "Unplugged Dashed Card 404 State",
+    "exportName": "NotFoundUnplugged",
+    "description": "Contained dashed-border 404 recovery panel with power-off icon chip, amber status pill, and clean return/reload buttons.",
+    "category": "utility-pages",
+    "family": "Navigation",
+    "tags": [
+      "404",
+      "unplugged",
+      "offline",
+      "card",
+      "empty-state",
+      "minimal"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "sm",
+    "assets": [],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"No signal at this endpoint\"",
+        "description": "Primary title inside dashed panel."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"The page you requested...\"",
+        "description": "Concise explanation."
+      },
+      {
+        "name": "statusNote",
+        "type": "string",
+        "defaultValue": "\"HTTP 404 · Route offline\"",
+        "description": "Mono status badge text."
+      },
+      {
+        "name": "homeHref",
+        "type": "string",
+        "defaultValue": "\"/\"",
+        "description": "Primary home button URL."
+      }
+    ],
+    "usageSnippet": "import { NotFoundUnplugged } from \"@/registry/components/not-found-unplugged\";\n\nexport default function NotFound() {\n  return <NotFoundUnplugged />;\n}",
+    "seo": {
+      "title": "Unplugged Dashed Card 404 State — Tenon UI",
+      "description": "Clean React and Tailwind CSS v4 unplugged 404 empty-state card with amber status dot and SSR-safe recovery buttons.",
+      "keywords": [
+        "unplugged 404 card",
+        "offline empty state",
+        "tailwind dashed card",
+        "react error panel",
+        "nextjs 404"
+      ]
+    },
+    "relatedSlugs": [
+      "not-found-cable-crew",
+      "not-found-simple",
+      "not-found-lamp",
+      "not-found-split-links"
+    ],
+    "promptSpec": {
+      "purpose": "Serve as a compact inline 404 or missing-resource panel inside dashboards, sub-routes, or full-page fallbacks.",
+      "visualMood": "Tactile technical empty state framed by a soft dashed hairline border and crisp icon tile.",
+      "layoutStructure": "Centered max-w-lg rounded-3xl dashed card holding icon box, status pill with amber dot, headline, copy, and two pill buttons.",
+      "typographyAndColor": "Semantic tokens, brand icon, subtle amber indicator dot, muted mono badge.",
+      "motionSpec": "Static Server Component with clean hover feedback.",
+      "responsiveBehavior": "Compact vertical padding adapts cleanly from mobile to desktop.",
+      "adaptationNotes": "Works equally well embedded inside an app shell layout or standalone as a full-screen 404.",
+      "customizationHooks": [
+        "Reuse for 503 maintenance notices",
+        "Add request-ID debug pill beneath status",
+        "Swap Reload anchor for router.refresh()"
+      ]
+    },
+    "sourcePath": "src/registry/components/not-found-unplugged.tsx",
+    "codeSizeBytes": 2328,
+    "lineCount": 57
+  },
+  {
+    "slug": "portfolio-before-after",
+    "title": "Before & After Comparison Slider",
+    "exportName": "PortfolioBeforeAfter",
+    "description": "Interactive draggable split-handle Before/After comparison slider with keyboard arrow accessibility and selectable study tabs.",
+    "category": "portfolios-galleries",
+    "family": "Dynamic & Media",
+    "tags": [
+      "portfolio",
+      "before-after",
+      "comparison",
+      "slider",
+      "interactive",
+      "framer-motion"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/portfolios/portfolio-01.webp",
+      "/media/portfolios/portfolio-02.webp",
+      "/media/heroes/hero-studio-monolith.jpg",
+      "/media/heroes/hero-glass-prism.jpg",
+      "/media/portfolios/portfolio-05.webp",
+      "/media/portfolios/portfolio-06.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Visual Comparison\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Transformation in sharp relief.\"",
+        "description": "Primary section title."
+      },
+      {
+        "name": "items",
+        "type": "BeforeAfterComparison[]",
+        "defaultValue": "DEFAULT_COMPARISONS",
+        "description": "Comparison studies pairing before and after plate URLs with labels and summaries."
+      },
+      {
+        "name": "initialPosition",
+        "type": "number",
+        "defaultValue": "50",
+        "description": "Starting horizontal divider percentage (0–100)."
+      }
+    ],
+    "usageSnippet": "import { PortfolioBeforeAfter } from \"@/registry/components/portfolio-before-after\";\n\nexport default function Demo() {\n  return <PortfolioBeforeAfter initialPosition={50} />;\n}",
+    "seo": {
+      "title": "Before & After Comparison Slider — Tenon UI",
+      "description": "Interactive React and Tailwind v4 before-and-after image comparison slider with pointer dragging, keyboard arrows, reset button, and study switcher tabs.",
+      "keywords": [
+        "before after slider",
+        "image comparison react",
+        "split slider tailwind",
+        "draggable divider",
+        "portfolio comparison"
+      ]
+    },
+    "relatedSlugs": [
+      "portfolio-featured-project",
+      "portfolio-masonry-lightbox",
+      "feature-before-after-split-cards",
+      "portfolio-project-showcase"
+    ],
+    "promptSpec": {
+      "purpose": "Demonstrate visual upgrades, retouching, architectural finishes, or redesigns side by side inside one tactile frame.",
+      "visualMood": "Precision studio inspection plate with sharp vertical hairline handle, subtle badge labels, and clean metadata bar.",
+      "layoutStructure": "Max-w-6xl header with study selector pills above a pointer-capture 16:10 comparison stage with clipped overlay and bottom client/year bar.",
+      "typographyAndColor": "Semantic tokens with high-contrast overlay badges and crisp circular drag handle with ArrowLeftRight icon.",
+      "motionSpec": "Direct pointer-capture drag + ArrowLeft/ArrowRight/Home/End stepping plus AnimatePresence crossfade when swapping studies; respects useReducedMotion.",
+      "responsiveBehavior": "Scales smoothly across touch and mouse viewports using pointer events and touch-none on the interactive divider.",
+      "adaptationNotes": "Set role=slider with aria-valuemin, aria-valuemax, and aria-valuenow for complete keyboard and screen-reader support.",
+      "customizationHooks": [
+        "Add vertical comparison orientation toggle",
+        "Label drag handle percentage readout",
+        "Link each study tab to a full case study URL"
+      ]
+    },
+    "sourcePath": "src/registry/components/portfolio-before-after.tsx",
+    "codeSizeBytes": 13417,
+    "lineCount": 346
+  },
+  {
+    "slug": "portfolio-cylinder-gallery",
+    "title": "3D Cylinder Project Gallery",
+    "exportName": "PortfolioCylinderGallery",
+    "description": "CSS 3D cylindrical rotating project gallery with pointer dragging, prev/next buttons, and synchronized active project metadata.",
+    "category": "portfolios-galleries",
+    "family": "Dynamic & Media",
+    "tags": [
+      "portfolio",
+      "3d",
+      "cylinder",
+      "carousel",
+      "interactive",
+      "framer-motion"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/portfolios/portfolio-01.webp",
+      "/media/portfolios/portfolio-02.webp",
+      "/media/portfolios/portfolio-03.webp",
+      "/media/portfolios/portfolio-04.webp",
+      "/media/portfolios/portfolio-05.webp",
+      "/media/portfolios/portfolio-06.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Spatial Archive\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Selected works in rotation.\"",
+        "description": "Main section heading."
+      },
+      {
+        "name": "items",
+        "type": "CylinderProjectItem[]",
+        "defaultValue": "DEFAULT_ITEMS",
+        "description": "Ordered project plates arranged evenly around a 3D ring."
+      }
+    ],
+    "usageSnippet": "import { PortfolioCylinderGallery } from \"@/registry/components/portfolio-cylinder-gallery\";\n\nexport default function Demo() {\n  return <PortfolioCylinderGallery />;\n}",
+    "seo": {
+      "title": "3D Cylinder Project Gallery — Tenon UI",
+      "description": "Interactive CSS 3D cylindrical portfolio carousel built with React, Tailwind v4, and Framer Motion featuring drag rotation, buttons, and active captions.",
+      "keywords": [
+        "3d cylinder gallery",
+        "rotating portfolio",
+        "css 3d carousel",
+        "framer motion 3d",
+        "tailwind gallery"
+      ]
+    },
+    "relatedSlugs": [
+      "hero-3d-carousel",
+      "portfolio-focus-reel",
+      "portfolio-drag-canvas",
+      "portfolio-item-shelf"
+    ],
+    "promptSpec": {
+      "purpose": "Showcase six curated visual works in a memorable 3D spatial ring without loading WebGL or Three.js.",
+      "visualMood": "Minimalist exhibition turntable with clean floating rounded plates and calm typographic readout underneath.",
+      "layoutStructure": "Max-w-6xl header, centered 3D perspective stage positioning cards radially by rotateY + translateZ, and active project bar with prev/next buttons.",
+      "typographyAndColor": "Semantic tokens keeping card frames crisp across light and dark mode with tabular index indicators.",
+      "motionSpec": "Pointer-drag rotation + spring transition snapping cleanly to shortest modular angle path; simplifies gracefully under useReducedMotion.",
+      "responsiveBehavior": "Adapts cylinder radius and card sizing neatly on tablet/mobile so plates stay framed without overflow clipping.",
+      "adaptationNotes": "Click any visible plate directly to bring it smoothly to the front.",
+      "customizationHooks": [
+        "Adjust cylinder translateZ radius for wider card spacing",
+        "Add gentle idle auto-rotation paused on hover",
+        "Wire active card click to modal lightbox"
+      ]
+    },
+    "sourcePath": "src/registry/components/portfolio-cylinder-gallery.tsx",
+    "codeSizeBytes": 13319,
+    "lineCount": 355
+  },
+  {
+    "slug": "portfolio-drag-canvas",
+    "title": "Draggable Moodboard Canvas",
+    "exportName": "PortfolioDragCanvas",
+    "description": "Interactive free-drag portfolio moodboard canvas arranging scattered project plates inside a bounded table with z-stacking and reset.",
+    "category": "portfolios-galleries",
+    "family": "Dynamic & Media",
+    "tags": [
+      "portfolio",
+      "drag",
+      "moodboard",
+      "canvas",
+      "interactive",
+      "framer-motion"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/portfolios/portfolio-07.webp",
+      "/media/portfolios/portfolio-08.webp",
+      "/media/portfolios/portfolio-09.webp",
+      "/media/portfolios/portfolio-10.webp",
+      "/media/portfolios/portfolio-11.webp",
+      "/media/portfolios/portfolio-12.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Working Moodboard\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Arrange the visual archive.\"",
+        "description": "Section display heading."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "defaultValue": "\"Drag plates freely...\"",
+        "description": "Short interaction hint."
+      },
+      {
+        "name": "items",
+        "type": "CanvasPlateItem[]",
+        "defaultValue": "DEFAULT_PLATES",
+        "description": "Plates with initial percentage offsets, rotation angle, tag, and photo path."
+      }
+    ],
+    "usageSnippet": "import { PortfolioDragCanvas } from \"@/registry/components/portfolio-drag-canvas\";\n\nexport default function Demo() {\n  return <PortfolioDragCanvas />;\n}",
+    "seo": {
+      "title": "Draggable Moodboard Canvas — Tenon UI",
+      "description": "Interactive React and Tailwind v4 draggable moodboard canvas with bounded Framer Motion plates, automatic bring-to-front z-stacking, and one-click reset.",
+      "keywords": [
+        "draggable moodboard",
+        "interactive canvas ui",
+        "framer motion drag",
+        "portfolio table",
+        "scattered cards"
+      ]
+    },
+    "relatedSlugs": [
+      "portfolio-cylinder-gallery",
+      "portfolio-masonry-lightbox",
+      "bento-photo-wheel",
+      "hero-editorial-collage"
+    ],
+    "promptSpec": {
+      "purpose": "Give creative studios a playful, tactile moodboard surface where visitors compare material, print, and hardware plates freely.",
+      "visualMood": "Architect's studio table mixing subtle rotated specimen cards, crisp metadata chips, and a clean one-click reset control.",
+      "layoutStructure": "Header with reset button above a bounded drag container (desktop) holding absolutely positioned draggable cards; clean grid fallback on small screens.",
+      "typographyAndColor": "Semantic tokens with elevated card frames, subtle borders, and monospace year/tag labels.",
+      "motionSpec": "Framer Motion drag with dragConstraints ref, pure state-object zIndex bring-to-front stacking, and epoch reset key; respects useReducedMotion.",
+      "responsiveBehavior": "Switches cleanly from free-drag table on md+ to a structured 2-column grid on mobile.",
+      "adaptationNotes": "Increments z-index via immutable state object { topZ, zMap } to satisfy React 19 strict purity rules.",
+      "customizationHooks": [
+        "Add double-click to inspect a plate fullscreen",
+        "Persist plate positions to localStorage",
+        "Toggle subtle grid snap guides"
+      ]
+    },
+    "sourcePath": "src/registry/components/portfolio-drag-canvas.tsx",
+    "codeSizeBytes": 10705,
+    "lineCount": 307
+  },
+  {
+    "slug": "portfolio-featured-project",
+    "title": "Featured Project Monograph Spotlight",
+    "exportName": "PortfolioFeaturedProject",
+    "description": "High-impact editorial monograph spotlight pairing a full-bleed architectural plate with a Swiss metadata ledger and detail diptych.",
+    "category": "portfolios-galleries",
+    "family": "Dynamic & Media",
+    "tags": [
+      "portfolio",
+      "featured",
+      "monograph",
+      "case-study",
+      "editorial",
+      "framer-motion"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/heroes/hero-studio-monolith.jpg",
+      "/media/portfolios/portfolio-03.webp",
+      "/media/portfolios/portfolio-04.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Featured Monograph\"",
+        "description": "Small uppercase label."
+      },
+      {
+        "name": "indexLabel",
+        "type": "string",
+        "defaultValue": "\"Case 01 / 2026\"",
+        "description": "Tabular project index beside the eyebrow."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "defaultValue": "\"Monolith Pavilion & Exhibition Archive\"",
+        "description": "Project headline."
+      },
+      {
+        "name": "summary",
+        "type": "string",
+        "defaultValue": "\"A restrained visual system...\"",
+        "description": "Concise case study summary."
+      },
+      {
+        "name": "heroImage",
+        "type": "string",
+        "defaultValue": "\"/media/heroes/hero-studio-monolith.jpg\"",
+        "description": "Primary wide hero plate."
+      },
+      {
+        "name": "metadata",
+        "type": "ProjectMetaRow[]",
+        "defaultValue": "4 ledger items",
+        "description": "Client, Year, Scope, and Outcome ledger strip."
+      },
+      {
+        "name": "detailPlates",
+        "type": "ProjectDetailPlate[]",
+        "defaultValue": "2 detail plates",
+        "description": "Secondary diptych figures below the ledger."
+      }
+    ],
+    "usageSnippet": "import { PortfolioFeaturedProject } from \"@/registry/components/portfolio-featured-project\";\n\nexport default function Demo() {\n  return <PortfolioFeaturedProject />;\n}",
+    "seo": {
+      "title": "Featured Project Monograph Spotlight — Tenon UI",
+      "description": "Editorial React and Tailwind v4 featured project spotlight featuring a wide hero plate, Swiss 4-column metadata ledger, and secondary detail diptych.",
+      "keywords": [
+        "featured project section",
+        "monograph showcase",
+        "case study hero",
+        "tailwind portfolio",
+        "framer motion case study"
+      ]
+    },
+    "relatedSlugs": [
+      "portfolio-project-showcase",
+      "portfolio-staggered-works",
+      "content-animated-split",
+      "portfolio-before-after"
+    ],
+    "promptSpec": {
+      "purpose": "Open a studio homepage or case study index with one authoritative flagship project presented like a print monograph.",
+      "visualMood": "Museum-grade Swiss restraint anchored by crisp horizontal rules, generous scale contrast, and captioned plates.",
+      "layoutStructure": "Max-w-6xl asymmetric header (7 cols title, 5 cols summary+CTA), rounded 21:10 hero figure, 4-column border-divided <dl> ledger, and 2-up detail diptych.",
+      "typographyAndColor": "Semantic tokens with inverted pill CTA button (bg-foreground text-background) and subtle tabular metadata captions.",
+      "motionSpec": "Gentle whileInView fade/rise and subtle scale reveal (0.985→1) respecting useReducedMotion.",
+      "responsiveBehavior": "Adapts metadata ledger cleanly from 2×2 mobile to 4-column desktop and stacks header smoothly.",
+      "adaptationNotes": "Supports either href navigation or an interactive onAction button callback.",
+      "customizationHooks": [
+        "Swap heroImage aspect to 16:9 for mobile app demos",
+        "Add a second secondary diptych row",
+        "Link captions to full lightbox zoom"
+      ]
+    },
+    "sourcePath": "src/registry/components/portfolio-featured-project.tsx",
+    "codeSizeBytes": 8451,
+    "lineCount": 215
+  },
+  {
+    "slug": "portfolio-focus-reel",
+    "title": "Horizontal Focus Portfolio Reel",
+    "exportName": "PortfolioFocusReel",
+    "description": "Interactive horizontal spotlight reel scaling the active center plate sharply while subtly dimming adjacent works with drag and keyboard controls.",
+    "category": "portfolios-galleries",
+    "family": "Dynamic & Media",
+    "tags": [
+      "portfolio",
+      "reel",
+      "carousel",
+      "spotlight",
+      "interactive",
+      "framer-motion"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/portfolios/portfolio-02.webp",
+      "/media/portfolios/portfolio-04.webp",
+      "/media/portfolios/portfolio-06.webp",
+      "/media/portfolios/portfolio-08.webp",
+      "/media/portfolios/portfolio-10.webp",
+      "/media/heroes/hero-01.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Focus Reel\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Spotlight one work at a time.\"",
+        "description": "Section display title."
+      },
+      {
+        "name": "items",
+        "type": "FocusReelItem[]",
+        "defaultValue": "DEFAULT_ITEMS",
+        "description": "Ordered project slides displayed along the horizontal track."
+      },
+      {
+        "name": "initialIndex",
+        "type": "number",
+        "defaultValue": "1",
+        "description": "Initial spotlighted slide index."
+      }
+    ],
+    "usageSnippet": "import { PortfolioFocusReel } from \"@/registry/components/portfolio-focus-reel\";\n\nexport default function Demo() {\n  return <PortfolioFocusReel initialIndex={1} />;\n}",
+    "seo": {
+      "title": "Horizontal Focus Portfolio Reel — Tenon UI",
+      "description": "Interactive React and Tailwind v4 focus reel scaling the active project plate smoothly with dimmed neighbors, drag swipe, keyboard arrows, and progress bar.",
+      "keywords": [
+        "focus reel slider",
+        "spotlight carousel",
+        "portfolio slider",
+        "framer motion reel",
+        "tailwind carousel"
+      ]
+    },
+    "relatedSlugs": [
+      "portfolio-cylinder-gallery",
+      "portfolio-item-shelf",
+      "hero-product-carousel",
+      "content-slat-gallery"
+    ],
+    "promptSpec": {
+      "purpose": "Present visual work sequentially while keeping neighboring plates subtly visible to convey depth and continuity.",
+      "visualMood": "Cinematic gallery rail pairing sharp foreground focus against softened side frames and clean progress chrome.",
+      "layoutStructure": "Max-w-6xl header over a horizontal centered track animating active scale/opacity, paired with prev/next buttons, active caption, and percentage progress bar.",
+      "typographyAndColor": "Semantic tokens with tabular index counters and hairline borders framing every plate.",
+      "motionSpec": "Smooth CSS/Framer track translation, pointer swipe threshold (48px), and keyboard ArrowLeft/ArrowRight navigation; respects useReducedMotion.",
+      "responsiveBehavior": "Centered slide spans most of mobile viewport while revealing peeking edges cleanly on tablet/desktop.",
+      "adaptationNotes": "Focus-ring accessible container supports direct keyboard arrow stepping when focused.",
+      "customizationHooks": [
+        "Add click-on-neighbor slide to jump straight to that project",
+        "Enable auto-advance timer with pause control",
+        "Swap plates for landscape video posters"
+      ]
+    },
+    "sourcePath": "src/registry/components/portfolio-focus-reel.tsx",
+    "codeSizeBytes": 10870,
+    "lineCount": 311
+  },
+  {
+    "slug": "portfolio-interactive-index",
+    "title": "Swiss Interactive Project Index",
+    "exportName": "PortfolioInteractiveIndex",
+    "description": "Clean Swiss-style ledger table where hovering any project row smoothly glides a spring-physics floating preview plate beside the cursor.",
+    "category": "portfolios-galleries",
+    "family": "Dynamic & Media",
+    "tags": [
+      "portfolio",
+      "index",
+      "hover-preview",
+      "swiss",
+      "interactive",
+      "framer-motion"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/portfolios/portfolio-01.webp",
+      "/media/portfolios/portfolio-03.webp",
+      "/media/portfolios/portfolio-05.webp",
+      "/media/portfolios/portfolio-07.webp",
+      "/media/portfolios/portfolio-09.webp",
+      "/media/portfolios/portfolio-11.webp",
+      "/media/heroes/hero-02.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Project Index\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Complete archive ledger.\"",
+        "description": "Main index title."
+      },
+      {
+        "name": "items",
+        "type": "ProjectIndexEntry[]",
+        "defaultValue": "DEFAULT_ENTRIES",
+        "description": "Tabular archive rows with client, discipline, year, summary, and preview image."
+      }
+    ],
+    "usageSnippet": "import { PortfolioInteractiveIndex } from \"@/registry/components/portfolio-interactive-index\";\n\nexport default function Demo() {\n  return <PortfolioInteractiveIndex />;\n}",
+    "seo": {
+      "title": "Swiss Interactive Project Index — Tenon UI",
+      "description": "Minimal Swiss-ruled React and Tailwind v4 project index table with a spring-animated floating image preview tracking hovered rows on desktop and accordion mobile.",
+      "keywords": [
+        "interactive project index",
+        "hover image preview list",
+        "swiss portfolio table",
+        "framer motion cursor preview",
+        "tailwind archive"
+      ]
+    },
+    "relatedSlugs": [
+      "team-full-width-vertical",
+      "portfolio-staggered-works",
+      "portfolio-featured-project",
+      "faq-display-accordion"
+    ],
+    "promptSpec": {
+      "purpose": "Display a deep archive of 7–30 projects compactly while revealing rich visual thumbnails instantaneously on hover.",
+      "visualMood": "Timeless Swiss typography ledger with razor-thin horizontal rules, tabular indices, and a floating rounded preview plate.",
+      "layoutStructure": "Max-w-6xl header over hairline-divided project rows inside a relative container holding a clamped pointer-tracking floating preview card (desktop).",
+      "typographyAndColor": "Semantic tokens with subtle row hover wash, monospace index/year columns, and disciplined discipline badges.",
+      "motionSpec": "useMotionValue + useSpring (stiffness 260, damping 28) tracking cursor coordinates inside container bounds plus AnimatePresence preview fade; honors useReducedMotion.",
+      "responsiveBehavior": "Switches smoothly from floating hover preview on md+ to expandable inline accordion thumbnail cards on mobile.",
+      "adaptationNotes": "Clamping previewX/previewY inside container rect prevents edge clipping near the right or bottom row.",
+      "customizationHooks": [
+        "Add discipline filter pills above the table",
+        "Sort rows by Year or Alphabetical",
+        "Link each row to a full dynamic case-study page"
+      ]
+    },
+    "sourcePath": "src/registry/components/portfolio-interactive-index.tsx",
+    "codeSizeBytes": 12602,
+    "lineCount": 323
+  },
+  {
+    "slug": "portfolio-item-shelf",
+    "title": "Angled Case Study Item Shelf",
+    "exportName": "PortfolioItemShelf",
+    "description": "Horizontal scrollable shelf of case-study cards with prev/next buttons, subtle hover leveling, and an Escape-dismissible quick-inspect drawer.",
+    "category": "portfolios-galleries",
+    "family": "Dynamic & Media",
+    "tags": [
+      "portfolio",
+      "shelf",
+      "horizontal-scroll",
+      "modal",
+      "interactive",
+      "framer-motion"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/portfolios/portfolio-02.webp",
+      "/media/portfolios/portfolio-05.webp",
+      "/media/portfolios/portfolio-08.webp",
+      "/media/portfolios/portfolio-11.webp",
+      "/media/articles/article-01.webp",
+      "/media/articles/article-02.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Curated Shelf\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Case studies ready to inspect.\"",
+        "description": "Primary section heading."
+      },
+      {
+        "name": "items",
+        "type": "ShelfCaseItem[]",
+        "defaultValue": "DEFAULT_ITEMS",
+        "description": "Case-study cards displaying summary, deliverables, client, year, and image."
+      }
+    ],
+    "usageSnippet": "import { PortfolioItemShelf } from \"@/registry/components/portfolio-item-shelf\";\n\nexport default function Demo() {\n  return <PortfolioItemShelf />;\n}",
+    "seo": {
+      "title": "Angled Case Study Item Shelf — Tenon UI",
+      "description": "Scrollable React and Tailwind v4 portfolio shelf with prev/next scroll controls, subtle angled hover cards, and an accessible Escape-dismissible detail modal.",
+      "keywords": [
+        "case study shelf",
+        "horizontal portfolio scroll",
+        "quick inspect modal",
+        "tailwind shelf",
+        "framer motion modal"
+      ]
+    },
+    "relatedSlugs": [
+      "portfolio-focus-reel",
+      "portfolio-masonry-lightbox",
+      "feature-card-carousel",
+      "portfolio-project-showcase"
+    ],
+    "promptSpec": {
+      "purpose": "Offer a browsable shelf of compact case studies where visitors can quickly peek at deliverables without leaving the current page.",
+      "visualMood": "Curated design library shelf combining clean scroll snap cards, gentle resting tilt, and a crisp modal inspect sheet.",
+      "layoutStructure": "Max-w-6xl header with prev/next circular buttons above a horizontal scroll-snap container opening an AnimatePresence inspect modal on click.",
+      "typographyAndColor": "Semantic tokens with subtle card borders, discipline tags, and structured deliverable pills inside the modal.",
+      "motionSpec": "Smooth scrollBy stepping, subtle CSS hover tilt leveling, and Escape-dismissible modal transition locking body scroll; honors useReducedMotion.",
+      "responsiveBehavior": "Supports native touch horizontal swipe on mobile and button navigation on desktop.",
+      "adaptationNotes": "Clean pattern for e-commerce lookbooks, design archives, or product template pickers.",
+      "customizationHooks": [
+        "Replace inspect modal with right-hand slide-over sheet",
+        "Add category filter pills above the shelf",
+        "Wire live external demo link inside modal footer"
+      ]
+    },
+    "sourcePath": "src/registry/components/portfolio-item-shelf.tsx",
+    "codeSizeBytes": 12834,
+    "lineCount": 326
+  },
+  {
+    "slug": "portfolio-masonry-lightbox",
+    "title": "Masonry Gallery with Lightbox",
+    "exportName": "PortfolioMasonryLightbox",
+    "description": "Multi-column editorial masonry gallery opening a keyboard-accessible Escape/arrow lightbox modal with focus restoration.",
+    "category": "portfolios-galleries",
+    "family": "Dynamic & Media",
+    "tags": [
+      "portfolio",
+      "masonry",
+      "lightbox",
+      "gallery",
+      "accessible",
+      "framer-motion"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/portfolios/portfolio-01.webp",
+      "/media/portfolios/portfolio-02.webp",
+      "/media/portfolios/portfolio-04.webp",
+      "/media/portfolios/portfolio-06.webp",
+      "/media/portfolios/portfolio-07.webp",
+      "/media/portfolios/portfolio-09.webp",
+      "/media/portfolios/portfolio-10.webp",
+      "/media/portfolios/portfolio-12.webp",
+      "/media/heroes/hero-03.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Visual Archive\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Masonry plate index.\"",
+        "description": "Main gallery heading."
+      },
+      {
+        "name": "items",
+        "type": "MasonryGalleryItem[]",
+        "defaultValue": "DEFAULT_ITEMS",
+        "description": "Plates with varied aspectClass values, client, discipline, year, and captions."
+      }
+    ],
+    "usageSnippet": "import { PortfolioMasonryLightbox } from \"@/registry/components/portfolio-masonry-lightbox\";\n\nexport default function Demo() {\n  return <PortfolioMasonryLightbox />;\n}",
+    "seo": {
+      "title": "Masonry Gallery with Lightbox — Tenon UI",
+      "description": "Responsive React and Tailwind v4 CSS-columns masonry gallery opening an accessible keyboard lightbox modal with Escape close, arrows, and focus restore.",
+      "keywords": [
+        "masonry gallery react",
+        "lightbox modal tailwind",
+        "accessible lightbox",
+        "portfolio grid",
+        "framer motion gallery"
+      ]
+    },
+    "relatedSlugs": [
+      "portfolio-staggered-works",
+      "portfolio-drag-canvas",
+      "content-photo-marquee",
+      "portfolio-item-shelf"
+    ],
+    "promptSpec": {
+      "purpose": "Present mixed-aspect photography and studio plates organically with instant full-resolution lightbox inspection.",
+      "visualMood": "Balanced gallery print wall mixing portrait, square, and landscape frames over a calm neutral backdrop.",
+      "layoutStructure": "Responsive multi-column CSS masonry layout (1/2/3 cols with break-inside-avoid) launching a full-screen AnimatePresence lightbox dialog with prev/next controls.",
+      "typographyAndColor": "Semantic tokens with subtle hover expand affordance and clean caption/metadata footer inside the dark-backdrop lightbox.",
+      "motionSpec": "AnimatePresence fade/scale lightbox transitions with wrap-around ArrowLeft/ArrowRight and Escape key close plus focus restoration to the triggering tile.",
+      "responsiveBehavior": "Flows cleanly from 1 column mobile to 2 columns sm and 3 columns lg without JS masonry recalculation.",
+      "adaptationNotes": "Pure CSS columns keep initial SSR layout instantaneous and zero-CLS.",
+      "customizationHooks": [
+        "Add discipline filter chips above the masonry wall",
+        "Display download button inside the lightbox bar",
+        "Enable pinch-zoom or touch swipe in modal"
+      ]
+    },
+    "sourcePath": "src/registry/components/portfolio-masonry-lightbox.tsx",
+    "codeSizeBytes": 14063,
+    "lineCount": 365
+  },
+  {
+    "slug": "portfolio-project-showcase",
+    "title": "Filterable Case Study Showcase",
+    "exportName": "PortfolioProjectShowcase",
+    "description": "Structured alternating case-study showcase with discipline filter chips, quantified outcome metrics, and crisp framed plates.",
+    "category": "portfolios-galleries",
+    "family": "Dynamic & Media",
+    "tags": [
+      "portfolio",
+      "case-study",
+      "filter",
+      "metrics",
+      "showcase",
+      "framer-motion"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/portfolios/portfolio-03.webp",
+      "/media/portfolios/portfolio-06.webp",
+      "/media/portfolios/portfolio-09.webp",
+      "/media/portfolios/portfolio-12.webp",
+      "/media/articles/article-03.webp",
+      "/media/heroes/hero-04.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Selected Case Studies\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Measured outcomes across disciplines.\"",
+        "description": "Primary section heading."
+      },
+      {
+        "name": "items",
+        "type": "ShowcaseCaseStudy[]",
+        "defaultValue": "DEFAULT_CASES",
+        "description": "Case studies containing discipline, client, summary, image, and 2 outcome metrics."
+      }
+    ],
+    "usageSnippet": "import { PortfolioProjectShowcase } from \"@/registry/components/portfolio-project-showcase\";\n\nexport default function Demo() {\n  return <PortfolioProjectShowcase />;\n}",
+    "seo": {
+      "title": "Filterable Case Study Showcase — Tenon UI",
+      "description": "Alternating React and Tailwind v4 case study showcase with discipline filter chips, outcome KPI pairs, crisp framed photography, and smooth transitions.",
+      "keywords": [
+        "case study showcase",
+        "filterable portfolio",
+        "agency work section",
+        "tailwind showcase",
+        "framer motion filter"
+      ]
+    },
+    "relatedSlugs": [
+      "portfolio-featured-project",
+      "content-category-filter",
+      "portfolio-before-after",
+      "portfolio-staggered-works"
+    ],
+    "promptSpec": {
+      "purpose": "Present client work paired with concrete business metrics while letting prospects filter by discipline.",
+      "visualMood": "Executive studio showcase balancing generous image plates with crisp outcome numbers and calm editorial prose.",
+      "layoutStructure": "Max-w-6xl header with discipline pill tabs above alternating 2-column image/copy case-study bands with inline metric pairs.",
+      "typographyAndColor": "Semantic tokens with tabular-nums outcome metrics, active filter pill highlight, and subtle hairline dividers.",
+      "motionSpec": "AnimatePresence smooth filtering transitions plus shared active pill highlight; honors useReducedMotion.",
+      "responsiveBehavior": "Stacks image above copy cleanly on mobile while alternating left/right rhythm on lg+.",
+      "adaptationNotes": "Disciplines derive dynamically from the items prop so custom categories appear automatically.",
+      "customizationHooks": [
+        "Link each case study heading to a dedicated slug route",
+        "Add client logo beside the outcome metrics",
+        "Limit default view to top 4 with a 'View all' button"
+      ]
+    },
+    "sourcePath": "src/registry/components/portfolio-project-showcase.tsx",
+    "codeSizeBytes": 11501,
+    "lineCount": 301
+  },
+  {
+    "slug": "portfolio-staggered-works",
+    "title": "Parallax Staggered Works Grid",
+    "exportName": "PortfolioStaggeredWorks",
+    "description": "Offset editorial two-column staggered portfolio grid where alternating columns drift gently with opposing scroll-linked parallax.",
+    "category": "portfolios-galleries",
+    "family": "Dynamic & Media",
+    "tags": [
+      "portfolio",
+      "staggered",
+      "parallax",
+      "editorial",
+      "scroll-linked",
+      "framer-motion"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/portfolios/portfolio-01.webp",
+      "/media/portfolios/portfolio-04.webp",
+      "/media/portfolios/portfolio-07.webp",
+      "/media/portfolios/portfolio-08.webp",
+      "/media/portfolios/portfolio-11.webp",
+      "/media/articles/article-04.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Editorial Selection\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Works in quiet counterweight.\"",
+        "description": "Primary section title."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "defaultValue": "\"Alternating columns drift gently...\"",
+        "description": "Supporting description."
+      },
+      {
+        "name": "items",
+        "type": "StaggeredWorkItem[]",
+        "defaultValue": "DEFAULT_WORKS",
+        "description": "Evenly split array of project cards across opposing parallax columns."
+      }
+    ],
+    "usageSnippet": "import { PortfolioStaggeredWorks } from \"@/registry/components/portfolio-staggered-works\";\n\nexport default function Demo() {\n  return <PortfolioStaggeredWorks />;\n}",
+    "seo": {
+      "title": "Parallax Staggered Works Grid — Tenon UI",
+      "description": "Editorial two-column React and Tailwind v4 staggered portfolio grid with gentle opposing scroll parallax, 4:5 plates, and crisp hairline metadata footers.",
+      "keywords": [
+        "staggered portfolio grid",
+        "parallax works",
+        "editorial grid react",
+        "useScroll parallax",
+        "tailwind portfolio"
+      ]
+    },
+    "relatedSlugs": [
+      "portfolio-masonry-lightbox",
+      "portfolio-interactive-index",
+      "portfolio-featured-project",
+      "hero-parallax-gallery"
+    ],
+    "promptSpec": {
+      "purpose": "Present curated creative work with calm gallery asymmetry and subtle opposing vertical scroll drift.",
+      "visualMood": "High-craft design monograph pairing generous 4:5 frames with razor-thin bottom borders and quiet tabular indices.",
+      "layoutStructure": "Max-w-6xl header over a 2-column grid splitting items into leftColumn (even) and rightColumn (odd) motion containers.",
+      "typographyAndColor": "Semantic tokens with muted monospace discipline labels and crisp foreground project titles.",
+      "motionSpec": "useScroll + useTransform shifts left column [24, -24] and right column [-32, 32] smoothly across viewport transit; static under useReducedMotion.",
+      "responsiveBehavior": "Collapses smoothly to a single balanced vertical column on mobile without parallax clipping.",
+      "adaptationNotes": "Use overflow-hidden on outer section wrapper with safe vertical padding to keep drifting frames neatly contained.",
+      "customizationHooks": [
+        "Tune y travel distance for subtler or deeper parallax",
+        "Add hover reveal summary line beneath title",
+        "Support 3 columns on ultra-wide monitors"
+      ]
+    },
+    "sourcePath": "src/registry/components/portfolio-staggered-works.tsx",
+    "codeSizeBytes": 5956,
+    "lineCount": 196
   },
   {
     "slug": "pricing-billing-toggle",
@@ -7093,6 +20223,669 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "lineCount": 218
   },
   {
+    "slug": "process-accordion-showcase",
+    "title": "Process Accordion Visual Showcase",
+    "exportName": "ProcessAccordionShowcase",
+    "description": "Interactive numbered workflow accordion on the left driving a smooth animated visual stage and metric footer on the right.",
+    "category": "process-timelines",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "process",
+      "accordion",
+      "timeline",
+      "interactive",
+      "workflow",
+      "framer-motion"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/features/workflow-canvas.svg",
+      "/media/features/design-tokens.svg",
+      "/media/features/api-metrics.svg",
+      "/media/features/analytics-dashboard.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"How we work\"",
+        "description": "Uppercase label above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Four deliberate stages...\"",
+        "description": "Primary section heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Inspect each phase...\"",
+        "description": "Short lead sentence below the heading."
+      },
+      {
+        "name": "steps",
+        "type": "ProcessAccordionStep[]",
+        "defaultValue": "DEFAULT_STEPS",
+        "description": "Array of numbered workflow steps with deliverables, metrics, and preview images."
+      },
+      {
+        "name": "defaultActiveId",
+        "type": "string",
+        "defaultValue": "first step id",
+        "description": "Initial expanded step ID."
+      }
+    ],
+    "usageSnippet": "import { ProcessAccordionShowcase } from \"@/registry/components/process-accordion-showcase\";\n\nexport default function Demo() {\n  return <ProcessAccordionShowcase />;\n}",
+    "seo": {
+      "title": "Process Accordion Visual Showcase — Tenon UI",
+      "description": "Interactive React and Tailwind v4 workflow accordion syncing numbered process stages with an animated Framer Motion preview frame and deliverable badges.",
+      "keywords": [
+        "process accordion",
+        "workflow showcase",
+        "interactive timeline",
+        "framer motion process",
+        "tailwind process"
+      ]
+    },
+    "relatedSlugs": [
+      "process-journey-rail",
+      "process-photo-step-loop",
+      "faq-problem-solution-image-accordion",
+      "feature-capability-rail"
+    ],
+    "promptSpec": {
+      "purpose": "Walk buyers through a multi-stage methodology with tangible deliverables and synced product previews.",
+      "visualMood": "Structured studio precision with hairline cards, active vertical accent bar, and framed 16:10 visual stage.",
+      "layoutStructure": "Max-w-6xl 12-column grid: 5 cols numbered accordion stack left with layoutId accent line, 7 cols chrome-framed preview card right with header bar, media stage, and metric footer.",
+      "typographyAndColor": "Semantic tokens with brand-tinted active indicator bar, monospace tabular numerals, and secondary pill duration tags.",
+      "motionSpec": "layoutId spring accent bar, AnimatePresence accordion height collapse (0.32s), and mode=wait image stage transition (0.36s); honors useReducedMotion.",
+      "responsiveBehavior": "Stacks vertically below lg with accordion above preview stage.",
+      "adaptationNotes": "Great for agencies, consultancies, and B2B onboarding walkthroughs.",
+      "customizationHooks": [
+        "Swap SVG plates for real screenshots",
+        "Add prev/next footer buttons for guided tours",
+        "Enable keyboard Up/Down arrow stepping"
+      ]
+    },
+    "sourcePath": "src/registry/components/process-accordion-showcase.tsx",
+    "codeSizeBytes": 13286,
+    "lineCount": 318
+  },
+  {
+    "slug": "process-journey-rail",
+    "title": "Horizontal Process Journey Rail",
+    "exportName": "ProcessJourneyRail",
+    "description": "Sleek horizontal step rail with an animated progress fill bar stepping interactively through Discovery, Design, Build, and Launch.",
+    "category": "process-timelines",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "process",
+      "journey",
+      "stepper",
+      "progress-rail",
+      "interactive",
+      "framer-motion"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Delivery rail\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"A transparent path from Discovery to Launch\"",
+        "description": "Section display heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Step along the horizontal rail...\"",
+        "description": "Short guidance sentence."
+      },
+      {
+        "name": "steps",
+        "type": "JourneyRailStep[]",
+        "defaultValue": "DEFAULT_STEPS",
+        "description": "Ordered delivery stages with icon key, duration, outcomes, and exit checkpoint."
+      },
+      {
+        "name": "initialStepIndex",
+        "type": "number",
+        "defaultValue": "0",
+        "description": "Zero-based index of the initial active stage."
+      }
+    ],
+    "usageSnippet": "import { ProcessJourneyRail } from \"@/registry/components/process-journey-rail\";\n\nexport default function Demo() {\n  return <ProcessJourneyRail />;\n}",
+    "seo": {
+      "title": "Horizontal Process Journey Rail — Tenon UI",
+      "description": "Interactive React and Tailwind v4 horizontal stepper rail with animated progress bar, completed check states, and synchronized stage detail panels.",
+      "keywords": [
+        "horizontal process rail",
+        "step progress bar",
+        "react stepper",
+        "tailwind timeline",
+        "framer motion process"
+      ]
+    },
+    "relatedSlugs": [
+      "process-steps",
+      "process-accordion-showcase",
+      "process-rising-steps",
+      "hero-kinetic-timeline"
+    ],
+    "promptSpec": {
+      "purpose": "Communicate delivery stages clearly with interactive forward/backward navigation and visual completion state.",
+      "visualMood": "Crisp operational clarity balancing circular milestone nodes, connecting progress hairline, and clean detail card.",
+      "layoutStructure": "Header row with prev/next circular buttons, horizontal 4-column ordered step rail with scaleX progress line, and rounded detail panel below.",
+      "typographyAndColor": "Semantic tokens with brand-filled active node, inverted completed check nodes, and secondary duration badges.",
+      "motionSpec": "Animated scaleX progress fill (0.45s), layoutId active ring halo spring, and AnimatePresence mode=wait detail transitions; reduced-motion friendly.",
+      "responsiveBehavior": "Switches smoothly from 4-column horizontal rail on md+ to a clean 2×2 node grid on mobile.",
+      "adaptationNotes": "Easily wire initialStepIndex or callback to drive multi-step onboarding wizards.",
+      "customizationHooks": [
+        "Support 5–6 steps by updating md:grid-cols-*",
+        "Add auto-advance timer option",
+        "Connect step click to URL query state"
+      ]
+    },
+    "sourcePath": "src/registry/components/process-journey-rail.tsx",
+    "codeSizeBytes": 13093,
+    "lineCount": 339
+  },
+  {
+    "slug": "process-photo-step-loop",
+    "title": "Auto-Cycling Process Photo Loop",
+    "exportName": "ProcessPhotoStepLoop",
+    "description": "Auto-advancing editorial workflow showcase cycling local studio photos with play/pause control and animated step progress bars.",
+    "category": "process-timelines",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "process",
+      "slideshow",
+      "autoplay",
+      "photos",
+      "progress-bar",
+      "framer-motion"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/features/feature-01.webp",
+      "/media/features/feature-02.webp",
+      "/media/features/feature-03.webp",
+      "/media/features/feature-04.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Workflow reel\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"See every chapter of our studio cadence\"",
+        "description": "Primary section title."
+      },
+      {
+        "name": "steps",
+        "type": "PhotoLoopStep[]",
+        "defaultValue": "DEFAULT_STEPS",
+        "description": "Ordered steps with photo paths, captions, and summaries."
+      },
+      {
+        "name": "intervalMs",
+        "type": "number",
+        "defaultValue": "5200",
+        "description": "Milliseconds per slide during auto-play."
+      },
+      {
+        "name": "autoPlay",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Whether cycling starts automatically when motion is allowed."
+      }
+    ],
+    "usageSnippet": "import { ProcessPhotoStepLoop } from \"@/registry/components/process-photo-step-loop\";\n\nexport default function Demo() {\n  return <ProcessPhotoStepLoop />;\n}",
+    "seo": {
+      "title": "Auto-Cycling Process Photo Loop — Tenon UI",
+      "description": "Editorial React and Tailwind v4 process showcase cycling workflow photography with an accessible pause/play toggle and linear step progress indicators.",
+      "keywords": [
+        "process slideshow",
+        "auto playing steps",
+        "workflow gallery",
+        "framer motion loop",
+        "tailwind process"
+      ]
+    },
+    "relatedSlugs": [
+      "process-accordion-showcase",
+      "testimonial-spotlight-reel",
+      "hero-thumbnail-slideshow",
+      "process-sticky-progress"
+    ],
+    "promptSpec": {
+      "purpose": "Present a studio or manufacturing cadence cinematically through auto-cycling photographs and synchronized step cards.",
+      "visualMood": "Warm editorial storytelling with 16:11 dark-scrim photo stage beside quiet bordered selector cards.",
+      "layoutStructure": "Header row with play/pause pill button above a 12-column split (7 cols photo stage left, 5 cols stacked step buttons with bottom progress bars right).",
+      "typographyAndColor": "Semantic tokens with white caption overlay over subtle bottom gradient scrim on photos and brand progress bar fill.",
+      "motionSpec": "AnimatePresence scale/fade photo crossfade (0.55s) plus linear scaleX progress timer matched to intervalMs; pauses automatically under prefers-reduced-motion.",
+      "responsiveBehavior": "Stacks photo stage above step selector cards on viewports below lg.",
+      "adaptationNotes": "Pause cycling automatically on pointer hover or keyboard focus for improved accessibility.",
+      "customizationHooks": [
+        "Adjust intervalMs for faster or slower cadence",
+        "Add pause-on-hover wrapper",
+        "Swap photos for portrait orientation plates"
+      ]
+    },
+    "sourcePath": "src/registry/components/process-photo-step-loop.tsx",
+    "codeSizeBytes": 9383,
+    "lineCount": 253
+  },
+  {
+    "slug": "process-rising-steps",
+    "title": "Rising Stepped Process Cards",
+    "exportName": "ProcessRisingSteps",
+    "description": "Staggered ascending 4-column stepped process cards visualizing compounding momentum with dashed guide line and scroll reveal.",
+    "category": "process-timelines",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "process",
+      "steps",
+      "ascending",
+      "cards",
+      "scroll-reveal",
+      "framer-motion"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Compounding momentum\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Each stage builds directly on the one before it\"",
+        "description": "Main section heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"A stepped sequence designed...\"",
+        "description": "Supporting lead copy."
+      },
+      {
+        "name": "steps",
+        "type": "RisingProcessStep[]",
+        "defaultValue": "DEFAULT_STEPS",
+        "description": "Array of stepped cards with icon key, duration, description, and outcome pill."
+      }
+    ],
+    "usageSnippet": "import { ProcessRisingSteps } from \"@/registry/components/process-rising-steps\";\n\nexport default function Demo() {\n  return <ProcessRisingSteps />;\n}",
+    "seo": {
+      "title": "Rising Stepped Process Cards — Tenon UI",
+      "description": "Ascending 4-column React and Tailwind v4 process card layout with staggered desktop elevation, dashed SVG guide line, and smooth Framer Motion reveals.",
+      "keywords": [
+        "rising process steps",
+        "staggered step cards",
+        "ascending timeline",
+        "tailwind process cards",
+        "framer motion steps"
+      ]
+    },
+    "relatedSlugs": [
+      "process-steps",
+      "process-journey-rail",
+      "stats-timeline",
+      "process-trajectory-journey"
+    ],
+    "promptSpec": {
+      "purpose": "Visually reinforce compounding value and upward momentum across four sequential engagement or onboarding stages.",
+      "visualMood": "Geometric, crisp architectural staircase anchored by faint oversized numerals and a delicate dashed trajectory rule.",
+      "layoutStructure": "Max-w-6xl header above a 4-column grid applying stepped top margins on lg (mt-24, mt-16, mt-8, mt-0) over a background dashed diagonal SVG line.",
+      "typographyAndColor": "Semantic tokens with brand icon chips, muted/40 display index numerals, and secondary outcome badges.",
+      "motionSpec": "Staggered whileInView fade-and-rise (y: 28 to 0, 0.52s, 80ms stagger) respecting prefers-reduced-motion.",
+      "responsiveBehavior": "Flattens top margins cleanly to uniform 1-column mobile and 2×2 tablet card grids.",
+      "adaptationNotes": "Works seamlessly for SaaS maturity models, agency retainers, or engineering roadmaps.",
+      "customizationHooks": [
+        "Flip offset order for descending funnel stages",
+        "Add subtle connector dots along the dashed SVG line",
+        "Convert cards to static Server Component markup"
+      ]
+    },
+    "sourcePath": "src/registry/components/process-rising-steps.tsx",
+    "codeSizeBytes": 6476,
+    "lineCount": 201
+  },
+  {
+    "slug": "process-steps",
+    "title": "Classic Four-Step Workflow Grid",
+    "exportName": "ProcessSteps",
+    "description": "Clean static horizontal 4-step workflow grid with numbered monospace badges, dashed connectors, and icons as a Server Component.",
+    "category": "process-timelines",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "process",
+      "steps",
+      "static",
+      "grid",
+      "workflow",
+      "server-component"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Simple process\"",
+        "description": "Uppercase label above the centered heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Four crisp steps from idea to shipped product\"",
+        "description": "Primary section title."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"A predictable cadence built...\"",
+        "description": "Supporting lead sentence."
+      },
+      {
+        "name": "steps",
+        "type": "StaticProcessStep[]",
+        "defaultValue": "DEFAULT_STEPS",
+        "description": "Ordered array of numbered workflow steps with timeframe and Lucide icon key."
+      }
+    ],
+    "usageSnippet": "import { ProcessSteps } from \"@/registry/components/process-steps\";\n\nexport default function Demo() {\n  return <ProcessSteps />;\n}",
+    "seo": {
+      "title": "Classic Four-Step Workflow Grid — Tenon UI",
+      "description": "Zero-JavaScript React and Tailwind v4 four-step workflow grid featuring numbered badges, dashed horizontal connectors, timeframe pills, and semantic dark mode.",
+      "keywords": [
+        "4 step workflow",
+        "static process section",
+        "tailwind steps",
+        "server component steps",
+        "how it works grid"
+      ]
+    },
+    "relatedSlugs": [
+      "process-rising-steps",
+      "process-journey-rail",
+      "feature-centered-grid",
+      "faq-list-default"
+    ],
+    "promptSpec": {
+      "purpose": "Explain a simple 4-step 'How it works' workflow clearly with zero runtime JavaScript and immediate scannability.",
+      "visualMood": "Balanced minimal SaaS geometry with crisp rounded index chips, dashed connector rules, and uniform bordered cards.",
+      "layoutStructure": "Centered max-w-2xl header above an ordered 4-column grid (<ol>) linking numbered badges via dashed borders on lg+.",
+      "typographyAndColor": "Semantic tokens with brand-colored monospace index numerals, muted body copy, and secondary pill timeframe labels.",
+      "motionSpec": "Static Server Component with zero animation libraries; subtle CSS hover border highlight on cards.",
+      "responsiveBehavior": "Flows from 1 column mobile to 2 columns tablet (md) and 4 columns desktop (lg), hiding horizontal dashed connectors below lg.",
+      "adaptationNotes": "Ideal for fast-loading marketing pages, docs getting-started strips, and pricing companion blocks.",
+      "customizationHooks": [
+        "Adjust to 3 columns for concise onboarding flows",
+        "Replace dashed lines with solid arrow icons",
+        "Add optional CTA button inside each step card"
+      ]
+    },
+    "sourcePath": "src/registry/components/process-steps.tsx",
+    "codeSizeBytes": 4745,
+    "lineCount": 143
+  },
+  {
+    "slug": "process-sticky-progress",
+    "title": "Sticky Progress Process Narrative",
+    "exportName": "ProcessStickyProgress",
+    "description": "Vertical storytelling workflow pairing a sticky left scroll-linked progress track and jump links with numbered right-side step cards.",
+    "category": "process-timelines",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "process",
+      "sticky",
+      "scroll-progress",
+      "narrative",
+      "framer-motion",
+      "timeline"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"End-to-end playbook\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Follow every step as the progress track traces along\"",
+        "description": "Sticky left-column heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Built for long-form product walkthroughs...\"",
+        "description": "Introductory paragraph."
+      },
+      {
+        "name": "steps",
+        "type": "StickyProgressStep[]",
+        "defaultValue": "DEFAULT_STEPS",
+        "description": "Detailed process steps with owner, duration, description, and deliverable checklist."
+      }
+    ],
+    "usageSnippet": "import { ProcessStickyProgress } from \"@/registry/components/process-sticky-progress\";\n\nexport default function Demo() {\n  return <ProcessStickyProgress />;\n}",
+    "seo": {
+      "title": "Sticky Progress Process Narrative — Tenon UI",
+      "description": "Scroll-linked React and Tailwind v4 process narrative with a sticky vertical progress bar, anchor jump menu, and rich deliverable cards.",
+      "keywords": [
+        "sticky process timeline",
+        "scroll progress bar",
+        "useScroll workflow",
+        "framer motion narrative",
+        "tailwind timeline"
+      ]
+    },
+    "relatedSlugs": [
+      "process-accordion-showcase",
+      "content-scroll-story",
+      "feature-pinned-chapters",
+      "process-steps"
+    ],
+    "promptSpec": {
+      "purpose": "Present deep multi-phase methodologies with persistent reading orientation and direct section anchor links.",
+      "visualMood": "Calm editorial playbook balancing generous breathing room, crisp icons, and a thin animated brand progress rail.",
+      "layoutStructure": "Max-w-6xl 12-column split: 5 cols sticky intro + vertical scaleY bar + anchor links left, 7 cols stacked deliverable cards right.",
+      "typographyAndColor": "Semantic tokens with brand progress fill, subtle secondary clock badges, and crisp 3-column deliverable checklists inside each card.",
+      "motionSpec": "useScroll + useSpring driving scaleY on the left track bar alongside staggered whileInView card reveals; honors useReducedMotion.",
+      "responsiveBehavior": "Unsticks naturally to a vertical header + stacked cards below lg.",
+      "adaptationNotes": "Avoid overflow-hidden on ancestor wrappers so sticky positioning remains active during scroll.",
+      "customizationHooks": [
+        "Highlight the currently active anchor link using IntersectionObserver",
+        "Swap deliverable checklist for embedded code snippets or screenshots",
+        "Tighten scroll offset targets for shorter step counts"
+      ]
+    },
+    "sourcePath": "src/registry/components/process-sticky-progress.tsx",
+    "codeSizeBytes": 9680,
+    "lineCount": 285
+  },
+  {
+    "slug": "process-trajectory-journey",
+    "title": "Curved Trajectory Milestone Map",
+    "exportName": "ProcessTrajectoryJourney",
+    "description": "Architectural curved SVG path connecting five clickable milestone nodes with animated stroke drawing and contextual detail popovers.",
+    "category": "process-timelines",
+    "family": "Marketing & Narrative",
+    "tags": [
+      "process",
+      "svg-path",
+      "trajectory",
+      "milestones",
+      "popover",
+      "framer-motion"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Milestone trajectory\"",
+        "description": "Uppercase label above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Trace the arc from research to general release\"",
+        "description": "Section display heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Select any node along the trajectory...\"",
+        "description": "Short guidance copy."
+      },
+      {
+        "name": "milestones",
+        "type": "TrajectoryMilestone[]",
+        "defaultValue": "DEFAULT_MILESTONES",
+        "description": "Nodes positioned by percentage coordinates along the SVG curve."
+      },
+      {
+        "name": "defaultSelectedId",
+        "type": "string",
+        "defaultValue": "\"prototype\"",
+        "description": "Milestone ID opened by default."
+      }
+    ],
+    "usageSnippet": "import { ProcessTrajectoryJourney } from \"@/registry/components/process-trajectory-journey\";\n\nexport default function Demo() {\n  return <ProcessTrajectoryJourney />;\n}",
+    "seo": {
+      "title": "Curved Trajectory Milestone Map — Tenon UI",
+      "description": "Interactive React and Tailwind v4 SVG trajectory timeline animating a curved milestone path with clickable nodes, spring halos, and popover detail cards.",
+      "keywords": [
+        "svg trajectory timeline",
+        "curved roadmap",
+        "interactive milestone map",
+        "pathLength animation",
+        "framer motion roadmap"
+      ]
+    },
+    "relatedSlugs": [
+      "hero-growth-path",
+      "process-journey-rail",
+      "process-rising-steps",
+      "stats-timeline"
+    ],
+    "promptSpec": {
+      "purpose": "Turn a linear product or project roadmap into an expressive, interactive visual arc that invites exploration.",
+      "visualMood": "Precision technical blueprint using dot-grid backdrop, dashed guide curve, solid brand trace, and crisp elevated popovers.",
+      "layoutStructure": "Desktop renders a 420px bordered dot-grid SVG canvas with 5 positioned milestone nodes and edge-aware popover dialogs; mobile falls back to a clean vertical <ol> timeline rail.",
+      "typographyAndColor": "Semantic tokens with brand curve stroke and selected node fill, popover surface elevation, and monospace sprint labels.",
+      "motionSpec": "pathLength draw-in on the curve (1.15s), spring layoutId active ring halo, and AnimatePresence popover fade/scale; reduced-motion compliant.",
+      "responsiveBehavior": "Switches cleanly from curved interactive SVG canvas on md+ to a vertical left-bordered expandable list on mobile.",
+      "adaptationNotes": "Popover alignment helper keeps left/right edge nodes inside the card canvas bounds.",
+      "customizationHooks": [
+        "Compute SVG cubic Bezier path dynamically from the milestones array",
+        "Add keyboard Escape dismissal for open milestone popovers",
+        "Replace sprint quarters with calendar dates for company history timelines"
+      ]
+    },
+    "sourcePath": "src/registry/components/process-trajectory-journey.tsx",
+    "codeSizeBytes": 14662,
+    "lineCount": 366
+  },
+  {
     "slug": "ripple-background",
     "title": "Ripple Background",
     "exportName": "RippleBackground",
@@ -7196,6 +20989,430 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "sourcePath": "src/registry/components/ripple-background.tsx",
     "codeSizeBytes": 4450,
     "lineCount": 122
+  },
+  {
+    "slug": "services-editorial-trio",
+    "title": "Editorial Three-Column Services Trio",
+    "exportName": "ServicesEditorialTrio",
+    "description": "Numbered three-column agency services section pairing crisp hairline headers, 4:3 photography, deliverable chips, and hover links.",
+    "category": "articles-case-studies",
+    "family": "Dynamic & Media",
+    "tags": [
+      "services",
+      "agency",
+      "editorial",
+      "trio",
+      "deliverables",
+      "cards"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [
+      "/media/features/feature-01.webp",
+      "/media/features/feature-02.webp",
+      "/media/features/feature-03.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Capabilities\"",
+        "description": "Small uppercase label above heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Focused disciplines...\"",
+        "description": "Primary section headline."
+      },
+      {
+        "name": "services",
+        "type": "EditorialServiceItem[]",
+        "defaultValue": "DEFAULT_SERVICES",
+        "description": "Three discipline cards with photos and deliverable tags."
+      }
+    ],
+    "usageSnippet": "import { ServicesEditorialTrio } from \"@/registry/components/services-editorial-trio\";\n\nexport default function Demo() {\n  return <ServicesEditorialTrio />;\n}",
+    "seo": {
+      "title": "Editorial Three-Column Services Trio — Tenon UI",
+      "description": "Minimal studio services layout with numbered hairline headers, 4:3 imagery, and deliverable pills built with React and Tailwind CSS v4.",
+      "keywords": [
+        "agency services section",
+        "editorial trio layout",
+        "studio capabilities ui",
+        "tailwind services cards",
+        "nextjs agency"
+      ]
+    },
+    "relatedSlugs": [
+      "services-module-grid",
+      "services-numbered-rows",
+      "services-process-editorial",
+      "case-study-grid"
+    ],
+    "promptSpec": {
+      "purpose": "Present three core agency or consultancy practices with refined editorial pacing and clear scope cues.",
+      "visualMood": "Quiet architectural studio aesthetic featuring hairline dividers, numbered indices, and tactile imagery.",
+      "layoutStructure": "Full-width header above 3 equal columns; each column has index rule, 4:3 photo, title, summary, deliverable pills, and link.",
+      "typographyAndColor": "Tabular index numbers, semantic background/muted surfaces, and brand link hover accent.",
+      "motionSpec": "CSS-only slow image zoom and arrow nudge on hover; Server Component compatible.",
+      "responsiveBehavior": "Stacks neatly into a single column below md breakpoint.",
+      "adaptationNotes": "Use flex-1 and mt-auto on the footer link so all three columns align horizontally regardless of copy length.",
+      "customizationHooks": [
+        "Swap photos for custom SVG diagrams",
+        "Add starting-price or timeline line under deliverables",
+        "Link each column to dedicated service pages"
+      ]
+    },
+    "sourcePath": "src/registry/components/services-editorial-trio.tsx",
+    "codeSizeBytes": 4257,
+    "lineCount": 117
+  },
+  {
+    "slug": "services-module-grid",
+    "title": "Modular Services Offering Grid",
+    "exportName": "ServicesModuleGrid",
+    "description": "Six-card responsive services catalog displaying icons, category pills, concise scope summaries, and typical turnaround durations.",
+    "category": "articles-case-studies",
+    "family": "Dynamic & Media",
+    "tags": [
+      "services",
+      "modules",
+      "catalog",
+      "grid",
+      "agency",
+      "icons"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Modular engagements\"",
+        "description": "Primary section title."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "defaultValue": "\"Pick the exact building blocks...\"",
+        "description": "Right-aligned supporting description."
+      },
+      {
+        "name": "modules",
+        "type": "ServiceModule[]",
+        "defaultValue": "DEFAULT_MODULES",
+        "description": "Array of selectable service modules."
+      }
+    ],
+    "usageSnippet": "import { ServicesModuleGrid } from \"@/registry/components/services-module-grid\";\n\nexport default function Demo() {\n  return <ServicesModuleGrid />;\n}",
+    "seo": {
+      "title": "Modular Services Offering Grid — Tenon UI",
+      "description": "Clean six-card React services grid with Lucide icons, turnaround durations, and category badges built using Tailwind CSS v4 semantic tokens.",
+      "keywords": [
+        "modular services grid",
+        "agency offering cards",
+        "tailwind icon grid",
+        "consulting modules ui",
+        "nextjs services"
+      ]
+    },
+    "relatedSlugs": [
+      "services-editorial-trio",
+      "services-numbered-rows",
+      "feature-centered-grid",
+      "pricing-classic"
+    ],
+    "promptSpec": {
+      "purpose": "Help prospective clients scan productized services, understand scope quickly, and gauge typical engagement length.",
+      "visualMood": "Crisp developer-friendly bento matrix with soft card framing, balanced icon chips, and aligned bottom duration metadata.",
+      "layoutStructure": "Split header row over a 1/2/3-column grid of rounded-2xl cards with icon+badge header, body copy, and hairline duration footer.",
+      "typographyAndColor": "Semantic tokens, static Lucide icon switch helper colored with brand token, tabular duration text.",
+      "motionSpec": "Static Server Component with subtle border hover feedback.",
+      "responsiveBehavior": "Reflows cleanly across 1 column (mobile), 2 columns (sm), and 3 columns (lg).",
+      "adaptationNotes": "Avoid dynamic icon imports by switching on explicit string union keys for strict tree-shaking.",
+      "customizationHooks": [
+        "Add click-to-select state to assemble an estimate",
+        "Append flat-fee pricing next to duration",
+        "Link cards to booking modal"
+      ]
+    },
+    "sourcePath": "src/registry/components/services-module-grid.tsx",
+    "codeSizeBytes": 5081,
+    "lineCount": 146
+  },
+  {
+    "slug": "services-numbered-rows",
+    "title": "Interactive Numbered Services Index",
+    "exportName": "ServicesNumberedRows",
+    "description": "Full-width typographic services ledger with mono index numbers, hover-or-click expansion, and rounded arrow buttons.",
+    "category": "articles-case-studies",
+    "family": "Dynamic & Media",
+    "tags": [
+      "services",
+      "numbered",
+      "rows",
+      "accordion",
+      "editorial",
+      "index"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"What we build together\"",
+        "description": "Header title above the ledger."
+      },
+      {
+        "name": "rows",
+        "type": "NumberedServiceRow[]",
+        "defaultValue": "DEFAULT_ROWS",
+        "description": "Expandable numbered service entries."
+      }
+    ],
+    "usageSnippet": "import { ServicesNumberedRows } from \"@/registry/components/services-numbered-rows\";\n\nexport default function Demo() {\n  return <ServicesNumberedRows />;\n}",
+    "seo": {
+      "title": "Interactive Numbered Services Index — Tenon UI",
+      "description": "Editorial numbered services list with hover/click row expansion, hairline dividers, and accessible aria-expanded controls in Tailwind CSS v4.",
+      "keywords": [
+        "numbered services list",
+        "interactive service rows",
+        "editorial index ui",
+        "tailwind studio ledger",
+        "nextjs services"
+      ]
+    },
+    "relatedSlugs": [
+      "services-editorial-trio",
+      "services-process-editorial",
+      "faq-list-default",
+      "portfolio-interactive-index"
+    ],
+    "promptSpec": {
+      "purpose": "Display an agency or product studio's core capabilities with dramatic editorial restraint and progressive detail disclosure.",
+      "visualMood": "High-fashion Swiss index layout using crisp hairline dividers, monospace row counters, and subtle muted active highlight.",
+      "layoutStructure": "Bordered header over divided 12-column rows containing index number, large title, summary, and circular arrow button; active row reveals detail footer.",
+      "typographyAndColor": "Semantic tokens, monospace brand index numbers, active primary circular action badge.",
+      "motionSpec": "Crisp CSS background and button color transitions on hover/click.",
+      "responsiveBehavior": "Summary wraps cleanly under title on narrow mobile viewports while preserving left alignment with index.",
+      "adaptationNotes": "Use button elements with aria-expanded so keyboard users can toggle rows without a mouse.",
+      "customizationHooks": [
+        "Pair active row with floating preview thumbnail",
+        "Replace onMouseEnter with click-only for touch devices",
+        "Wrap links in Next.js Link"
+      ]
+    },
+    "sourcePath": "src/registry/components/services-numbered-rows.tsx",
+    "codeSizeBytes": 5713,
+    "lineCount": 145
+  },
+  {
+    "slug": "services-process-editorial",
+    "title": "Alternating Editorial Process Stages",
+    "exportName": "ServicesProcessEditorial",
+    "description": "Alternating split editorial workflow section pairing numbered stage pills, timeline durations, narrative copy, and 16:10 photography.",
+    "category": "articles-case-studies",
+    "family": "Dynamic & Media",
+    "tags": [
+      "process",
+      "services",
+      "alternating",
+      "editorial",
+      "workflow",
+      "agency"
+    ],
+    "featured": false,
+    "wave": 4,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/features/feature-04.webp",
+      "/media/features/feature-05.webp",
+      "/media/features/feature-06.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"How we work\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"A calm, predictable cadence...\"",
+        "description": "Main headline."
+      },
+      {
+        "name": "stages",
+        "type": "EditorialProcessStage[]",
+        "defaultValue": "DEFAULT_STAGES",
+        "description": "Alternating photo and text stages."
+      },
+      {
+        "name": "ctaLabel",
+        "type": "string",
+        "defaultValue": "\"Start a conversation\"",
+        "description": "Right-aligned header CTA label."
+      }
+    ],
+    "usageSnippet": "import { ServicesProcessEditorial } from \"@/registry/components/services-process-editorial\";\n\nexport default function Demo() {\n  return <ServicesProcessEditorial />;\n}",
+    "seo": {
+      "title": "Alternating Editorial Process Stages — Tenon UI",
+      "description": "Alternating image-and-copy services process layout with numbered badges and week durations built with React and Tailwind CSS v4.",
+      "keywords": [
+        "alternating process section",
+        "editorial workflow ui",
+        "agency cadence layout",
+        "tailwind split steps",
+        "nextjs process"
+      ]
+    },
+    "relatedSlugs": [
+      "process-steps",
+      "services-editorial-trio",
+      "services-numbered-rows",
+      "content-animated-split"
+    ],
+    "promptSpec": {
+      "purpose": "Explain an agency, onboarding, or engineering engagement timeline with calm visual pacing.",
+      "visualMood": "High-craft studio editorial alternating photography left and right with balanced typographic rhythm.",
+      "layoutStructure": "Bordered header with pill CTA above vertically spaced 12-column rows alternating image order via md:order-2.",
+      "typographyAndColor": "Circular mono step badges, uppercase brand phase labels, semantic dark/light surfaces.",
+      "motionSpec": "Static Server Component with subtle arrow nudge on CTA.",
+      "responsiveBehavior": "Always displays photo above text on mobile regardless of desktop alternation.",
+      "adaptationNotes": "Use md:order-1/md:order-2 rather than flex-row-reverse so mobile stacking order stays consistent.",
+      "customizationHooks": [
+        "Add deliverable checklist inside each stage",
+        "Attach subtle scroll-reveal motion via Framer Motion",
+        "Swap images for interactive UI captures"
+      ]
+    },
+    "sourcePath": "src/registry/components/services-process-editorial.tsx",
+    "codeSizeBytes": 4746,
+    "lineCount": 132
+  },
+  {
+    "slug": "sidebar-header",
+    "title": "Responsive Sidebar & Docs Header",
+    "exportName": "SidebarHeader",
+    "description": "Modern documentation and dashboard shell combining a collapsible desktop sidebar with a compact mobile top bar and breadcrumb header.",
+    "category": "navigation-headers",
+    "family": "Navigation",
+    "tags": [
+      "sidebar",
+      "header",
+      "docs",
+      "dashboard",
+      "responsive",
+      "drawer",
+      "navigation"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "brandName",
+        "type": "string",
+        "defaultValue": "\"Lattice Docs\"",
+        "description": "Product or documentation title at the top of the sidebar rail."
+      },
+      {
+        "name": "version",
+        "type": "string",
+        "defaultValue": "\"v3.1\"",
+        "description": "Monospace version pill rendered beside the brand name."
+      },
+      {
+        "name": "groups",
+        "type": "SidebarNavGroup[]",
+        "defaultValue": "DEFAULT_GROUPS",
+        "description": "Categorized sidebar sections with icons, labels, and optional badges."
+      }
+    ],
+    "usageSnippet": "import { SidebarHeader } from \"@/registry/components/sidebar-header\";\n\nexport default function Demo() {\n  return <SidebarHeader brandName=\"Lattice Docs\" version=\"v3.1\" />;\n}",
+    "seo": {
+      "title": "Responsive Sidebar & Docs Header | Tenon UI",
+      "description": "Modern documentation and dashboard shell combining a collapsible desktop sidebar with a compact mobile top bar, active nav states, and keyboard-safe toggles.",
+      "keywords": [
+        "docs sidebar",
+        "dashboard header",
+        "responsive drawer",
+        "navigation shell",
+        "tailwind sidebar"
+      ]
+    },
+    "relatedSlugs": [
+      "header-clock-strip",
+      "header-fullscreen-menu",
+      "header-morph-island"
+    ],
+    "promptSpec": {
+      "purpose": "Frame documentation portals, developer consoles, and internal dashboards with a clean persistent sidebar and compact breadcrumb bar.",
+      "visualMood": "Crisp, calm developer workspace with restrained border dividers, muted search bar affordance, and clear active highlights.",
+      "layoutStructure": "Contained flex shell with a 256px desktop sidebar rail, mobile slide-over drawer overlay, compact top header bar, and flexible main panel.",
+      "typographyAndColor": "Semantic card, background, accent, and brand tokens with compact 12px navigation items and monospace version/keycap badges.",
+      "motionSpec": "Crisp native CSS color transitions and zero external animation dependencies for instant perceived speed.",
+      "responsiveBehavior": "Persists sidebar at md and wider while switching to a backdrop-dimmed drawer controlled by the hamburger button on smaller screens.",
+      "adaptationNotes": "Replace the outer rounded border and min-h-[480px] with min-h-screen when promoting this shell to a full-page layout.",
+      "customizationHooks": [
+        "Replace the static search bar with a command palette dialog trigger",
+        "Swap internal activeId state for router pathname matching",
+        "Add user avatar or workspace switcher inside the footer status card",
+        "Customize group icons or extend SidebarNavGroup with nested sub-items"
+      ]
+    },
+    "sourcePath": "src/registry/components/sidebar-header.tsx",
+    "codeSizeBytes": 10997,
+    "lineCount": 283
   },
   {
     "slug": "soft-aurora-background",
@@ -7414,6 +21631,2889 @@ export const REGISTRY_INDEX: RegistryIndexEntry[] = [
     "sourcePath": "src/registry/components/sparkles-background.tsx",
     "codeSizeBytes": 8124,
     "lineCount": 254
+  },
+  {
+    "slug": "stats-interactive-chart",
+    "title": "Interactive Area Chart",
+    "exportName": "StatsInteractiveChart",
+    "description": "Pure SVG interactive revenue and performance area chart with animated 7D/30D/90D/1Y period switching, dashed prior-period baseline, hover crosshair tooltip, and tabular-nums KPI header.",
+    "category": "stats-metrics",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "chart",
+      "svg",
+      "interactive",
+      "revenue",
+      "kpi",
+      "tooltip",
+      "dark-mode"
+    ],
+    "featured": true,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Revenue Velocity\"",
+        "description": "Short uppercase category label rendered above the heading."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "defaultValue": "\"Compounding growth you can inspect down to the day\"",
+        "description": "Main section heading paired with the period switcher."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "Default copy",
+        "description": "Supporting subtitle explaining the reporting series."
+      },
+      {
+        "name": "periods",
+        "type": "ChartPeriodSeries[]",
+        "defaultValue": "4 sample periods (7D–1Y)",
+        "description": "Array of time-window series containing headline KPIs, deltas, and plotted points."
+      },
+      {
+        "name": "defaultPeriod",
+        "type": "ChartPeriodKey",
+        "defaultValue": "\"30D\"",
+        "description": "Initially selected reporting period tab."
+      },
+      {
+        "name": "unitPrefix",
+        "type": "string",
+        "defaultValue": "\"$\"",
+        "description": "Prefix prepended to axis ticks, active KPI header, and tooltip figures."
+      },
+      {
+        "name": "unitSuffix",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional suffix appended to formatted numeric values."
+      },
+      {
+        "name": "showComparison",
+        "type": "boolean",
+        "defaultValue": "true",
+        "description": "Toggle the dashed prior-period baseline curve and comparison dot."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Additional Tailwind utility classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { StatsInteractiveChart } from \"@/components/stats-interactive-chart\";\n\nexport function MetricsShowcase() {\n  return <StatsInteractiveChart defaultPeriod=\"30D\" unitPrefix=\"$\" showComparison />;\n}",
+    "seo": {
+      "title": "Interactive SVG Revenue Chart | Tenon UI",
+      "description": "Copy-paste React & Tailwind pure SVG interactive area chart with 7D/30D/90D/1Y tabs, hover crosshair tooltip, baseline curve, and dark mode.",
+      "keywords": [
+        "react svg area chart",
+        "interactive metrics chart",
+        "tailwind revenue chart",
+        "no recharts svg chart",
+        "tenon ui"
+      ]
+    },
+    "relatedSlugs": [
+      "stats-odometer-rows",
+      "stats-savings-calculator",
+      "stats-signal-board"
+    ],
+    "promptSpec": {
+      "purpose": "Present time-series revenue, usage, or throughput performance interactively without pulling in heavy charting libraries.",
+      "visualMood": "Analytical, crisp, and restrained—like a high-precision financial instrument built on hairline cards and cobalt signal strokes.",
+      "layoutStructure": "Max-w-6xl section with split header and pill tablist above a single bordered card divided into a tabular KPI header strip and a responsive pure SVG plot canvas with floating popover tooltip.",
+      "typographyAndColor": "Semantic Tailwind v4 tokens (bg-background, bg-card, border-border, text-foreground, text-muted-foreground, var(--brand)). All figures use tabular-nums; positive/negative deltas use emerald/destructive tint badges.",
+      "motionSpec": "Shared layoutId spring pill glides between period tabs, the SVG curve draws in via pathLength with cubic-out easing, and the area fades in cleanly. Instant state updates under prefers-reduced-motion.",
+      "responsiveBehavior": "Header and KPI rows stack vertically on mobile; the SVG scales cleanly with viewBox and touch-none pointer scrubbing across viewports from 375px to desktop.",
+      "adaptationNotes": "Swap unitPrefix/unitSuffix and pass your own ChartPeriodSeries array to plot API calls, active seats, conversion rates, or latency instead of revenue.",
+      "customizationHooks": [
+        "Replace DEFAULT_PERIODS with live API-fetched series for 7D, 30D, 90D, and 1Y windows.",
+        "Toggle showComparison off for minimalist single-series charts.",
+        "Bind unitPrefix and unitSuffix for currencies, percentages, or millisecond metrics.",
+        "Customize the SVG linearGradient stops to harmonize with your brand accent."
+      ]
+    },
+    "sourcePath": "src/registry/components/stats-interactive-chart.tsx",
+    "codeSizeBytes": 22763,
+    "lineCount": 565
+  },
+  {
+    "slug": "stats-kinetic-story",
+    "title": "Kinetic Metric Story",
+    "exportName": "StatsKineticStory",
+    "description": "Scroll-linked editorial metric narrative pairing oversized tabular KPI numerals with subtle parallax, a vertical progress rail, and concise context paragraphs.",
+    "category": "stats-metrics",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "scroll-linked",
+      "editorial",
+      "parallax",
+      "narrative",
+      "kpi",
+      "framer-motion",
+      "dark-mode"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Impact Narrative\"",
+        "description": "Short uppercase label rendered above the main headline."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "defaultValue": "\"Scale measured in outcomes, not vanity counters\"",
+        "description": "Editorial section headline."
+      },
+      {
+        "name": "subtitle",
+        "type": "string",
+        "defaultValue": "Default narrative subtitle",
+        "description": "Concise lead paragraph introducing the benchmark chapters."
+      },
+      {
+        "name": "stories",
+        "type": "KineticStoryItem[]",
+        "defaultValue": "4 sample metric chapters",
+        "description": "List of metric chapters pairing an oversized numeral, unit, heading, body, and footnote."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Additional Tailwind utility classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { StatsKineticStory } from \"@/components/stats-kinetic-story\";\n\nexport function ImpactPage() {\n  return <StatsKineticStory eyebrow=\"Platform Scale\" />;\n}",
+    "seo": {
+      "title": "Kinetic Scroll Metric Narrative | Tenon UI",
+      "description": "Scroll-linked React & Tailwind metric narrative pairing oversized tabular KPI numerals with progress rail motion, dark mode, and clean copy.",
+      "keywords": [
+        "scroll linked stats react",
+        "editorial metrics section",
+        "framer motion kpi narrative",
+        "parallax stats tailwind",
+        "tenon ui"
+      ]
+    },
+    "relatedSlugs": [
+      "stats-three-column",
+      "stats-odometer-rows",
+      "stats-timeline"
+    ],
+    "promptSpec": {
+      "purpose": "Turn dry platform statistics into a paced, editorial scroll story suited for flagship landing pages, annual reports, and case studies.",
+      "visualMood": "Monumental, quiet, and journalistic—generous whitespace, razor-sharp hairlines, and massive tight-tracked numerals anchored by a cobalt progress rail.",
+      "layoutStructure": "Max-w-6xl section featuring a split header with chapter counter (01–04), a desktop vertical scroll progress rail on the left, and stacked 12-column hairline-separated rows pairing oversized numbers with context copy.",
+      "typographyAndColor": "Oversized display numerals (text-6xl to 6.25rem) with -0.045em tracking and tabular-nums in text-foreground, units highlighted in text-brand, and readable muted context copy across light and dark modes.",
+      "motionSpec": "Uses Framer Motion useScroll and useTransform to fill the vertical progress rail smoothly, drift each numeral subtly vertically on scroll, and modulate context copy opacity. Disabled cleanly under prefers-reduced-motion.",
+      "responsiveBehavior": "Stacks numeral above narrative copy on mobile and hides the left vertical rail below md; expands into an airy 7/5 split grid on desktop.",
+      "adaptationNotes": "Adjust the stories array to narrate customer ROI, security scale, sustainability goals, or engineering benchmarks with any unit symbol.",
+      "customizationHooks": [
+        "Customize chapter count and footnotes to match audited report windows.",
+        "Tune useTransform offset arrays for subtler or more pronounced parallax drift.",
+        "Swap unit accent color from text-brand to text-foreground for pure monochrome restraint."
+      ]
+    },
+    "sourcePath": "src/registry/components/stats-kinetic-story.tsx",
+    "codeSizeBytes": 6524,
+    "lineCount": 196
+  },
+  {
+    "slug": "stats-odometer-rows",
+    "title": "Odometer KPI Rows",
+    "exportName": "StatsOdometerRows",
+    "description": "Clean hairline-separated horizontal KPI rows featuring genuine per-digit vertical odometer rolling animations, tabular numerals, and compact growth delta pills.",
+    "category": "stats-metrics",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "odometer",
+      "counter",
+      "kpi-rows",
+      "tabular-nums",
+      "animated",
+      "framer-motion",
+      "dark-mode"
+    ],
+    "featured": true,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Operating Ledger\"",
+        "description": "Short uppercase label rendered above the heading."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "defaultValue": "\"Live figures, aligned to the pixel\"",
+        "description": "Section title positioned on the left of the split header."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "Default description",
+        "description": "Concise right-aligned subtitle explaining the metric rows."
+      },
+      {
+        "name": "rows",
+        "type": "OdometerRowItem[]",
+        "defaultValue": "5 sample KPI rows",
+        "description": "Horizontal rows with index number, label, caption, formatted metric value, and optional delta badge."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Additional Tailwind utility classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { StatsOdometerRows } from \"@/components/stats-odometer-rows\";\n\nexport function MetricsLedger() {\n  return <StatsOdometerRows eyebrow=\"Annual Report\" />;\n}",
+    "seo": {
+      "title": "Animated Odometer KPI Rows | Tenon UI",
+      "description": "Animated React odometer KPI rows with per-digit rolling reels, hairline borders, delta badges, reduced-motion support, and full dark theme.",
+      "keywords": [
+        "react odometer counter",
+        "animated kpi rows",
+        "rolling number animation tailwind",
+        "tabular metrics list",
+        "tenon ui"
+      ]
+    },
+    "relatedSlugs": [
+      "stats-interactive-chart",
+      "stats-progress-rings",
+      "stats-simple-grid"
+    ],
+    "promptSpec": {
+      "purpose": "Present key company, financial, or engineering figures in a scannable ledger where each digit mechanically rolls into place on viewport entry.",
+      "visualMood": "Tactile, disciplined, and Swiss-modern—crisp horizontal hairlines, quiet hover shifts, and precise mechanical digit reels.",
+      "layoutStructure": "Max-w-6xl section with a split header above a divide-y border-y list. Each row aligns index, title, and subtitle on the left with a delta pill and oversized odometer numeral on the right.",
+      "typographyAndColor": "Uses tabular-nums across every digit strip, muted index labels that shift to text-brand on row hover, and semantic bg-card/border-border pills that adapt cleanly to dark mode.",
+      "motionSpec": "Each numeric character renders inside a clipped 1.15em viewport containing stacked digits 0–9 that translate vertically via staggered cubic-out easing when useInView fires once. Instant resting values when prefers-reduced-motion is active.",
+      "responsiveBehavior": "Stacks description above delta pill and odometer numeral on mobile while keeping right-aligned horizontal balance from md upward.",
+      "adaptationNotes": "Supports arbitrary prefixes, suffixes, commas, decimals, and symbols (such as $, %, +, M, ms) because non-digit characters render inline without breaking alignment.",
+      "customizationHooks": [
+        "Adjust row stagger delay and cubic-bezier easing for snappier or heavier mechanical rolls.",
+        "Replace rows with live business KPIs, SLA metrics, or release counts.",
+        "Omit the delta field on rows that represent absolute milestones rather than growth rates."
+      ]
+    },
+    "sourcePath": "src/registry/components/stats-odometer-rows.tsx",
+    "codeSizeBytes": 7126,
+    "lineCount": 233
+  },
+  {
+    "slug": "stats-progress-rings",
+    "title": "Animated Progress Rings",
+    "exportName": "StatsProgressRings",
+    "description": "Four animated circular SVG progress gauges displaying SLA, edge cache hit rate, team adoption, and first-pass resolution with crisp center count-up numerals.",
+    "category": "stats-metrics",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "progress-ring",
+      "gauge",
+      "svg",
+      "sla",
+      "animated",
+      "framer-motion",
+      "dark-mode"
+    ],
+    "featured": true,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Reliability & Adoption\"",
+        "description": "Short uppercase label with shield icon above the heading."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "defaultValue": "\"Precision gauges across every SLA promise\"",
+        "description": "Main section heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "Default description",
+        "description": "Supporting subtitle describing the measured quarter."
+      },
+      {
+        "name": "items",
+        "type": "ProgressRingItem[]",
+        "defaultValue": "4 sample SLA & adoption gauges",
+        "description": "Array of gauge cards with numeric value (0–100), decimals, suffix, target pill, description, and accent tone."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Additional Tailwind utility classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { StatsProgressRings } from \"@/components/stats-progress-rings\";\n\nexport function SlaSection() {\n  return <StatsProgressRings eyebrow=\"Service Guarantees\" />;\n}",
+    "seo": {
+      "title": "Animated SVG Progress Rings | Tenon UI",
+      "description": "Animated SVG circular progress gauge cards built with React, Framer Motion, and Tailwind CSS v4 for SLA, cache hit, adoption, and uptime KPIs.",
+      "keywords": [
+        "react circular progress ring",
+        "svg gauge component",
+        "animated sla metrics",
+        "tailwind progress circle",
+        "tenon ui"
+      ]
+    },
+    "relatedSlugs": [
+      "stats-signal-board",
+      "stats-odometer-rows",
+      "stats-simple-grid"
+    ],
+    "promptSpec": {
+      "purpose": "Communicate percentage-based SLA guarantees, reliability scores, adoption benchmarks, and performance targets visually with high precision.",
+      "visualMood": "Technical, calm, and instrument-grade—like calibrated cockpit dials rendered inside minimalist rounded cards with dashed inner reference ticks.",
+      "layoutStructure": "Max-w-6xl section with a split header above a responsive 1/2/4-column grid of rounded-2xl cards, each centering a 148px SVG ring gauge above title, target pill, and concise caption.",
+      "typographyAndColor": "Supports semantic tone presets (brand, emerald, foreground, amber) with matching badge tints and accessible contrast in both light and dark modes. Center numerals use tabular-nums.",
+      "motionSpec": "Triggers once on viewport entry via useInView: each foreground arc sweeps smoothly with pathLength while the center counter animates directly via Framer Motion animate() ref updates for zero React re-renders per frame. Respects prefers-reduced-motion.",
+      "responsiveBehavior": "Flows cleanly from 1 column on mobile, 2x2 grid on tablet, to 4 equal columns on lg desktop without distorting SVG ring aspect ratios.",
+      "adaptationNotes": "Override items with your own 0–100 percentage KPIs, set decimals to 0/1/2, or supply a custom suffix for scores and ratings.",
+      "customizationHooks": [
+        "Pass custom RingTone values ('brand', 'emerald', 'foreground', 'amber') per gauge.",
+        "Adjust ring radius and strokeWidth for bolder or finer hairline dials.",
+        "Swap the center numeral decimals and suffix for raw score gauges (e.g., '/100')."
+      ]
+    },
+    "sourcePath": "src/registry/components/stats-progress-rings.tsx",
+    "codeSizeBytes": 7628,
+    "lineCount": 258
+  },
+  {
+    "slug": "stats-savings-calculator",
+    "title": "ROI Savings Calculator",
+    "exportName": "StatsSavingsCalculator",
+    "description": "Interactive engineering ROI and cost savings calculator with accessible range sliders, team presets, live annual savings, payback days, and visual license-to-value bar.",
+    "category": "stats-metrics",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "calculator",
+      "roi",
+      "interactive",
+      "sliders",
+      "pricing-helper",
+      "saas",
+      "dark-mode"
+    ],
+    "featured": true,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"ROI Estimator\"",
+        "description": "Short uppercase label rendered above the heading."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "defaultValue": "\"Model your annual engineering savings\"",
+        "description": "Section heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "Default description",
+        "description": "Subtitle explaining how the sliders calculate savings."
+      },
+      {
+        "name": "defaultTeamSize",
+        "type": "number",
+        "defaultValue": "40",
+        "description": "Initial number of engineers on the team slider (5–250)."
+      },
+      {
+        "name": "defaultHourlyCost",
+        "type": "number",
+        "defaultValue": "105",
+        "description": "Initial blended hourly engineering cost in USD (45–220)."
+      },
+      {
+        "name": "defaultHoursSaved",
+        "type": "number",
+        "defaultValue": "4",
+        "description": "Initial weekly hours reclaimed per engineer (1–12)."
+      },
+      {
+        "name": "annualPlatformCost",
+        "type": "number",
+        "defaultValue": "24000",
+        "description": "Baseline annual license cost used to derive net savings, payback days, and ROI multiple."
+      },
+      {
+        "name": "presets",
+        "type": "CalculatorPreset[]",
+        "defaultValue": "Startup / Growth / Enterprise",
+        "description": "Quick-select team presets rendered as pill buttons."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Additional Tailwind utility classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { StatsSavingsCalculator } from \"@/components/stats-savings-calculator\";\n\nexport function RoiSection() {\n  return <StatsSavingsCalculator annualPlatformCost={18000} defaultTeamSize={28} />;\n}",
+    "seo": {
+      "title": "Interactive ROI Savings Calculator | Tenon UI",
+      "description": "Interactive React ROI & cost savings calculator with range sliders, preset buttons, live annual savings, payback days, and dark mode styling.",
+      "keywords": [
+        "react roi calculator",
+        "saas savings calculator",
+        "interactive cost estimator",
+        "tailwind range slider",
+        "tenon ui"
+      ]
+    },
+    "relatedSlugs": [
+      "stats-interactive-chart",
+      "stats-simple-grid",
+      "stats-three-column"
+    ],
+    "promptSpec": {
+      "purpose": "Help technical buyers quantify annual payroll savings, reclaimed hours, and payback period interactively on pricing or enterprise landing pages.",
+      "visualMood": "Trustworthy, transparent, and tactile—clean white/obsidian split panel with crisp cobalt slider tracks, monospaced numeric badges, and calm live summary figures.",
+      "layoutStructure": "Max-w-6xl section with header and preset pills above a rounded-2xl 12-column split card: 7 columns of labeled accessible sliders on the left and 5 columns of muted-surface live ROI output on the right.",
+      "typographyAndColor": "Uses semantic Tailwind v4 tokens with tabular-nums on every slider readout, total, payback figure, and ratio bar. Custom range tracks fill dynamically via CSS linear-gradient bound to var(--brand).",
+      "motionSpec": "Instant zero-latency React state updates with smooth CSS transitions on preset pills and the horizontal license-to-value allocation bar, guarded with motion-safe utilities.",
+      "responsiveBehavior": "Stacks controls above the live output summary on mobile and tablet; switches to side-by-side split layout with vertical divider at lg.",
+      "adaptationNotes": "Pass your actual annualPlatformCost and customize presets to mirror your pricing tiers or replace hourly cost with domain-specific metrics like ticket deflection.",
+      "customizationHooks": [
+        "Set annualPlatformCost to dynamically match the user's selected pricing tier.",
+        "Customize slider min/max bounds and working weeks constant for different industries.",
+        "Add a CTA button below the summary panel linking directly to checkout or sales."
+      ]
+    },
+    "sourcePath": "src/registry/components/stats-savings-calculator.tsx",
+    "codeSizeBytes": 14712,
+    "lineCount": 319
+  },
+  {
+    "slug": "stats-signal-board",
+    "title": "Operational Signal Board",
+    "exportName": "StatsSignalBoard",
+    "description": "Compact server-rendered operational metrics board with live-style status indicator, p50/p95/p99 latency percentiles, inline SVG sparklines, and a 42-day uptime bar.",
+    "category": "stats-metrics",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "status-page",
+      "latency",
+      "sparkline",
+      "uptime",
+      "observability",
+      "server-component",
+      "dark-mode"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "subtle",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"System Telemetry\"",
+        "description": "Short uppercase label paired with the activity icon."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "defaultValue": "\"Real-time operational posture\"",
+        "description": "Section title positioned on the left."
+      },
+      {
+        "name": "statusLabel",
+        "type": "string",
+        "defaultValue": "\"All core systems operational\"",
+        "description": "Overall status badge text with subtle pulsing emerald dot."
+      },
+      {
+        "name": "regionLabel",
+        "type": "string",
+        "defaultValue": "\"38 edge regions\"",
+        "description": "Geographic coverage string in the metadata strip."
+      },
+      {
+        "name": "lastUpdated",
+        "type": "string",
+        "defaultValue": "\"Snapshot · 12s ago\"",
+        "description": "Monospaced timestamp label displayed on the right of the meta bar."
+      },
+      {
+        "name": "percentiles",
+        "type": "LatencyPercentile[]",
+        "defaultValue": "p50 / p95 / p99 / error rate",
+        "description": "Summary KPI strip displayed across a hairline 4-column grid."
+      },
+      {
+        "name": "services",
+        "type": "SignalServiceRow[]",
+        "defaultValue": "5 sample platform services",
+        "description": "Service status rows containing region, status, p95 latency, uptime, and sparkline values."
+      },
+      {
+        "name": "uptimeHistory",
+        "type": "UptimeDaySegment[]",
+        "defaultValue": "42 daily segments",
+        "description": "Daily status bars rendered along the bottom composite uptime timeline."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Additional Tailwind utility classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { StatsSignalBoard } from \"@/components/stats-signal-board\";\n\nexport function StatusOverview() {\n  return <StatsSignalBoard regionLabel=\"42 global PoPs\" />;\n}",
+    "seo": {
+      "title": "Live Status & Latency Signal Board | Tenon UI",
+      "description": "Server-rendered operational metrics board with p50/p95/p99 latency cards, service sparklines, status pills, 42-day uptime bar, and dark mode.",
+      "keywords": [
+        "react status page component",
+        "latency percentiles dashboard",
+        "svg sparkline table",
+        "uptime bar tailwind",
+        "tenon ui"
+      ]
+    },
+    "relatedSlugs": [
+      "stats-progress-rings",
+      "stats-interactive-chart",
+      "stats-simple-grid"
+    ],
+    "promptSpec": {
+      "purpose": "Showcase infrastructure reliability, API latency percentiles, and service uptime transparency inside developer marketing or trust-center pages.",
+      "visualMood": "Crisp, trustworthy, and telemetry-inspired—high-density monospaced data organized cleanly with subtle emerald, amber, and cobalt status cues.",
+      "layoutStructure": "Max-w-6xl section with header and pulsing status pill above a single bordered card stacking a meta strip, 4-cell gap-px percentile grid, hairline service rows with SVG sparklines, and a 42-segment daily uptime bar.",
+      "typographyAndColor": "Pairs clean sans headings with font-mono tabular-nums for latency percentiles, regions, and uptime percentages. Supports operational (emerald), degraded (amber), and maintenance (brand) states across light and dark modes.",
+      "motionSpec": "Subtle motion-safe CSS ping pulse on the top-right status indicator dot with zero client-side JavaScript overhead.",
+      "responsiveBehavior": "Percentile grid adapts 2×2 on mobile to 4-up on sm+; service rows stack sparkline and latency neatly below the service name on narrow screens.",
+      "adaptationNotes": "Feed live data from a Server Component fetch against your monitoring API (with ISR or dynamic rendering) while preserving deterministic sparkline scaling.",
+      "customizationHooks": [
+        "Pass custom SignalServiceRow entries matching your microservices or API regions.",
+        "Adjust uptimeHistory length (30, 42, or 90 days) for shorter or longer SLA windows.",
+        "Customize status dot colors to align with your incident severity palette."
+      ]
+    },
+    "sourcePath": "src/registry/components/stats-signal-board.tsx",
+    "codeSizeBytes": 10675,
+    "lineCount": 310
+  },
+  {
+    "slug": "stats-simple-grid",
+    "title": "Simple Metrics Grid",
+    "exportName": "StatsSimpleGrid",
+    "description": "Balanced four-column SaaS metrics grid rendered as a zero-JS Server Component with gap-px hairline dividers, tabular numerals, concise delta pills, and captions.",
+    "category": "stats-metrics",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "kpi-grid",
+      "four-column",
+      "minimal",
+      "hairline",
+      "server-component",
+      "tabular-nums",
+      "dark-mode"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "sm",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Platform Snapshot\"",
+        "description": "Short uppercase category label above the title."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "defaultValue": "\"Clear metrics across growth and reliability\"",
+        "description": "Section heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "Default subtitle",
+        "description": "Optional lead description below the heading."
+      },
+      {
+        "name": "stats",
+        "type": "SimpleStatItem[]",
+        "defaultValue": "4 sample SaaS metrics",
+        "description": "Array of metric items with label, value, optional signed delta pill, deltaPositive flag, and caption."
+      },
+      {
+        "name": "footnote",
+        "type": "string",
+        "defaultValue": "Default audited footnote",
+        "description": "Optional quiet footnote beneath the grid."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Additional Tailwind utility classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { StatsSimpleGrid } from \"@/components/stats-simple-grid\";\n\nexport function OverviewSection() {\n  return <StatsSimpleGrid eyebrow=\"Key Figures\" />;\n}",
+    "seo": {
+      "title": "Four-Column SaaS Metrics Grid | Tenon UI",
+      "description": "Zero-JS Server Component 4-column SaaS metrics grid with hairline borders, tabular numerals, signed delta pills, and full dark mode support.",
+      "keywords": [
+        "tailwind stats grid",
+        "4 column kpi section",
+        "react metrics server component",
+        "hairline divider stats",
+        "tenon ui"
+      ]
+    },
+    "relatedSlugs": [
+      "stats-three-column",
+      "stats-odometer-rows",
+      "stats-timeline"
+    ],
+    "promptSpec": {
+      "purpose": "Deliver fast-scanning headline SaaS KPIs anywhere on a landing page, pricing screen, or investor overview with zero client JavaScript.",
+      "visualMood": "Quiet, balanced, and utilitarian—architectural hairline dividers using the gap-px bg-border technique so inner rules never double.",
+      "layoutStructure": "Max-w-6xl section with left-aligned header, a rounded-2xl 1/2/4-column grid separated by single 1px hairlines, and an optional footnote row underneath.",
+      "typographyAndColor": "Uppercase tracked micro-labels, bold text-4xl tabular-nums values, emerald or destructive delta pills, and semantic card/background surfaces for seamless dark mode.",
+      "motionSpec": "Completely static Server Component with zero client JS and zero animation runtime.",
+      "responsiveBehavior": "Stacks 1-column on mobile, forms a crisp 2×2 matrix on sm/md with balanced inner borders, and expands to 4 even columns on lg desktop.",
+      "adaptationNotes": "Set deltaPositive: false for adverse changes (such as churn increases) while keeping true for favorable decreases (such as faster deploy times).",
+      "customizationHooks": [
+        "Override stats array with any 4 core product, revenue, or efficiency KPIs.",
+        "Remove footnote or description props for a tighter mid-page proof strip.",
+        "Change rounded-2xl to rounded-none for sharp brutalist editorial pages."
+      ]
+    },
+    "sourcePath": "src/registry/components/stats-simple-grid.tsx",
+    "codeSizeBytes": 3732,
+    "lineCount": 119
+  },
+  {
+    "slug": "stats-three-column",
+    "title": "Three-Column Outcome Strip",
+    "exportName": "StatsThreeColumn",
+    "description": "Bold architectural three-column outcome strip featuring oversized display numerals, crisp top border rules with hover accent bars, and tight supporting copy.",
+    "category": "stats-metrics",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "three-column",
+      "oversized-type",
+      "editorial",
+      "minimal",
+      "server-component",
+      "tabular-nums",
+      "dark-mode"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "sm",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Measured Impact\"",
+        "description": "Short uppercase category label rendered above the heading."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "defaultValue": "\"Three outcomes that define every rollout\"",
+        "description": "Main section headline."
+      },
+      {
+        "name": "stats",
+        "type": "ThreeColumnStat[]",
+        "defaultValue": "3 sample outcome metrics",
+        "description": "Array of three featured outcomes containing oversized value, label, description, and optional benchmark note."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Additional Tailwind utility classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { StatsThreeColumn } from \"@/components/stats-three-column\";\n\nexport function OutcomesBand() {\n  return <StatsThreeColumn eyebrow=\"Customer Outcomes\" />;\n}",
+    "seo": {
+      "title": "Three-Column Outcome Stats Strip | Tenon UI",
+      "description": "Architectural three-column outcome strip featuring oversized display numerals, crisp top rules, benchmark notes, and Tailwind CSS v4 tokens.",
+      "keywords": [
+        "three column stats section",
+        "large typography metrics",
+        "editorial kpi strip tailwind",
+        "react outcome section",
+        "tenon ui"
+      ]
+    },
+    "relatedSlugs": [
+      "stats-simple-grid",
+      "stats-kinetic-story",
+      "stats-timeline"
+    ],
+    "promptSpec": {
+      "purpose": "Anchor a marketing page with three unmistakable, high-conviction proof points framed with editorial restraint and zero card clutter.",
+      "visualMood": "Architectural, confident, and magazine-grade—pure typographic scale over open canvas with sharp horizontal top rules and index numerals.",
+      "layoutStructure": "Max-w-6xl open section without outer card boxes: heading above a 3-column grid where each column begins with a top hairline rule, short accent bar, numeric index, oversized display figure, label, copy, and bottom-aligned benchmark label.",
+      "typographyAndColor": "Oversized text-5xl to text-7xl numerals with tight -0.04em tracking and tabular-nums. Accent bar transitions quietly from foreground to brand cobalt on hover.",
+      "motionSpec": "Static Server Component with zero JS; includes only a subtle CSS color transition on the short accent bar hover.",
+      "responsiveBehavior": "Stacks neatly into a single column with generous vertical gap on mobile, snapping into three balanced equal-height columns at md and above.",
+      "adaptationNotes": "Use crisp short values (3.8×, 62%, 99.99%) so all three display numerals sit cleanly on a single line across desktop widths.",
+      "customizationHooks": [
+        "Swap the three outcome objects to highlight customer savings, speed, and reliability.",
+        "Adjust lg:text-7xl down to lg:text-6xl for longer numeric strings like '$14.2M'.",
+        "Keep benchmark labels omitted when metrics stand on their own."
+      ]
+    },
+    "sourcePath": "src/registry/components/stats-three-column.tsx",
+    "codeSizeBytes": 3151,
+    "lineCount": 98
+  },
+  {
+    "slug": "stats-timeline",
+    "title": "Growth Milestone Timeline",
+    "exportName": "StatsTimeline",
+    "description": "Growth milestone stats timeline charting platform scale from Launch to Series B with horizontal node markers, proportional bar meters, and secondary adoption metrics.",
+    "category": "stats-metrics",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "timeline",
+      "milestones",
+      "growth",
+      "bar-chart",
+      "server-component",
+      "tabular-nums",
+      "dark-mode"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Growth Trajectory\"",
+        "description": "Short uppercase label rendered above the heading."
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "defaultValue": "\"Compounding scale from first commit to Series B\"",
+        "description": "Section title positioned on the left."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "Default description",
+        "description": "Right-aligned subtitle summarizing the milestone arc."
+      },
+      {
+        "name": "milestones",
+        "type": "TimelineMilestoneStat[]",
+        "defaultValue": "4 stages (Launch–Series B)",
+        "description": "Ordered timeline entries with stage badge, date, headline metric, secondary metric, description, and 0–100 scalePercent bar value."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Additional Tailwind utility classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { StatsTimeline } from \"@/components/stats-timeline\";\n\nexport function CompanyTrajectory() {\n  return <StatsTimeline eyebrow=\"Company History\" />;\n}",
+    "seo": {
+      "title": "Growth Milestone Stats Timeline | Tenon UI",
+      "description": "Horizontal growth milestone stats timeline tracking scale from Launch to Series B with node markers, proportional bars, and dark mode tokens.",
+      "keywords": [
+        "stats timeline react",
+        "growth milestones component",
+        "series a series b timeline",
+        "tailwind horizontal timeline",
+        "tenon ui"
+      ]
+    },
+    "relatedSlugs": [
+      "stats-three-column",
+      "stats-kinetic-story",
+      "stats-simple-grid"
+    ],
+    "promptSpec": {
+      "purpose": "Illustrate multi-year company traction, funding stages, or platform adoption growth on about, investor, and enterprise trust pages.",
+      "visualMood": "Structured, progressive, and executive-ready—clean horizontal rail connecting bordered stage cards with highlighted latest-stage brand accents.",
+      "layoutStructure": "Max-w-6xl section with split header above a 4-column timeline sharing a continuous horizontal hairline rail and circular node markers on desktop. Each card aligns stage badge, headline metric, proportional horizontal bar, summary, and footer metric.",
+      "typographyAndColor": "Highlights the final milestone node, badge, and bar fill with semantic brand cobalt while earlier stages sit cleanly in muted foreground tones across light and dark modes.",
+      "motionSpec": "Pure static Server Component with zero JavaScript overhead and deterministic CSS widths.",
+      "responsiveBehavior": "Stacks as 1 column on mobile with inline trailing rules beside each node, shifts to 2×2 on tablet, and aligns along one horizontal rail at lg desktop.",
+      "adaptationNotes": "Reuse for product release milestones, regional rollouts, or annual user growth by updating milestones and scalePercent values.",
+      "customizationHooks": [
+        "Normalize scalePercent relative to your largest milestone for accurate visual proportion.",
+        "Replace ARR values with active users, transactions processed, or deployed nodes.",
+        "Change grid-cols-4 to grid-cols-3 when presenting a three-stage company arc."
+      ]
+    },
+    "sourcePath": "src/registry/components/stats-timeline.tsx",
+    "codeSizeBytes": 7071,
+    "lineCount": 189
+  },
+  {
+    "slug": "team-agent-cards",
+    "title": "Leadership & Specialist Team Cards",
+    "exportName": "TeamAgentCards",
+    "description": "Crisp 3-column team portrait cards featuring role badges, short bios, location tags, and contact links as a Server Component.",
+    "category": "team-sections",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "team",
+      "cards",
+      "portraits",
+      "leadership",
+      "static",
+      "server-component"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/avatars/avatar-01.webp",
+      "/media/avatars/avatar-02.webp",
+      "/media/avatars/avatar-03.webp",
+      "/media/avatars/avatar-04.webp",
+      "/media/avatars/avatar-05.webp",
+      "/media/avatars/avatar-06.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Leadership & specialists\"",
+        "description": "Uppercase label above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Experienced builders behind every release\"",
+        "description": "Primary section heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"A compact senior team...\"",
+        "description": "Introductory lead copy."
+      },
+      {
+        "name": "members",
+        "type": "TeamAgentMember[]",
+        "defaultValue": "DEFAULT_MEMBERS",
+        "description": "Array of member profiles with portrait, badge, bio, location, and optional links."
+      }
+    ],
+    "usageSnippet": "import { TeamAgentCards } from \"@/registry/components/team-agent-cards\";\n\nexport default function Demo() {\n  return <TeamAgentCards />;\n}",
+    "seo": {
+      "title": "Leadership & Specialist Team Cards — Tenon UI",
+      "description": "Static React and Tailwind v4 team card grid pairing 4:3 portraits, overlaid tier badges, concise bios, location metadata, and contact links.",
+      "keywords": [
+        "team profile cards",
+        "leadership grid",
+        "specialist cards",
+        "tailwind team section",
+        "server component team"
+      ]
+    },
+    "relatedSlugs": [
+      "team-grid-default",
+      "team-spotlight-grid",
+      "team-full-width-vertical",
+      "team-round-grid"
+    ],
+    "promptSpec": {
+      "purpose": "Introduce key leaders, consultants, or advisors with enough bio context and contact actions to establish trust immediately.",
+      "visualMood": "Clean editorial card architecture combining top-cropped portraits, translucent overlay pills, and structured footer metadata.",
+      "layoutStructure": "Max-w-6xl header over a responsive 1/2/3-column grid of rounded bordered cards (4:3 image, title/role/link row, bio, hairline-separated location & icon bar).",
+      "typographyAndColor": "Semantic tokens with brand-tinted role subtitle, muted bios, and dark translucent backdrop-blur badge pill over photos.",
+      "motionSpec": "Static Server Component using lightweight CSS hover border and image scale transitions.",
+      "responsiveBehavior": "Flows cleanly from 1 column mobile to 2 columns sm and 3 columns lg.",
+      "adaptationNotes": "Use object-top on portrait images so faces remain properly framed across responsive widths.",
+      "customizationHooks": [
+        "Add department filter tabs above the grid",
+        "Wire card action links to dedicated member detail routes",
+        "Swap email/globe icons for social profiles"
+      ]
+    },
+    "sourcePath": "src/registry/components/team-agent-cards.tsx",
+    "codeSizeBytes": 8400,
+    "lineCount": 206
+  },
+  {
+    "slug": "team-full-width-vertical",
+    "title": "Editorial Team Directory List",
+    "exportName": "TeamFullWidthVertical",
+    "description": "Full-width hairline-ruled team directory listing numbered portraits, roles, focus-area pills, tenure metadata, and quick contact links.",
+    "category": "team-sections",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "team",
+      "directory",
+      "list",
+      "editorial",
+      "static",
+      "server-component"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/avatars/avatar-07.webp",
+      "/media/avatars/avatar-08.webp",
+      "/media/avatars/avatar-09.webp",
+      "/media/avatars/avatar-10.webp",
+      "/media/avatars/avatar-11.webp",
+      "/media/avatars/avatar-12.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Team directory\"",
+        "description": "Uppercase label above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"People across six time zones\"",
+        "description": "Main directory heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"An editorial index of engineers...\"",
+        "description": "Short summary under the title."
+      },
+      {
+        "name": "members",
+        "type": "TeamDirectoryEntry[]",
+        "defaultValue": "DEFAULT_MEMBERS",
+        "description": "Ordered directory entries with thumbnail, role, focus areas, tenure, and links."
+      }
+    ],
+    "usageSnippet": "import { TeamFullWidthVertical } from \"@/registry/components/team-full-width-vertical\";\n\nexport default function Demo() {\n  return <TeamFullWidthVertical />;\n}",
+    "seo": {
+      "title": "Editorial Team Directory List — Tenon UI",
+      "description": "Full-width React and Tailwind v4 team directory featuring horizontal hairline rows, portrait thumbnails, focus area tags, tenure labels, and direct contact links.",
+      "keywords": [
+        "team directory list",
+        "vertical team layout",
+        "editorial roster",
+        "tailwind directory",
+        "server component team"
+      ]
+    },
+    "relatedSlugs": [
+      "team-grid-default",
+      "team-agent-cards",
+      "team-round-grid",
+      "portfolio-interactive-index"
+    ],
+    "promptSpec": {
+      "purpose": "Display a structured team roster in a high-density, scannable horizontal index suited for About and Studio pages.",
+      "visualMood": "Quiet Swiss index table using crisp full-width bottom borders, monospace row counters, and subtle row hover wash.",
+      "layoutStructure": "Split header with member count over a semantic <ul> where each <li> uses a 12-column row (5 cols index+thumb+name, 3 cols role, 3 cols pills, 1 col icons).",
+      "typographyAndColor": "Semantic tokens with tabular-nums counts, bordered card pill badges, and circular arrow/mail action links.",
+      "motionSpec": "Static Server Component with gentle CSS row hover background and arrow diagonal nudge.",
+      "responsiveBehavior": "Stacks cleanly into compact vertical member blocks below lg while hiding the redundant index gutter on extra-small screens.",
+      "adaptationNotes": "Great for larger companies (10–50+ people) where full photo grids become excessively tall.",
+      "customizationHooks": [
+        "Add a department search or filter bar above the list",
+        "Reveal bio copy on row expand",
+        "Link rows to individual bio pages"
+      ]
+    },
+    "sourcePath": "src/registry/components/team-full-width-vertical.tsx",
+    "codeSizeBytes": 7928,
+    "lineCount": 216
+  },
+  {
+    "slug": "team-grid-default",
+    "title": "Four-Column Portrait Team Grid",
+    "exportName": "TeamGridDefault",
+    "description": "Balanced 4-column team portrait grid featuring square rounded photos, subtle hover zoom, roles, and department metadata.",
+    "category": "team-sections",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "team",
+      "grid",
+      "portraits",
+      "four-column",
+      "static",
+      "server-component"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/avatars/avatar-01.webp",
+      "/media/avatars/avatar-02.webp",
+      "/media/avatars/avatar-03.webp",
+      "/media/avatars/avatar-04.webp",
+      "/media/avatars/avatar-05.webp",
+      "/media/avatars/avatar-06.webp",
+      "/media/avatars/avatar-07.webp",
+      "/media/avatars/avatar-08.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Our team\"",
+        "description": "Uppercase eyebrow label."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Meet the people shaping the platform\"",
+        "description": "Centered section heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Engineers, designers, and operators...\"",
+        "description": "Short lead copy."
+      },
+      {
+        "name": "members",
+        "type": "TeamGridMember[]",
+        "defaultValue": "DEFAULT_MEMBERS",
+        "description": "Array of team member portrait items."
+      }
+    ],
+    "usageSnippet": "import { TeamGridDefault } from \"@/registry/components/team-grid-default\";\n\nexport default function Demo() {\n  return <TeamGridDefault />;\n}",
+    "seo": {
+      "title": "Four-Column Portrait Team Grid — Tenon UI",
+      "description": "Balanced React and Tailwind v4 four-column team grid with rounded square portraits, subtle hover zoom, brand-tinted roles, and department metadata.",
+      "keywords": [
+        "4 column team grid",
+        "portrait team section",
+        "tailwind team grid",
+        "company about page",
+        "server component team"
+      ]
+    },
+    "relatedSlugs": [
+      "team-agent-cards",
+      "team-spotlight-grid",
+      "team-portrait-marquee",
+      "team-round-grid"
+    ],
+    "promptSpec": {
+      "purpose": "Present a clean, timeless company team section with zero clutter and consistent portrait framing.",
+      "visualMood": "Open gallery restraint letting high-craft square portraits carry the layout above quiet typographic captions.",
+      "layoutStructure": "Centered max-w-2xl header above a responsive 1/2/4-column grid of unboxed portrait cards with rounded-2xl aspect-square frames.",
+      "typographyAndColor": "Semantic tokens with brand role caption, muted department/city metadata, and subtle circular profile link icon.",
+      "motionSpec": "Static Server Component with smooth 500ms CSS image zoom on hover.",
+      "responsiveBehavior": "Flows smoothly from 1 column mobile to 2 columns sm and 4 columns lg with generous row gaps.",
+      "adaptationNotes": "Use object-top on every portrait to keep eye lines aligned horizontally across the grid.",
+      "customizationHooks": [
+        "Toggle aspect-square to aspect-[4/5] for editorial portrait framing",
+        "Add grayscale-to-color hover filter for studio uniformity",
+        "Include LinkedIn or X links beneath department"
+      ]
+    },
+    "sourcePath": "src/registry/components/team-grid-default.tsx",
+    "codeSizeBytes": 5591,
+    "lineCount": 167
+  },
+  {
+    "slug": "team-portrait-marquee",
+    "title": "Continuous Team Portrait Marquee",
+    "exportName": "TeamPortraitMarquee",
+    "description": "Edge-faded infinite horizontal marquee strip framing diverse team portrait cards with role captions and smooth hover-to-pause behavior.",
+    "category": "team-sections",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "team",
+      "marquee",
+      "portraits",
+      "animated",
+      "framer-motion",
+      "carousel"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/avatars/avatar-01.webp",
+      "/media/avatars/avatar-02.webp",
+      "/media/avatars/avatar-03.webp",
+      "/media/avatars/avatar-04.webp",
+      "/media/avatars/avatar-05.webp",
+      "/media/avatars/avatar-06.webp",
+      "/media/avatars/avatar-07.webp",
+      "/media/avatars/avatar-08.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"The team\"",
+        "description": "Uppercase label above the team heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Distributed builders across eight cities\"",
+        "description": "Primary section headline."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"A calm, senior group...\"",
+        "description": "Short narrative describing the team culture."
+      },
+      {
+        "name": "members",
+        "type": "TeamMarqueeMember[]",
+        "defaultValue": "DEFAULT_MEMBERS",
+        "description": "Array of portrait cards cycled across the marquee loop."
+      },
+      {
+        "name": "durationSeconds",
+        "type": "number",
+        "defaultValue": "36",
+        "description": "Loop duration in seconds for one complete horizontal pass."
+      }
+    ],
+    "usageSnippet": "import { TeamPortraitMarquee } from \"@/registry/components/team-portrait-marquee\";\n\nexport default function Demo() {\n  return <TeamPortraitMarquee />;\n}",
+    "seo": {
+      "title": "Continuous Team Portrait Marquee — Tenon UI",
+      "description": "Animated React and Tailwind v4 team portrait marquee with CSS mask edge fades, hover-to-pause interaction, reduced-motion fallback, and dark mode support.",
+      "keywords": [
+        "team marquee",
+        "portrait carousel",
+        "infinite team strip",
+        "framer motion marquee",
+        "tailwind team section"
+      ]
+    },
+    "relatedSlugs": [
+      "team-grid-default",
+      "team-spotlight-grid",
+      "team-agent-cards",
+      "content-photo-marquee"
+    ],
+    "promptSpec": {
+      "purpose": "Highlight a global or growing team dynamically without crowding vertical space on an About or Careers page.",
+      "visualMood": "Editorial magazine gallery strip featuring crisp 4:5 portraits, subtle edge fade masks, and calm typographic captions.",
+      "layoutStructure": "Max-w-6xl header row above a full-bleed overflow-hidden viewport housing a duplicated horizontal flex track of w-60/w-64 bordered portrait cards.",
+      "typographyAndColor": "Semantic tokens with card surface elevation, muted roles, and monospace brand-tinted location labels.",
+      "motionSpec": "Linear infinite Framer Motion x translation ('0%' to '-50%') pausing gracefully on hover; falls back to native horizontal scroll under prefers-reduced-motion.",
+      "responsiveBehavior": "Card widths adapt slightly from w-60 mobile to w-64 desktop with consistent 8% edge fade masks.",
+      "adaptationNotes": "Mark duplicated loop cards with aria-hidden so screen readers only announce each team member once.",
+      "customizationHooks": [
+        "Add a second opposing marquee row for companies over 20 people",
+        "Wrap cards in profile links to open member bio drawers",
+        "Switch aspect-[4/5] to aspect-square for tighter vertical rhythm"
+      ]
+    },
+    "sourcePath": "src/registry/components/team-portrait-marquee.tsx",
+    "codeSizeBytes": 6556,
+    "lineCount": 202
+  },
+  {
+    "slug": "team-round-grid",
+    "title": "Centered Round Avatar Team Grid",
+    "exportName": "TeamRoundGrid",
+    "description": "Approachable centered circular avatar grid showcasing advisors, maintainers, or contributors as a zero-JavaScript Server Component.",
+    "category": "team-sections",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "team",
+      "avatars",
+      "circular",
+      "grid",
+      "contributors",
+      "server-component"
+    ],
+    "featured": false,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [
+      "/media/avatars/avatar-09.webp",
+      "/media/avatars/avatar-10.webp",
+      "/media/avatars/avatar-11.webp",
+      "/media/avatars/avatar-12.webp",
+      "/media/avatars/avatar-13.webp",
+      "/media/avatars/avatar-14.webp",
+      "/media/avatars/avatar-15.webp",
+      "/media/avatars/avatar-16.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Contributors\"",
+        "description": "Small uppercase label above the title."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Advisors & core maintainers\"",
+        "description": "Centered section heading."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "defaultValue": "\"Built and reviewed in the open...\"",
+        "description": "Brief summary beneath the heading."
+      },
+      {
+        "name": "members",
+        "type": "TeamRoundMember[]",
+        "defaultValue": "DEFAULT_MEMBERS",
+        "description": "Array of contributor profiles with avatar path, role, and optional link."
+      }
+    ],
+    "usageSnippet": "import { TeamRoundGrid } from \"@/registry/components/team-round-grid\";\n\nexport default function Demo() {\n  return <TeamRoundGrid />;\n}",
+    "seo": {
+      "title": "Centered Round Avatar Team Grid — Tenon UI",
+      "description": "Clean static React and Tailwind v4 circular avatar grid for advisors, contributors, and community maintainers with subtle hover rings and dark mode support.",
+      "keywords": [
+        "round avatar team",
+        "contributors grid",
+        "tailwind team section",
+        "advisors grid",
+        "server component team"
+      ]
+    },
+    "relatedSlugs": [
+      "team-grid-default",
+      "team-agent-cards",
+      "team-full-width-vertical",
+      "team-portrait-marquee"
+    ],
+    "promptSpec": {
+      "purpose": "Present a warm, uncluttered roster of advisors, open-source maintainers, or community members without heavy card chrome.",
+      "visualMood": "Open, approachable, zero-clutter portrait grid with framed double-ring circular avatars.",
+      "layoutStructure": "Max-w-5xl centered header above a responsive 2/3/4-column semantic <ul> grid of centered circular avatars, names, and short roles.",
+      "typographyAndColor": "Semantic tokens with brand-accent hover border ring and quiet ArrowUpRight hover reveal on linked names.",
+      "motionSpec": "Static Server Component with lightweight CSS border-color and subtle image scale hover transitions.",
+      "responsiveBehavior": "Flows from 2 columns on mobile to 3 on tablet (sm) and 4 on desktop (lg) with comfortable gap spacing.",
+      "adaptationNotes": "Great companion below a larger executive grid to celebrate contributors without inflating page height.",
+      "customizationHooks": [
+        "Add subtle company affiliation pills below each role",
+        "Filter members dynamically by role group or chapter",
+        "Increase avatar size to h-32 w-32 for smaller 4-person teams"
+      ]
+    },
+    "sourcePath": "src/registry/components/team-round-grid.tsx",
+    "codeSizeBytes": 4547,
+    "lineCount": 150
+  },
+  {
+    "slug": "team-spotlight-grid",
+    "title": "Interactive Team Spotlight Grid",
+    "exportName": "TeamSpotlightGrid",
+    "description": "Interactive leadership showcase where selecting any portrait card smoothly highlights that member in a spacious editorial spotlight panel.",
+    "category": "team-sections",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "team",
+      "spotlight",
+      "interactive",
+      "leadership",
+      "framer-motion",
+      "tabs"
+    ],
+    "featured": true,
+    "wave": 3,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/avatars/avatar-01.webp",
+      "/media/avatars/avatar-02.webp",
+      "/media/avatars/avatar-03.webp",
+      "/media/avatars/avatar-04.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Leadership\"",
+        "description": "Small uppercase label above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Meet the people shaping the product\"",
+        "description": "Primary section title."
+      },
+      {
+        "name": "members",
+        "type": "TeamSpotlightMember[]",
+        "defaultValue": "DEFAULT_MEMBERS",
+        "description": "Leadership profiles rendered in the spotlight panel and selector tabs."
+      },
+      {
+        "name": "defaultMemberId",
+        "type": "string",
+        "defaultValue": "\"sp-1\"",
+        "description": "Initially spotlighted member ID."
+      }
+    ],
+    "usageSnippet": "import { TeamSpotlightGrid } from \"@/registry/components/team-spotlight-grid\";\n\nexport default function Demo() {\n  return <TeamSpotlightGrid />;\n}",
+    "seo": {
+      "title": "Interactive Team Spotlight Grid — Tenon UI",
+      "description": "Interactive React and Tailwind v4 leadership team showcase with animated spotlight panel, member quotes, focus tags, and selectable portrait selector tabs.",
+      "keywords": [
+        "team spotlight",
+        "interactive team grid",
+        "leadership showcase",
+        "framer motion tabs",
+        "tailwind team"
+      ]
+    },
+    "relatedSlugs": [
+      "team-grid-default",
+      "team-agent-cards",
+      "team-portrait-marquee",
+      "testimonial-portrait-slider"
+    ],
+    "promptSpec": {
+      "purpose": "Give key leadership profiles editorial depth with a large quote, biography, and focus tags without rendering a wall of dense text cards.",
+      "visualMood": "Refined executive showcase combining a calm bordered spotlight frame with compact interactive thumbnail tabs below.",
+      "layoutStructure": "Max-w-6xl top 12-column spotlight card (4 cols 4:5 portrait, 8 cols role/location/quote/bio/tags) above a 2/4-column tablist selector row.",
+      "typographyAndColor": "Semantic tokens with brand-tinted active border, left-bordered blockquote rule, and monospace focus area pills.",
+      "motionSpec": "AnimatePresence mode=wait fade/y transition (0.25s ease-out) swapping spotlight member details; honors prefers-reduced-motion.",
+      "responsiveBehavior": "Stacks portrait above copy on mobile and renders selector tabs in a 2×2 grid below sm breakpoint.",
+      "adaptationNotes": "Use empty alt on thumbnail selector images when the adjacent name text already identifies the person to keep screen readers concise.",
+      "customizationHooks": [
+        "Add keyboard Left/Right navigation on the role=tablist selector bar",
+        "Include LinkedIn or X link icons beside the Full profile link",
+        "Auto-cycle spotlight members with pause-on-interaction"
+      ]
+    },
+    "sourcePath": "src/registry/components/team-spotlight-grid.tsx",
+    "codeSizeBytes": 8687,
+    "lineCount": 218
+  },
+  {
+    "slug": "testimonial-3d-marquee-wall",
+    "title": "3D Marquee Testimonial Wall",
+    "exportName": "Testimonial3dMarqueeWall",
+    "description": "Tilted 3D perspective multi-column infinite scrolling review wall with smooth vertical mask fade edges, hover-to-pause columns, and reduced-motion support.",
+    "category": "testimonials",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "testimonials",
+      "marquee",
+      "3d-wall",
+      "social-proof",
+      "infinite-scroll",
+      "dark-mode",
+      "animated"
+    ],
+    "featured": true,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/avatars/avatar-01.webp",
+      "/media/avatars/avatar-02.webp",
+      "/media/avatars/avatar-03.webp",
+      "/media/avatars/avatar-04.webp",
+      "/media/avatars/avatar-05.webp",
+      "/media/avatars/avatar-06.webp",
+      "/media/avatars/avatar-07.webp",
+      "/media/avatars/avatar-08.webp",
+      "/media/avatars/avatar-09.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Customer proof\"",
+        "description": "Short uppercase label rendered above the section heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Trusted by product teams that sweat the craft\"",
+        "description": "Main display heading introducing the review wall."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "defaultValue": "\"From seed-stage engineering leads to global platform orgs...\"",
+        "description": "Supporting paragraph displayed beneath the heading."
+      },
+      {
+        "name": "items",
+        "type": "MarqueeWallItem[]",
+        "defaultValue": "9 realistic customer reviews",
+        "description": "Array of testimonial items distributed across three vertical marquee columns."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Additional Tailwind utility classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { Testimonial3dMarqueeWall } from \"@/components/testimonial-3d-marquee-wall\";\n\nexport function SocialProofWall() {\n  return <Testimonial3dMarqueeWall eyebrow=\"Customer love\" heading=\"Built for teams that ship daily\" />;\n}",
+    "seo": {
+      "title": "3D Marquee Testimonial Wall – React & Tailwind | Tenon UI",
+      "description": "Tilted multi-column infinite scrolling testimonial wall with smooth fade edges, hover pause, dark mode, and reduced-motion support for React and Tailwind CSS.",
+      "keywords": [
+        "3d marquee testimonials",
+        "scrolling review wall react",
+        "tailwind testimonial wall",
+        "infinite vertical marquee",
+        "tenon ui"
+      ]
+    },
+    "relatedSlugs": [
+      "testimonial-dual-marquee",
+      "testimonial-review-marquee",
+      "testimonial-community-bento"
+    ],
+    "promptSpec": {
+      "purpose": "Present a dense, high-trust wall of authentic customer reviews with subtle architectural depth without consuming excessive vertical page height.",
+      "visualMood": "Editorial, kinetic, and balanced—reminiscent of a tilted gallery window over crisp typographic index cards with soft top and bottom feathering.",
+      "layoutStructure": "Centered header block above a 520px rounded viewport container with CSS perspective containing a 3-column grid (2 on tablet, 1 on mobile). Each column scrolls continuously on its own cadence.",
+      "typographyAndColor": "Uses semantic Tailwind v4 tokens (bg-background, bg-card, bg-muted/30, border-border, text-foreground, text-muted-foreground, text-brand). Star ratings inherit text-brand for quiet accent punctuation.",
+      "motionSpec": "GPU-composited CSS translate3d vertical loops run alternating directions at 34s, 40s, and 36s. Hovering any column pauses its track immediately. useReducedMotion disables both tilt transform and loop animation.",
+      "responsiveBehavior": "Shows 1 scrolling column below md, 2 columns at md, and all 3 perspective-tilted columns at lg while preserving smooth vertical mask edges across breakpoints.",
+      "adaptationNotes": "Swap items with live CRM or CMS reviews (aim for at least 6–9 entries so columns remain balanced). Adjust perspective angle or rotation transform for flatter or bolder depth.",
+      "customizationHooks": [
+        "Tune --wall-duration values per column to speed up or slow down reading cadence.",
+        "Replace CSS rotateX/rotateY transform angles for a subtle or flat vertical wall.",
+        "Swap Star icon color from text-brand to text-amber-500 if warm rating badges match your brand.",
+        "Adjust container height (h-[520px]) to match compact landing bands or taller proof sections."
+      ]
+    },
+    "sourcePath": "src/registry/components/testimonial-3d-marquee-wall.tsx",
+    "codeSizeBytes": 9155,
+    "lineCount": 276
+  },
+  {
+    "slug": "testimonial-centered",
+    "title": "Centered Editorial Testimonial",
+    "exportName": "TestimonialCentered",
+    "description": "Calm single featured editorial quote rendered as a zero-JS Server Component with an oversized quotation mark, centered avatar attribution, and minimal monochrome logo.",
+    "category": "testimonials",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "testimonials",
+      "editorial",
+      "centered",
+      "server-component",
+      "minimal",
+      "quote",
+      "dark-mode"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [
+      "/media/avatars/avatar-10.webp",
+      "/media/logos/kestrel.svg"
+    ],
+    "props": [
+      {
+        "name": "quote",
+        "type": "string",
+        "defaultValue": "\"Switching our marketing and product interfaces...\"",
+        "description": "Primary featured endorsement quote displayed at large editorial scale."
+      },
+      {
+        "name": "author",
+        "type": "string",
+        "defaultValue": "\"Elena Kowalski\"",
+        "description": "Full name of the quoted customer."
+      },
+      {
+        "name": "role",
+        "type": "string",
+        "defaultValue": "\"VP of Design\"",
+        "description": "Job title of the quoted author."
+      },
+      {
+        "name": "company",
+        "type": "string",
+        "defaultValue": "\"Kestrel\"",
+        "description": "Organization name shown next to the author role."
+      },
+      {
+        "name": "avatarSrc",
+        "type": "string",
+        "defaultValue": "\"/media/avatars/avatar-10.webp\"",
+        "description": "Local image path for the speaker portrait."
+      },
+      {
+        "name": "logoSrc",
+        "type": "string",
+        "defaultValue": "\"/media/logos/kestrel.svg\"",
+        "description": "Local monochrome SVG wordmark displayed beneath the attribution."
+      },
+      {
+        "name": "logoAlt",
+        "type": "string",
+        "defaultValue": "\"Kestrel\"",
+        "description": "Accessible alt text for the company logo image."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional Tailwind classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { TestimonialCentered } from \"@/components/testimonial-centered\";\n\nexport function FlagshipQuote() {\n  return (\n    <TestimonialCentered\n      author=\"Elena Kowalski\"\n      role=\"VP of Design\"\n      company=\"Kestrel\"\n    />\n  );\n}",
+    "seo": {
+      "title": "Centered Editorial Testimonial – React Component | Tenon UI",
+      "description": "Calm single featured testimonial section with oversized quotation mark, centered editorial copy, author avatar, and monochrome company logo for Tailwind CSS.",
+      "keywords": [
+        "centered testimonial react",
+        "editorial quote section",
+        "tailwind single testimonial",
+        "server component quote block",
+        "tenon ui"
+      ]
+    },
+    "relatedSlugs": [
+      "testimonial-side-by-side",
+      "testimonial-subtle-grid",
+      "testimonial-image-slider"
+    ],
+    "promptSpec": {
+      "purpose": "Anchor a landing page, pricing section, or case-study transition with one high-signal executive endorsement free of competing chrome.",
+      "visualMood": "Quiet, confident, and print-editorial—generous vertical breathing room lets typography and a single company mark carry the authority.",
+      "layoutStructure": "Single centered column constrained to max-w-3xl. Vertical stack: oversized subtle quotation glyph, balanced display blockquote, horizontal avatar + author lockup, and hairline-flanked company logo.",
+      "typographyAndColor": "Uses text-foreground for the quote (text-2xl/3xl font-medium tracking-tight), text-muted-foreground/25 for the decorative SVG quote mark, border-border for hairlines, and dark:invert on monochrome SVG logos.",
+      "motionSpec": "Static Server Component with zero client JavaScript; only a subtle opacity transition on logo hover.",
+      "responsiveBehavior": "Scales smoothly from compact mobile padding (py-24 text-2xl) to expansive desktop cadence (py-32 text-3xl) with text-balance preventing awkward orphan lines.",
+      "adaptationNotes": "Ideal directly beneath a hero or above a final CTA. Pair with dark-ink SVG wordmarks so automatic dark:invert keeps contrast balanced in both color schemes.",
+      "customizationHooks": [
+        "Swap the inline SVG quote mark color to text-brand/30 for subtle accent warmth.",
+        "Replace the logo lockup with a link wrapping the customer's full case study.",
+        "Adjust vertical padding (py-24 sm:py-32) to tighten transitions inside dense SaaS pages."
+      ]
+    },
+    "sourcePath": "src/registry/components/testimonial-centered.tsx",
+    "codeSizeBytes": 2958,
+    "lineCount": 82
+  },
+  {
+    "slug": "testimonial-community-bento",
+    "title": "Community Bento Testimonials",
+    "exportName": "TestimonialCommunityBento",
+    "description": "Asymmetric Server Component bento wall combining a two-column featured hero quote, a high-contrast rating metric tile, and crisp tweet-style customer notes.",
+    "category": "testimonials",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "testimonials",
+      "bento-grid",
+      "social-proof",
+      "server-component",
+      "metrics",
+      "community",
+      "dark-mode"
+    ],
+    "featured": true,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/avatars/avatar-02.webp",
+      "/media/avatars/avatar-05.webp",
+      "/media/avatars/avatar-08.webp",
+      "/media/avatars/avatar-11.webp",
+      "/media/avatars/avatar-14.webp",
+      "/media/logos/fieldnote.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"From the community\"",
+        "description": "Short uppercase label above the main heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Stories shared by designers and engineers\"",
+        "description": "Section display heading."
+      },
+      {
+        "name": "featuredQuote",
+        "type": "string",
+        "defaultValue": "\"Our entire product marketing refresh shipped...\"",
+        "description": "Longer editorial quote rendered inside the spanning hero card."
+      },
+      {
+        "name": "featuredAuthor",
+        "type": "string",
+        "defaultValue": "\"Owen Gallagher\"",
+        "description": "Name of the featured quote speaker."
+      },
+      {
+        "name": "featuredRole",
+        "type": "string",
+        "defaultValue": "\"Head of Brand Systems\"",
+        "description": "Title of the featured quote speaker."
+      },
+      {
+        "name": "featuredCompany",
+        "type": "string",
+        "defaultValue": "\"fieldnote\"",
+        "description": "Company name for the featured quote."
+      },
+      {
+        "name": "featuredAvatar",
+        "type": "string",
+        "defaultValue": "\"/media/avatars/avatar-11.webp\"",
+        "description": "Local avatar path for the featured quote."
+      },
+      {
+        "name": "featuredLogo",
+        "type": "string",
+        "defaultValue": "\"/media/logos/fieldnote.svg\"",
+        "description": "Local monochrome SVG wordmark displayed in the featured card."
+      },
+      {
+        "name": "metricValue",
+        "type": "string",
+        "defaultValue": "\"4.9\"",
+        "description": "Headline score shown in the high-contrast metric tile."
+      },
+      {
+        "name": "metricLabel",
+        "type": "string",
+        "defaultValue": "\"Average team rating\"",
+        "description": "Short label beneath the metric numeral."
+      },
+      {
+        "name": "metricFootnote",
+        "type": "string",
+        "defaultValue": "\"Across 1,840+ product and engineering teams\"",
+        "description": "Footnote describing the metric sample size."
+      },
+      {
+        "name": "posts",
+        "type": "CommunityPost[]",
+        "defaultValue": "4 social-style community posts",
+        "description": "Up to four compact customer posts; the fourth renders as a bottom horizontal ribbon."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional Tailwind classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { TestimonialCommunityBento } from \"@/components/testimonial-community-bento\";\n\nexport function CommunityProof() {\n  return <TestimonialCommunityBento metricValue=\"4.9\" metricLabel=\"Verified developer score\" />;\n}",
+    "seo": {
+      "title": "Community Bento Testimonials – React & Tailwind | Tenon UI",
+      "description": "Asymmetric bento testimonial grid blending tweet-style customer notes, a featured hero quote, and a compact metric tile for React, Next.js, and Tailwind CSS.",
+      "keywords": [
+        "testimonial bento grid",
+        "community proof section",
+        "tweet style testimonials react",
+        "tailwind social proof bento",
+        "tenon ui"
+      ]
+    },
+    "relatedSlugs": [
+      "testimonial-3d-marquee-wall",
+      "testimonial-grid",
+      "testimonial-subtle-grid"
+    ],
+    "promptSpec": {
+      "purpose": "Combine flagship executive proof, a scannable aggregate rating, and authentic community voices inside a single asymmetric showcase grid.",
+      "visualMood": "Structured, editorial, and grounded—clean hairline cards paired with one high-contrast primary metric block for instant visual hierarchy.",
+      "layoutStructure": "3-column CSS bento grid (2 on md, 1 on mobile). Row 1 pairs a 2-column featured hero quote with a 1-column dark/primary rating tile. Row 2 renders 3 compact social cards, anchored by a spanning horizontal quote strip.",
+      "typographyAndColor": "Uses bg-card, bg-primary, text-primary-foreground, bg-muted/40, border-border, and text-brand for verified badges. Tabular numerals align the 4.9 / 5 score crisply.",
+      "motionSpec": "Static Server Component with zero JavaScript overhead; subtle border-color hover states keep cards tactile.",
+      "responsiveBehavior": "Collapses from a 3-column bento matrix on lg to a 2-column grid on md and a clean vertical stack on mobile while keeping the bottom ribbon flexible via sm:flex-row.",
+      "adaptationNotes": "Plug in real review averages, NPS scores, or social mentions. Keep the fourth post concise so the horizontal ribbon remains single- or double-line on desktop.",
+      "customizationHooks": [
+        "Swap the metric tile background from bg-primary to bg-brand for a more vivid focal anchor.",
+        "Replace BadgeCheck with a platform badge or remove verified flags for internal surveys.",
+        "Omit the fourth post entry if you prefer a compact two-row bento footprint."
+      ]
+    },
+    "sourcePath": "src/registry/components/testimonial-community-bento.tsx",
+    "codeSizeBytes": 8932,
+    "lineCount": 237
+  },
+  {
+    "slug": "testimonial-dual-marquee",
+    "title": "Dual Row Marquee Testimonials",
+    "exportName": "TestimonialDualMarquee",
+    "description": "Two opposing horizontal infinite-scrolling testimonial marquee rows with soft side mask fades, hover-to-pause control, star ratings, and reduced-motion support.",
+    "category": "testimonials",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "testimonials",
+      "marquee",
+      "horizontal-scroll",
+      "dual-row",
+      "animated",
+      "social-proof",
+      "dark-mode"
+    ],
+    "featured": true,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/avatars/avatar-01.webp",
+      "/media/avatars/avatar-03.webp",
+      "/media/avatars/avatar-06.webp",
+      "/media/avatars/avatar-09.webp",
+      "/media/avatars/avatar-12.webp",
+      "/media/avatars/avatar-13.webp",
+      "/media/avatars/avatar-15.webp",
+      "/media/avatars/avatar-16.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Wall of proof\"",
+        "description": "Short uppercase kicker label above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Hear from teams shipping faster every week\"",
+        "description": "Primary section heading."
+      },
+      {
+        "name": "topRow",
+        "type": "DualMarqueeQuote[]",
+        "defaultValue": "4 customer quotes",
+        "description": "Reviews displayed in the upper leftward-scrolling marquee row."
+      },
+      {
+        "name": "bottomRow",
+        "type": "DualMarqueeQuote[]",
+        "defaultValue": "4 customer quotes",
+        "description": "Reviews displayed in the lower rightward-scrolling marquee row."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional Tailwind classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { TestimonialDualMarquee } from \"@/components/testimonial-dual-marquee\";\n\nexport function ReviewsBand() {\n  return <TestimonialDualMarquee eyebrow=\"Customer stories\" heading=\"Loved across engineering and design\" />;\n}",
+    "seo": {
+      "title": "Dual Row Marquee Testimonials – React & Tailwind | Tenon UI",
+      "description": "Two opposing horizontal testimonial marquee rows with soft edge fades, hover-to-pause control, star ratings, and dark mode built for React and Tailwind CSS.",
+      "keywords": [
+        "dual row testimonial marquee",
+        "opposing horizontal marquee react",
+        "tailwind infinite reviews",
+        "hover pause testimonial strip",
+        "tenon ui"
+      ]
+    },
+    "relatedSlugs": [
+      "testimonial-3d-marquee-wall",
+      "testimonial-review-marquee",
+      "testimonial-grid"
+    ],
+    "promptSpec": {
+      "purpose": "Showcase a steady stream of short customer endorsements in a compact horizontal band that feels lively without stealing attention from primary CTAs.",
+      "visualMood": "Sleek, rhythmic, and composed—opposing gentle drift creates subtle energy while soft gradient masks blend edges seamlessly into the canvas.",
+      "layoutStructure": "Centered header block above a masked container holding two horizontal flex tracks of fixed-width review cards (320px mobile, 370px sm+).",
+      "typographyAndColor": "Built strictly on bg-background, bg-card, border-border, text-foreground, text-muted-foreground, and text-brand for 5-star indicators.",
+      "motionSpec": "CSS translate3d infinite keyframes move the top row left (42s) and bottom row right (46s). Hovering either row pauses its animation. When prefers-reduced-motion is active, tracks switch to a wrapped static grid.",
+      "responsiveBehavior": "Cards narrow slightly on small screens while horizontal mask edges keep overflow clean. Reduced-motion fallback wraps cards into balanced centered rows.",
+      "adaptationNotes": "Provide at least 4 cards per row so seamless duplication fills wide monitors without visible gaps. Match card padding and quote length for even row heights.",
+      "customizationHooks": [
+        "Adjust 42s and 46s keyframe durations to control reading pace.",
+        "Increase mask fade width from 10% to 16% for softer wide-screen blending.",
+        "Swap topRow and bottomRow with distinct personas (e.g., founders vs. developers)."
+      ]
+    },
+    "sourcePath": "src/registry/components/testimonial-dual-marquee.tsx",
+    "codeSizeBytes": 7744,
+    "lineCount": 253
+  },
+  {
+    "slug": "testimonial-grid",
+    "title": "Testimonial Card Grid (3x2)",
+    "exportName": "TestimonialGrid",
+    "description": "Crisp 3-column by 2-row customer review card grid joined by shared 1px hairline borders, featuring star ratings, balanced avatars, and zero client JavaScript.",
+    "category": "testimonials",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "testimonials",
+      "grid",
+      "3x2",
+      "hairline",
+      "server-component",
+      "ratings",
+      "dark-mode"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/avatars/avatar-04.webp",
+      "/media/avatars/avatar-07.webp",
+      "/media/avatars/avatar-10.webp",
+      "/media/avatars/avatar-12.webp",
+      "/media/avatars/avatar-14.webp",
+      "/media/avatars/avatar-16.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Customer reviews\"",
+        "description": "Short uppercase kicker label rendered above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Consistently rated five stars by shipping teams\"",
+        "description": "Primary section heading."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "defaultValue": "\"Real feedback from engineering leaders...\"",
+        "description": "Concise supporting copy under the heading."
+      },
+      {
+        "name": "items",
+        "type": "GridTestimonial[]",
+        "defaultValue": "6 customer reviews",
+        "description": "Array of reviews laid out in a hairline-divided 3x2 grid on desktop."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional Tailwind classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { TestimonialGrid } from \"@/components/testimonial-grid\";\n\nexport function ReviewsSection() {\n  return <TestimonialGrid heading=\"Trusted by thousands of builders\" />;\n}",
+    "seo": {
+      "title": "Testimonial Card Grid (3x2) – React & Tailwind | Tenon UI",
+      "description": "Structured 3-column by 2-row customer review card grid with star ratings, author metadata, and crisp hairline borders for Next.js and Tailwind CSS v4 layouts.",
+      "keywords": [
+        "testimonial grid react",
+        "3x2 review card grid",
+        "hairline border testimonials",
+        "tailwind star rating grid",
+        "tenon ui"
+      ]
+    },
+    "relatedSlugs": [
+      "testimonial-subtle-grid",
+      "testimonial-community-bento",
+      "testimonial-side-by-side"
+    ],
+    "promptSpec": {
+      "purpose": "Present six verified customer testimonials with maximum scannability and architectural precision—ideal for SaaS marketing pages and pricing proof bands.",
+      "visualMood": "Clean, disciplined, and Swiss-grid inspired—shared 1px internal hairlines eliminate double-border clutter while keeping every quote anchored cleanly.",
+      "layoutStructure": "Centered header block above a rounded container using bg-border and gap-px to paint crisp hairline seams across 3 columns (2 on tablet, 1 on mobile).",
+      "typographyAndColor": "Built with bg-background, bg-card, hover:bg-muted/30, border-border, bg-border, text-foreground, text-muted-foreground, and text-brand stars.",
+      "motionSpec": "Static Server Component with zero client bundle; subtle background tint shifts on card hover.",
+      "responsiveBehavior": "Reflows cleanly from 3x2 on lg to 2x3 on md and a 6-card vertical stack on mobile with identical 1px dividers.",
+      "adaptationNotes": "Pass any multiple of 3 items (3, 6, 9) so the bottom row stays flush without empty hairline cells. Keep quotes between 18 and 32 words for tight row balance.",
+      "customizationHooks": [
+        "Switch from joined hairline cells (gap-px bg-border) to separated cards using gap-5 rounded-xl.",
+        "Replace star ratings with a subtle date stamp or company badge if reviews lack scores.",
+        "Adjust grid-cols to lg:grid-cols-2 for a wider editorial 2x2 testimonial matrix."
+      ]
+    },
+    "sourcePath": "src/registry/components/testimonial-grid.tsx",
+    "codeSizeBytes": 5293,
+    "lineCount": 164
+  },
+  {
+    "slug": "testimonial-image-slider",
+    "title": "Split Image Testimonial Slider",
+    "exportName": "TestimonialImageSlider",
+    "description": "Interactive split quote slider pairing editorial portrait photography with animated customer stories, monochrome logos, impact metrics, and expanding dot controls.",
+    "category": "testimonials",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "testimonials",
+      "slider",
+      "carousel",
+      "framer-motion",
+      "interactive",
+      "portrait",
+      "dark-mode"
+    ],
+    "featured": true,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/avatars/avatar-03.webp",
+      "/media/avatars/avatar-07.webp",
+      "/media/avatars/avatar-11.webp",
+      "/media/avatars/avatar-15.webp",
+      "/media/logos/meridian.svg",
+      "/media/logos/gridline.svg",
+      "/media/logos/northwind.svg",
+      "/media/logos/halcyon.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Customer stories\"",
+        "description": "Short uppercase kicker label displayed at the top of the quote panel."
+      },
+      {
+        "name": "stories",
+        "type": "ImageSliderStory[]",
+        "defaultValue": "4 customer case stories",
+        "description": "Array of stories pairing portrait photography, logo mark, quote, and headline metric."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional Tailwind classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { TestimonialImageSlider } from \"@/components/testimonial-image-slider\";\n\nexport function CaseStudySlider() {\n  return <TestimonialImageSlider eyebrow=\"Featured outcomes\" />;\n}",
+    "seo": {
+      "title": "Split Image Testimonial Slider – React & Motion | Tenon UI",
+      "description": "Interactive split testimonial slider pairing editorial portrait photography with animated customer stories, logo marks, arrow buttons, and dot indicators.",
+      "keywords": [
+        "image testimonial slider react",
+        "split quote carousel",
+        "framer motion testimonial slider",
+        "editorial portrait testimonial",
+        "tenon ui"
+      ]
+    },
+    "relatedSlugs": [
+      "testimonial-portrait-slider",
+      "testimonial-spotlight-reel",
+      "testimonial-story-deck"
+    ],
+    "promptSpec": {
+      "purpose": "Elevate high-value enterprise case studies by combining human portrait photography, quantified ROI metrics, and fluid animated story switching.",
+      "visualMood": "Warm, editorial, and composed—balances rich portrait photography on the left with spacious typographic storytelling on the right.",
+      "layoutStructure": "12-column rounded card split: 5 columns hold a full-bleed portrait with subtle bottom gradient scrim, metric numeral, and slide counter; 7 columns display eyebrow, logo mark, blockquote, attribution, expanding pill dots, and prev/next buttons.",
+      "typographyAndColor": "Uses bg-card, bg-background, bg-muted, border-border, text-foreground, text-muted-foreground, and text-brand. Monochrome logo marks invert smoothly in dark mode.",
+      "motionSpec": "AnimatePresence mode='wait' crossfades and subtly scales portraits while sliding text horizontally in the direction of navigation. Dot pills animate width with a crisp spring. Respects useReducedMotion.",
+      "responsiveBehavior": "Stacks the portrait cleanly above the quote panel below lg using aspect-[4/3], expanding to min-h-[480px] full-height split on desktop.",
+      "adaptationNotes": "Support keyboard Left/Right arrow navigation automatically when focused. Swap portraitSrc values for high-resolution vertical headshots with object-top framing.",
+      "customizationHooks": [
+        "Flip the grid column order for right-aligned portrait compositions.",
+        "Replace the overlaid metric badge with a direct link to the written case study.",
+        "Add an optional interval timer if automatic carousel advancement is desired."
+      ]
+    },
+    "sourcePath": "src/registry/components/testimonial-image-slider.tsx",
+    "codeSizeBytes": 10683,
+    "lineCount": 270
+  },
+  {
+    "slug": "testimonial-portrait-slider",
+    "title": "Portrait Strip Testimonial Slider",
+    "exportName": "TestimonialPortraitSlider",
+    "description": "Horizontal portrait strip where clicking any leader smoothly animates a shared active ring and spotlights their full quote, company logo, and measurable impact.",
+    "category": "testimonials",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "testimonials",
+      "portrait-strip",
+      "interactive",
+      "framer-motion",
+      "layout-id",
+      "impact-metrics",
+      "dark-mode"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/avatars/avatar-01.webp",
+      "/media/avatars/avatar-04.webp",
+      "/media/avatars/avatar-06.webp",
+      "/media/avatars/avatar-09.webp",
+      "/media/avatars/avatar-13.webp",
+      "/media/avatars/avatar-16.webp",
+      "/media/logos/cairn.svg",
+      "/media/logos/pebble.svg",
+      "/media/logos/trellis.svg",
+      "/media/logos/quarry.svg",
+      "/media/logos/kestrel.svg",
+      "/media/logos/northwind.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Voices across our customers\"",
+        "description": "Short uppercase kicker label above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Click a leader to read their story\"",
+        "description": "Primary section heading."
+      },
+      {
+        "name": "customers",
+        "type": "PortraitCustomer[]",
+        "defaultValue": "6 customer leaders",
+        "description": "Selectable list of customer portraits, quotes, logos, and headline metrics."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional Tailwind classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { TestimonialPortraitSlider } from \"@/components/testimonial-portrait-slider\";\n\nexport function LeadershipVoices() {\n  return <TestimonialPortraitSlider heading=\"Meet the teams building with us\" />;\n}",
+    "seo": {
+      "title": "Portrait Strip Testimonial Slider – React UI | Tenon UI",
+      "description": "Interactive portrait strip where selecting a customer smoothly spotlights their full quote, company logo, and measurable impact using Framer Motion layouts.",
+      "keywords": [
+        "portrait strip testimonials",
+        "interactive avatar quote switcher",
+        "framer motion layoutId tabs",
+        "customer impact spotlight",
+        "tenon ui"
+      ]
+    },
+    "relatedSlugs": [
+      "testimonial-image-slider",
+      "testimonial-spotlight-reel",
+      "testimonial-story-deck"
+    ],
+    "promptSpec": {
+      "purpose": "Invite visitors to browse multiple customer leaders interactively without crowding the page with six full-length quote blocks at once.",
+      "visualMood": "Tactile, human, and editorial—muted monochrome portraits wake into crisp full color when spotlighted beneath a shared sliding outline.",
+      "layoutStructure": "Heading row above a 6-up accessible tablist portrait strip (scrollable horizontal snap strip on mobile). Directly below sits a 12-column rounded spotlight card pairing the quote and logo (8 cols) with a measured impact callout tile (4 cols).",
+      "typographyAndColor": "Uses semantic tokens (bg-card, bg-muted/40, border-border, border-foreground, text-foreground, text-muted-foreground, text-brand) with tabular numerals on metrics.",
+      "motionSpec": "Framer Motion layoutId animates the active frame smoothly between portrait tabs, while AnimatePresence mode='wait' transitions the quote and impact panel vertically. Honors useReducedMotion.",
+      "responsiveBehavior": "Converts the 6-column portrait strip into a horizontal snap-scrolling carousel on mobile screens and a 3x2 grid on small tablets while stacking the impact tile cleanly below the quote.",
+      "adaptationNotes": "Use consistent portrait crops with object-top so eyes sit along a balanced horizontal line. Pass 4–6 entries to preserve comfortable column widths on desktop.",
+      "customizationHooks": [
+        "Turn off grayscale filters on inactive portraits if vibrant team photography is preferred.",
+        "Swap the impact tile's ArrowUpRight icon into an interactive case-study link.",
+        "Customize border-2 border-foreground on layoutId ring to border-brand for branded focus."
+      ]
+    },
+    "sourcePath": "src/registry/components/testimonial-portrait-slider.tsx",
+    "codeSizeBytes": 9608,
+    "lineCount": 262
+  },
+  {
+    "slug": "testimonial-review-marquee",
+    "title": "Review Ticker Marquee",
+    "exportName": "TestimonialReviewMarquee",
+    "description": "Single sleek continuous review ticker bar displaying compact verified rating pills, crisp short quotes, star icons, smooth edge fades, and hover-to-pause control.",
+    "category": "testimonials",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "testimonials",
+      "ticker",
+      "marquee",
+      "rating-pills",
+      "compact",
+      "animated",
+      "dark-mode"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "animated",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "sm",
+    "assets": [
+      "/media/avatars/avatar-02.webp",
+      "/media/avatars/avatar-04.webp",
+      "/media/avatars/avatar-05.webp",
+      "/media/avatars/avatar-07.webp",
+      "/media/avatars/avatar-08.webp",
+      "/media/avatars/avatar-10.webp",
+      "/media/avatars/avatar-11.webp",
+      "/media/avatars/avatar-14.webp"
+    ],
+    "props": [
+      {
+        "name": "summaryRating",
+        "type": "string",
+        "defaultValue": "\"4.9 / 5\"",
+        "description": "Compact aggregate score shown inside the summary pill above the ticker."
+      },
+      {
+        "name": "summaryText",
+        "type": "string",
+        "defaultValue": "\"from 1,200+ verified customer reviews\"",
+        "description": "Short context label next to the aggregate score badge."
+      },
+      {
+        "name": "reviews",
+        "type": "TickerReview[]",
+        "defaultValue": "8 compact verified reviews",
+        "description": "Single-line pill quotes scrolled seamlessly across the ticker bar."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional Tailwind classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { TestimonialReviewMarquee } from \"@/components/testimonial-review-marquee\";\n\nexport function ProofTicker() {\n  return <TestimonialReviewMarquee summaryRating=\"4.9 / 5\" summaryText=\"across 1,200+ teams\" />;\n}",
+    "seo": {
+      "title": "Review Ticker Marquee – React & Tailwind UI | Tenon UI",
+      "description": "Sleek continuous testimonial ticker bar showing compact verified rating pills, crisp short quotes, and star scores with edge fade masks and hover-to-pause.",
+      "keywords": [
+        "review ticker marquee",
+        "testimonial pill strip react",
+        "verified rating marquee",
+        "compact social proof bar",
+        "tenon ui"
+      ]
+    },
+    "relatedSlugs": [
+      "testimonial-dual-marquee",
+      "testimonial-3d-marquee-wall",
+      "testimonial-centered"
+    ],
+    "promptSpec": {
+      "purpose": "Add lightweight social proof directly beneath a hero, checkout strip, or pricing toggle without pushing key product sections below the fold.",
+      "visualMood": "Minimal, crisp, and kinetic—feels like a refined financial-grade ticker built from capsule rating pills bounded by top and bottom hairlines.",
+      "layoutStructure": "Full-width border-y section containing a compact aggregate rating header above a masked single-row infinite marquee of capsule pills.",
+      "typographyAndColor": "Uses bg-background, bg-card, bg-muted, border-border, text-foreground, text-muted-foreground, and text-brand stars/check icons.",
+      "motionSpec": "Single GPU-composited translate3d keyframe scrolls continuously at 48s. Hovering anywhere along the strip pauses movement. useReducedMotion switches cleanly to a wrapped pill row.",
+      "responsiveBehavior": "Source badges hide cleanly on narrow screens to keep each pill compact while horizontal mask fading prevents abrupt clipping at any viewport width.",
+      "adaptationNotes": "Keep individual quotes under 9 words so pills glide cleanly as a sleek single line. Ideal between a hero section and logo cloud.",
+      "customizationHooks": [
+        "Adjust animation duration (48s) to match the number and length of review pills.",
+        "Replace the aggregate pill text with live G2/Capterra/App Store summary scores.",
+        "Add subtle background tint (bg-muted/20) to visually separate the ticker band from neighboring sections."
+      ]
+    },
+    "sourcePath": "src/registry/components/testimonial-review-marquee.tsx",
+    "codeSizeBytes": 6075,
+    "lineCount": 196
+  },
+  {
+    "slug": "testimonial-side-by-side",
+    "title": "Side-by-Side Executive Testimonials",
+    "exportName": "TestimonialSideBySide",
+    "description": "Classic two-column executive quote pair separated by a clean vertical hairline divider with monochrome SVG wordmarks, avatars, and zero client JavaScript.",
+    "category": "testimonials",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "testimonials",
+      "two-column",
+      "executive",
+      "hairline",
+      "server-component",
+      "minimal",
+      "dark-mode"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "md",
+    "assets": [
+      "/media/avatars/avatar-05.webp",
+      "/media/avatars/avatar-12.webp",
+      "/media/logos/trellis.svg",
+      "/media/logos/quarry.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "undefined",
+        "description": "Optional short uppercase label rendered above the quote pair."
+      },
+      {
+        "name": "quotes",
+        "type": "SideBySideQuote[]",
+        "defaultValue": "2 executive testimonials",
+        "description": "Pair of testimonials displayed side-by-side separated by a vertical hairline divider."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional Tailwind classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { TestimonialSideBySide } from \"@/components/testimonial-side-by-side\";\n\nexport function ExecutiveProof() {\n  return <TestimonialSideBySide eyebrow=\"Executive voices\" />;\n}",
+    "seo": {
+      "title": "Side-by-Side Executive Testimonials – React | Tenon UI",
+      "description": "Classic two-column executive quote section divided by a crisp vertical hairline rule with monochrome company logos, avatars, and refined dark mode support.",
+      "keywords": [
+        "side by side testimonials",
+        "two column quote section",
+        "executive testimonial react",
+        "vertical divider testimonials",
+        "tenon ui"
+      ]
+    },
+    "relatedSlugs": [
+      "testimonial-centered",
+      "testimonial-grid",
+      "testimonial-subtle-grid"
+    ],
+    "promptSpec": {
+      "purpose": "Pair two complementary buyer perspectives—such as engineering leadership and product strategy—in a timeless, high-credibility horizontal band.",
+      "visualMood": "Composed, institutional, and uncluttered—architectural hairline dividers echo print annual reports without a single box shadow or card fill.",
+      "layoutStructure": "Full-width border-y section containing a 2-column CSS grid using divide-y on mobile and md:divide-x on tablet/desktop. Each column stacks logo, blockquote, and bottom-aligned author lockup.",
+      "typographyAndColor": "Built strictly on bg-background, border-border, divide-border, text-foreground, text-muted-foreground, and optional text-brand eyebrow. Logos use dark:invert for crisp theme parity.",
+      "motionSpec": "Static Server Component shipping zero JavaScript and zero animation dependencies.",
+      "responsiveBehavior": "Stacks vertically below md with generous top/bottom padding and a horizontal rule between quotes, switching cleanly to a vertical hairline rule at md+.",
+      "adaptationNotes": "Use quotes of comparable length (28–40 words) so both columns maintain balanced baseline alignment for the avatars.",
+      "customizationHooks": [
+        "Pass the optional eyebrow prop to label the section for enterprise or agency pages.",
+        "Wrap each logo in an anchor pointing to its full customer story.",
+        "Remove border-y on the outer section when embedding inside a bordered bento layout."
+      ]
+    },
+    "sourcePath": "src/registry/components/testimonial-side-by-side.tsx",
+    "codeSizeBytes": 3385,
+    "lineCount": 107
+  },
+  {
+    "slug": "testimonial-spotlight-reel",
+    "title": "Spotlight Reel Testimonials",
+    "exportName": "TestimonialSpotlightReel",
+    "description": "Featured customer spotlight card that cycles through stories with an interactive play/pause button, animated progress indicator bar, and thumbnail jump rail.",
+    "category": "testimonials",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "testimonials",
+      "spotlight",
+      "reel",
+      "autoplay",
+      "progress-bar",
+      "framer-motion",
+      "interactive"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/avatars/avatar-03.webp",
+      "/media/avatars/avatar-08.webp",
+      "/media/avatars/avatar-12.webp",
+      "/media/avatars/avatar-15.webp",
+      "/media/logos/halcyon.svg",
+      "/media/logos/fieldnote.svg",
+      "/media/logos/gridline.svg",
+      "/media/logos/cairn.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Customer spotlight\"",
+        "description": "Short uppercase kicker label above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Measured outcomes across real launches\"",
+        "description": "Primary section heading."
+      },
+      {
+        "name": "stories",
+        "type": "SpotlightStory[]",
+        "defaultValue": "4 spotlight stories",
+        "description": "Array of stories cycled in the spotlight card and indexed in the bottom thumbnail rail."
+      },
+      {
+        "name": "intervalMs",
+        "type": "number",
+        "defaultValue": "6000",
+        "description": "Milliseconds each story displays before auto-advancing while playing."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional Tailwind classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { TestimonialSpotlightReel } from \"@/components/testimonial-spotlight-reel\";\n\nexport function OutcomeReel() {\n  return <TestimonialSpotlightReel intervalMs={7000} />;\n}",
+    "seo": {
+      "title": "Spotlight Reel Testimonials – React & Motion | Tenon UI",
+      "description": "Auto-advancing customer spotlight reel with play/pause toggle, live progress bar, thumbnail jump rail, impact stats, and accessible keyboard navigation.",
+      "keywords": [
+        "testimonial spotlight reel",
+        "auto advancing quote slider",
+        "progress bar testimonial react",
+        "framer motion story reel",
+        "tenon ui"
+      ]
+    },
+    "relatedSlugs": [
+      "testimonial-image-slider",
+      "testimonial-portrait-slider",
+      "testimonial-video-grid"
+    ],
+    "promptSpec": {
+      "purpose": "Present four distinct customer proof points in an interactive, self-paced reel where buyers can jump directly to relevant industries or pause to read closely.",
+      "visualMood": "Focused, calm, and product-led—linear progress bars and muted thumbnail chips lend subtle momentum reminiscent of modern product release tours.",
+      "layoutStructure": "Header row with Play/Pause pill toggle above a spacious rounded spotlight card (category chip, logo, quote, attribution, hairline-divided stat). Beneath sits a 4-column thumbnail jump rail (2x2 on mobile) with embedded progress bars.",
+      "typographyAndColor": "Uses bg-card, bg-muted/30, border-border, border-foreground/30, text-foreground, text-muted-foreground, and bg-brand/text-brand accents.",
+      "motionSpec": "AnimatePresence mode='wait' transitions active quotes vertically while Framer Motion linearly scales the active tab progress bar over intervalMs. Respects useReducedMotion by disabling autoplay automatically.",
+      "responsiveBehavior": "Reflows the spotlight stat cleanly beneath the quote on mobile and collapses the 4-up jump rail to a comfortable 2x2 grid.",
+      "adaptationNotes": "Pause-on-click is accessible via the header button. Adjust intervalMs to 7000–9000 for longer quotes so readers finish comfortably.",
+      "customizationHooks": [
+        "Pass intervalMs to tune cycling speed across stories.",
+        "Swap the category tag chip for industry verticals such as Fintech, Healthcare, or DevTools.",
+        "Style the progress bar fill with bg-foreground for an ultra-monochrome look."
+      ]
+    },
+    "sourcePath": "src/registry/components/testimonial-spotlight-reel.tsx",
+    "codeSizeBytes": 10307,
+    "lineCount": 279
+  },
+  {
+    "slug": "testimonial-story-deck",
+    "title": "Stacked Story Deck Testimonials",
+    "exportName": "TestimonialStoryDeck",
+    "description": "Draggable and clickable stacked quote card deck fanning smoothly with spring physics, peeking background cards, prev/next buttons, and a tabular counter.",
+    "category": "testimonials",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "testimonials",
+      "card-deck",
+      "draggable",
+      "framer-motion",
+      "spring-physics",
+      "interactive",
+      "dark-mode"
+    ],
+    "featured": true,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/avatars/avatar-01.webp",
+      "/media/avatars/avatar-06.webp",
+      "/media/avatars/avatar-09.webp",
+      "/media/avatars/avatar-13.webp",
+      "/media/avatars/avatar-16.webp",
+      "/media/logos/meridian.svg",
+      "/media/logos/pebble.svg",
+      "/media/logos/kestrel.svg",
+      "/media/logos/northwind.svg",
+      "/media/logos/trellis.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Interactive deck\"",
+        "description": "Short uppercase kicker label above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Drag or click to flip through customer stories\"",
+        "description": "Primary section heading rendered in the left narrative column."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "defaultValue": "\"A tactile card stack engineered with calm spring motion...\"",
+        "description": "Supporting paragraph explaining the interactive deck."
+      },
+      {
+        "name": "cards",
+        "type": "StoryDeckCard[]",
+        "defaultValue": "5 customer story cards",
+        "description": "Ordered stack of draggable testimonial cards."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional Tailwind classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { TestimonialStoryDeck } from \"@/components/testimonial-story-deck\";\n\nexport function InteractiveProof() {\n  return <TestimonialStoryDeck eyebrow=\"Customer deck\" />;\n}",
+    "seo": {
+      "title": "Stacked Story Deck Testimonials – React Motion | Tenon UI",
+      "description": "Draggable and clickable stacked testimonial card deck with spring fanning physics, prev/next controls, story counter, and swipe support for Framer Motion.",
+      "keywords": [
+        "draggable testimonial deck",
+        "stacked quote cards framer motion",
+        "swipeable review stack react",
+        "interactive testimonial cards",
+        "tenon ui"
+      ]
+    },
+    "relatedSlugs": [
+      "testimonial-image-slider",
+      "testimonial-portrait-slider",
+      "testimonial-spotlight-reel"
+    ],
+    "promptSpec": {
+      "purpose": "Turn multiple customer quotes into a memorable, hands-on editorial moment that invites visitors to swipe or tap through proof effortlessly.",
+      "visualMood": "Tactile, crisp, and architectural—like flipping through heavy cotton index cards resting softly on a matte desk.",
+      "layoutStructure": "Asymmetric 12-column split: 5 columns hold the eyebrow, heading, copy, circular prev/next buttons, and tabular 01 / 05 counter; 7 columns stage a 3-deep stacked card deck.",
+      "typographyAndColor": "Uses bg-background, bg-card, bg-primary, text-primary-foreground, border-border, text-foreground, text-muted-foreground, and text-brand. Subtle shadow adapts cleanly between light and dark modes.",
+      "motionSpec": "Framer Motion spring physics (stiffness 300, damping 26) fan the top 3 cards at staggered rotations, scales, and offsets. Horizontal drag gestures beyond 70px or 450px/s advance the deck. Honors useReducedMotion with crossfades.",
+      "responsiveBehavior": "Stacks narrative controls cleanly above the centered max-w-[440px] card stack below lg while maintaining full touch swipe support.",
+      "adaptationNotes": "Supply at least 3 cards so peeking layers always appear behind the active quote. Keep quotes under 30 words to fit cleanly inside the fixed card height.",
+      "customizationHooks": [
+        "Tune STACK_OFFSETS angles and horizontal spread for tighter or wider fanning.",
+        "Lower or raise drag threshold (info.offset.x) to match touch sensitivity preferences.",
+        "Increase card height (sm:h-[360px]) if displaying longer enterprise case quotes."
+      ]
+    },
+    "sourcePath": "src/registry/components/testimonial-story-deck.tsx",
+    "codeSizeBytes": 11190,
+    "lineCount": 293
+  },
+  {
+    "slug": "testimonial-subtle-grid",
+    "title": "Subtle Borderless Quote Grid",
+    "exportName": "TestimonialSubtleGrid",
+    "description": "Ultra-minimal borderless masonry-feel testimonial grid rendered as a Server Component with quiet typography, top hairline ticks, and generous editorial whitespace.",
+    "category": "testimonials",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "testimonials",
+      "minimal",
+      "borderless",
+      "masonry",
+      "editorial",
+      "server-component",
+      "dark-mode"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": false,
+    "motionLevel": "static",
+    "dependencies": [],
+    "isClientComponent": false,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/avatars/avatar-02.webp",
+      "/media/avatars/avatar-05.webp",
+      "/media/avatars/avatar-07.webp",
+      "/media/avatars/avatar-10.webp",
+      "/media/avatars/avatar-13.webp",
+      "/media/avatars/avatar-14.webp"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Kind words\"",
+        "description": "Quiet uppercase label rendered above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Quietly trusted by thoughtful teams\"",
+        "description": "Main editorial section heading."
+      },
+      {
+        "name": "quotes",
+        "type": "SubtleQuote[]",
+        "defaultValue": "6 varied-length quotes",
+        "description": "Array of quotes distributed naturally across CSS masonry columns."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional Tailwind classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { TestimonialSubtleGrid } from \"@/components/testimonial-subtle-grid\";\n\nexport function EditorialProof() {\n  return <TestimonialSubtleGrid eyebrow=\"Customer notes\" heading=\"Built for teams who value restraint\" />;\n}",
+    "seo": {
+      "title": "Subtle Borderless Quote Grid – React & Tailwind | Tenon UI",
+      "description": "Minimal borderless masonry-style testimonial grid featuring quiet typography, generous whitespace, varied quote lengths, and clean dark mode token support.",
+      "keywords": [
+        "minimal testimonial grid",
+        "borderless masonry quotes",
+        "editorial quote wall react",
+        "tailwind quiet testimonials",
+        "tenon ui"
+      ]
+    },
+    "relatedSlugs": [
+      "testimonial-centered",
+      "testimonial-side-by-side",
+      "testimonial-grid"
+    ],
+    "promptSpec": {
+      "purpose": "Display candid customer commentary with gallery-like restraint for design studios, developer tools, and calm editorial SaaS brands.",
+      "visualMood": "Airy, literary, and unhurried—zero card fills or drop shadows; single top hairline dividers create quiet structure across an organic masonry flow.",
+      "layoutStructure": "Left-aligned heading block above a CSS multi-column layout (columns-1 md:columns-2 lg:columns-3 gap-x-12). Each quote sits inside a break-inside-avoid figure with border-t and generous vertical rhythm.",
+      "typographyAndColor": "Uses bg-background, border-border, text-foreground/90, text-foreground, and text-muted-foreground. Intentionally monochrome with no loud accent icons.",
+      "motionSpec": "Static Server Component with zero client JavaScript and zero runtime dependencies.",
+      "responsiveBehavior": "Flows gracefully from 3 natural masonry columns on lg to 2 columns on md and a crisp single column stack on mobile without awkward empty gaps.",
+      "adaptationNotes": "Mix short 1-sentence remarks with longer 2–3 sentence reflections so column heights feel natural and editorial.",
+      "customizationHooks": [
+        "Add subtle text-brand hover accent on author names if linking to case studies.",
+        "Increase gap-x-12 to gap-x-16 for an even roomier broadsheet aesthetic.",
+        "Drop the avatar images for a pure typographic monograph look."
+      ]
+    },
+    "sourcePath": "src/registry/components/testimonial-subtle-grid.tsx",
+    "codeSizeBytes": 4232,
+    "lineCount": 131
+  },
+  {
+    "slug": "testimonial-video-grid",
+    "title": "Video Testimonial Grid & Modal",
+    "exportName": "TestimonialVideoGrid",
+    "description": "Three-column video testimonial grid pairing local editorial poster imagery, frosted play triggers, and duration badges with an accessible story preview modal.",
+    "category": "testimonials",
+    "family": "Social Proof & Conversion",
+    "tags": [
+      "testimonials",
+      "video-grid",
+      "modal",
+      "accessible",
+      "interactive",
+      "framer-motion",
+      "dark-mode"
+    ],
+    "featured": false,
+    "wave": 2,
+    "addedAt": "2026-12-24",
+    "isAnimated": true,
+    "motionLevel": "interactive",
+    "dependencies": [
+      "framer-motion",
+      "lucide-react"
+    ],
+    "isClientComponent": true,
+    "supportsDarkMode": true,
+    "previewHeight": "lg",
+    "assets": [
+      "/media/articles/article-01.webp",
+      "/media/articles/article-02.webp",
+      "/media/articles/article-03.webp",
+      "/media/avatars/avatar-04.webp",
+      "/media/avatars/avatar-09.webp",
+      "/media/avatars/avatar-15.webp",
+      "/media/logos/quarry.svg",
+      "/media/logos/halcyon.svg",
+      "/media/logos/meridian.svg"
+    ],
+    "props": [
+      {
+        "name": "eyebrow",
+        "type": "string",
+        "defaultValue": "\"Customer films\"",
+        "description": "Short uppercase kicker label above the heading."
+      },
+      {
+        "name": "heading",
+        "type": "string",
+        "defaultValue": "\"Watch how teams ship with clarity\"",
+        "description": "Primary section heading."
+      },
+      {
+        "name": "subheading",
+        "type": "string",
+        "defaultValue": "\"Short studio interviews covering migration milestones...\"",
+        "description": "Supporting description under the heading."
+      },
+      {
+        "name": "items",
+        "type": "VideoTestimonialItem[]",
+        "defaultValue": "3 local poster video stories",
+        "description": "Array of video poster cards with duration badges, speaker info, summary quote, and chapter highlights."
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "defaultValue": "\"\"",
+        "description": "Optional Tailwind classes applied to the outer section."
+      }
+    ],
+    "usageSnippet": "import { TestimonialVideoGrid } from \"@/components/testimonial-video-grid\";\n\nexport function VideoProof() {\n  return <TestimonialVideoGrid eyebrow=\"Customer films\" />;\n}",
+    "seo": {
+      "title": "Video Testimonial Grid & Modal – React & Tailwind | Tenon UI",
+      "description": "Three-column video testimonial grid with local poster imagery, play buttons, duration badges, speaker cards, and an accessible transcript preview modal.",
+      "keywords": [
+        "video testimonial grid react",
+        "testimonial modal preview",
+        "tailwind video cards",
+        "accessible dialog testimonials",
+        "tenon ui"
+      ]
+    },
+    "relatedSlugs": [
+      "testimonial-spotlight-reel",
+      "testimonial-image-slider",
+      "testimonial-portrait-slider"
+    ],
+    "promptSpec": {
+      "purpose": "Present high-impact customer interview stories using crisp poster stills and an instant accessible preview modal without relying on third-party video embeds or slow iframes.",
+      "visualMood": "Cinematic, restrained, and crisp—editorial 4:3 photography sits beneath subtle bottom scrims, frosted play discs, and tabular duration pills.",
+      "layoutStructure": "Centered header above a 3-column poster grid. Clicking any card launches a centered modal dialog featuring a 16:9 poster banner, pull-quote, timestamped story chapters, and speaker/logo attribution.",
+      "typographyAndColor": "Uses bg-background, bg-card, bg-muted, border-border, text-foreground, text-muted-foreground, and text-brand. Monochrome logo marks invert cleanly in dark mode.",
+      "motionSpec": "Subtle hover scale on poster images; modal backdrop and card animate cleanly with AnimatePresence while respecting useReducedMotion. Supports Escape key dismissal and locks body scroll while open.",
+      "responsiveBehavior": "Stacks posters vertically below md and switches cleanly to a 3-up row on md+. Modal pads gracefully on small screens and constrains cleanly to max-w-2xl.",
+      "adaptationNotes": "To connect real video playback later, swap the modal's top 16:9 poster banner for a native <video controls> element or Mux/Cloudflare player while keeping the chapter outline intact.",
+      "customizationHooks": [
+        "Replace the simulated chapter preview header with a native HTML5 video player.",
+        "Swap aspect-[4/3] to aspect-[9/16] for vertical social-style customer clips.",
+        "Turn the chapter timestamps into interactive seek buttons when wiring a live player."
+      ]
+    },
+    "sourcePath": "src/registry/components/testimonial-video-grid.tsx",
+    "codeSizeBytes": 13662,
+    "lineCount": 365
   }
 ];
 

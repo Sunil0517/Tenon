@@ -1,0 +1,42 @@
+{
+  "slug": "not-found-marquee",
+  "title": "Dual Kinetic Marquee 404 Page",
+  "exportName": "NotFoundMarquee",
+  "description": "High-impact editorial 404 view framed by two opposing infinite Framer Motion typography ribbons and clean recovery CTAs.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": ["404", "marquee", "kinetic", "typography", "framer-motion", "ticker"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "tickerText", "type": "string", "defaultValue": "\"PAGE NOT FOUND · 404...\"", "description": "Repeated marquee ribbon text." },
+    { "name": "heading", "type": "string", "defaultValue": "\"You wandered outside the grid\"", "description": "Center headline." },
+    { "name": "description", "type": "string", "defaultValue": "\"The address may have moved...\"", "description": "Recovery description." },
+    { "name": "homeHref", "type": "string", "defaultValue": "\"/\"", "description": "Primary link target." }
+  ],
+  "usageSnippet": "import { NotFoundMarquee } from \"@/registry/components/not-found-marquee\";\n\nexport default function NotFound() {\n  return <NotFoundMarquee />;\n}",
+  "seo": {
+    "title": "Kinetic Marquee Ticker 404 Page — Tenon UI",
+    "description": "Bold typographic 404 page framed by opposing Framer Motion ticker bands, reduced-motion safety, and dark mode in Tailwind CSS v4.",
+    "keywords": ["marquee 404 page", "kinetic typography error", "tailwind ticker not found", "framer motion 404", "nextjs error"]
+  },
+  "relatedSlugs": ["content-marquee-ticker", "not-found-simple", "not-found-falling-cards", "not-found-split-links"],
+  "promptSpec": {
+    "purpose": "Give creative studios, SaaS launches, and editorial publications an expressive kinetic 404 page.",
+    "visualMood": "Graphic poster layout combining giant translucent display ribbons with crisp centered sans-serif copy.",
+    "layoutStructure": "Flex-column full-height section: top marquee band, centered message and button pair, bottom opposing marquee band.",
+    "typographyAndColor": "Semantic tokens, mono display ticker tracks, subtle brand-tinted bottom band.",
+    "motionSpec": "Seamless -50% infinite linear Framer Motion loops; completely paused under useReducedMotion().",
+    "responsiveBehavior": "Marquee scales smoothly from text-2xl to text-4xl; buttons wrap below sm.",
+    "adaptationNotes": "Duplicate span inside flex track carries aria-hidden='true' so screen readers only announce text once.",
+    "customizationHooks": ["Adjust scroll duration for faster or calmer tempo", "Pause ribbons on hover", "Replace bottom band with quick links"]
+  }
+}

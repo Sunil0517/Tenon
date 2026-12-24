@@ -1,0 +1,50 @@
+{
+  "slug": "content-slat-gallery",
+  "title": "Expandable Vertical Slat Gallery",
+  "exportName": "ContentSlatGallery",
+  "description": "Architectural vertical slatted photo strip expanding smoothly on hover, click, or arrow-key focus to reveal captions and tags.",
+  "category": "content-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["gallery", "slats", "accordion", "interactive", "keyboard", "framer-motion"],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/articles/article-05.webp",
+    "/media/articles/article-06.webp",
+    "/media/articles/article-07.webp",
+    "/media/articles/article-08.webp",
+    "/media/portfolios/portfolio-05.webp",
+    "/media/portfolios/portfolio-09.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Visual Index\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Selected frames across disciplines\"", "description": "Primary gallery heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"Hover, click, or use the left and right arrow keys...\"", "description": "Interaction hint beside the heading." },
+    { "name": "items", "type": "SlatGalleryItem[]", "defaultValue": "DEFAULT_ITEMS", "description": "Vertical slats with index, title, subtitle, tag, and photo path." },
+    { "name": "defaultActiveIndex", "type": "number", "defaultValue": "0", "description": "Initial expanded slat index." }
+  ],
+  "usageSnippet": "import { ContentSlatGallery } from \"@/registry/components/content-slat-gallery\";\n\nexport default function Demo() {\n  return <ContentSlatGallery />;\n}",
+  "seo": {
+    "title": "Expandable Vertical Slat Gallery — Tenon UI",
+    "description": "Interactive React and Tailwind v4 vertical slat gallery expanding smoothly on hover, click, or arrow keys with spring physics and mobile card fallback.",
+    "keywords": ["slat gallery", "expanding photo strip", "accordion gallery", "framer motion gallery", "tailwind gallery"]
+  },
+  "relatedSlugs": ["feature-expanding-panels", "content-photo-marquee", "portfolio-focus-reel", "portfolio-item-shelf"],
+  "promptSpec": {
+    "purpose": "Display six curated visual projects inside one dramatic horizontal frame where interaction smoothly focuses any single discipline.",
+    "visualMood": "High-craft studio index combining tall rounded 3xl photo slats, subtle dimmed inactive slices, and crisp index typography.",
+    "layoutStructure": "Desktop renders a 460–520px tall flex listbox animating flexGrow (4.8 active vs 0.75 collapsed); mobile renders an accessible expandable card stack.",
+    "typographyAndColor": "Semantic tokens with dark gradient scrims ensuring crisp white overlay legibility in both light and dark modes.",
+    "motionSpec": "Spring flexGrow expansion (stiffness 260, damping 30) plus smooth scale/brightness image settling; instant snaps under useReducedMotion.",
+    "responsiveBehavior": "Switches cleanly from horizontal slats on lg+ to vertical tappable cards below lg.",
+    "adaptationNotes": "Full keyboard ArrowLeft/ArrowRight/ArrowUp/ArrowDown navigation with role=listbox/option semantics.",
+    "customizationHooks": ["Wrap active slat CTA in an anchor link to project case study", "Adjust flexGrow ratio for wider active showcase", "Add autoplay cycling option"]
+  }
+}

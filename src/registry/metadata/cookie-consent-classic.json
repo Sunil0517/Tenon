@@ -1,0 +1,41 @@
+{
+  "slug": "cookie-consent-classic",
+  "title": "Full-Width Classic Cookie Banner",
+  "exportName": "CookieConsentClassic",
+  "description": "Straightforward edge-to-edge bottom cookie consent bar with shield icon, inline policy link, and balanced Decline/Accept buttons.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": ["cookie", "banner", "classic", "full-width", "gdpr", "privacy"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    { "name": "message", "type": "string", "defaultValue": "\"This website uses cookies...\"", "description": "Banner copy." },
+    { "name": "policyHref", "type": "string", "defaultValue": "\"#privacy\"", "description": "Link to cookie documentation." },
+    { "name": "onSave", "type": "(accepted: boolean) => void", "defaultValue": "undefined", "description": "Fired when user picks an option." }
+  ],
+  "usageSnippet": "import { CookieConsentClassic } from \"@/registry/components/cookie-consent-classic\";\n\nexport default function Demo() {\n  return <CookieConsentClassic />;\n}",
+  "seo": {
+    "title": "Full-Width Classic Cookie Banner — Tenon UI",
+    "description": "Clean full-width GDPR cookie consent bar for React and Next.js using semantic Tailwind CSS v4 tokens and accessible region landmarks.",
+    "keywords": ["classic cookie banner", "full width gdpr bar", "tailwind cookie consent", "privacy banner react", "nextjs cookie bar"]
+  },
+  "relatedSlugs": ["cookie-consent-card", "cookie-consent-pill", "cookie-consent-privacy-center", "footer-simple"],
+  "promptSpec": {
+    "purpose": "Display a predictable, low-friction bottom consent bar compatible with corporate and EU compliance requirements.",
+    "visualMood": "Restrained horizontal strip with crisp top hairline border and calm icon-plus-copy layout.",
+    "layoutStructure": "Full-width bottom bar flexing vertically on mobile and horizontally on md+ with right-aligned button pair.",
+    "typographyAndColor": "Semantic tokens, brand shield icon, crisp muted copy and high-contrast primary button.",
+    "motionSpec": "Minimal CSS hover states; zero animation library dependency.",
+    "responsiveBehavior": "Stacks message over wrapping buttons below md breakpoint.",
+    "adaptationNotes": "Previewed in a relative container; change outer banner to fixed inset-x-0 bottom-0 z-50 in production.",
+    "customizationHooks": ["Persist selection in cookie header for SSR gating", "Add Preferences link next to Decline", "Fire analytics init inside onSave"]
+  }
+}

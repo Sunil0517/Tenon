@@ -1,0 +1,82 @@
+{
+  "slug": "feature-dot-navigation-scroll",
+  "title": "Dot Navigation Scroll Chapters",
+  "exportName": "FeatureDotNavigationScroll",
+  "description": "Vertical feature chapters paired with a sticky left dot-index navigation rail that tracks the active chapter smoothly on scroll.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["scroll-spy", "sticky-nav", "dot-index", "chapters", "narrative", "illustrations"],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "full",
+  "assets": [
+    "/media/features/workflow-canvas.svg",
+    "/media/features/api-metrics.svg",
+    "/media/features/design-tokens.svg",
+    "/media/features/global-latency.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Deep Dive\"",
+      "description": "Uppercase eyebrow label displayed above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Follow the architecture chapter by chapter\"",
+      "description": "Main section headline."
+    },
+    {
+      "name": "chapters",
+      "type": "DotNavigationChapter[]",
+      "defaultValue": "DEFAULT_CHAPTERS",
+      "description": "Ordered chapter items with id, indexLabel, eyebrow, title, description, bullets, and visual SVG asset."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional CSS classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { FeatureDotNavigationScroll } from \"@/registry/components/feature-dot-navigation-scroll\";\n\nexport default function ArchitectureChapters() {\n  return (\n    <FeatureDotNavigationScroll\n      eyebrow=\"Platform Guide\"\n      heading=\"Inside every layer of the stack\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Sticky Dot Navigation Scroll Feature Section",
+    "description": "Guide readers through vertical feature chapters with a sticky dot-index rail, active IntersectionObserver tracking, and crisp visual mockups.",
+    "keywords": [
+      "dot navigation scroll section",
+      "sticky sidebar feature chapters",
+      "intersection observer react nav",
+      "scroll spy tailwind component",
+      "nextjs feature storytelling"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-horizontal-chapters",
+    "feature-offset-checklist",
+    "feature-interactive-timeline"
+  ],
+  "promptSpec": {
+    "purpose": "Walk readers through four rich architectural chapters vertically while keeping location context anchored via a sticky numbered dot-index rail.",
+    "visualMood": "Editorial technical documentation: restrained card borders, disciplined whitespace, crisp vector diagrams, and a subtle active indigo hairline.",
+    "layoutStructure": "A 12-column grid pairs a sticky 3-column left rail of dot-indexed chapter buttons with a 9-column vertical stack of spacious feature cards containing copy, bullets, and full-width 3:2 visual frames.",
+    "typographyAndColor": "Uses semantic Tailwind v4 tokens (`bg-background`, `bg-card`, `bg-muted/40`, `bg-accent`, `text-brand`, `border-border`) with monospace index badges and full `.dark` support.",
+    "motionSpec": "A Framer Motion `layoutId` rail bar slides between active chapters as `IntersectionObserver` detects scroll visibility. Smooth scrolling and spring motion respect `useReducedMotion()`.",
+    "responsiveBehavior": "Below `lg`, the sticky rail transforms into a horizontal scrollable chip strip above the chapter stack so every chapter remains one tap away.",
+    "adaptationNotes": "Make sure parent wrappers do not apply `overflow: hidden`, which would prevent `position: sticky` on the left rail from engaging. Swap the SVG paths for custom 3:2 product visuals.",
+    "customizationHooks": [
+      "Add or remove chapters via the `chapters` prop array",
+      "Adjust `rootMargin` on the IntersectionObserver to shift activation timing",
+      "Customize active rail placement (`top-24`) to clear fixed site headers",
+      "Replace the 3:2 illustration frames with interactive previews or videos"
+    ]
+  }
+}

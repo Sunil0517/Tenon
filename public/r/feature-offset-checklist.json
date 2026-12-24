@@ -1,0 +1,96 @@
+{
+  "slug": "feature-offset-checklist",
+  "title": "Offset Sticky Checklist",
+  "exportName": "FeatureOffsetChecklist",
+  "description": "Asymmetric Server Component pairing a sticky left intro headline against a generous right-hand hairline checklist with crisp icons.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "checklist",
+    "server-component",
+    "static",
+    "sticky",
+    "asymmetric",
+    "hairline"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Enterprise Readiness\"",
+      "description": "Uppercase label rendered above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Quiet reliability built into every default\"",
+      "description": "Primary headline anchored in the sticky left column."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Skip months of boilerplate hardening...\"",
+      "description": "Supporting paragraph directly beneath the headline."
+    },
+    {
+      "name": "items",
+      "type": "OffsetChecklistItem[]",
+      "defaultValue": "DEFAULT_ITEMS",
+      "description": "Checklist rows with id, title, description, short mono meta pill, and Lucide icon."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional CSS classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { FeatureOffsetChecklist } from \"@/registry/components/feature-offset-checklist\";\n\nexport default function SecurityChecklist() {\n  return (\n    <FeatureOffsetChecklist\n      eyebrow=\"Security Defaults\"\n      heading=\"Built for calm production releases\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Asymmetric Sticky Checklist Feature Section",
+    "description": "Pair a sticky left intro headline with a generous right-hand hairline checklist and crisp icons in a fast static Next.js Server Component.",
+    "keywords": [
+      "offset checklist component",
+      "sticky left feature section",
+      "react server component checklist",
+      "hairline list tailwind v4",
+      "enterprise feature section"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-dot-navigation-scroll",
+    "feature-curved-integration",
+    "feature-integration-stack"
+  ],
+  "promptSpec": {
+    "purpose": "Present six trust, compliance, or default capability highlights with maximum legibility and zero client-side JavaScript overhead.",
+    "visualMood": "Restrained architectural typography with open whitespace, hairline horizontal dividers, crisp square icon tiles, and calm monospace badges.",
+    "layoutStructure": "Asymmetric 12-column layout: the left 5 columns hold a sticky eyebrow, display heading, summary copy, and safeguard count pill; the right 7 columns display a vertical `divide-y` list of feature rows.",
+    "typographyAndColor": "Built purely on semantic Tailwind v4 tokens (`bg-background`, `bg-card`, `bg-secondary`, `border-border`, `text-foreground`, `text-muted-foreground`, `text-brand`) with native `.dark` mode support.",
+    "motionSpec": "Completely static Server Component with zero client bundle or motion dependencies; subtle row surface hover tint provides gentle reading guidance.",
+    "responsiveBehavior": "Stacks cleanly below `lg` with the intro column above the hairline list; `lg:sticky lg:top-24` activates only on desktop viewports.",
+    "adaptationNotes": "Avoid putting `overflow: hidden` on ancestor wrappers so sticky positioning remains active. Replace `items` with domain-specific guarantees such as SLAs, onboarding perks, or API limits.",
+    "customizationHooks": [
+      "Pass custom checklist rows and static Lucide icons via `items`",
+      "Adjust `lg:top-24` offset to clear fixed navigation headers",
+      "Change `divide-y` spacing (`py-7`) for denser or airier rhythm",
+      "Swap the safeguard count pill for a primary link or documentation button"
+    ]
+  },
+  "sourceCode": "import {\n  CheckCircle2,\n  Clock,\n  Lock,\n  RefreshCw,\n  Shield,\n  Sliders,\n} from \"lucide-react\";\nimport type { LucideIcon } from \"lucide-react\";\n\nexport interface OffsetChecklistItem {\n  id: string;\n  title: string;\n  description: string;\n  meta: string;\n  icon: LucideIcon;\n}\n\nexport interface FeatureOffsetChecklistProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  items?: OffsetChecklistItem[];\n  className?: string;\n}\n\nconst DEFAULT_ITEMS: OffsetChecklistItem[] = [\n  {\n    id: \"zero-config-tls\",\n    title: \"Automatic certificate rotation\",\n    description:\n      \"Every custom domain provisions and renews TLS certificates without manual DNS chores or expiry reminders.\",\n    meta: \"Included\",\n    icon: Lock,\n  },\n  {\n    id: \"scoped-permissions\",\n    title: \"Role-scoped workspace controls\",\n    description:\n      \"Grant view, edit, or publish rights per environment so contractors and reviewers only see what they need.\",\n    meta: \"RBAC\",\n    icon: Shield,\n  },\n  {\n    id: \"instant-rollback\",\n    title: \"One-click atomic rollbacks\",\n    description:\n      \"Pin production traffic to any prior verified build instantly while preserving database and config snapshots.\",\n    meta: \"< 5 sec\",\n    icon: RefreshCw,\n  },\n  {\n    id: \"audit-history\",\n    title: \"Immutable activity timeline\",\n    description:\n      \"Capture every token change, permission update, and release approval in an exportable compliance log.\",\n    meta: \"365 days\",\n    icon: Clock,\n  },\n  {\n    id: \"environment-rules\",\n    title: \"Granular runtime configuration\",\n    description:\n      \"Manage preview, staging, and production variables separately with encrypted storage and diff previews.\",\n    meta: \"Encrypted\",\n    icon: Sliders,\n  },\n  {\n    id: \"sla-readiness\",\n    title: \"Continuous uptime verification\",\n    description:\n      \"Synthetic health probes check regional endpoints every minute and alert your team before errors escalate.\",\n    meta: \"99.98% SLA\",\n    icon: CheckCircle2,\n  },\n];\n\nexport function FeatureOffsetChecklist({\n  eyebrow = \"Enterprise Readiness\",\n  heading = \"Quiet reliability built into every default\",\n  description = \"Skip months of boilerplate hardening. Core security, observability, and rollback safeguards ship enabled out of the box.\",\n  items = DEFAULT_ITEMS,\n  className = \"\",\n}: FeatureOffsetChecklistProps) {\n  const safeItems = items.length > 0 ? items : DEFAULT_ITEMS;\n\n  return (\n    <section\n      className={`w-full bg-background py-20 text-foreground md:py-28 ${className}`.trim()}\n      aria-label={heading}\n    >\n      <div className=\"mx-auto max-w-6xl px-6\">\n        <div className=\"grid gap-12 lg:grid-cols-12 lg:gap-16\">\n          {/* Sticky Left Intro Column */}\n          <div className=\"lg:col-span-5\">\n            <div className=\"lg:sticky lg:top-24\">\n              <p className=\"mb-3 font-mono text-xs font-medium tracking-wider text-brand uppercase\">\n                {eyebrow}\n              </p>\n              <h2 className=\"text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\">\n                {heading}\n              </h2>\n              <p className=\"mt-4 max-w-md text-base leading-relaxed text-muted-foreground\">\n                {description}\n              </p>\n\n              <div className=\"mt-8 inline-flex items-center gap-2.5 rounded-full border border-border bg-card px-4 py-2 text-xs text-muted-foreground\">\n                <span className=\"h-2 w-2 rounded-full bg-brand\" aria-hidden=\"true\" />\n                <span className=\"font-mono font-medium text-foreground tabular-nums\">\n                  {safeItems.length} built-in safeguards\n                </span>\n              </div>\n            </div>\n          </div>\n\n          {/* Right Hairline Checklist */}\n          <div className=\"lg:col-span-7\">\n            <ul className=\"divide-y divide-border border-y border-border\">\n              {safeItems.map((item) => {\n                const Icon = item.icon;\n                return (\n                  <li\n                    key={item.id}\n                    className=\"flex items-start gap-5 py-7 transition-colors hover:bg-card/50 sm:px-3\"\n                  >\n                    <div className=\"mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-brand shadow-xs\">\n                      <Icon className=\"h-5 w-5\" aria-hidden=\"true\" />\n                    </div>\n\n                    <div className=\"min-w-0 flex-1\">\n                      <div className=\"flex flex-wrap items-center justify-between gap-2\">\n                        <h3 className=\"text-base font-semibold tracking-tight text-foreground sm:text-lg\">\n                          {item.title}\n                        </h3>\n                        <span className=\"rounded-full bg-secondary px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wide text-muted-foreground uppercase\">\n                          {item.meta}\n                        </span>\n                      </div>\n                      <p className=\"mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]\">\n                        {item.description}\n                      </p>\n                    </div>\n                  </li>\n                );\n              })}\n            </ul>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default FeatureOffsetChecklist;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

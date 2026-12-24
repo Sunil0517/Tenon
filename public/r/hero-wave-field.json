@@ -1,0 +1,117 @@
+{
+  "slug": "hero-wave-field",
+  "title": "Sine Wave Field Hero",
+  "exportName": "HeroWaveField",
+  "description": "Atmospheric hero backed by a smooth lightweight Canvas2D sine-wave ribbon field that adapts automatically to light and dark themes with zero WebGL overhead.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "wave",
+    "canvas",
+    "audio",
+    "ambient",
+    "minimal",
+    "animated"
+  ],
+  "featured": false,
+  "trending": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "badge",
+      "type": "string",
+      "defaultValue": "\"Tidewater Spatial Audio\"",
+      "description": "Icon pill displayed above the hero headline."
+    },
+    {
+      "name": "headline",
+      "type": "string",
+      "defaultValue": "\"Adaptive acoustics sculpted in real time.\"",
+      "description": "Centered display heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Low-latency DSP engines...\"",
+      "description": "Supporting paragraph beneath the display heading."
+    },
+    {
+      "name": "primaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Download SDK\"",
+      "description": "Primary pill button label."
+    },
+    {
+      "name": "primaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#sdk\"",
+      "description": "Primary button URL."
+    },
+    {
+      "name": "secondaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Audition demos\"",
+      "description": "Secondary outlined pill button label."
+    },
+    {
+      "name": "secondaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#demos\"",
+      "description": "Secondary button URL."
+    },
+    {
+      "name": "specs",
+      "type": "Array<{ label: string; value: string }>",
+      "defaultValue": "[3 audio DSP specs]",
+      "description": "Compact frosted metrics bar anchored beneath the buttons."
+    }
+  ],
+  "usageSnippet": "import HeroWaveField from \"@/registry/components/hero-wave-field\";\n\nexport default function Page() {\n  return <HeroWaveField badge=\"Acoustic Engine\" />;\n}",
+  "seo": {
+    "title": "Sine Wave Field Hero — Tenon UI",
+    "description": "Atmospheric React and Tailwind CSS v4 hero backed by a smooth Canvas2D sine-wave ribbon field adapting automatically to light and dark mode themes.",
+    "keywords": [
+      "wave field hero",
+      "canvas sine wave",
+      "audio landing hero",
+      "ambient hero background",
+      "lightweight canvas react"
+    ]
+  },
+  "relatedSlugs": [
+    "flowing-lines-background",
+    "hero-particle-morph",
+    "soft-aurora-background"
+  ],
+  "promptSpec": {
+    "purpose": "Frame audio tools, signal-processing SDKs, wellness products, or calm developer platforms with fluid harmonic motion and minimal visual weight.",
+    "visualMood": "Serene, harmonic, technical, luminous, effortlessly modern across both light and dark canvases.",
+    "layoutStructure": "Centered max-w-5xl typographic stack and frosted bottom specification pill floating above a full-bleed Canvas2D field with 7 overlapping sine ribbons.",
+    "typographyAndColor": "High-weight negative-tracked sans heading, pill buttons, monospace spec figures; Canvas2D observes .dark class changes via MutationObserver to re-tint --brand and --foreground strokes instantly.",
+    "motionSpec": "Enveloped dual-harmonic sine equations flow continuously in requestAnimationFrame with edge damping; stops cleanly on a crisp static chord when prefers-reduced-motion is active.",
+    "responsiveBehavior": "ResizeObserver scales DPR up to 2x and adapts ribbon step resolution smoothly from compact mobile screens to ultrawide monitors.",
+    "adaptationNotes": "Increase ribbonCount slightly or add subtle stroke fill gradients beneath the center ribbon for a fuller liquid look.",
+    "customizationHooks": [
+      "Adjust ribbonCount (5–12) and amplitude multiplier for calmer or livelier motion",
+      "Swap the center icon badge for music, voice, or telemetry symbols",
+      "Add subtle pointer-Y modulation to bend wave amplitude live on hover",
+      "Change --brand CSS variable to re-harmonize the core ribbons instantaneously"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useEffect, useRef } from \"react\";\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport { ArrowRight, AudioWaveform } from \"lucide-react\";\n\nexport interface HeroWaveFieldProps {\n  badge?: string;\n  headline?: string;\n  description?: string;\n  primaryCtaLabel?: string;\n  primaryCtaHref?: string;\n  secondaryCtaLabel?: string;\n  secondaryCtaHref?: string;\n  specs?: Array<{ label: string; value: string }>;\n}\n\nexport function HeroWaveField({\n  badge = \"Tidewater Spatial Audio\",\n  headline = \"Adaptive acoustics sculpted in real time.\",\n  description = \"Low-latency DSP engines that bend room reflections, harmonize multi-channel stems, and render crisp spatial fields on every listener device.\",\n  primaryCtaLabel = \"Download SDK\",\n  primaryCtaHref = \"#sdk\",\n  secondaryCtaLabel = \"Audition demos\",\n  secondaryCtaHref = \"#demos\",\n  specs = [\n    { label: \"Sample rate\", value: \"96 kHz\" },\n    { label: \"Round-trip DSP\", value: \"1.4 ms\" },\n    { label: \"CPU footprint\", value: \"< 2.1%\" },\n  ],\n}: HeroWaveFieldProps) {\n  const sectionRef = useRef<HTMLElement>(null);\n  const canvasRef = useRef<HTMLCanvasElement>(null);\n  const prefersReducedMotion = useReducedMotion();\n\n  useEffect(() => {\n    const section = sectionRef.current;\n    const canvas = canvasRef.current;\n    if (!section || !canvas) return;\n\n    const ctx = canvas.getContext(\"2d\");\n    if (!ctx) return;\n\n    let rafId = 0;\n    let width = 960;\n    let height = 560;\n    let time = 0;\n\n    const readPalette = () => {\n      const styles = getComputedStyle(document.documentElement);\n      const isDark = document.documentElement.classList.contains(\"dark\");\n      return {\n        fg: styles.getPropertyValue(\"--foreground\").trim() || (isDark ? \"#f4f4f5\" : \"#0f1115\"),\n        brand: styles.getPropertyValue(\"--brand\").trim() || (isDark ? \"#6c8cff\" : \"#3b5bdb\"),\n      };\n    };\n\n    let palette = readPalette();\n\n    const resize = () => {\n      const rect = section.getBoundingClientRect();\n      width = Math.max(300, rect.width);\n      height = Math.max(380, rect.height);\n      const dpr = Math.min(window.devicePixelRatio || 1, 2);\n      canvas.width = Math.round(width * dpr);\n      canvas.height = Math.round(height * dpr);\n      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n    };\n\n    const drawWaves = () => {\n      ctx.clearRect(0, 0, width, height);\n      const ribbonCount = 7;\n      const step = Math.max(6, Math.round(width / 110));\n\n      for (let r = 0; r < ribbonCount; r++) {\n        const norm = r / (ribbonCount - 1);\n        const baseY = height * (0.34 + norm * 0.42);\n        const amp = 18 + Math.sin(norm * Math.PI) * 34;\n        const freq = 0.0045 + r * 0.0007;\n        const speed = 0.55 + r * 0.14;\n        const phase = r * 0.85;\n\n        ctx.beginPath();\n        for (let x = 0; x <= width + step; x += step) {\n          const envelope = Math.sin((x / width) * Math.PI);\n          const y =\n            baseY +\n            Math.sin(x * freq + time * speed + phase) * amp * envelope +\n            Math.cos(x * freq * 1.9 - time * speed * 0.6) * (amp * 0.35) * envelope;\n          if (x === 0) {\n            ctx.moveTo(x, y);\n          } else {\n            ctx.lineTo(x, y);\n          }\n        }\n\n        const isBrandRibbon = r === 2 || r === 3 || r === 4;\n        ctx.strokeStyle = isBrandRibbon ? palette.brand : palette.fg;\n        ctx.globalAlpha = isBrandRibbon ? 0.28 + (1 - Math.abs(norm - 0.5) * 2) * 0.22 : 0.12;\n        ctx.lineWidth = isBrandRibbon ? 1.75 : 1.1;\n        ctx.stroke();\n      }\n\n      ctx.globalAlpha = 1;\n    };\n\n    const tick = () => {\n      if (!prefersReducedMotion) {\n        time += 0.018;\n      }\n      drawWaves();\n      if (!prefersReducedMotion) {\n        rafId = window.requestAnimationFrame(tick);\n      }\n    };\n\n    resize();\n    drawWaves();\n    if (!prefersReducedMotion) {\n      rafId = window.requestAnimationFrame(tick);\n    }\n\n    const resizeObserver = new ResizeObserver(() => {\n      resize();\n      drawWaves();\n    });\n    resizeObserver.observe(section);\n\n    const themeObserver = new MutationObserver(() => {\n      palette = readPalette();\n      drawWaves();\n    });\n    themeObserver.observe(document.documentElement, {\n      attributes: true,\n      attributeFilter: [\"class\"],\n    });\n\n    return () => {\n      window.cancelAnimationFrame(rafId);\n      resizeObserver.disconnect();\n      themeObserver.disconnect();\n    };\n  }, [prefersReducedMotion]);\n\n  return (\n    <section\n      ref={sectionRef}\n      className=\"relative w-full overflow-hidden bg-background text-foreground\"\n    >\n      <canvas\n        ref={canvasRef}\n        className=\"pointer-events-none absolute inset-0 h-full w-full\"\n        aria-hidden=\"true\"\n      />\n      <div\n        className=\"pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_48%_at_50%_40%,color-mix(in_srgb,var(--background)_82%,transparent),transparent_78%)]\"\n        aria-hidden=\"true\"\n      />\n\n      <div className=\"relative mx-auto flex min-h-[540px] max-w-5xl flex-col items-center justify-center px-6 py-24 text-center sm:px-10 sm:py-32\">\n        <motion.div\n          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}\n          animate={{ opacity: 1, y: 0 }}\n          transition={{ duration: 0.45 }}\n          className=\"inline-flex items-center gap-2 rounded-full border border-border bg-card/90 px-3.5 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur-sm\"\n        >\n          <AudioWaveform className=\"h-3.5 w-3.5 text-brand\" aria-hidden=\"true\" />\n          <span>{badge}</span>\n        </motion.div>\n\n        <motion.h1\n          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}\n          animate={{ opacity: 1, y: 0 }}\n          transition={{ duration: 0.52, delay: 0.06 }}\n          className=\"mt-7 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-foreground sm:text-6xl lg:text-[4.25rem]\"\n        >\n          {headline}\n        </motion.h1>\n\n        <motion.p\n          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}\n          animate={{ opacity: 1, y: 0 }}\n          transition={{ duration: 0.52, delay: 0.12 }}\n          className=\"mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg\"\n        >\n          {description}\n        </motion.p>\n\n        <div className=\"mt-9 flex flex-wrap items-center justify-center gap-3.5\">\n          <a\n            href={primaryCtaHref}\n            className=\"group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90\"\n          >\n            {primaryCtaLabel}\n            <ArrowRight\n              className=\"h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5\"\n              aria-hidden=\"true\"\n            />\n          </a>\n          <a\n            href={secondaryCtaHref}\n            className=\"inline-flex items-center rounded-full border border-border bg-card/90 px-6 py-3 text-sm font-medium text-foreground backdrop-blur-sm transition-colors hover:bg-muted\"\n          >\n            {secondaryCtaLabel}\n          </a>\n        </div>\n\n        <div className=\"mt-12 inline-flex flex-wrap items-center justify-center gap-x-8 gap-y-3 rounded-2xl border border-border bg-card/85 px-6 py-3.5 backdrop-blur-sm\">\n          {specs.map((item) => (\n            <div key={item.label} className=\"flex items-baseline gap-2\">\n              <span className=\"text-xs text-muted-foreground\">{item.label}</span>\n              <span className=\"font-mono text-sm font-semibold text-foreground\">\n                {item.value}\n              </span>\n            </div>\n          ))}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default HeroWaveField;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

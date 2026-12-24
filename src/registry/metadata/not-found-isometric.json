@@ -1,0 +1,42 @@
+{
+  "slug": "not-found-isometric",
+  "title": "Isometric Blueprint 404 Page",
+  "exportName": "NotFoundIsometric",
+  "description": "Split architectural 404 layout pairing concise recovery copy with a crisp inline SVG isometric block stack and dashed missing floor.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": ["404", "isometric", "blueprint", "svg", "architecture", "split"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "heading", "type": "string", "defaultValue": "\"Missing floor on the blueprint\"", "description": "Primary error headline." },
+    { "name": "description", "type": "string", "defaultValue": "\"We checked every level...\"", "description": "Short recovery paragraph." },
+    { "name": "homeHref", "type": "string", "defaultValue": "\"/\"", "description": "Primary action link." },
+    { "name": "backHref", "type": "string", "defaultValue": "\"/components\"", "description": "Secondary browse link." }
+  ],
+  "usageSnippet": "import { NotFoundIsometric } from \"@/registry/components/not-found-isometric\";\n\nexport default function NotFound() {\n  return <NotFoundIsometric />;\n}",
+  "seo": {
+    "title": "Isometric Blueprint 404 Page — Tenon UI",
+    "description": "Server-rendered split 404 page featuring a crisp inline SVG isometric architectural diagram and dark-mode semantic tokens in Tailwind CSS v4.",
+    "keywords": ["isometric 404 page", "svg error illustration", "tailwind not found split", "architectural 404 react", "nextjs error"]
+  },
+  "relatedSlugs": ["not-found-simple", "not-found-split-links", "not-found-dot-vortex", "not-found-cable-crew"],
+  "promptSpec": {
+    "purpose": "Present a refined, zero-JS architectural 404 screen suited for developer platforms, agencies, and SaaS apps.",
+    "visualMood": "Precision technical blueprint pairing clean split typography with dashed brand-colored wireframe geometry.",
+    "layoutStructure": "12-column grid with copy/buttons on the left and a scalable inline SVG isometric block stack on the right.",
+    "typographyAndColor": "Semantic tokens, mono STATUS 404 badge, dashed brand stroke highlighting the missing slab.",
+    "motionSpec": "Static Server Component with subtle button hover states.",
+    "responsiveBehavior": "Stacks illustration below text on mobile viewports.",
+    "adaptationNotes": "Zero external asset dependencies; renders identically in SSR and dark mode.",
+    "customizationHooks": ["Animate the floating slab slowly with CSS keyframes", "Add quick search input below actions", "Swap dashed color token"]
+  }
+}

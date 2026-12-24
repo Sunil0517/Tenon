@@ -1,0 +1,85 @@
+{
+  "slug": "header-clock-strip",
+  "title": "Studio Clock Strip Header",
+  "exportName": "HeaderClockStrip",
+  "description": "Studio header pairing an SSR-safe live multi-timezone clock strip with compact navigation links and an availability indicator.",
+  "category": "navigation-headers",
+  "family": "Navigation",
+  "tags": ["header", "clock", "timezone", "studio", "navigation", "ssr-safe", "live"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Meridian\"",
+      "description": "Studio name and initial mark shown on the left side of the navbar."
+    },
+    {
+      "name": "brandHref",
+      "type": "string",
+      "defaultValue": "\"#top\"",
+      "description": "Link target for the studio brand mark."
+    },
+    {
+      "name": "statusLabel",
+      "type": "string",
+      "defaultValue": "\"Accepting Q1 engagements\"",
+      "description": "Availability caption displayed next to the green indicator dot."
+    },
+    {
+      "name": "zones",
+      "type": "StudioClockZone[]",
+      "defaultValue": "NYC, LDN, TYO",
+      "description": "List of city abbreviations and IANA time zones rendered in tabular numerals."
+    },
+    {
+      "name": "navLinks",
+      "type": "ClockStripNavLink[]",
+      "defaultValue": "DEFAULT_NAV_LINKS",
+      "description": "Primary navigation items displayed inline on desktop and scrollable on mobile."
+    },
+    {
+      "name": "ctaLabel",
+      "type": "string",
+      "defaultValue": "\"Book Intro\"",
+      "description": "Primary action pill label."
+    },
+    {
+      "name": "ctaHref",
+      "type": "string",
+      "defaultValue": "\"#contact\"",
+      "description": "Destination URL or anchor for the primary CTA button."
+    }
+  ],
+  "usageSnippet": "import { HeaderClockStrip } from \"@/registry/components/header-clock-strip\";\n\nexport default function Demo() {\n  return <HeaderClockStrip brandName=\"Meridian\" statusLabel=\"Booking Q2 sprints\" />;\n}",
+  "seo": {
+    "title": "Studio Clock Strip Header | Tenon UI",
+    "description": "Minimal studio header featuring an SSR-safe live timezone clock strip powered by useSyncExternalStore, availability status, and crisp navigation links.",
+    "keywords": ["clock header", "studio navbar", "timezone ticker", "useSyncExternalStore clock", "tailwind header"]
+  },
+  "relatedSlugs": ["header-cinematic-immersive", "header-morph-island", "footer-interactive-bento"],
+  "promptSpec": {
+    "purpose": "Present global studio availability and real-time city clocks inside a crisp, trustworthy navigation header for agencies and distributed product teams.",
+    "visualMood": "Swiss editorial precision with tabular monospace time readouts, subtle surface separation, and calm contrast.",
+    "layoutStructure": "Stacked two-band header: a thin muted utility strip holding availability and live clocks above a balanced brand-nav-CTA primary bar.",
+    "typographyAndColor": "Monospace tabular-nums for clock digits paired with clean sans-serif links on card/muted semantic surfaces with full dark-mode parity.",
+    "motionSpec": "No heavy motion libraries required; smooth CSS color/opacity transitions keep interaction crisp and hydration-safe.",
+    "responsiveBehavior": "Wraps clock items cleanly on narrow screens and shifts primary links into a horizontally scrollable sub-strip below md.",
+    "adaptationNotes": "Pass any valid IANA timezone strings via the zones prop; invalid identifiers safely fall back to '--:--:--'.",
+    "customizationHooks": [
+      "Adjust the zones array to reflect your team's active studios",
+      "Switch hour12 to true in formatZoneTime for 12-hour AM/PM clocks",
+      "Customize the status dot color for busy vs. available states",
+      "Pin the header with sticky top-0 z-40 when used across long pages"
+    ]
+  }
+}

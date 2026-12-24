@@ -1,0 +1,44 @@
+{
+  "slug": "content-form-contact-details",
+  "title": "Contact Details & Inquiry Form",
+  "exportName": "ContentFormContactDetails",
+  "description": "Two-column contact page combining email, phone, office address, and hours metadata beside a clean validated inquiry form card.",
+  "category": "forms-newsletters",
+  "family": "Social Proof & Conversion",
+  "tags": ["form", "contact", "details", "split", "business", "dark-mode"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Get in touch\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Talk directly with our engineering team\"", "description": "Section title." },
+    { "name": "email", "type": "string", "defaultValue": "\"hello@fieldnote.dev\"", "description": "Support email displayed in the metadata list." },
+    { "name": "phone", "type": "string", "defaultValue": "\"+1 (415) 555-0182\"", "description": "Contact phone number." },
+    { "name": "address", "type": "string", "defaultValue": "\"548 Market Street...\"", "description": "Office mailing address." },
+    { "name": "hours", "type": "string", "defaultValue": "\"Mon–Fri · 09:00–18:00 PT\"", "description": "Operating hours string." }
+  ],
+  "usageSnippet": "import { ContentFormContactDetails } from \"@/registry/components/content-form-contact-details\";\n\nexport default function Demo() {\n  return <ContentFormContactDetails />;\n}",
+  "seo": {
+    "title": "Contact Details & Inquiry Form — Tenon UI",
+    "description": "Two-column React and Tailwind v4 contact section displaying email, phone, office address, and hours beside a structured validated inquiry form card.",
+    "keywords": ["contact details form", "two column contact", "sales inquiry form", "tailwind contact page", "nextjs form"]
+  },
+  "relatedSlugs": ["content-form-centered", "content-form-split", "content-map-location", "faq-side-by-side"],
+  "promptSpec": {
+    "purpose": "Offer both direct contact details and a structured inquiry form side by side on Contact or Sales pages.",
+    "visualMood": "Balanced B2B reliability combining semantic icon metadata rows with a crisp bordered form sheet.",
+    "layoutStructure": "Max-w-6xl 12-column grid (5 cols heading + <dl> contact rows, 7 cols bordered inquiry form card).",
+    "typographyAndColor": "Semantic tokens with brand icon boxes, uppercase monospace field labels, and full-width primary submit button.",
+    "motionSpec": "Minimal CSS hover/focus transitions; zero animation library required.",
+    "responsiveBehavior": "Stacks contact metadata cleanly above the form card on mobile and tablet.",
+    "adaptationNotes": "Wrap email/phone values in mailto:/tel: links when deploying to production.",
+    "customizationHooks": ["Add copy-to-clipboard button next to email", "Embed office map preview under hours", "Connect form to server API route"]
+  }
+}

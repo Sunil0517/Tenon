@@ -1,0 +1,84 @@
+{
+  "slug": "not-found-lamp",
+  "title": "Toggleable Spotlight Lamp 404 Page",
+  "exportName": "NotFoundLamp",
+  "description": "Atmospheric dark-stage 404 page featuring an overhead pendant lamp casting a toggleable indigo volumetric cone.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": [
+    "404",
+    "lamp",
+    "spotlight",
+    "dark",
+    "toggle",
+    "atmospheric"
+  ],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Nothing in the spotlight...\"",
+      "description": "Headline centered under the light cone."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Flip the overhead lamp...\"",
+      "description": "Short recovery note."
+    },
+    {
+      "name": "homeHref",
+      "type": "string",
+      "defaultValue": "\"/\"",
+      "description": "Primary link destination."
+    }
+  ],
+  "usageSnippet": "import { NotFoundLamp } from \"@/registry/components/not-found-lamp\";\n\nexport default function NotFound() {\n  return <NotFoundLamp />;\n}",
+  "seo": {
+    "title": "Spotlight Lamp 404 Error Page — Tenon UI",
+    "description": "Dramatic dark-mode React 404 page with a pure-CSS volumetric pendant lamp beam and interactive light switch built in Tailwind CSS v4.",
+    "keywords": [
+      "spotlight 404 page",
+      "lamp effect react",
+      "dark mode not found",
+      "tailwind volumetric beam",
+      "nextjs 404"
+    ]
+  },
+  "relatedSlugs": [
+    "not-found-dot-vortex",
+    "not-found-unplugged",
+    "cta-aurora-beam",
+    "beams-background"
+  ],
+  "promptSpec": {
+    "purpose": "Create a moody, cinematic 404 screen suited for developer tools, creative portfolios, and dark-first products.",
+    "visualMood": "Minimal noir stage illuminated by a single soft indigo radial cone descending from a hairline pendant chord.",
+    "layoutStructure": "Centered dark container with top-anchored absolute lamp/beam behind bold glowing 404 numerals, copy, and two pill buttons.",
+    "typographyAndColor": "Intentional dark stage (bg-zinc-950) with soft indigo radial light cone and crisp white primary pill button.",
+    "motionSpec": "Smooth 500ms CSS opacity and text-shadow fade when toggling the lamp button.",
+    "responsiveBehavior": "Centered beam clip-path stays aligned cleanly across mobile and wide viewports.",
+    "adaptationNotes": "Button carries aria-pressed state to communicate lamp toggle status to screen readers.",
+    "customizationHooks": [
+      "Swap indigo cone hue for amber or cyan",
+      "Tie lamp toggle to global dark-mode theme switcher",
+      "Add subtle dust mote particles"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Home, Lightbulb } from \"lucide-react\";\n\nexport interface NotFoundLampProps {\n  heading?: string;\n  description?: string;\n  homeHref?: string;\n}\n\nexport function NotFoundLamp({\n  heading = \"Nothing in the spotlight here\",\n  description = \"Flip the overhead lamp to brighten the room, or head back to a page that actually exists.\",\n  homeHref = \"/\",\n}: NotFoundLampProps) {\n  const [lampOn, setLampOn] = useState(true);\n\n  return (\n    <section className=\"relative flex min-h-[540px] w-full flex-col items-center justify-center overflow-hidden bg-zinc-950 px-6 py-16 text-zinc-100\">\n      {/* Overhead lamp fixture */}\n      <div className=\"pointer-events-none absolute top-0 left-1/2 flex -translate-x-1/2 flex-col items-center\">\n        <div className=\"h-14 w-px bg-zinc-700\" />\n        <div className=\"h-4 w-20 rounded-b-full bg-zinc-800 shadow-inner\" />\n        <div\n          className={`h-80 w-[440px] -translate-y-2 transition-opacity duration-500 ${\n            lampOn ? \"opacity-100\" : \"opacity-0\"\n          }`}\n          style={{\n            background:\n              \"radial-gradient(ellipse at top center, rgba(129,140,248,0.42) 0%, rgba(99,102,241,0.12) 45%, transparent 75%)\",\n            clipPath: \"polygon(40% 0%, 60% 0%, 100% 100%, 0% 100%)\",\n          }}\n        />\n      </div>\n\n      <div className=\"relative z-10 mt-14 flex max-w-lg flex-col items-center text-center\">\n        <p\n          className={`font-mono text-7xl font-bold tracking-tighter transition-all duration-500 sm:text-8xl ${\n            lampOn ? \"text-white drop-shadow-[0_0_32px_rgba(129,140,248,0.45)]\" : \"text-zinc-800\"\n          }`}\n        >\n          404\n        </p>\n        <h1 className=\"mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl\">\n          {heading}\n        </h1>\n        <p className=\"mt-3 max-w-md text-sm leading-relaxed text-zinc-400 sm:text-base\">\n          {description}\n        </p>\n\n        <div className=\"mt-8 flex flex-wrap items-center justify-center gap-3\">\n          <a\n            href={homeHref}\n            className=\"inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-zinc-950 transition-opacity hover:opacity-90\"\n          >\n            <Home className=\"h-4 w-4\" aria-hidden=\"true\" />\n            Return home\n          </a>\n          <button\n            type=\"button\"\n            aria-pressed={lampOn}\n            onClick={() => setLampOn((prev) => !prev)}\n            className=\"inline-flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-900 px-5 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:border-zinc-500\"\n          >\n            <Lightbulb className={`h-4 w-4 ${lampOn ? \"text-indigo-400\" : \"text-zinc-500\"}`} aria-hidden=\"true\" />\n            {lampOn ? \"Turn lamp off\" : \"Turn lamp on\"}\n          </button>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default NotFoundLamp;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

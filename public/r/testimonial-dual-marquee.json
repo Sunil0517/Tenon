@@ -1,0 +1,107 @@
+{
+  "slug": "testimonial-dual-marquee",
+  "title": "Dual Row Marquee Testimonials",
+  "exportName": "TestimonialDualMarquee",
+  "description": "Two opposing horizontal infinite-scrolling testimonial marquee rows with soft side mask fades, hover-to-pause control, star ratings, and reduced-motion support.",
+  "category": "testimonials",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "testimonials",
+    "marquee",
+    "horizontal-scroll",
+    "dual-row",
+    "animated",
+    "social-proof",
+    "dark-mode"
+  ],
+  "featured": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/avatars/avatar-01.webp",
+    "/media/avatars/avatar-03.webp",
+    "/media/avatars/avatar-06.webp",
+    "/media/avatars/avatar-09.webp",
+    "/media/avatars/avatar-12.webp",
+    "/media/avatars/avatar-13.webp",
+    "/media/avatars/avatar-15.webp",
+    "/media/avatars/avatar-16.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Wall of proof\"",
+      "description": "Short uppercase kicker label above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Hear from teams shipping faster every week\"",
+      "description": "Primary section heading."
+    },
+    {
+      "name": "topRow",
+      "type": "DualMarqueeQuote[]",
+      "defaultValue": "4 customer quotes",
+      "description": "Reviews displayed in the upper leftward-scrolling marquee row."
+    },
+    {
+      "name": "bottomRow",
+      "type": "DualMarqueeQuote[]",
+      "defaultValue": "4 customer quotes",
+      "description": "Reviews displayed in the lower rightward-scrolling marquee row."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional Tailwind classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { TestimonialDualMarquee } from \"@/components/testimonial-dual-marquee\";\n\nexport function ReviewsBand() {\n  return <TestimonialDualMarquee eyebrow=\"Customer stories\" heading=\"Loved across engineering and design\" />;\n}",
+  "seo": {
+    "title": "Dual Row Marquee Testimonials – React & Tailwind | Tenon UI",
+    "description": "Two opposing horizontal testimonial marquee rows with soft edge fades, hover-to-pause control, star ratings, and dark mode built for React and Tailwind CSS.",
+    "keywords": [
+      "dual row testimonial marquee",
+      "opposing horizontal marquee react",
+      "tailwind infinite reviews",
+      "hover pause testimonial strip",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "testimonial-3d-marquee-wall",
+    "testimonial-review-marquee",
+    "testimonial-grid"
+  ],
+  "promptSpec": {
+    "purpose": "Showcase a steady stream of short customer endorsements in a compact horizontal band that feels lively without stealing attention from primary CTAs.",
+    "visualMood": "Sleek, rhythmic, and composed—opposing gentle drift creates subtle energy while soft gradient masks blend edges seamlessly into the canvas.",
+    "layoutStructure": "Centered header block above a masked container holding two horizontal flex tracks of fixed-width review cards (320px mobile, 370px sm+).",
+    "typographyAndColor": "Built strictly on bg-background, bg-card, border-border, text-foreground, text-muted-foreground, and text-brand for 5-star indicators.",
+    "motionSpec": "CSS translate3d infinite keyframes move the top row left (42s) and bottom row right (46s). Hovering either row pauses its animation. When prefers-reduced-motion is active, tracks switch to a wrapped static grid.",
+    "responsiveBehavior": "Cards narrow slightly on small screens while horizontal mask edges keep overflow clean. Reduced-motion fallback wraps cards into balanced centered rows.",
+    "adaptationNotes": "Provide at least 4 cards per row so seamless duplication fills wide monitors without visible gaps. Match card padding and quote length for even row heights.",
+    "customizationHooks": [
+      "Adjust 42s and 46s keyframe durations to control reading pace.",
+      "Increase mask fade width from 10% to 16% for softer wide-screen blending.",
+      "Swap topRow and bottomRow with distinct personas (e.g., founders vs. developers)."
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useReducedMotion } from \"framer-motion\";\nimport { Star } from \"lucide-react\";\n\nexport interface DualMarqueeQuote {\n  id: string;\n  quote: string;\n  author: string;\n  role: string;\n  company: string;\n  avatar: string;\n  rating: number;\n}\n\nexport interface TestimonialDualMarqueeProps {\n  eyebrow?: string;\n  heading?: string;\n  topRow?: DualMarqueeQuote[];\n  bottomRow?: DualMarqueeQuote[];\n  className?: string;\n}\n\nconst DEFAULT_TOP_ROW: DualMarqueeQuote[] = [\n  {\n    id: \"t1\",\n    quote:\n      \"Shipping dark mode across twenty marketing pages used to take weeks. Everything mapped straight onto our CSS variables on day one.\",\n    author: \"Anika Verma\",\n    role: \"Engineering Manager\",\n    company: \"Kestrel\",\n    avatar: \"/media/avatars/avatar-01.webp\",\n    rating: 5,\n  },\n  {\n    id: \"t2\",\n    quote:\n      \"The typographic rhythm feels calm and intentional. Our landing pages finally communicate clarity before cleverness.\",\n    author: \"Lucas Meyer\",\n    role: \"Creative Director\",\n    company: \"Fieldnote\",\n    avatar: \"/media/avatars/avatar-03.webp\",\n    rating: 5,\n  },\n  {\n    id: \"t3\",\n    quote:\n      \"Clean TypeScript props with zero internal imports made onboarding every junior dev onto our site repo effortless.\",\n    author: \"Sofia Alvarez\",\n    role: \"Staff Engineer\",\n    company: \"Gridline\",\n    avatar: \"/media/avatars/avatar-06.webp\",\n    rating: 5,\n  },\n  {\n    id: \"t4\",\n    quote:\n      \"Our conversion audit highlighted the proof sections immediately—scannable quotes, honest metadata, zero fluff.\",\n    author: \"Benji Park\",\n    role: \"Product Lead\",\n    company: \"Northwind\",\n    avatar: \"/media/avatars/avatar-09.webp\",\n    rating: 5,\n  },\n];\n\nconst DEFAULT_BOTTOM_ROW: DualMarqueeQuote[] = [\n  {\n    id: \"b1\",\n    quote:\n      \"Hover-to-pause feels natural and butter-smooth. Even on lower-power laptops the animations stay locked at sixty frames.\",\n    author: \"Ingrid Solberg\",\n    role: \"UI Architect\",\n    company: \"Pebble\",\n    avatar: \"/media/avatars/avatar-12.webp\",\n    rating: 5,\n  },\n  {\n    id: \"b2\",\n    quote:\n      \"We moved off a heavy visual builder to pure Next.js App Router and cut our Lighthouse LCP in half.\",\n    author: \"Tariq Hassan\",\n    role: \"CTO\",\n    company: \"Halcyon\",\n    avatar: \"/media/avatars/avatar-13.webp\",\n    rating: 5,\n  },\n  {\n    id: \"b3\",\n    quote:\n      \"Finally a component collection that treats spacing and border hairlines as first-class design decisions.\",\n    author: \"Camille Laurent\",\n    role: \"Lead Designer\",\n    company: \"Cairn\",\n    avatar: \"/media/avatars/avatar-15.webp\",\n    rating: 5,\n  },\n  {\n    id: \"b4\",\n    quote:\n      \"Copied the testimonial row, swapped in our customer quotes, and merged the PR before lunch. Zero friction.\",\n    author: \"David Chen\",\n    role: \"Frontend Lead\",\n    company: \"Meridian\",\n    avatar: \"/media/avatars/avatar-16.webp\",\n    rating: 5,\n  },\n];\n\nfunction MarqueeCard({ item }: { item: DualMarqueeQuote }) {\n  return (\n    <figure className=\"w-[320px] shrink-0 rounded-2xl border border-border bg-card p-6 transition-colors hover:border-foreground/20 sm:w-[370px]\">\n      <div className=\"mb-3 flex items-center gap-0.5 text-brand\" aria-label={`${item.rating} out of 5 stars`}>\n        {Array.from({ length: 5 }).map((_, idx) => (\n          <Star\n            key={idx}\n            className={`h-3.5 w-3.5 ${\n              idx < item.rating ? \"fill-current\" : \"text-muted-foreground/30\"\n            }`}\n            aria-hidden=\"true\"\n          />\n        ))}\n      </div>\n      <blockquote className=\"text-sm leading-relaxed text-card-foreground\">\n        &ldquo;{item.quote}&rdquo;\n      </blockquote>\n      <figcaption className=\"mt-5 flex items-center gap-3\">\n        <img\n          src={item.avatar}\n          alt={item.author}\n          className=\"h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-border\"\n        />\n        <div className=\"min-w-0\">\n          <div className=\"truncate text-sm font-medium text-foreground\">\n            {item.author}\n          </div>\n          <div className=\"truncate text-xs text-muted-foreground\">\n            {item.role} &middot; {item.company}\n          </div>\n        </div>\n      </figcaption>\n    </figure>\n  );\n}\n\nexport function TestimonialDualMarquee({\n  eyebrow = \"Wall of proof\",\n  heading = \"Hear from teams shipping faster every week\",\n  topRow = DEFAULT_TOP_ROW,\n  bottomRow = DEFAULT_BOTTOM_ROW,\n  className = \"\",\n}: TestimonialDualMarqueeProps) {\n  const prefersReducedMotion = useReducedMotion();\n\n  return (\n    <section\n      className={`overflow-hidden bg-background py-20 sm:py-24 ${className}`}\n      aria-labelledby=\"dual-marquee-heading\"\n    >\n      <style>{`\n        @keyframes tenon-dual-left {\n          0% { transform: translate3d(0, 0, 0); }\n          100% { transform: translate3d(-50%, 0, 0); }\n        }\n        @keyframes tenon-dual-right {\n          0% { transform: translate3d(-50%, 0, 0); }\n          100% { transform: translate3d(0, 0, 0); }\n        }\n        .tenon-dual-track-left {\n          animation: tenon-dual-left 42s linear infinite;\n          will-change: transform;\n        }\n        .tenon-dual-track-right {\n          animation: tenon-dual-right 46s linear infinite;\n          will-change: transform;\n        }\n        .tenon-dual-row:hover .tenon-dual-track-left,\n        .tenon-dual-row:hover .tenon-dual-track-right {\n          animation-play-state: paused;\n        }\n        .tenon-dual-mask {\n          -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);\n          mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);\n        }\n        @media (prefers-reduced-motion: reduce) {\n          .tenon-dual-track-left,\n          .tenon-dual-track-right {\n            animation: none;\n          }\n        }\n      `}</style>\n\n      <div className=\"mx-auto max-w-6xl px-6 text-center\">\n        <p className=\"text-xs font-medium uppercase tracking-[0.18em] text-brand\">\n          {eyebrow}\n        </p>\n        <h2\n          id=\"dual-marquee-heading\"\n          className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\"\n        >\n          {heading}\n        </h2>\n      </div>\n\n      <div className=\"tenon-dual-mask mt-12 space-y-5\">\n        {/* Row 1: Leftward */}\n        <div className=\"tenon-dual-row flex overflow-hidden\">\n          <div\n            className={`flex gap-5 pr-5 ${\n              prefersReducedMotion\n                ? \"mx-auto flex-wrap justify-center\"\n                : \"tenon-dual-track-left w-max\"\n            }`}\n          >\n            {topRow.map((item) => (\n              <MarqueeCard key={item.id} item={item} />\n            ))}\n            {!prefersReducedMotion &&\n              topRow.map((item) => (\n                <div key={`${item.id}-dup`} aria-hidden=\"true\">\n                  <MarqueeCard item={item} />\n                </div>\n              ))}\n          </div>\n        </div>\n\n        {/* Row 2: Rightward */}\n        <div className=\"tenon-dual-row flex overflow-hidden\">\n          <div\n            className={`flex gap-5 pr-5 ${\n              prefersReducedMotion\n                ? \"mx-auto flex-wrap justify-center\"\n                : \"tenon-dual-track-right w-max\"\n            }`}\n          >\n            {bottomRow.map((item) => (\n              <MarqueeCard key={item.id} item={item} />\n            ))}\n            {!prefersReducedMotion &&\n              bottomRow.map((item) => (\n                <div key={`${item.id}-dup`} aria-hidden=\"true\">\n                  <MarqueeCard item={item} />\n                </div>\n              ))}\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default TestimonialDualMarquee;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

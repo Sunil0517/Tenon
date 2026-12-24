@@ -1,0 +1,40 @@
+{
+  "slug": "cookie-consent-privacy-center",
+  "title": "Granular Privacy Preferences Center",
+  "exportName": "CookieConsentPrivacyCenter",
+  "description": "Full GDPR preference panel with locked essential toggle, accessible switch controls, save feedback, and Accept/Reject bulk actions.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": ["privacy", "cookie", "preferences", "gdpr", "toggles", "settings"],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "heading", "type": "string", "defaultValue": "\"Privacy & cookie preferences\"", "description": "Panel heading." },
+    { "name": "subheading", "type": "string", "defaultValue": "\"Control exactly which...\"", "description": "Short explanation of cookie categories." }
+  ],
+  "usageSnippet": "import { CookieConsentPrivacyCenter } from \"@/registry/components/cookie-consent-privacy-center\";\n\nexport default function Demo() {\n  return <CookieConsentPrivacyCenter />;\n}",
+  "seo": {
+    "title": "Granular Privacy Preferences Center — Tenon UI",
+    "description": "Accessible React GDPR privacy center with category switch toggles, locked essential cookies, and bulk actions built in Tailwind CSS v4.",
+    "keywords": ["privacy preferences modal", "gdpr cookie center", "tailwind switch panel", "consent manager react", "nextjs privacy"]
+  },
+  "relatedSlugs": ["cookie-consent-card", "cookie-consent-classic", "cookie-consent-pill", "content-legal-toc"],
+  "promptSpec": {
+    "purpose": "Give users transparent, granular control over analytics, workspace preference, and announcement storage.",
+    "visualMood": "Clean developer settings card with hairline dividers, crisp pill switches, and calm emerald confirmation notice.",
+    "layoutStructure": "Max-w-2xl rounded-3xl card with shield header, divided toggle rows, and footer pairing status text with three action buttons.",
+    "typographyAndColor": "Semantic tokens, brand active switches, muted Always active badge, dark-mode emerald feedback.",
+    "motionSpec": "Smooth CSS thumb translation and track color transition on switches.",
+    "responsiveBehavior": "Action buttons wrap neatly below status note on narrow phones.",
+    "adaptationNotes": "Each toggle button uses role='switch', aria-checked, and an explicit aria-label.",
+    "customizationHooks": ["Wrap inside an accessible Dialog portal", "Persist state JSON inside consent cookie", "Add accordion details listing cookie names per category"]
+  }
+}

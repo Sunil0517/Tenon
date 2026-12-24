@@ -1,0 +1,43 @@
+{
+  "slug": "feature-showcase-bridge",
+  "title": "Animated Pipeline Bridge Diagram",
+  "exportName": "FeatureShowcaseBridge",
+  "description": "Balanced input-to-output bridge diagram illustrating how design source tokens compile into standalone code with an animated signal pulse.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["features", "bridge", "pipeline", "diagram", "animated", "framer-motion"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Unified Pipeline\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Bridge raw design tokens...\"", "description": "Main section heading." },
+    { "name": "leftTitle", "type": "string", "defaultValue": "\"Design Source\"", "description": "Source card heading." },
+    { "name": "rightTitle", "type": "string", "defaultValue": "\"Production Output\"", "description": "Destination card heading." },
+    { "name": "bridgeLabel", "type": "string", "defaultValue": "\"Zero-config sync\"", "description": "Label pill inside the center connector." }
+  ],
+  "usageSnippet": "import { FeatureShowcaseBridge } from \"@/registry/components/feature-showcase-bridge\";\n\nexport default function Demo() {\n  return <FeatureShowcaseBridge />;\n}",
+  "seo": {
+    "title": "Animated Pipeline Bridge Diagram — Tenon UI",
+    "description": "Clean React and Tailwind v4 input-to-output bridge diagram with animated glowing signal pulse, monospace token previews, and full dark mode support.",
+    "keywords": ["pipeline bridge ui", "animated connector diagram", "token sync diagram", "framer motion pulse", "developer feature"]
+  },
+  "relatedSlugs": ["curved-integration-flow", "feature-signal-flow", "feature-integration-stack", "feature-before-after-split-cards"],
+  "promptSpec": {
+    "purpose": "Explain a two-stage data sync, transformation, or compiler bridge cleanly at a single glance.",
+    "visualMood": "Minimal technical architecture diagram pairing two hairline spec cards with a luminous central signal connector.",
+    "layoutStructure": "Centered header above a 3-track grid (1fr left source card, auto center animated bridge, 1fr right output card).",
+    "typographyAndColor": "Semantic tokens with brand pulse dot, emerald compiled status text, and monospace key/value rows.",
+    "motionSpec": "Continuous infinite horizontal pulse dot traveling along the center hairline (2.2s ease-in-out); hidden under useReducedMotion.",
+    "responsiveBehavior": "Switches horizontal connector to a vertical connector cleanly below lg breakpoint.",
+    "adaptationNotes": "Reuse for ETL pipelines, webhooks, CMS-to-CDN flows, or design-to-code handoffs.",
+    "customizationHooks": ["Replace bottom key/value pairs with real schema snippets", "Add bi-directional return pulse for two-way sync", "Swap icons for database/cloud metaphors"]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "content-form-split",
+  "title": "Split Media Demo Request Form",
+  "exportName": "ContentFormSplit",
+  "description": "Balanced 50/50 split card pairing a concise B2B demo request form on the left with crisp full-bleed studio photography on the right.",
+  "category": "forms-newsletters",
+  "family": "Social Proof & Conversion",
+  "tags": ["form", "split", "demo-request", "sales", "image", "contact"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": ["/media/features/feature-03.webp"],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Contact Sales\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"See how teams scale faster...\"", "description": "Form headline." },
+    { "name": "imageSrc", "type": "string", "defaultValue": "\"/media/features/feature-03.webp\"", "description": "Right-half full-bleed image path." }
+  ],
+  "usageSnippet": "import { ContentFormSplit } from \"@/registry/components/content-form-split\";\n\nexport default function Demo() {\n  return <ContentFormSplit />;\n}",
+  "seo": {
+    "title": "Split Media Demo Request Form — Tenon UI",
+    "description": "Clean 50/50 split React and Tailwind v4 demo request card with team size dropdown, confirmation banner, and full-bleed side photography.",
+    "keywords": ["split contact form", "demo request form", "saas sales form", "tailwind split card", "nextjs contact"]
+  },
+  "relatedSlugs": ["cta-split-image", "content-form-contact-details", "content-form-centered", "pricing-classic"],
+  "promptSpec": {
+    "purpose": "Convert high-intent SaaS visitors into booked demos inside one crisp, balanced split card.",
+    "visualMood": "Modern software product card pairing restrained neutral inputs against warm full-bleed studio photography.",
+    "layoutStructure": "Max-w-6xl rounded-2xl bordered card split 6/6 on lg+ between form column and full-bleed image pane.",
+    "typographyAndColor": "Semantic tokens with clean input borders, focus ring accents, and emerald success banner.",
+    "motionSpec": "Minimal CSS hover/focus transitions; zero animation library dependency.",
+    "responsiveBehavior": "Displays form on top and crisp 4:3 image below on mobile/tablet.",
+    "adaptationNotes": "Swap image pane for a customer quote card if you prefer social proof beside the form.",
+    "customizationHooks": ["Add subtle privacy assurance link below submit", "Integrate Calendly/Cal redirect post-submit", "Flip column order with lg:order-2"]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "portfolio-focus-reel",
+  "title": "Horizontal Focus Portfolio Reel",
+  "exportName": "PortfolioFocusReel",
+  "description": "Interactive horizontal spotlight reel scaling the active center plate sharply while subtly dimming adjacent works with drag and keyboard controls.",
+  "category": "portfolios-galleries",
+  "family": "Dynamic & Media",
+  "tags": ["portfolio", "reel", "carousel", "spotlight", "interactive", "framer-motion"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/portfolios/portfolio-02.webp",
+    "/media/portfolios/portfolio-04.webp",
+    "/media/portfolios/portfolio-06.webp",
+    "/media/portfolios/portfolio-08.webp",
+    "/media/portfolios/portfolio-10.webp",
+    "/media/heroes/hero-01.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Focus Reel\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Spotlight one work at a time.\"", "description": "Section display title." },
+    { "name": "items", "type": "FocusReelItem[]", "defaultValue": "DEFAULT_ITEMS", "description": "Ordered project slides displayed along the horizontal track." },
+    { "name": "initialIndex", "type": "number", "defaultValue": "1", "description": "Initial spotlighted slide index." }
+  ],
+  "usageSnippet": "import { PortfolioFocusReel } from \"@/registry/components/portfolio-focus-reel\";\n\nexport default function Demo() {\n  return <PortfolioFocusReel initialIndex={1} />;\n}",
+  "seo": {
+    "title": "Horizontal Focus Portfolio Reel — Tenon UI",
+    "description": "Interactive React and Tailwind v4 focus reel scaling the active project plate smoothly with dimmed neighbors, drag swipe, keyboard arrows, and progress bar.",
+    "keywords": ["focus reel slider", "spotlight carousel", "portfolio slider", "framer motion reel", "tailwind carousel"]
+  },
+  "relatedSlugs": ["portfolio-cylinder-gallery", "portfolio-item-shelf", "hero-product-carousel", "content-slat-gallery"],
+  "promptSpec": {
+    "purpose": "Present visual work sequentially while keeping neighboring plates subtly visible to convey depth and continuity.",
+    "visualMood": "Cinematic gallery rail pairing sharp foreground focus against softened side frames and clean progress chrome.",
+    "layoutStructure": "Max-w-6xl header over a horizontal centered track animating active scale/opacity, paired with prev/next buttons, active caption, and percentage progress bar.",
+    "typographyAndColor": "Semantic tokens with tabular index counters and hairline borders framing every plate.",
+    "motionSpec": "Smooth CSS/Framer track translation, pointer swipe threshold (48px), and keyboard ArrowLeft/ArrowRight navigation; respects useReducedMotion.",
+    "responsiveBehavior": "Centered slide spans most of mobile viewport while revealing peeking edges cleanly on tablet/desktop.",
+    "adaptationNotes": "Focus-ring accessible container supports direct keyboard arrow stepping when focused.",
+    "customizationHooks": ["Add click-on-neighbor slide to jump straight to that project", "Enable auto-advance timer with pause control", "Swap plates for landscape video posters"]
+  }
+}

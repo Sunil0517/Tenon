@@ -1,0 +1,61 @@
+{
+  "slug": "sidebar-header",
+  "title": "Responsive Sidebar & Docs Header",
+  "exportName": "SidebarHeader",
+  "description": "Modern documentation and dashboard shell combining a collapsible desktop sidebar with a compact mobile top bar and breadcrumb header.",
+  "category": "navigation-headers",
+  "family": "Navigation",
+  "tags": ["sidebar", "header", "docs", "dashboard", "responsive", "drawer", "navigation"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Lattice Docs\"",
+      "description": "Product or documentation title at the top of the sidebar rail."
+    },
+    {
+      "name": "version",
+      "type": "string",
+      "defaultValue": "\"v3.1\"",
+      "description": "Monospace version pill rendered beside the brand name."
+    },
+    {
+      "name": "groups",
+      "type": "SidebarNavGroup[]",
+      "defaultValue": "DEFAULT_GROUPS",
+      "description": "Categorized sidebar sections with icons, labels, and optional badges."
+    }
+  ],
+  "usageSnippet": "import { SidebarHeader } from \"@/registry/components/sidebar-header\";\n\nexport default function Demo() {\n  return <SidebarHeader brandName=\"Lattice Docs\" version=\"v3.1\" />;\n}",
+  "seo": {
+    "title": "Responsive Sidebar & Docs Header | Tenon UI",
+    "description": "Modern documentation and dashboard shell combining a collapsible desktop sidebar with a compact mobile top bar, active nav states, and keyboard-safe toggles.",
+    "keywords": ["docs sidebar", "dashboard header", "responsive drawer", "navigation shell", "tailwind sidebar"]
+  },
+  "relatedSlugs": ["header-clock-strip", "header-fullscreen-menu", "header-morph-island"],
+  "promptSpec": {
+    "purpose": "Frame documentation portals, developer consoles, and internal dashboards with a clean persistent sidebar and compact breadcrumb bar.",
+    "visualMood": "Crisp, calm developer workspace with restrained border dividers, muted search bar affordance, and clear active highlights.",
+    "layoutStructure": "Contained flex shell with a 256px desktop sidebar rail, mobile slide-over drawer overlay, compact top header bar, and flexible main panel.",
+    "typographyAndColor": "Semantic card, background, accent, and brand tokens with compact 12px navigation items and monospace version/keycap badges.",
+    "motionSpec": "Crisp native CSS color transitions and zero external animation dependencies for instant perceived speed.",
+    "responsiveBehavior": "Persists sidebar at md and wider while switching to a backdrop-dimmed drawer controlled by the hamburger button on smaller screens.",
+    "adaptationNotes": "Replace the outer rounded border and min-h-[480px] with min-h-screen when promoting this shell to a full-page layout.",
+    "customizationHooks": [
+      "Replace the static search bar with a command palette dialog trigger",
+      "Swap internal activeId state for router pathname matching",
+      "Add user avatar or workspace switcher inside the footer status card",
+      "Customize group icons or extend SidebarNavGroup with nested sub-items"
+    ]
+  }
+}

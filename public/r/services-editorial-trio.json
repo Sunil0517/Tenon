@@ -1,0 +1,88 @@
+{
+  "slug": "services-editorial-trio",
+  "title": "Editorial Three-Column Services Trio",
+  "exportName": "ServicesEditorialTrio",
+  "description": "Numbered three-column agency services section pairing crisp hairline headers, 4:3 photography, deliverable chips, and hover links.",
+  "category": "articles-case-studies",
+  "family": "Dynamic & Media",
+  "tags": [
+    "services",
+    "agency",
+    "editorial",
+    "trio",
+    "deliverables",
+    "cards"
+  ],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/features/feature-01.webp",
+    "/media/features/feature-02.webp",
+    "/media/features/feature-03.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Capabilities\"",
+      "description": "Small uppercase label above heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Focused disciplines...\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "services",
+      "type": "EditorialServiceItem[]",
+      "defaultValue": "DEFAULT_SERVICES",
+      "description": "Three discipline cards with photos and deliverable tags."
+    }
+  ],
+  "usageSnippet": "import { ServicesEditorialTrio } from \"@/registry/components/services-editorial-trio\";\n\nexport default function Demo() {\n  return <ServicesEditorialTrio />;\n}",
+  "seo": {
+    "title": "Editorial Three-Column Services Trio — Tenon UI",
+    "description": "Minimal studio services layout with numbered hairline headers, 4:3 imagery, and deliverable pills built with React and Tailwind CSS v4.",
+    "keywords": [
+      "agency services section",
+      "editorial trio layout",
+      "studio capabilities ui",
+      "tailwind services cards",
+      "nextjs agency"
+    ]
+  },
+  "relatedSlugs": [
+    "services-module-grid",
+    "services-numbered-rows",
+    "services-process-editorial",
+    "case-study-grid"
+  ],
+  "promptSpec": {
+    "purpose": "Present three core agency or consultancy practices with refined editorial pacing and clear scope cues.",
+    "visualMood": "Quiet architectural studio aesthetic featuring hairline dividers, numbered indices, and tactile imagery.",
+    "layoutStructure": "Full-width header above 3 equal columns; each column has index rule, 4:3 photo, title, summary, deliverable pills, and link.",
+    "typographyAndColor": "Tabular index numbers, semantic background/muted surfaces, and brand link hover accent.",
+    "motionSpec": "CSS-only slow image zoom and arrow nudge on hover; Server Component compatible.",
+    "responsiveBehavior": "Stacks neatly into a single column below md breakpoint.",
+    "adaptationNotes": "Use flex-1 and mt-auto on the footer link so all three columns align horizontally regardless of copy length.",
+    "customizationHooks": [
+      "Swap photos for custom SVG diagrams",
+      "Add starting-price or timeline line under deliverables",
+      "Link each column to dedicated service pages"
+    ]
+  },
+  "sourceCode": "import { ArrowUpRight } from \"lucide-react\";\n\nexport interface EditorialServiceItem {\n  index: string;\n  title: string;\n  summary: string;\n  deliverables: string[];\n  image: string;\n  href: string;\n}\n\nexport interface ServicesEditorialTrioProps {\n  eyebrow?: string;\n  heading?: string;\n  services?: EditorialServiceItem[];\n}\n\nconst DEFAULT_SERVICES: EditorialServiceItem[] = [\n  {\n    index: \"01\",\n    title: \"Design Systems\",\n    summary: \"Semantic token architecture, accessible component contracts, and multi-brand theming built to endure.\",\n    deliverables: [\"Token taxonomy\", \"Figma-to-code parity\", \"Usage docs\"],\n    image: \"/media/features/feature-01.webp\",\n    href: \"#design-systems\",\n  },\n  {\n    index: \"02\",\n    title: \"Product Engineering\",\n    summary: \"Fast, resilient React and Next.js interfaces crafted with strict TypeScript and zero layout shift.\",\n    deliverables: [\"App architecture\", \"Performance audits\", \"Interactive flows\"],\n    image: \"/media/features/feature-02.webp\",\n    href: \"#product-engineering\",\n  },\n  {\n    index: \"03\",\n    title: \"Brand & Editorial Web\",\n    summary: \"Distinctive marketing flagships that pair art-directed layouts with crisp technical SEO foundations.\",\n    deliverables: [\"Launch pages\", \"Motion language\", \"CMS modeling\"],\n    image: \"/media/features/feature-03.webp\",\n    href: \"#editorial-web\",\n  },\n];\n\nexport function ServicesEditorialTrio({\n  eyebrow = \"Capabilities\",\n  heading = \"Focused disciplines built for shipping teams\",\n  services = DEFAULT_SERVICES,\n}: ServicesEditorialTrioProps) {\n  return (\n    <section className=\"w-full bg-background py-16 text-foreground md:py-24\">\n      <div className=\"mx-auto max-w-6xl px-6\">\n        <div className=\"mb-12 max-w-2xl space-y-3\">\n          <p className=\"text-xs font-medium tracking-wider text-brand uppercase\">\n            {eyebrow}\n          </p>\n          <h2 className=\"text-3xl leading-tight font-semibold tracking-tight md:text-4xl lg:text-5xl\">\n            {heading}\n          </h2>\n        </div>\n\n        <div className=\"grid gap-8 md:grid-cols-3\">\n          {services.map((service) => (\n            <article key={service.index} className=\"group flex flex-col\">\n              <div className=\"mb-5 flex items-center justify-between border-b border-border pb-3 text-xs font-medium text-muted-foreground\">\n                <span className=\"tabular-nums text-foreground\">{service.index}</span>\n                <span>Discipline</span>\n              </div>\n\n              <div className=\"aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border bg-muted\">\n                <img\n                  src={service.image}\n                  alt={service.title}\n                  className=\"h-full w-full object-cover transition-transform duration-700 group-hover:scale-105\"\n                />\n              </div>\n\n              <div className=\"mt-5 flex flex-1 flex-col\">\n                <h3 className=\"text-xl font-semibold tracking-tight text-foreground\">\n                  {service.title}\n                </h3>\n                <p className=\"mt-2.5 text-sm leading-relaxed text-muted-foreground\">\n                  {service.summary}\n                </p>\n\n                <ul className=\"mt-4 flex flex-wrap gap-1.5\">\n                  {service.deliverables.map((item) => (\n                    <li\n                      key={item}\n                      className=\"rounded-full border border-border bg-muted/60 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground\"\n                    >\n                      {item}\n                    </li>\n                  ))}\n                </ul>\n\n                <a\n                  href={service.href}\n                  className=\"mt-auto inline-flex items-center gap-1 pt-5 text-sm font-medium text-foreground transition-colors group-hover:text-brand\"\n                >\n                  Explore practice\n                  <ArrowUpRight\n                    className=\"h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5\"\n                    aria-hidden=\"true\"\n                  />\n                </a>\n              </div>\n            </article>\n          ))}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default ServicesEditorialTrio;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

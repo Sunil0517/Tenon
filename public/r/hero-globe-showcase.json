@@ -1,0 +1,117 @@
+{
+  "slug": "hero-globe-showcase",
+  "title": "Dotted Globe Edge Hero",
+  "exportName": "HeroGlobeShowcase",
+  "description": "Technical split hero pairing global-edge messaging and regional latency chips with an interactive Canvas2D dotted rotating globe and glowing routing arcs.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "globe",
+    "canvas",
+    "edge",
+    "infrastructure",
+    "technical",
+    "interactive"
+  ],
+  "featured": true,
+  "trending": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "badge",
+      "type": "string",
+      "defaultValue": "\"Edgeport Network\"",
+      "description": "Icon pill displayed above the hero headline."
+    },
+    {
+      "name": "headline",
+      "type": "string",
+      "defaultValue": "\"Global edge routing measured in milliseconds.\"",
+      "description": "Primary technical display headline."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Deploy stateless functions and read replicas...\"",
+      "description": "Supporting paragraph describing infrastructure reach."
+    },
+    {
+      "name": "primaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Deploy globally\"",
+      "description": "Primary solid button label."
+    },
+    {
+      "name": "primaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#deploy\"",
+      "description": "Primary button link destination."
+    },
+    {
+      "name": "secondaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"View network map\"",
+      "description": "Secondary outlined button label."
+    },
+    {
+      "name": "secondaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#network\"",
+      "description": "Secondary button link destination."
+    },
+    {
+      "name": "regions",
+      "type": "EdgeRegionMetric[]",
+      "defaultValue": "[4 edge regions]",
+      "description": "Latency cards displayed in a 2-column grid beneath the CTAs."
+    }
+  ],
+  "usageSnippet": "import HeroGlobeShowcase from \"@/registry/components/hero-globe-showcase\";\n\nexport default function Page() {\n  return <HeroGlobeShowcase badge=\"Global Edge\" />;\n}",
+  "seo": {
+    "title": "Dotted Globe Edge Hero — Tenon UI",
+    "description": "Technical React and Tailwind v4 hero section featuring a drag-to-spin Canvas2D dotted rotating globe, edge routing arcs, and regional latency chips.",
+    "keywords": [
+      "globe hero section",
+      "canvas dotted globe",
+      "edge network hero",
+      "developer landing hero",
+      "rotating globe react"
+    ]
+  },
+  "relatedSlugs": [
+    "interactive-globe",
+    "dotted-world-map",
+    "hero-kinetic-type"
+  ],
+  "promptSpec": {
+    "purpose": "Signal worldwide infrastructure footprint, CDN distribution, or multi-region reliability immediately with zero heavy WebGL dependencies.",
+    "visualMood": "Precision systems engineering, minimal, crisp, high-contrast with calm geometric motion.",
+    "layoutStructure": "12-column split placing badge, headline, copy, CTAs, and 2x2 latency grid on the left opposite a responsive square Canvas2D globe container on the right.",
+    "typographyAndColor": "Clean display sans paired with monospace latency badges; Canvas2D dynamically reads CSS variables (--foreground, --brand, --border) and refreshes via MutationObserver on theme toggle.",
+    "motionSpec": "Continuous gentle yaw rotation inside requestAnimationFrame with pointer drag override; stops continuous looping cleanly under prefers-reduced-motion while preserving drag rendering.",
+    "responsiveBehavior": "Stacks vertically below lg with the globe centered cleanly inside a max-w-[440px] square frame.",
+    "adaptationNotes": "Customize NODE_COORDS latitude/longitude pairs (radians) to highlight your own data centers or customer markets.",
+    "customizationHooks": [
+      "Increase or decrease Fibonacci sphere dot count for denser or airier silhouettes",
+      "Swap regional latency chips for uptime SLA figures or active PoP counters",
+      "Adjust rotation speed or disable drag capture for purely ambient backgrounds",
+      "Tint arcs with an alternate brand accent via CSS custom properties"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useEffect, useRef } from \"react\";\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport { ArrowRight, Globe2 } from \"lucide-react\";\n\nexport interface EdgeRegionMetric {\n  region: string;\n  latency: string;\n}\n\nexport interface HeroGlobeShowcaseProps {\n  badge?: string;\n  headline?: string;\n  description?: string;\n  primaryCtaLabel?: string;\n  primaryCtaHref?: string;\n  secondaryCtaLabel?: string;\n  secondaryCtaHref?: string;\n  regions?: EdgeRegionMetric[];\n}\n\nconst DEFAULT_REGIONS: EdgeRegionMetric[] = [\n  { region: \"IAD · Virginia\", latency: \"11ms\" },\n  { region: \"FRA · Frankfurt\", latency: \"14ms\" },\n  { region: \"SIN · Singapore\", latency: \"19ms\" },\n  { region: \"GRU · São Paulo\", latency: \"24ms\" },\n];\n\ninterface GlobeDot {\n  x: number;\n  y: number;\n  z: number;\n}\n\nconst NODE_COORDS: ReadonlyArray<[number, number]> = [\n  [0.68, -1.35], // North America East\n  [0.88, 0.15], // Europe\n  [0.02, 1.81], // Singapore\n  [-0.41, -0.81], // South America\n  [0.62, 2.44], // Tokyo\n];\n\nfunction buildSphereDots(count: number): GlobeDot[] {\n  const dots: GlobeDot[] = [];\n  const goldenAngle = Math.PI * (3 - Math.sqrt(5));\n  for (let i = 0; i < count; i++) {\n    const y = 1 - (i / (count - 1)) * 2;\n    const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));\n    const theta = goldenAngle * i;\n    dots.push({\n      x: Math.cos(theta) * radiusAtY,\n      y,\n      z: Math.sin(theta) * radiusAtY,\n    });\n  }\n  return dots;\n}\n\nconst SPHERE_DOTS = buildSphereDots(420);\n\nfunction latLonToVec(lat: number, lon: number): GlobeDot {\n  return {\n    x: Math.cos(lat) * Math.sin(lon),\n    y: Math.sin(lat),\n    z: Math.cos(lat) * Math.cos(lon),\n  };\n}\n\nfunction rotatePoint(p: GlobeDot, yaw: number, tilt: number): GlobeDot {\n  const cosY = Math.cos(yaw);\n  const sinY = Math.sin(yaw);\n  const x1 = p.x * cosY + p.z * sinY;\n  const z1 = -p.x * sinY + p.z * cosY;\n\n  const cosT = Math.cos(tilt);\n  const sinT = Math.sin(tilt);\n  const y2 = p.y * cosT - z1 * sinT;\n  const z2 = p.y * sinT + z1 * cosT;\n\n  return { x: x1, y: y2, z: z2 };\n}\n\nexport function HeroGlobeShowcase({\n  badge = \"Edgeport Network\",\n  headline = \"Global edge routing measured in milliseconds.\",\n  description = \"Deploy stateless functions and read replicas across 38 low-latency regions with automatic anycast failover and real-time congestion steering.\",\n  primaryCtaLabel = \"Deploy globally\",\n  primaryCtaHref = \"#deploy\",\n  secondaryCtaLabel = \"View network map\",\n  secondaryCtaHref = \"#network\",\n  regions = DEFAULT_REGIONS,\n}: HeroGlobeShowcaseProps) {\n  const canvasRef = useRef<HTMLCanvasElement>(null);\n  const containerRef = useRef<HTMLDivElement>(null);\n  const prefersReducedMotion = useReducedMotion();\n\n  useEffect(() => {\n    const canvas = canvasRef.current;\n    const container = containerRef.current;\n    if (!canvas || !container) return;\n\n    const ctx = canvas.getContext(\"2d\");\n    if (!ctx) return;\n\n    let rafId = 0;\n    let yaw = 0.4;\n    let dragging = false;\n    let lastX = 0;\n    let width = 360;\n    let height = 360;\n\n    const readPalette = () => {\n      const styles = getComputedStyle(document.documentElement);\n      const isDark = document.documentElement.classList.contains(\"dark\");\n      return {\n        fg: styles.getPropertyValue(\"--foreground\").trim() || (isDark ? \"#f4f4f5\" : \"#0f1115\"),\n        brand: styles.getPropertyValue(\"--brand\").trim() || (isDark ? \"#6c8cff\" : \"#3b5bdb\"),\n        border: styles.getPropertyValue(\"--border\").trim() || (isDark ? \"#23262f\" : \"#e4e4e7\"),\n      };\n    };\n\n    let palette = readPalette();\n\n    const resize = () => {\n      const rect = container.getBoundingClientRect();\n      width = Math.max(240, rect.width);\n      height = Math.max(240, rect.height);\n      const dpr = Math.min(window.devicePixelRatio || 1, 2);\n      canvas.width = Math.round(width * dpr);\n      canvas.height = Math.round(height * dpr);\n      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n    };\n\n    const drawFrame = () => {\n      ctx.clearRect(0, 0, width, height);\n      const cx = width / 2;\n      const cy = height / 2;\n      const radius = Math.min(width, height) * 0.41;\n      const tilt = 0.28;\n\n      // Outer faint halo ring\n      ctx.beginPath();\n      ctx.arc(cx, cy, radius * 1.07, 0, Math.PI * 2);\n      ctx.strokeStyle = palette.border;\n      ctx.lineWidth = 1;\n      ctx.stroke();\n\n      // Subtle filled sphere silhouette\n      ctx.save();\n      ctx.globalAlpha = 0.08;\n      ctx.beginPath();\n      ctx.arc(cx, cy, radius, 0, Math.PI * 2);\n      ctx.fillStyle = palette.brand;\n      ctx.fill();\n      ctx.restore();\n\n      // Sphere dots\n      for (const dot of SPHERE_DOTS) {\n        const rotated = rotatePoint(dot, yaw, tilt);\n        const depth = (rotated.z + 1) / 2;\n        if (rotated.z < -0.35) continue;\n\n        const px = cx + rotated.x * radius;\n        const py = cy - rotated.y * radius;\n        const r = 0.8 + depth * 1.35;\n        ctx.globalAlpha = 0.12 + depth * 0.62;\n        ctx.fillStyle = palette.fg;\n        ctx.beginPath();\n        ctx.arc(px, py, r, 0, Math.PI * 2);\n        ctx.fill();\n      }\n\n      // Edge city nodes + connecting arcs\n      const projected = NODE_COORDS.map(([lat, lon]) => {\n        const r = rotatePoint(latLonToVec(lat, lon), yaw, tilt);\n        return {\n          x: cx + r.x * radius,\n          y: cy - r.y * radius,\n          z: r.z,\n        };\n      });\n\n      ctx.lineWidth = 1.25;\n      const pairs: ReadonlyArray<[number, number]> = [\n        [0, 1],\n        [1, 2],\n        [0, 3],\n        [2, 4],\n      ];\n      for (const [aIdx, bIdx] of pairs) {\n        const a = projected[aIdx];\n        const b = projected[bIdx];\n        if (a.z < -0.15 && b.z < -0.15) continue;\n        const mx = (a.x + b.x) / 2;\n        const my = (a.y + b.y) / 2;\n        const lift = Math.hypot(a.x - b.x, a.y - b.y) * 0.28;\n        ctx.globalAlpha = 0.55;\n        ctx.strokeStyle = palette.brand;\n        ctx.beginPath();\n        ctx.moveTo(a.x, a.y);\n        ctx.quadraticCurveTo(mx, my - lift, b.x, b.y);\n        ctx.stroke();\n      }\n\n      for (const node of projected) {\n        if (node.z < -0.1) continue;\n        ctx.globalAlpha = 0.25;\n        ctx.fillStyle = palette.brand;\n        ctx.beginPath();\n        ctx.arc(node.x, node.y, 7, 0, Math.PI * 2);\n        ctx.fill();\n\n        ctx.globalAlpha = 1;\n        ctx.fillStyle = palette.brand;\n        ctx.beginPath();\n        ctx.arc(node.x, node.y, 3.2, 0, Math.PI * 2);\n        ctx.fill();\n      }\n\n      ctx.globalAlpha = 1;\n    };\n\n    const tick = () => {\n      if (!dragging && !prefersReducedMotion) {\n        yaw += 0.0042;\n      }\n      drawFrame();\n      if (!prefersReducedMotion) {\n        rafId = window.requestAnimationFrame(tick);\n      }\n    };\n\n    const onPointerDown = (e: PointerEvent) => {\n      dragging = true;\n      lastX = e.clientX;\n      canvas.setPointerCapture(e.pointerId);\n    };\n    const onPointerMove = (e: PointerEvent) => {\n      if (!dragging) return;\n      const dx = e.clientX - lastX;\n      lastX = e.clientX;\n      yaw += dx * 0.008;\n      if (prefersReducedMotion) drawFrame();\n    };\n    const onPointerUp = () => {\n      dragging = false;\n    };\n\n    resize();\n    drawFrame();\n    if (!prefersReducedMotion) {\n      rafId = window.requestAnimationFrame(tick);\n    }\n\n    const resizeObserver = new ResizeObserver(() => {\n      resize();\n      drawFrame();\n    });\n    resizeObserver.observe(container);\n\n    const themeObserver = new MutationObserver(() => {\n      palette = readPalette();\n      drawFrame();\n    });\n    themeObserver.observe(document.documentElement, {\n      attributes: true,\n      attributeFilter: [\"class\"],\n    });\n\n    canvas.addEventListener(\"pointerdown\", onPointerDown);\n    canvas.addEventListener(\"pointermove\", onPointerMove);\n    canvas.addEventListener(\"pointerup\", onPointerUp);\n    canvas.addEventListener(\"pointercancel\", onPointerUp);\n\n    return () => {\n      window.cancelAnimationFrame(rafId);\n      resizeObserver.disconnect();\n      themeObserver.disconnect();\n      canvas.removeEventListener(\"pointerdown\", onPointerDown);\n      canvas.removeEventListener(\"pointermove\", onPointerMove);\n      canvas.removeEventListener(\"pointerup\", onPointerUp);\n      canvas.removeEventListener(\"pointercancel\", onPointerUp);\n    };\n  }, [prefersReducedMotion]);\n\n  return (\n    <section className=\"relative w-full overflow-hidden bg-background text-foreground\">\n      <div className=\"mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 py-16 sm:px-10 sm:py-24 lg:grid-cols-12 lg:px-12\">\n        <div className=\"lg:col-span-6\">\n          <motion.div\n            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}\n            animate={{ opacity: 1, y: 0 }}\n            transition={{ duration: 0.45 }}\n            className=\"inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground\"\n          >\n            <Globe2 className=\"h-3.5 w-3.5 text-brand\" aria-hidden=\"true\" />\n            <span>{badge}</span>\n          </motion.div>\n\n          <motion.h1\n            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}\n            animate={{ opacity: 1, y: 0 }}\n            transition={{ duration: 0.5, delay: 0.06 }}\n            className=\"mt-6 text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-foreground sm:text-5xl lg:text-[3.5rem]\"\n          >\n            {headline}\n          </motion.h1>\n\n          <motion.p\n            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}\n            animate={{ opacity: 1, y: 0 }}\n            transition={{ duration: 0.5, delay: 0.12 }}\n            className=\"mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg\"\n          >\n            {description}\n          </motion.p>\n\n          <div className=\"mt-8 flex flex-wrap items-center gap-3.5\">\n            <a\n              href={primaryCtaHref}\n              className=\"group inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90\"\n            >\n              {primaryCtaLabel}\n              <ArrowRight\n                className=\"h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5\"\n                aria-hidden=\"true\"\n              />\n            </a>\n            <a\n              href={secondaryCtaHref}\n              className=\"inline-flex items-center rounded-lg border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted\"\n            >\n              {secondaryCtaLabel}\n            </a>\n          </div>\n\n          <div className=\"mt-10 grid grid-cols-2 gap-3 border-t border-border pt-6 sm:max-w-md\">\n            {regions.map((item) => (\n              <div\n                key={item.region}\n                className=\"flex items-center justify-between rounded-lg border border-border bg-card px-3 py-2 text-xs\"\n              >\n                <span className=\"truncate text-muted-foreground\">{item.region}</span>\n                <span className=\"ml-2 shrink-0 font-mono font-medium text-brand\">\n                  {item.latency}\n                </span>\n              </div>\n            ))}\n          </div>\n        </div>\n\n        {/* Canvas2D Dotted Globe */}\n        <div className=\"lg:col-span-6\">\n          <div\n            ref={containerRef}\n            className=\"relative mx-auto aspect-square w-full max-w-[440px]\"\n          >\n            <canvas\n              ref={canvasRef}\n              className=\"h-full w-full cursor-grab touch-none active:cursor-grabbing\"\n              aria-label=\"Interactive rotating dotted globe showing global edge nodes\"\n              role=\"img\"\n            />\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default HeroGlobeShowcase;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

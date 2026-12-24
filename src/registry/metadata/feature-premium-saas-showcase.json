@@ -1,0 +1,45 @@
+{
+  "slug": "feature-premium-saas-showcase",
+  "title": "Tabbed Premium SaaS Showcase",
+  "exportName": "FeaturePremiumSaasShowcase",
+  "description": "High-craft tabbed SaaS product showcase switching copy, checklist bullets, KPI metrics, and 3:2 visual plates with spring pill motion.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["features", "saas", "tabs", "showcase", "interactive", "framer-motion"],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/workflow-canvas.svg",
+    "/media/features/analytics-dashboard.svg",
+    "/media/features/design-tokens.svg"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Platform Showcase\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Built for product teams...\"", "description": "Main section heading." },
+    { "name": "tabs", "type": "SaasShowcaseTab[]", "defaultValue": "DEFAULT_TABS", "description": "Selectable platform tabs with copy, bullets, KPI, and SVG plate." }
+  ],
+  "usageSnippet": "import { FeaturePremiumSaasShowcase } from \"@/registry/components/feature-premium-saas-showcase\";\n\nexport default function Demo() {\n  return <FeaturePremiumSaasShowcase />;\n}",
+  "seo": {
+    "title": "Tabbed Premium SaaS Showcase — Tenon UI",
+    "description": "Interactive React and Tailwind v4 tabbed SaaS feature showcase with spring pill switcher, animated checklist details, KPI metric, and crisp 3:2 UI plates.",
+    "keywords": ["saas feature showcase", "tabbed product section", "framer motion tabs", "tailwind saas ui", "product demo section"]
+  },
+  "relatedSlugs": ["feature-capability-rail", "feature-horizontal-chapters", "hero-image-bottom", "bento-grid-default"],
+  "promptSpec": {
+    "purpose": "Present three flagship SaaS pillars inside one interactive frame combining benefits, proof metrics, and high-res UI illustrations.",
+    "visualMood": "Refined Linear-grade product clarity using hairline card containers, subtle muted tab tracks, and calm signal-indigo accents.",
+    "layoutStructure": "Max-w-6xl split header (heading left, segmented tablist right) above a rounded card splitting 5 cols narrative/bullets/metric and 7 cols 3:2 visual plate.",
+    "typographyAndColor": "Semantic tokens with brand icons and links, tabular-nums KPI callout, and elevated active tab card.",
+    "motionSpec": "Shared layoutId spring pill indicator plus AnimatePresence mode=wait crossfade/y panel transition; honors useReducedMotion.",
+    "responsiveBehavior": "Stacks narrative above preview frame on mobile/tablet below lg.",
+    "adaptationNotes": "Swap SVG plates for dark/light product screenshots using CSS theme visibility classes.",
+    "customizationHooks": ["Add keyboard arrow navigation across role=tab buttons", "Auto-advance tabs with pause-on-hover", "Embed live mini-widgets instead of static plates"]
+  }
+}

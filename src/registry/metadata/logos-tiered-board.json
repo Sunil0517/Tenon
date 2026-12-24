@@ -1,0 +1,89 @@
+{
+  "slug": "logos-tiered-board",
+  "title": "Tiered Partner Board",
+  "exportName": "LogosTieredBoard",
+  "description": "Structured partner board grouping Founding Partners, Technology Allies, and Community Sponsors into tiered rows with hairline rules.",
+  "category": "logo-clouds",
+  "family": "Social Proof & Conversion",
+  "tags": ["partners", "sponsors", "tiered", "logo-cloud", "server-component", "directory"],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/logos/meridian.svg",
+    "/media/logos/northwind.svg",
+    "/media/logos/halcyon.svg",
+    "/media/logos/kestrel.svg",
+    "/media/logos/gridline.svg",
+    "/media/logos/ledgerly.svg",
+    "/media/logos/quarry.svg",
+    "/media/logos/fieldnote.svg",
+    "/media/logos/trellis.svg",
+    "/media/logos/pebble.svg",
+    "/media/logos/bramble.svg",
+    "/media/logos/cairn.svg",
+    "/media/logos/lumen.svg",
+    "/media/logos/sable.svg",
+    "/media/logos/harbor.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Partner directory\"",
+      "description": "Short uppercase mono label above the board title."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Backed by an independent ecosystem\"",
+      "description": "Primary heading describing the tiered partner program."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Organized by commitment tier across founding infrastructure partners, technology allies, and community sponsors.\"",
+      "description": "Introductory sentence below the main heading."
+    },
+    {
+      "name": "tiers",
+      "type": "PartnerTier[]",
+      "defaultValue": "3 default tiers totaling 15 SVG partner marks",
+      "description": "Ordered tier definitions each specifying label, description, size scale (lg, md, sm), and partners."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional extra Tailwind classes merged on the outer section."
+    }
+  ],
+  "usageSnippet": "import { LogosTieredBoard } from \"@/components/logos-tiered-board\";\n\nexport default function Page() {\n  return <LogosTieredBoard />;\n}",
+  "seo": {
+    "title": "Tiered Partner Logo Board | Tenon UI",
+    "description": "Structured partner logo board organizing Founding Partners, Technology Allies, and Community Sponsors into clean tiered rows with hairline rules.",
+    "keywords": ["tiered sponsor board", "partner logo grid", "conference sponsors", "open source backers"]
+  },
+  "relatedSlugs": ["logos-split", "integrations-grid", "logos-cloud-default"],
+  "promptSpec": {
+    "purpose": "Present sponsors, investors, or ecosystem partners in clear visual hierarchy where tile scale and row prominence reflect commitment level.",
+    "visualMood": "Swiss editorial, methodical, transparent, and trustworthy with crisp horizontal ledger rules.",
+    "layoutStructure": "Editorial header above stacked border-y tier rows; each row puts tier label and description in 3 left columns and a rounded gap-px logo grid in 9 right columns scaled across lg (3-col), md (4-col), and sm (4-col x 2).",
+    "typographyAndColor": "Semantic hairline rules and bg-card tiles pair with dark:invert monochrome SVG wordmarks scaled proportionally by tier (h-7, h-6, h-5) and optional mono role labels on Founding Partners.",
+    "motionSpec": "Static Server Component with zero JS runtime; lightweight CSS hover shifts brighten logo opacity and tint tile surfaces.",
+    "responsiveBehavior": "Stacks tier headers neatly above their respective logo grids below lg; Founding rows reflow 3-to-1 on narrow phones while Allies and Sponsors cleanly wrap into 2-column grids.",
+    "adaptationNotes": "Ideal for open-source sponsor walls, conference partner pages, accelerator cohorts, or investor directories.",
+    "customizationHooks": [
+      "Extend TIER_GRID_CLASSES, TIER_CELL_CLASSES, and TIER_IMG_CLASSES for a fourth micro-tier.",
+      "Add optional role captions to Allies or Sponsors to clarify focus areas.",
+      "Wrap partner cells in anchor links to navigate to sponsor announcements.",
+      "Adjust lg:col-span-3 / lg:col-span-9 ratio if tier descriptions need wider measure."
+    ]
+  }
+}

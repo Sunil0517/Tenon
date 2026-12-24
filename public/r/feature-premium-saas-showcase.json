@@ -1,0 +1,90 @@
+{
+  "slug": "feature-premium-saas-showcase",
+  "title": "Tabbed Premium SaaS Showcase",
+  "exportName": "FeaturePremiumSaasShowcase",
+  "description": "High-craft tabbed SaaS product showcase switching copy, checklist bullets, KPI metrics, and 3:2 visual plates with spring pill motion.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "features",
+    "saas",
+    "tabs",
+    "showcase",
+    "interactive",
+    "framer-motion"
+  ],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/workflow-canvas.svg",
+    "/media/features/analytics-dashboard.svg",
+    "/media/features/design-tokens.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Platform Showcase\"",
+      "description": "Uppercase eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Built for product teams...\"",
+      "description": "Main section heading."
+    },
+    {
+      "name": "tabs",
+      "type": "SaasShowcaseTab[]",
+      "defaultValue": "DEFAULT_TABS",
+      "description": "Selectable platform tabs with copy, bullets, KPI, and SVG plate."
+    }
+  ],
+  "usageSnippet": "import { FeaturePremiumSaasShowcase } from \"@/registry/components/feature-premium-saas-showcase\";\n\nexport default function Demo() {\n  return <FeaturePremiumSaasShowcase />;\n}",
+  "seo": {
+    "title": "Tabbed Premium SaaS Showcase — Tenon UI",
+    "description": "Interactive React and Tailwind v4 tabbed SaaS feature showcase with spring pill switcher, animated checklist details, KPI metric, and crisp 3:2 UI plates.",
+    "keywords": [
+      "saas feature showcase",
+      "tabbed product section",
+      "framer motion tabs",
+      "tailwind saas ui",
+      "product demo section"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-capability-rail",
+    "feature-horizontal-chapters",
+    "hero-image-bottom",
+    "bento-grid-default"
+  ],
+  "promptSpec": {
+    "purpose": "Present three flagship SaaS pillars inside one interactive frame combining benefits, proof metrics, and high-res UI illustrations.",
+    "visualMood": "Refined Linear-grade product clarity using hairline card containers, subtle muted tab tracks, and calm signal-indigo accents.",
+    "layoutStructure": "Max-w-6xl split header (heading left, segmented tablist right) above a rounded card splitting 5 cols narrative/bullets/metric and 7 cols 3:2 visual plate.",
+    "typographyAndColor": "Semantic tokens with brand icons and links, tabular-nums KPI callout, and elevated active tab card.",
+    "motionSpec": "Shared layoutId spring pill indicator plus AnimatePresence mode=wait crossfade/y panel transition; honors useReducedMotion.",
+    "responsiveBehavior": "Stacks narrative above preview frame on mobile/tablet below lg.",
+    "adaptationNotes": "Swap SVG plates for dark/light product screenshots using CSS theme visibility classes.",
+    "customizationHooks": [
+      "Add keyboard arrow navigation across role=tab buttons",
+      "Auto-advance tabs with pause-on-hover",
+      "Embed live mini-widgets instead of static plates"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { ArrowUpRight, CheckCircle2, Layers, Shield, Zap } from \"lucide-react\";\n\nexport interface SaasShowcaseTab {\n  id: string;\n  label: string;\n  eyebrow: string;\n  title: string;\n  description: string;\n  bullets: string[];\n  metricValue: string;\n  metricLabel: string;\n  imageSrc: string;\n  imageAlt: string;\n}\n\nexport interface FeaturePremiumSaasShowcaseProps {\n  eyebrow?: string;\n  heading?: string;\n  tabs?: SaasShowcaseTab[];\n  className?: string;\n}\n\nconst DEFAULT_TABS: SaasShowcaseTab[] = [\n  {\n    id: \"workflows\",\n    label: \"Workflows\",\n    eyebrow: \"Orchestration\",\n    title: \"Automate multi-step approvals with full audit clarity\",\n    description:\n      \"Compose conditional triggers, retries, and role checks visually while exporting clean version-controlled definitions for review.\",\n    bullets: [\"Zero-downtime deploys\", \"Branch-level dry runs\", \"Instant rollback snapshots\"],\n    metricValue: \"4.2×\",\n    metricLabel: \"Faster release throughput\",\n    imageSrc: \"/media/features/workflow-canvas.svg\",\n    imageAlt: \"Node-based automation canvas connecting approval triggers and notifications\",\n  },\n  {\n    id: \"analytics\",\n    label: \"Analytics\",\n    eyebrow: \"Observability\",\n    title: \"Real-time cohort visibility inside a single quiet dashboard\",\n    description:\n      \"Track activation funnels, retention curves, and latency percentiles side by side without switching across five disconnected tools.\",\n    bullets: [\"Sub-second query caching\", \"Custom SLA alerts\", \"CSV & JSON scheduled exports\"],\n    metricValue: \"38 ms\",\n    metricLabel: \"Median dashboard query\",\n    imageSrc: \"/media/features/analytics-dashboard.svg\",\n    imageAlt: \"SaaS analytics dashboard displaying retention curves and revenue KPIs\",\n  },\n  {\n    id: \"tokens\",\n    label: \"Design Tokens\",\n    eyebrow: \"Consistency\",\n    title: \"Keep web, docs, and product surfaces synced automatically\",\n    description:\n      \"Publish semantic color, spacing, and typography tokens directly from one source so dark mode parity holds across every squad.\",\n    bullets: [\"WCAG AA automated audits\", \"GitHub PR preview diffs\", \"Multi-brand CSS layers\"],\n    metricValue: \"99.4%\",\n    metricLabel: \"Token parity coverage\",\n    imageSrc: \"/media/features/design-tokens.svg\",\n    imageAlt: \"Design token matrix showing light and dark surface contrast swatches\",\n  },\n];\n\nconst EASE_OUT = [0.22, 1, 0.36, 1] as const;\n\nexport function FeaturePremiumSaasShowcase({\n  eyebrow = \"Platform Showcase\",\n  heading = \"Built for product teams that sweat the last ten percent\",\n  tabs = DEFAULT_TABS,\n  className = \"\",\n}: FeaturePremiumSaasShowcaseProps) {\n  const [activeId, setActiveId] = useState<string>(tabs[0]?.id ?? \"\");\n  const prefersReduced = useReducedMotion() ?? false;\n  const active = tabs.find((t) => t.id === activeId) ?? tabs[0];\n\n  if (!active) return null;\n\n  return (\n    <section className={`w-full bg-background py-20 text-foreground sm:py-28 ${className}`}>\n      <div className=\"mx-auto max-w-6xl px-6 sm:px-8\">\n        <div className=\"flex flex-col gap-6 md:flex-row md:items-end md:justify-between\">\n          <div className=\"max-w-2xl\">\n            <p className=\"font-mono text-xs uppercase tracking-[0.18em] text-brand\">\n              {eyebrow}\n            </p>\n            <h2 className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\">\n              {heading}\n            </h2>\n          </div>\n\n          <div\n            className=\"inline-flex w-fit flex-wrap gap-1 rounded-xl border border-border bg-muted/60 p-1\"\n            role=\"tablist\"\n            aria-label=\"Platform capabilities\"\n          >\n            {tabs.map((tab, idx) => {\n              const selected = tab.id === active.id;\n              return (\n                <button\n                  key={tab.id}\n                  type=\"button\"\n                  role=\"tab\"\n                  aria-selected={selected}\n                  onClick={() => setActiveId(tab.id)}\n                  className={`relative rounded-lg px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${\n                    selected ? \"text-foreground\" : \"text-muted-foreground hover:text-foreground\"\n                  }`}\n                >\n                  {selected && (\n                    <motion.span\n                      layoutId=\"saas-showcase-pill\"\n                      transition={\n                        prefersReduced\n                          ? { duration: 0.01 }\n                          : { type: \"spring\", stiffness: 380, damping: 32 }\n                      }\n                      className=\"absolute inset-0 rounded-lg border border-border bg-card shadow-xs\"\n                    />\n                  )}\n                  <span className=\"relative z-10 inline-flex items-center gap-1.5\">\n                    {idx === 0 ? (\n                      <Zap className=\"h-3.5 w-3.5 text-brand\" aria-hidden=\"true\" />\n                    ) : idx === 1 ? (\n                      <Layers className=\"h-3.5 w-3.5 text-brand\" aria-hidden=\"true\" />\n                    ) : (\n                      <Shield className=\"h-3.5 w-3.5 text-brand\" aria-hidden=\"true\" />\n                    )}\n                    {tab.label}\n                  </span>\n                </button>\n              );\n            })}\n          </div>\n        </div>\n\n        <div className=\"mt-10 overflow-hidden rounded-2xl border border-border bg-card shadow-sm\">\n          <AnimatePresence mode=\"wait\">\n            <motion.div\n              key={active.id}\n              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}\n              animate={{ opacity: 1, y: 0 }}\n              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -10 }}\n              transition={prefersReduced ? { duration: 0.01 } : { duration: 0.28, ease: EASE_OUT }}\n              className=\"grid gap-8 p-6 sm:p-10 lg:grid-cols-12 lg:items-center lg:gap-12\"\n            >\n              <div className=\"lg:col-span-5\">\n                <p className=\"font-mono text-[11px] uppercase tracking-[0.16em] text-brand\">\n                  {active.eyebrow}\n                </p>\n                <h3 className=\"mt-3 text-2xl font-semibold tracking-tight text-card-foreground sm:text-[1.75rem] sm:leading-[1.2]\">\n                  {active.title}\n                </h3>\n                <p className=\"mt-4 text-sm leading-relaxed text-muted-foreground sm:text-[15px]\">\n                  {active.description}\n                </p>\n\n                <ul className=\"mt-6 space-y-2.5\">\n                  {active.bullets.map((b) => (\n                    <li key={b} className=\"flex items-center gap-2.5 text-sm text-foreground\">\n                      <CheckCircle2 className=\"h-4 w-4 shrink-0 text-brand\" aria-hidden=\"true\" />\n                      <span>{b}</span>\n                    </li>\n                  ))}\n                </ul>\n\n                <div className=\"mt-8 flex items-end justify-between border-t border-border pt-6\">\n                  <div>\n                    <p className=\"text-3xl font-semibold tracking-tight tabular-nums text-foreground\">\n                      {active.metricValue}\n                    </p>\n                    <p className=\"mt-0.5 text-xs text-muted-foreground\">{active.metricLabel}</p>\n                  </div>\n                  <a\n                    href={`#${active.id}`}\n                    className=\"inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline underline-offset-4\"\n                  >\n                    Learn more\n                    <ArrowUpRight className=\"h-4 w-4\" aria-hidden=\"true\" />\n                  </a>\n                </div>\n              </div>\n\n              <div className=\"overflow-hidden rounded-xl border border-border bg-muted/40 lg:col-span-7\">\n                <div className=\"aspect-[3/2] w-full overflow-hidden\">\n                  <img\n                    src={active.imageSrc}\n                    alt={active.imageAlt}\n                    loading=\"lazy\"\n                    className=\"h-full w-full object-cover\"\n                  />\n                </div>\n              </div>\n            </motion.div>\n          </AnimatePresence>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default FeaturePremiumSaasShowcase;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

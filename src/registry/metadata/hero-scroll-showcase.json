@@ -1,0 +1,56 @@
+{
+  "slug": "hero-scroll-showcase",
+  "title": "Pinned Scroll Showcase Hero",
+  "exportName": "HeroScrollShowcase",
+  "description": "Two-column scroll-linked hero pairing a sticky headline, CTAs, and progress rail with rising stacked visual preview cards driven by Framer Motion useScroll.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["scroll", "sticky", "showcase", "split", "cards", "animated"],
+  "featured": false,
+  "trending": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/heroes/hero-02.webp",
+    "/media/heroes/hero-04.webp",
+    "/media/heroes/hero-06.webp"
+  ],
+  "props": [
+    { "name": "badge", "type": "string", "defaultValue": "\"Canopy Workspace\"", "description": "Icon pill displayed above the pinned headline." },
+    { "name": "headline", "type": "string", "defaultValue": "\"Write calmly. Review together. Ship without thrash.\"", "description": "Sticky left-column display heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"A quiet document operating system...\"", "description": "Supporting summary below the headline." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Create workspace\"", "description": "Primary action button label." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#create\"", "description": "Primary button URL." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"See templates\"", "description": "Secondary action button label." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#templates\"", "description": "Secondary button URL." },
+    { "name": "cards", "type": "ScrollShowcaseCard[]", "defaultValue": "[3 visual showcase cards]", "description": "Right-column stacked cards animated subtly on vertical scroll." }
+  ],
+  "usageSnippet": "import HeroScrollShowcase from \"@/registry/components/hero-scroll-showcase\";\n\nexport default function Page() {\n  return <HeroScrollShowcase badge=\"Async Docs\" />;\n}",
+  "seo": {
+    "title": "Pinned Scroll Showcase Hero — Tenon UI",
+    "description": "Two-part scroll-linked React and Tailwind v4 hero pairing sticky headline and CTAs with rising stacked preview cards using Framer Motion useScroll.",
+    "keywords": ["scroll showcase hero", "sticky split hero", "framer motion useScroll", "stacked cards hero", "saas storytelling hero"]
+  },
+  "relatedSlugs": ["hero-scroll-perspective", "hero-tablet-scroll", "feature-pinned-chapters"],
+  "promptSpec": {
+    "purpose": "Walk visitors through three sequential product pillars inside an editorial hero without forcing clicks or tab switching.",
+    "visualMood": "Calm, editorial, purposeful productivity SaaS with generous vertical breathing room and crisp card shadows.",
+    "layoutStructure": "12-column split using overflow-x-clip so the left 5-column intro stays sticky while 3 rounded-3xl 16:10 cards scroll past in the right 7 columns.",
+    "typographyAndColor": "Balanced display sans heading, monospace eyebrow indexes and tour counter, hairline progress bar, and semantic Tailwind v4 tokens.",
+    "motionSpec": "useScroll + useTransform smoothly shifts each card vertically and subtly scales from 0.96 -> 1 while updating the left progress hairline; static under prefers-reduced-motion.",
+    "responsiveBehavior": "Unpins automatically below lg and renders a clean vertical stack of headline followed by full-width showcase cards.",
+    "adaptationNotes": "Avoid wrapping this component in an ancestor with overflow: hidden or CSS sticky positioning will be disabled on desktop.",
+    "customizationHooks": [
+      "Add or remove showcase cards to tighten or extend the narrative tour",
+      "Swap static hero images for embedded UI mockups inside each card header",
+      "Adjust vertical translate offsets for subtler or more pronounced parallax drift",
+      "Link each card directly to dedicated feature deep-dive pages"
+    ]
+  }
+}

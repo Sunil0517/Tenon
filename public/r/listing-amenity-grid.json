@@ -1,0 +1,84 @@
+{
+  "slug": "listing-amenity-grid",
+  "title": "Property & Space Amenity Grid",
+  "exportName": "ListingAmenityGrid",
+  "description": "Four-column listing amenity checklist pairing crisp Lucide icon tiles, concise descriptions, and Included vs. Add-on status pills.",
+  "category": "articles-case-studies",
+  "family": "Dynamic & Media",
+  "tags": [
+    "listing",
+    "amenities",
+    "property",
+    "coworking",
+    "icons",
+    "grid"
+  ],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Workspace amenities\"",
+      "description": "Section title."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Everything required for...\"",
+      "description": "Short supporting copy."
+    },
+    {
+      "name": "amenities",
+      "type": "AmenityItem[]",
+      "defaultValue": "DEFAULT_AMENITIES",
+      "description": "List of amenity entries with included status."
+    }
+  ],
+  "usageSnippet": "import { ListingAmenityGrid } from \"@/registry/components/listing-amenity-grid\";\n\nexport default function Demo() {\n  return <ListingAmenityGrid />;\n}",
+  "seo": {
+    "title": "Property & Space Amenity Grid — Tenon UI",
+    "description": "Four-column React amenity grid for real estate, coworking, and hospitality listings with status badges and dark mode in Tailwind CSS v4.",
+    "keywords": [
+      "amenity grid ui",
+      "property listing amenities",
+      "tailwind icon checklist",
+      "coworking features react",
+      "nextjs listing"
+    ]
+  },
+  "relatedSlugs": [
+    "listing-detail",
+    "listing-grid",
+    "services-module-grid",
+    "feature-centered-grid"
+  ],
+  "promptSpec": {
+    "purpose": "Summarize physical space or rental perks clearly with immediate visual distinction between standard and optional add-ons.",
+    "visualMood": "Clean hospitality and workspace specification grid using soft card borders and subtle emerald availability badges.",
+    "layoutStructure": "Intro header above a 4-column responsive grid of rounded-2xl cards with icon chip, status badge, label, and short detail line.",
+    "typographyAndColor": "Semantic tokens, static Lucide icons colored with brand token, emerald/muted status pills with dark-mode overrides.",
+    "motionSpec": "Static Server Component with crisp border hover state.",
+    "responsiveBehavior": "Flows 1 column (mobile) → 2 columns (sm) → 4 columns (lg).",
+    "adaptationNotes": "Maintain explicit icon union switching so bundlers tree-shake unused icons cleanly.",
+    "customizationHooks": [
+      "Filter between Included and Add-on items",
+      "Add tooltip details for capacity or pricing",
+      "Pair directly below ListingDetail"
+    ]
+  },
+  "sourceCode": "import { Wifi, Coffee, Monitor, Sun, VolumeX, Bike, Clock, KeyRound } from \"lucide-react\";\n\nexport interface AmenityItem {\n  id: string;\n  icon: \"wifi\" | \"coffee\" | \"monitor\" | \"sun\" | \"quiet\" | \"bike\" | \"clock\" | \"key\";\n  label: string;\n  detail: string;\n  included: boolean;\n}\n\nexport interface ListingAmenityGridProps {\n  heading?: string;\n  subheading?: string;\n  amenities?: AmenityItem[];\n}\n\nconst DEFAULT_AMENITIES: AmenityItem[] = [\n  { id: \"a1\", icon: \"wifi\", label: \"Fiber Connectivity\", detail: \"Symmetric 2 Gbps redundant lines\", included: true },\n  { id: \"a2\", icon: \"monitor\", label: \"5K Reference Displays\", detail: \"Calibrated USB-C desks ready to plug in\", included: true },\n  { id: \"a3\", icon: \"quiet\", label: \"Acoustic Booths\", detail: \"Six private soundproof call rooms\", included: true },\n  { id: \"a4\", icon: \"coffee\", label: \"Espresso Bar\", detail: \"Single-origin beans roasted weekly\", included: true },\n  { id: \"a5\", icon: \"sun\", label: \"South-Facing Daylight\", detail: \"Floor-to-ceiling low-glare glazing\", included: true },\n  { id: \"a6\", icon: \"bike\", label: \"Indoor Bike Storage\", detail: \"Secured racks with repair stand\", included: true },\n  { id: \"a7\", icon: \"clock\", label: \"24/7 Keycard Access\", detail: \"Flexible hours for global teams\", included: true },\n  { id: \"a8\", icon: \"key\", label: \"Private Team Suites\", detail: \"Dedicated lockable offices for 4–18\", included: false },\n];\n\nfunction renderAmenityIcon(icon: AmenityItem[\"icon\"]) {\n  const cls = \"h-5 w-5 text-brand\";\n  switch (icon) {\n    case \"wifi\":\n      return <Wifi className={cls} aria-hidden=\"true\" />;\n    case \"coffee\":\n      return <Coffee className={cls} aria-hidden=\"true\" />;\n    case \"monitor\":\n      return <Monitor className={cls} aria-hidden=\"true\" />;\n    case \"sun\":\n      return <Sun className={cls} aria-hidden=\"true\" />;\n    case \"quiet\":\n      return <VolumeX className={cls} aria-hidden=\"true\" />;\n    case \"bike\":\n      return <Bike className={cls} aria-hidden=\"true\" />;\n    case \"clock\":\n      return <Clock className={cls} aria-hidden=\"true\" />;\n    case \"key\":\n      return <KeyRound className={cls} aria-hidden=\"true\" />;\n  }\n}\n\nexport function ListingAmenityGrid({\n  heading = \"Workspace amenities\",\n  subheading = \"Everything required for focused deep work, team offsites, and long studio sessions.\",\n  amenities = DEFAULT_AMENITIES,\n}: ListingAmenityGridProps) {\n  return (\n    <section className=\"w-full bg-background py-16 text-foreground md:py-24\">\n      <div className=\"mx-auto max-w-6xl px-6\">\n        <div className=\"mb-10 max-w-2xl space-y-2\">\n          <p className=\"text-xs font-medium tracking-wider text-brand uppercase\">\n            Included Amenities\n          </p>\n          <h2 className=\"text-3xl font-semibold tracking-tight md:text-4xl\">\n            {heading}\n          </h2>\n          <p className=\"text-sm leading-relaxed text-muted-foreground sm:text-base\">\n            {subheading}\n          </p>\n        </div>\n\n        <div className=\"grid gap-4 sm:grid-cols-2 lg:grid-cols-4\">\n          {amenities.map((item) => (\n            <div\n              key={item.id}\n              className=\"flex flex-col rounded-2xl border border-border bg-card p-5 transition-colors hover:border-foreground/30\"\n            >\n              <div className=\"flex items-start justify-between gap-3\">\n                <span className=\"inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-muted/60\">\n                  {renderAmenityIcon(item.icon)}\n                </span>\n                <span\n                  className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${\n                    item.included\n                      ? \"bg-emerald-500/10 text-emerald-700 dark:text-emerald-400\"\n                      : \"bg-muted text-muted-foreground\"\n                  }`}\n                >\n                  {item.included ? \"Included\" : \"Add-on\"}\n                </span>\n              </div>\n              <h3 className=\"mt-4 text-sm font-semibold text-card-foreground\">\n                {item.label}\n              </h3>\n              <p className=\"mt-1 text-xs leading-relaxed text-muted-foreground\">\n                {item.detail}\n              </p>\n            </div>\n          ))}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default ListingAmenityGrid;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "feature-interactive-timeline",
+  "title": "Interactive Milestone Timeline",
+  "exportName": "FeatureInteractiveTimeline",
+  "description": "Clickable milestone timeline with an animated progress rail switching feature summary cards, metrics, and local illustrations smoothly.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["timeline", "milestones", "roadmap", "animate-presence", "interactive", "progress"],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/design-tokens.svg",
+    "/media/features/workflow-canvas.svg",
+    "/media/features/feature-06.webp",
+    "/media/features/global-latency.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Roadmap & Rollout\"",
+      "description": "Uppercase eyebrow label rendered above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Track how capabilities unfold over time\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Click any milestone along the timeline...\"",
+      "description": "Short supporting paragraph below the heading."
+    },
+    {
+      "name": "milestones",
+      "type": "TimelineMilestone[]",
+      "defaultValue": "DEFAULT_MILESTONES",
+      "description": "Ordered milestones containing phase, dateLabel, title, summary, deliverables, metric, and local media path."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional CSS classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { FeatureInteractiveTimeline } from \"@/registry/components/feature-interactive-timeline\";\n\nexport default function RoadmapSection() {\n  return (\n    <FeatureInteractiveTimeline\n      eyebrow=\"Rollout Plan\"\n      heading=\"From foundation to global edge\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Interactive Feature Milestone Timeline Section",
+    "description": "Switch through product roadmap milestones on an animated timeline bar paired with rich summary cards, key metrics, and local illustrations.",
+    "keywords": [
+      "interactive timeline react",
+      "feature roadmap component",
+      "animate presence milestone switcher",
+      "tailwind v4 timeline section",
+      "product launch timeline ui"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-horizontal-chapters",
+    "feature-dot-navigation-scroll",
+    "feature-card-carousel"
+  ],
+  "promptSpec": {
+    "purpose": "Present a four-phase product journey or rollout sequence on an interactive timeline where clicking nodes swaps detailed summary cards and visuals.",
+    "visualMood": "Structured, forward-looking editorial aesthetic with numbered node pills, a crisp indigo progress connector, and clean 3:2 media frames.",
+    "layoutStructure": "Header sits above a horizontal 4-column milestone bar with an animated connecting line. Below, a 12-column card places the illustration on the left (6 columns) and deliverables, badge, and impact metric on the right (6 columns).",
+    "typographyAndColor": "Semantic Tailwind v4 tokens (`bg-background`, `bg-card`, `bg-accent`, `bg-brand`, `border-border`, `text-foreground`) provide clean hierarchy and seamless `.dark` mode parity.",
+    "motionSpec": "The timeline progress bar smoothly expands toward the active node while `AnimatePresence` fades and lifts the summary panel between milestones. Respects `useReducedMotion()` throughout.",
+    "responsiveBehavior": "On mobile and tablet, the horizontal connecting line hides and milestones transform into crisp selectable bordered cards in a 1- or 2-column grid above the stacked summary card.",
+    "adaptationNotes": "Use 3 to 5 milestones to preserve comfortable horizontal spacing on desktop. Replace `image` paths with 3:2 screenshots or photos under `public/media/`.",
+    "customizationHooks": [
+      "Customize milestones, dates, and deliverables via the `milestones` prop",
+      "Swap node numbers for Lucide icons or checkmarks on completed phases",
+      "Change the card split order by flipping the image column classes",
+      "Wire `activeIndex` to a URL hash or parent controller"
+    ]
+  }
+}

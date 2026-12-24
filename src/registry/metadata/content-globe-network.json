@@ -1,0 +1,42 @@
+{
+  "slug": "content-globe-network",
+  "title": "Dotted Canvas Globe Network Section",
+  "exportName": "ContentGlobeNetwork",
+  "description": "Zero-dependency rotating Canvas2D dotted sphere with glowing indigo mesh arcs paired beside edge latency KPI cards.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": ["globe", "network", "canvas", "map", "latency", "edge"],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Global Network\"", "description": "Small uppercase label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Routed close to every user...\"", "description": "Primary section headline." },
+    { "name": "description", "type": "string", "defaultValue": "\"Requests automatically terminate...\"", "description": "Supporting narrative paragraph." },
+    { "name": "metrics", "type": "GlobeHubMetric[]", "defaultValue": "DEFAULT_METRICS", "description": "Four KPI summary cards." }
+  ],
+  "usageSnippet": "import { ContentGlobeNetwork } from \"@/registry/components/content-globe-network\";\n\nexport default function Demo() {\n  return <ContentGlobeNetwork />;\n}",
+  "seo": {
+    "title": "Dotted Canvas Globe Network Section — Tenon UI",
+    "description": "Zero-dependency rotating 3D dotted globe built with pure Canvas2D, indigo hub arcs, and edge KPI tiles in React and Tailwind CSS v4.",
+    "keywords": ["canvas globe react", "dotted sphere network", "edge latency section", "tailwind globe ui", "nextjs globe"]
+  },
+  "relatedSlugs": ["interactive-globe", "content-world-map", "dotted-world-map", "map-location-finder"],
+  "promptSpec": {
+    "purpose": "Illustrate global edge infrastructure, distributed CDNs, or international availability with zero heavy WebGL packages.",
+    "visualMood": "Precision technical telemetry pairing a calm monochrome Fibonacci-dot sphere with crisp indigo hub arcs.",
+    "layoutStructure": "12-column split: left text block with 2×2 KPI metric cards; right circular framed Canvas2D rotating globe.",
+    "typographyAndColor": "Automatic .dark inspection in canvas renderer, tabular KPI numerals, semantic card tokens.",
+    "motionSpec": "Smooth 60fps Y-axis rotation via requestAnimationFrame; renders single static frame under prefers-reduced-motion.",
+    "responsiveBehavior": "Globe scales cleanly from 300px on phones to 380px on sm+.",
+    "adaptationNotes": "Cancels RAF cleanly on unmount and uses Fibonacci lattice distribution for even point density.",
+    "customizationHooks": ["Replace hub index modulo with real lat/lon coordinates", "Add drag-to-rotate pointer controls", "Swap indigo arc stroke to match brand"]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "slug": "newsletter-centered-card",
+  "title": "Centered Dot-Grid Newsletter Card",
+  "exportName": "NewsletterCenteredCard",
+  "description": "Centered newsletter signup card with dot-grid backdrop, email validation, accessible error message, and confirmation pill.",
+  "category": "forms-newsletters",
+  "family": "Social Proof & Conversion",
+  "tags": ["newsletter", "signup", "centered", "email", "dot-grid", "validation"],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Weekly Dispatch\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"UI patterns worth reading...\"", "description": "Card heading." },
+    { "name": "placeholder", "type": "string", "defaultValue": "\"you@domain.com\"", "description": "Email input placeholder." },
+    { "name": "buttonLabel", "type": "string", "defaultValue": "\"Subscribe\"", "description": "Submit button label." },
+    { "name": "footnote", "type": "string", "defaultValue": "\"Joined by 14,000+...\"", "description": "Social proof and unsubscribe note." }
+  ],
+  "usageSnippet": "import { NewsletterCenteredCard } from \"@/registry/components/newsletter-centered-card\";\n\nexport default function Demo() {\n  return <NewsletterCenteredCard />;\n}",
+  "seo": {
+    "title": "Centered Dot-Grid Newsletter Card — Tenon UI",
+    "description": "Clean React and Tailwind v4 centered newsletter signup card with subtle dot-grid texture, inline email validation, and dark mode support.",
+    "keywords": ["newsletter signup card", "tailwind newsletter", "email capture ui", "centered subscribe box", "nextjs newsletter"]
+  },
+  "relatedSlugs": ["newsletter-side-by-side", "newsletter-features-default", "cta-lead-magnet", "footer-wordmark-newsletter"],
+  "promptSpec": {
+    "purpose": "Grow blog, release-note, or developer newsletter readership with a focused low-friction inline signup card.",
+    "visualMood": "Crisp developer dispatch card combining subtle dot-grid texture, rounded brand icon chip, and calm centered form.",
+    "layoutStructure": "Max-w-3xl rounded-2xl card containing icon chip, eyebrow, heading, copy, max-w-md inline email+button form, and trust footnote.",
+    "typographyAndColor": "Semantic tokens with brand accent chip and emerald confirmation badge post-submit.",
+    "motionSpec": "Minimal CSS hover/focus transitions; zero animation library dependency.",
+    "responsiveBehavior": "Stacks email input and button vertically on mobile and side-by-side from sm+.",
+    "adaptationNotes": "Note sr-only label for screen-reader accessibility on the compact inline input.",
+    "customizationHooks": ["Connect to ConvertKit, Buttondown, or Resend API", "Replace dot-grid class with radial gradient glow", "Add latest issue preview link below footnote"]
+  }
+}

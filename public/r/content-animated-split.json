@@ -1,0 +1,112 @@
+{
+  "slug": "content-animated-split",
+  "title": "Masked Editorial Animated Split",
+  "exportName": "ContentAnimatedSplit",
+  "description": "Two-column editorial split pairing staggered copy, KPI stats, and CTA with a clip-path masked studio image reveal.",
+  "category": "content-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "split",
+    "editorial",
+    "clip-path",
+    "reveal",
+    "framer-motion",
+    "storytelling"
+  ],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/features/feature-01.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Editorial Note\"",
+      "description": "Small uppercase eyebrow."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Quiet structure gives bold ideas...\"",
+      "description": "Display section heading."
+    },
+    {
+      "name": "paragraphs",
+      "type": "string[]",
+      "defaultValue": "2 paragraphs",
+      "description": "Body paragraphs staggered on reveal."
+    },
+    {
+      "name": "stats",
+      "type": "SplitStat[]",
+      "defaultValue": "2 metrics",
+      "description": "Compact hairline-separated metric pair."
+    },
+    {
+      "name": "ctaLabel",
+      "type": "string",
+      "defaultValue": "\"Read the case study\"",
+      "description": "Action button label."
+    },
+    {
+      "name": "imageSrc",
+      "type": "string",
+      "defaultValue": "\"/media/features/feature-01.webp\"",
+      "description": "Local 4:3 visual plate path."
+    },
+    {
+      "name": "imagePosition",
+      "type": "\"left\" | \"right\"",
+      "defaultValue": "\"right\"",
+      "description": "Alternates media placement on desktop."
+    }
+  ],
+  "usageSnippet": "import { ContentAnimatedSplit } from \"@/registry/components/content-animated-split\";\n\nexport default function Demo() {\n  return <ContentAnimatedSplit imagePosition=\"right\" />;\n}",
+  "seo": {
+    "title": "Masked Editorial Animated Split — Tenon UI",
+    "description": "Two-column React and Tailwind v4 editorial split section featuring staggered typography, compact metrics, and a smooth clip-path masked image entrance.",
+    "keywords": [
+      "animated split section",
+      "clip path reveal",
+      "editorial 2 column",
+      "framer motion image reveal",
+      "tailwind split"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-split-default",
+    "content-sticky-default",
+    "content-depth-journey",
+    "cta-split-image"
+  ],
+  "promptSpec": {
+    "purpose": "Highlight a flagship product narrative or case study with alternating editorial pacing and smooth masked media reveal.",
+    "visualMood": "Calm architectural magazine split balancing generous negative space, crisp 4:3 photography, and subtle motion.",
+    "layoutStructure": "Max-w-6xl 12-column grid (6 cols staggered copy+stats+CTA, 6 cols rounded 4:3 image figure with caption); order flips cleanly via imagePosition prop.",
+    "typographyAndColor": "Semantic tokens with primary button fill, brand eyebrow, tabular-nums stats, and muted body/caption text.",
+    "motionSpec": "Staggered whileInView copy reveals paired with inset clipPath wipe (0.8s) and subtle image zoom settle (1.07 to 1, 0.95s); honors useReducedMotion.",
+    "responsiveBehavior": "Stacks cleanly on mobile with readable spacing and crisp 4:3 aspect ratio.",
+    "adaptationNotes": "Use imagePosition alternating left/right when chaining multiple split bands vertically.",
+    "customizationHooks": [
+      "Toggle imagePosition for zigzag editorial pacing",
+      "Hide stats array for simpler marketing stories",
+      "Swap button for subtle underlined text link"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport { ArrowRight } from \"lucide-react\";\n\nexport interface SplitStat {\n  value: string;\n  label: string;\n}\n\nexport interface ContentAnimatedSplitProps {\n  eyebrow?: string;\n  heading?: string;\n  paragraphs?: string[];\n  stats?: SplitStat[];\n  ctaLabel?: string;\n  ctaHref?: string;\n  imageSrc?: string;\n  imageAlt?: string;\n  imageCaption?: string;\n  imagePosition?: \"left\" | \"right\";\n  className?: string;\n}\n\nconst EASE_OUT = [0.22, 1, 0.36, 1] as const;\n\nexport function ContentAnimatedSplit({\n  eyebrow = \"Editorial Note\",\n  heading = \"Quiet structure gives bold ideas room to breathe.\",\n  paragraphs = [\n    \"Great product stories rarely shout. They sequence information deliberately—anchoring the reader with a strong visual focal point, then unfolding context at a comfortable pace.\",\n    \"This split band balances generous negative space with masked media choreography so imagery settles smoothly alongside staggered copy on both light and dark surfaces.\",\n  ],\n  stats = [\n    { value: \"42%\", label: \"Longer median reading time\" },\n    { value: \"0.4s\", label: \"Perceived entrance cadence\" },\n  ],\n  ctaLabel = \"Read the case study\",\n  ctaHref = \"#case-study\",\n  imageSrc = \"/media/features/feature-01.webp\",\n  imageAlt = \"Minimal architectural interior with balanced light and material contrast\",\n  imageCaption = \"Plate 01 — Material & spatial hierarchy study\",\n  imagePosition = \"right\",\n  className = \"\",\n}: ContentAnimatedSplitProps) {\n  const prefersReduced = useReducedMotion() ?? false;\n  const isImageLeft = imagePosition === \"left\";\n\n  return (\n    <section\n      className={`w-full overflow-x-clip bg-background py-20 text-foreground sm:py-28 ${className}`}\n      aria-labelledby=\"animated-split-heading\"\n    >\n      <div className=\"mx-auto grid max-w-6xl items-center gap-12 px-6 sm:px-8 lg:grid-cols-12 lg:gap-16\">\n        <div\n          className={`flex flex-col ${\n            isImageLeft ? \"lg:order-2 lg:col-span-6\" : \"lg:order-1 lg:col-span-6\"\n          }`}\n        >\n          <motion.p\n            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}\n            whileInView={{ opacity: 1, y: 0 }}\n            viewport={{ once: true, amount: 0.25 }}\n            transition={{ duration: prefersReduced ? 0 : 0.45, ease: EASE_OUT }}\n            className=\"font-mono text-xs uppercase tracking-[0.18em] text-brand\"\n          >\n            {eyebrow}\n          </motion.p>\n\n          <motion.h2\n            id=\"animated-split-heading\"\n            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 18 }}\n            whileInView={{ opacity: 1, y: 0 }}\n            viewport={{ once: true, amount: 0.25 }}\n            transition={{\n              duration: prefersReduced ? 0 : 0.55,\n              delay: prefersReduced ? 0 : 0.08,\n              ease: EASE_OUT,\n            }}\n            className=\"mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-[2.6rem] lg:leading-[1.12]\"\n          >\n            {heading}\n          </motion.h2>\n\n          <div className=\"mt-6 space-y-4\">\n            {paragraphs.map((paragraph, idx) => (\n              <motion.p\n                key={idx}\n                initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 14 }}\n                whileInView={{ opacity: 1, y: 0 }}\n                viewport={{ once: true, amount: 0.25 }}\n                transition={{\n                  duration: prefersReduced ? 0 : 0.5,\n                  delay: prefersReduced ? 0 : 0.14 + idx * 0.08,\n                  ease: EASE_OUT,\n                }}\n                className=\"text-base leading-relaxed text-muted-foreground\"\n              >\n                {paragraph}\n              </motion.p>\n            ))}\n          </div>\n\n          {stats.length > 0 && (\n            <motion.dl\n              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 14 }}\n              whileInView={{ opacity: 1, y: 0 }}\n              viewport={{ once: true, amount: 0.25 }}\n              transition={{\n                duration: prefersReduced ? 0 : 0.5,\n                delay: prefersReduced ? 0 : 0.26,\n                ease: EASE_OUT,\n              }}\n              className=\"mt-8 grid grid-cols-2 gap-6 border-t border-border pt-6\"\n            >\n              {stats.map((stat) => (\n                <div key={stat.label}>\n                  <dt className=\"text-xs text-muted-foreground\">{stat.label}</dt>\n                  <dd className=\"mt-1 text-2xl font-semibold tracking-tight tabular-nums text-foreground sm:text-3xl\">\n                    {stat.value}\n                  </dd>\n                </div>\n              ))}\n            </motion.dl>\n          )}\n\n          {ctaLabel && (\n            <motion.div\n              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}\n              whileInView={{ opacity: 1, y: 0 }}\n              viewport={{ once: true, amount: 0.25 }}\n              transition={{\n                duration: prefersReduced ? 0 : 0.45,\n                delay: prefersReduced ? 0 : 0.34,\n                ease: EASE_OUT,\n              }}\n              className=\"mt-8\"\n            >\n              <a\n                href={ctaHref}\n                className=\"group inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background\"\n              >\n                {ctaLabel}\n                <ArrowRight\n                  className=\"h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5\"\n                  aria-hidden=\"true\"\n                />\n              </a>\n            </motion.div>\n          )}\n        </div>\n\n        <div\n          className={\n            isImageLeft ? \"lg:order-1 lg:col-span-6\" : \"lg:order-2 lg:col-span-6\"\n          }\n        >\n          <figure>\n            <motion.div\n              initial={\n                prefersReduced\n                  ? { opacity: 1 }\n                  : { opacity: 0, clipPath: \"inset(10% 0% 0% 0% round 16px)\" }\n              }\n              whileInView={\n                prefersReduced\n                  ? { opacity: 1 }\n                  : { opacity: 1, clipPath: \"inset(0% 0% 0% 0% round 16px)\" }\n              }\n              viewport={{ once: true, amount: 0.2 }}\n              transition={{ duration: prefersReduced ? 0 : 0.8, ease: EASE_OUT }}\n              className=\"relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-muted\"\n            >\n              <motion.img\n                src={imageSrc}\n                alt={imageAlt}\n                initial={prefersReduced ? { scale: 1 } : { scale: 1.07 }}\n                whileInView={{ scale: 1 }}\n                viewport={{ once: true, amount: 0.2 }}\n                transition={{ duration: prefersReduced ? 0 : 0.95, ease: EASE_OUT }}\n                className=\"h-full w-full object-cover\"\n              />\n            </motion.div>\n            {imageCaption && (\n              <motion.figcaption\n                initial={prefersReduced ? { opacity: 1 } : { opacity: 0 }}\n                whileInView={{ opacity: 1 }}\n                viewport={{ once: true, amount: 0.4 }}\n                transition={{\n                  duration: prefersReduced ? 0 : 0.5,\n                  delay: prefersReduced ? 0 : 0.28,\n                }}\n                className=\"mt-3 font-mono text-xs text-muted-foreground\"\n              >\n                {imageCaption}\n              </motion.figcaption>\n            )}\n          </figure>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default ContentAnimatedSplit;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "slug": "menu-two-column-bistro",
+  "title": "Two-Column Dotted Leader Bistro Menu",
+  "exportName": "MenuTwoColumnBistro",
+  "description": "Classic print-inspired bistro menu card featuring dotted price leaders, dual columns, section hours, and allergen footer.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": [
+    "menu",
+    "bistro",
+    "cafe",
+    "two-column",
+    "print",
+    "hospitality"
+  ],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Bramble Kitchen\"",
+      "description": "Centered menu title."
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "defaultValue": "\"All-Day Bistro & Roastery...\"",
+      "description": "Uppercase subtitle above title."
+    },
+    {
+      "name": "leftColumn",
+      "type": "BistroSection[]",
+      "defaultValue": "DEFAULT_LEFT",
+      "description": "Menu sections rendered in left column."
+    },
+    {
+      "name": "rightColumn",
+      "type": "BistroSection[]",
+      "defaultValue": "DEFAULT_RIGHT",
+      "description": "Menu sections rendered in right column."
+    }
+  ],
+  "usageSnippet": "import { MenuTwoColumnBistro } from \"@/registry/components/menu-two-column-bistro\";\n\nexport default function Demo() {\n  return <MenuTwoColumnBistro />;\n}",
+  "seo": {
+    "title": "Two-Column Dotted Leader Bistro Menu — Tenon UI",
+    "description": "Zero-dependency print-style React bistro and cafe menu with CSS dotted price leaders and dark mode built in Tailwind CSS v4.",
+    "keywords": [
+      "bistro menu component",
+      "dotted leader menu css",
+      "tailwind cafe menu",
+      "two column restaurant menu",
+      "nextjs hospitality"
+    ]
+  },
+  "relatedSlugs": [
+    "menu-split-overlap",
+    "content-weekly-timetable",
+    "pricing-comparison-table",
+    "content-legal-toc"
+  ],
+  "promptSpec": {
+    "purpose": "Recreate the elegance of a printed neighborhood bistro or coffee roastery menu cleanly on the web.",
+    "visualMood": "Timeless typographic print card with subtle dotted horizontal leaders linking dish names to right-aligned prices.",
+    "layoutStructure": "Centered rounded-3xl card with centered header, 2-column grid of titled menu sections, and subtle allergen footnote.",
+    "typographyAndColor": "Semantic tokens, monospace tabular pricing, dotted flex-1 separator border.",
+    "motionSpec": "Static Server Component with zero JS overhead.",
+    "responsiveBehavior": "Stacks right column smoothly beneath left column below md breakpoint.",
+    "adaptationNotes": "Print-friendly contrast works cleanly on both light paper and dark evening palettes.",
+    "customizationHooks": [
+      "Swap title to display serif font",
+      "Add print stylesheet button for table copies",
+      "Add dietary icon legend in footer"
+    ]
+  },
+  "sourceCode": "export interface BistroDish {\n  name: string;\n  description: string;\n  price: string;\n}\n\nexport interface BistroSection {\n  title: string;\n  note?: string;\n  items: BistroDish[];\n}\n\nexport interface MenuTwoColumnBistroProps {\n  brandName?: string;\n  subtitle?: string;\n  leftColumn?: BistroSection[];\n  rightColumn?: BistroSection[];\n  footerNote?: string;\n}\n\nconst DEFAULT_LEFT: BistroSection[] = [\n  {\n    title: \"Bakery & Morning\",\n    note: \"Served 07:30 – 12:00\",\n    items: [\n      { name: \"Cardamom Morning Bun\", description: \"Laminated rye dough, pearl sugar, orange zest.\", price: \"$5.50\" },\n      { name: \"Country Sourdough Tartine\", description: \"Cultured butter, flaky salt, seasonal jam.\", price: \"$9.00\" },\n      { name: \"Baked Eggs in Herb Cream\", description: \"Chives, aged gruyère, toasted country loaf.\", price: \"$15.00\" },\n    ],\n  },\n  {\n    title: \"Starters & Small Plates\",\n    items: [\n      { name: \"Heirloom Tomato Salad\", description: \"Marinated basil, green olive oil, whipped feta.\", price: \"$14.00\" },\n      { name: \"Crispy Artichoke Hearts\", description: \"Preserved lemon aioli, toasted sesame.\", price: \"$13.50\" },\n    ],\n  },\n];\n\nconst DEFAULT_RIGHT: BistroSection[] = [\n  {\n    title: \"Mains & Plates\",\n    note: \"Served from 12:00\",\n    items: [\n      { name: \"Herb-Roasted Half Chicken\", description: \"Charred shallot jus, crispy fingerling potatoes.\", price: \"$28.00\" },\n      { name: \"Handmade Lemon Tagliolini\", description: \"Sweet peas, pecorino romano, cracked black pepper.\", price: \"$23.00\" },\n      { name: \"Seared Sea Bass\", description: \"Braised white beans, saffron broth, grilled leek.\", price: \"$31.00\" },\n    ],\n  },\n  {\n    title: \"Coffee & Tea\",\n    items: [\n      { name: \"Single-Origin Pour Over\", description: \"Rotating washed Ethiopian or Colombian lots.\", price: \"$6.00\" },\n      { name: \"Cortado\", description: \"Double espresso cut with velvety oat or whole milk.\", price: \"$4.75\" },\n      { name: \"Smoked Earl Grey\", description: \"Loose-leaf bergamot steeped to order.\", price: \"$5.00\" },\n    ],\n  },\n];\n\nfunction MenuColumnBlock({ sections }: { sections: BistroSection[] }) {\n  return (\n    <div className=\"space-y-10\">\n      {sections.map((section) => (\n        <div key={section.title}>\n          <div className=\"mb-4 flex items-baseline justify-between gap-2 border-b-2 border-foreground/15 pb-2\">\n            <h3 className=\"text-lg font-semibold tracking-tight text-card-foreground\">\n              {section.title}\n            </h3>\n            {section.note ? (\n              <span className=\"text-xs text-muted-foreground\">{section.note}</span>\n            ) : null}\n          </div>\n          <ul className=\"space-y-4\">\n            {section.items.map((item) => (\n              <li key={item.name} className=\"space-y-0.5\">\n                <div className=\"flex items-baseline gap-2\">\n                  <span className=\"text-sm font-semibold text-card-foreground\">\n                    {item.name}\n                  </span>\n                  <span\n                    className=\"flex-1 border-b border-dotted border-border\"\n                    aria-hidden=\"true\"\n                  />\n                  <span className=\"shrink-0 font-mono text-sm font-medium tabular-nums text-foreground\">\n                    {item.price}\n                  </span>\n                </div>\n                <p className=\"text-xs leading-relaxed text-muted-foreground\">\n                  {item.description}\n                </p>\n              </li>\n            ))}\n          </ul>\n        </div>\n      ))}\n    </div>\n  );\n}\n\nexport function MenuTwoColumnBistro({\n  brandName = \"Bramble Kitchen\",\n  subtitle = \"All-Day Bistro & Roastery · Autumn Menu\",\n  leftColumn = DEFAULT_LEFT,\n  rightColumn = DEFAULT_RIGHT,\n  footerNote = \"Please inform your server of any dietary allergies. A 15% service charge applies to parties of six or more.\",\n}: MenuTwoColumnBistroProps) {\n  return (\n    <section className=\"w-full bg-background py-16 text-foreground md:py-24\">\n      <div className=\"mx-auto max-w-5xl px-6\">\n        <div className=\"rounded-3xl border border-border bg-card p-8 shadow-sm sm:p-12\">\n          <header className=\"mb-12 border-b border-border pb-8 text-center\">\n            <p className=\"text-xs font-medium tracking-[0.22em] text-brand uppercase\">\n              {subtitle}\n            </p>\n            <h2 className=\"mt-2 text-4xl font-semibold tracking-tight text-card-foreground sm:text-5xl\">\n              {brandName}\n            </h2>\n          </header>\n\n          <div className=\"grid gap-12 md:grid-cols-2 md:gap-16\">\n            <MenuColumnBlock sections={leftColumn} />\n            <MenuColumnBlock sections={rightColumn} />\n          </div>\n\n          <footer className=\"mt-12 border-t border-border pt-6 text-center text-xs text-muted-foreground\">\n            {footerNote}\n          </footer>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default MenuTwoColumnBistro;\n",
+  "installDependencies": []
+}

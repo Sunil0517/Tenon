@@ -1,0 +1,91 @@
+{
+  "slug": "feature-stacked-card-spread",
+  "title": "Interactive Stacked Card Spread",
+  "exportName": "FeatureStackedCardSpread",
+  "description": "Layered fan of product module cards that smoothly springs apart into a balanced horizontal row on hover or button toggle.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "features",
+    "card-spread",
+    "fan",
+    "interactive",
+    "spring",
+    "framer-motion"
+  ],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/features/api-metrics.svg",
+    "/media/features/analytics-dashboard.svg",
+    "/media/features/workflow-canvas.svg",
+    "/media/features/design-tokens.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Modular Suite\"",
+      "description": "Centered eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Four focused modules...\"",
+      "description": "Section display heading."
+    },
+    {
+      "name": "cards",
+      "type": "SpreadCardItem[]",
+      "defaultValue": "DEFAULT_CARDS",
+      "description": "Four module cards with resting rotation/offset and illustration paths."
+    }
+  ],
+  "usageSnippet": "import { FeatureStackedCardSpread } from \"@/registry/components/feature-stacked-card-spread\";\n\nexport default function Demo() {\n  return <FeatureStackedCardSpread />;\n}",
+  "seo": {
+    "title": "Interactive Stacked Card Spread — Tenon UI",
+    "description": "Tactile React and Tailwind v4 fanned card deck that smoothly springs open into a neat horizontal showcase on hover or toggle click with Framer Motion.",
+    "keywords": [
+      "stacked card spread",
+      "fanning cards react",
+      "hover card deck",
+      "framer motion spring",
+      "tailwind feature deck"
+    ]
+  },
+  "relatedSlugs": [
+    "bento-motion-lab",
+    "testimonial-story-deck",
+    "pricing-deck",
+    "feature-integration-stack"
+  ],
+  "promptSpec": {
+    "purpose": "Showcase four complementary product surfaces with a playful physical fanning interaction that keeps the resting footprint tight.",
+    "visualMood": "Tactile studio card deck combining clean borders, soft elevation shadows, and spring choreography.",
+    "layoutStructure": "Centered header with toggle pill above a desktop 330px relative deck fanning 4 cards horizontally; clean 2×2 grid on mobile.",
+    "typographyAndColor": "Semantic tokens with brand index captions and card surface elevation.",
+    "motionSpec": "Framer Motion spring (stiffness 220, damping 24) interpolating x, rotate, and y between stacked fan and aligned row; static row under useReducedMotion.",
+    "responsiveBehavior": "Switches cleanly to a responsive 1/2-column card grid below md breakpoint.",
+    "adaptationNotes": "Explicit Stack/Spread toggle button ensures touch and keyboard users experience the same reveal as hover users.",
+    "customizationHooks": [
+      "Click any spread card to open its module detail route",
+      "Trigger spread automatically on whileInView",
+      "Swap illustrations for real app screenshots"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState } from \"react\";\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport { ArrowRight, Layers } from \"lucide-react\";\n\nexport interface SpreadCardItem {\n  id: string;\n  index: string;\n  title: string;\n  subtitle: string;\n  imageSrc: string;\n  imageAlt: string;\n  rotateDeg: number;\n  offsetX: number;\n}\n\nexport interface FeatureStackedCardSpreadProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  cards?: SpreadCardItem[];\n  className?: string;\n}\n\nconst DEFAULT_CARDS: SpreadCardItem[] = [\n  { id: \"s1\", index: \"01\", title: \"Telemetry\", subtitle: \"Latency & SLO tracing\", imageSrc: \"/media/features/api-metrics.svg\", imageAlt: \"API latency sparklines plate\", rotateDeg: -9, offsetX: -120 },\n  { id: \"s2\", index: \"02\", title: \"Dashboards\", subtitle: \"Unified KPI overviews\", imageSrc: \"/media/features/analytics-dashboard.svg\", imageAlt: \"Analytics dashboard overview plate\", rotateDeg: -3, offsetX: -40 },\n  { id: \"s3\", index: \"03\", title: \"Automation\", subtitle: \"Composable workflow graphs\", imageSrc: \"/media/features/workflow-canvas.svg\", imageAlt: \"Workflow automation node graph plate\", rotateDeg: 3, offsetX: 40 },\n  { id: \"s4\", index: \"04\", title: \"Tokens\", subtitle: \"Theme parity everywhere\", imageSrc: \"/media/features/design-tokens.svg\", imageAlt: \"Design tokens specimen plate\", rotateDeg: 9, offsetX: 120 },\n];\n\nexport function FeatureStackedCardSpread({\n  eyebrow = \"Modular Suite\",\n  heading = \"Four focused modules that fan open on demand\",\n  description = \"Hover the deck or select Spread to inspect every layer of the workspace simultaneously.\",\n  cards = DEFAULT_CARDS,\n  className = \"\",\n}: FeatureStackedCardSpreadProps) {\n  const [spread, setSpread] = useState(false);\n  const prefersReduced = useReducedMotion() ?? false;\n\n  return (\n    <section className={`w-full overflow-hidden bg-background py-20 text-foreground sm:py-28 ${className}`}>\n      <div className=\"mx-auto max-w-6xl px-6 sm:px-8\">\n        <div className=\"flex flex-col items-center text-center\">\n          <p className=\"font-mono text-xs uppercase tracking-[0.18em] text-brand\">{eyebrow}</p>\n          <h2 className=\"mt-3 max-w-2xl text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\">\n            {heading}\n          </h2>\n          <p className=\"mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base\">\n            {description}\n          </p>\n          <button\n            type=\"button\"\n            onClick={() => setSpread((prev) => !prev)}\n            className=\"mt-6 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-xs font-medium text-foreground transition-colors hover:border-brand/50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n          >\n            <Layers className=\"h-3.5 w-3.5 text-brand\" aria-hidden=\"true\" />\n            {spread ? \"Stack cards\" : \"Spread cards\"}\n            <ArrowRight className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n          </button>\n        </div>\n\n        {/* Desktop interactive fan deck */}\n        <div\n          onMouseEnter={() => setSpread(true)}\n          onMouseLeave={() => setSpread(false)}\n          className=\"relative mx-auto mt-14 hidden h-[330px] max-w-4xl items-center justify-center md:flex\"\n        >\n          {cards.map((card, idx) => {\n            const targetX = spread ? (idx - (cards.length - 1) / 2) * 215 : card.offsetX * 0.45;\n            const targetRotate = spread ? 0 : card.rotateDeg;\n            const targetY = spread ? 0 : Math.abs(idx - 1.5) * 10;\n            return (\n              <motion.article\n                key={card.id}\n                animate={\n                  prefersReduced\n                    ? { x: (idx - 1.5) * 210, rotate: 0, y: 0 }\n                    : { x: targetX, rotate: targetRotate, y: targetY }\n                }\n                transition={\n                  prefersReduced\n                    ? { duration: 0.01 }\n                    : { type: \"spring\", stiffness: 220, damping: 24, mass: 0.9 }\n                }\n                style={{ zIndex: idx + 1 }}\n                className=\"absolute w-[235px] overflow-hidden rounded-2xl border border-border bg-card shadow-lg\"\n              >\n                <div className=\"aspect-[4/3] w-full overflow-hidden border-b border-border bg-muted/40\">\n                  <img\n                    src={card.imageSrc}\n                    alt={card.imageAlt}\n                    loading=\"lazy\"\n                    className=\"h-full w-full object-cover\"\n                  />\n                </div>\n                <div className=\"p-4\">\n                  <p className=\"font-mono text-[10px] uppercase tracking-[0.14em] text-brand\">\n                    {card.index} · Module\n                  </p>\n                  <h3 className=\"mt-1 text-base font-semibold text-card-foreground\">{card.title}</h3>\n                  <p className=\"mt-0.5 text-xs text-muted-foreground\">{card.subtitle}</p>\n                </div>\n              </motion.article>\n            );\n          })}\n        </div>\n\n        {/* Mobile clean 2x2 grid */}\n        <div className=\"mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 md:hidden\">\n          {cards.map((card) => (\n            <article key={card.id} className=\"overflow-hidden rounded-2xl border border-border bg-card\">\n              <div className=\"aspect-[4/3] w-full overflow-hidden border-b border-border bg-muted/40\">\n                <img src={card.imageSrc} alt={card.imageAlt} loading=\"lazy\" className=\"h-full w-full object-cover\" />\n              </div>\n              <div className=\"p-4\">\n                <p className=\"font-mono text-[10px] uppercase tracking-[0.14em] text-brand\">{card.index} · Module</p>\n                <h3 className=\"mt-1 text-base font-semibold text-card-foreground\">{card.title}</h3>\n                <p className=\"mt-0.5 text-xs text-muted-foreground\">{card.subtitle}</p>\n              </div>\n            </article>\n          ))}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default FeatureStackedCardSpread;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

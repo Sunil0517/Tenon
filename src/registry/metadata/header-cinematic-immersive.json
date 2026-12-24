@@ -1,0 +1,92 @@
+{
+  "slug": "header-cinematic-immersive",
+  "title": "Cinematic Immersive Header",
+  "exportName": "HeaderCinematicImmersive",
+  "description": "Dark-capable full-width editorial header with an oversized hairline menu trigger, ambient backdrop panel, and smooth reveal overlay.",
+  "category": "navigation-headers",
+  "family": "Navigation",
+  "tags": ["header", "navigation", "editorial", "overlay", "dark", "framer-motion", "menu"],
+  "featured": true,
+  "trending": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Kestrel\"",
+      "description": "Uppercase studio or brand wordmark displayed in the left header rail."
+    },
+    {
+      "name": "brandHref",
+      "type": "string",
+      "defaultValue": "\"#top\"",
+      "description": "Destination link for the brand wordmark."
+    },
+    {
+      "name": "tagline",
+      "type": "string",
+      "defaultValue": "\"Moving Image & Spatial Sound\"",
+      "description": "Short subtitle tucked beneath the wordmark."
+    },
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Editorial Navigation\"",
+      "description": "Small uppercase label above the resting canvas headline."
+    },
+    {
+      "name": "headline",
+      "type": "string",
+      "defaultValue": "\"Architectural cinema shaped with restraint, natural grain, and tactile acoustics.\"",
+      "description": "Editorial statement displayed inside the ambient header showcase."
+    },
+    {
+      "name": "navItems",
+      "type": "CinematicNavItem[]",
+      "defaultValue": "DEFAULT_NAV_ITEMS",
+      "description": "Ordered navigation entries with label, href, and optional side note."
+    },
+    {
+      "name": "contactEmail",
+      "type": "string",
+      "defaultValue": "\"commissions@kestrel.studio\"",
+      "description": "Email address anchored to the bottom of the open overlay."
+    },
+    {
+      "name": "locationLabel",
+      "type": "string",
+      "defaultValue": "\"Zurich · London\"",
+      "description": "Studio city caption shown in the top rail and open panel footer."
+    }
+  ],
+  "usageSnippet": "import { HeaderCinematicImmersive } from \"@/registry/components/header-cinematic-immersive\";\n\nexport default function Demo() {\n  return <HeaderCinematicImmersive brandName=\"Kestrel\" locationLabel=\"Zurich · London\" />;\n}",
+  "seo": {
+    "title": "Cinematic Immersive Header | Tenon UI",
+    "description": "Full-width editorial header with an oversized hairline menu trigger, ambient backdrop panel, and smooth reveal overlay built with Framer Motion and Tailwind.",
+    "keywords": ["cinematic header", "editorial navigation", "overlay menu", "react header", "tailwind navbar"]
+  },
+  "relatedSlugs": ["header-fullscreen-menu", "header-clock-strip", "header-morph-island"],
+  "promptSpec": {
+    "purpose": "Deliver an atmospheric editorial header and index overlay for film studios, architecture practices, and high-craft creative portfolios.",
+    "visualMood": "Cinematic, restrained, and gallery-dark with subtle ambient radial light pools and razor-thin hairline dividers.",
+    "layoutStructure": "Full-width top rail with brand lockup, location label, and oversized hairline menu pill trigger above an ambient canvas that transitions into a full-area blurred navigation panel.",
+    "typographyAndColor": "Wide-tracked uppercase micro-labels paired with large light-weight navigation links, monospace index numbers, and deep neutral surfaces wired to Tenon semantic tokens.",
+    "motionSpec": "AnimatePresence reveal with subtle vertical translation, staggered link entrance using cubic-bezier [0.22, 1, 0.36, 1], hover dimming focus across sibling links, and reduced-motion fallbacks.",
+    "responsiveBehavior": "Collapses location text and note metadata on compact screens while preserving generous tap targets and clean vertical scrolling inside the overlay.",
+    "adaptationNotes": "Change the overlay wrapper from absolute inset-0 to fixed inset-0 when mounting at the application root over page content.",
+    "customizationHooks": [
+      "Replace DEFAULT_NAV_ITEMS with routes and project counts",
+      "Swap ambient radial gradients for subtle film-grain or product tint colors",
+      "Connect brandHref and links to Next.js Link or client router navigation",
+      "Adjust panelTransition timing to match brand pacing"
+    ]
+  }
+}

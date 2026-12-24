@@ -1,0 +1,79 @@
+{
+  "slug": "header-morph-island",
+  "title": "Morphing Island Navbar",
+  "exportName": "HeaderMorphIsland",
+  "description": "Compact floating pill navbar that smoothly expands into a wider command and navigation island on hover or toggle.",
+  "category": "navigation-headers",
+  "family": "Navigation",
+  "tags": ["header", "island", "pill", "floating", "command-bar", "framer-motion", "interactive"],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Relay\"",
+      "description": "Product name shown beside the circular emblem."
+    },
+    {
+      "name": "brandHref",
+      "type": "string",
+      "defaultValue": "\"#top\"",
+      "description": "Target URL for the logo link."
+    },
+    {
+      "name": "links",
+      "type": "MorphIslandLink[]",
+      "defaultValue": "DEFAULT_LINKS",
+      "description": "Navigation tiles rendered inside the expanded island with optional keycap hints."
+    },
+    {
+      "name": "ctaLabel",
+      "type": "string",
+      "defaultValue": "\"Start Free\"",
+      "description": "Compact right-hand action pill label."
+    },
+    {
+      "name": "ctaHref",
+      "type": "string",
+      "defaultValue": "\"#signup\"",
+      "description": "Destination URL for the action pill."
+    },
+    {
+      "name": "statusHint",
+      "type": "string",
+      "defaultValue": "\"v2.4 live\"",
+      "description": "Small version or status pill hidden on narrow viewports."
+    }
+  ],
+  "usageSnippet": "import { HeaderMorphIsland } from \"@/registry/components/header-morph-island\";\n\nexport default function Demo() {\n  return <HeaderMorphIsland brandName=\"Relay\" statusHint=\"v2.4 live\" />;\n}",
+  "seo": {
+    "title": "Morphing Island Navbar Header | Tenon UI",
+    "description": "Compact floating pill navigation bar that morphs into an expanded command island on hover or toggle, with shortcut hints and smooth Framer Motion springs.",
+    "keywords": ["dynamic island navbar", "morphing pill header", "floating navigation bar", "framer motion navbar", "tailwind pill nav"]
+  },
+  "relatedSlugs": ["header-clock-strip", "header-cinematic-immersive", "header-fullscreen-menu"],
+  "promptSpec": {
+    "purpose": "Save vertical viewport height on product landing pages while giving users instant access to rich categorized navigation inside an expanding island.",
+    "visualMood": "Tactile, precision-crafted SaaS chrome inspired by floating command palettes and hardware pills.",
+    "layoutStructure": "Centered floating rounded card transitioning from max-w-md collapsed to max-w-2xl expanded with a two-column link grid and footer shortcut hint bar.",
+    "typographyAndColor": "Clean sans labels paired with crisp monospace shortcut badges over translucent card surfaces and subtle dot-grid backdrop.",
+    "motionSpec": "Framer Motion layout spring (stiffness 380, damping 32) drives width expansion, while AnimatePresence smoothly unfolds height and opacity with reduced-motion support.",
+    "responsiveBehavior": "Expands gracefully within viewport padding and collapses the two-column link grid into a single column below sm.",
+    "adaptationNotes": "Mount with fixed top-4 left-1/2 -translate-x-1/2 z-50 for persistent floating navigation over scrolling pages.",
+    "customizationHooks": [
+      "Disable hover open on touch-heavy pages to use click-only expansion",
+      "Wire global Cmd/Ctrl+K shortcuts to toggle the expanded state",
+      "Replace the footer hint with a live quick-search input",
+      "Adjust spring stiffness and damping for softer or snappier morphing"
+    ]
+  }
+}

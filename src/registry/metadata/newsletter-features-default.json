@@ -1,0 +1,41 @@
+{
+  "slug": "newsletter-features-default",
+  "title": "Newsletter Signup with Perks",
+  "exportName": "NewsletterFeaturesDefault",
+  "description": "Horizontal newsletter band pairing an email capture form on the left with two concise subscriber value cards on the right.",
+  "category": "forms-newsletters",
+  "family": "Social Proof & Conversion",
+  "tags": ["newsletter", "signup", "perks", "split", "email", "dark-mode"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Changelog Notes\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Stay ahead of every release\"", "description": "Primary heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"Subscribe for monthly engineering notes...\"", "description": "Short value statement." }
+  ],
+  "usageSnippet": "import { NewsletterFeaturesDefault } from \"@/registry/components/newsletter-features-default\";\n\nexport default function Demo() {\n  return <NewsletterFeaturesDefault />;\n}",
+  "seo": {
+    "title": "Newsletter Signup with Perks — Tenon UI",
+    "description": "Two-column React and Tailwind v4 newsletter signup section pairing an inline email form with two concise cadence and early-access benefit tiles.",
+    "keywords": ["newsletter with features", "email signup section", "tailwind subscribe band", "saas newsletter ui", "nextjs form"]
+  },
+  "relatedSlugs": ["newsletter-centered-card", "newsletter-side-by-side", "footer-wordmark-newsletter", "cta-lead-magnet"],
+  "promptSpec": {
+    "purpose": "Increase newsletter signups by pairing the email input directly with clear cadence and subscriber expectations.",
+    "visualMood": "Structured SaaS footer band using subtle card elevation and two clean semantic icon tiles.",
+    "layoutStructure": "Full-bleed border-y bg-card section holding max-w-6xl 12-column grid (7 cols copy+form, 5 cols 2-up perk <dl> cards).",
+    "typographyAndColor": "Semantic tokens contrasting bg-card outer band with bg-background perk cards and brand icon chips.",
+    "motionSpec": "Minimal CSS hover/focus transitions; zero animation library overhead.",
+    "responsiveBehavior": "Stacks form above perk cards below lg breakpoint.",
+    "adaptationNotes": "Ideal positioned just above the global footer on docs and blog hubs.",
+    "customizationHooks": ["Swap perks to match spam-free/open-source promises", "Add live subscriber count pill", "Wire API submit handler"]
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "slug": "faq-side-by-side",
+  "title": "Sticky Side-by-Side FAQ",
+  "exportName": "FaqSideBySide",
+  "description": "Classic 2-column FAQ pairing a sticky left intro and support contact card with expandable hairline accordion items on the right.",
+  "category": "faq-sections",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "faq",
+    "accordion",
+    "side-by-side",
+    "sticky",
+    "support-card",
+    "framer-motion"
+  ],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"FAQ\"",
+      "description": "Small uppercase label above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Questions & answers\"",
+      "description": "Sticky left-column heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Concise guidance on setup...\"",
+      "description": "Short description below the heading."
+    },
+    {
+      "name": "supportTitle",
+      "type": "string",
+      "defaultValue": "\"Need a specific layout?\"",
+      "description": "Title inside the sticky support callout card."
+    },
+    {
+      "name": "supportDescription",
+      "type": "string",
+      "defaultValue": "\"Reach our team or browse...\"",
+      "description": "Body copy inside the support callout card."
+    },
+    {
+      "name": "supportCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Contact support\"",
+      "description": "Anchor link text for the support callout."
+    },
+    {
+      "name": "supportCtaHref",
+      "type": "string",
+      "defaultValue": "\"#contact\"",
+      "description": "Destination URL for the support link."
+    },
+    {
+      "name": "items",
+      "type": "SideBySideFaqItem[]",
+      "defaultValue": "DEFAULT_ITEMS",
+      "description": "Accordion entries displayed in the right 8-column rail."
+    }
+  ],
+  "usageSnippet": "import { FaqSideBySide } from \"@/registry/components/faq-side-by-side\";\n\nexport default function Demo() {\n  return <FaqSideBySide />;\n}",
+  "seo": {
+    "title": "Sticky Side-by-Side FAQ — Tenon UI",
+    "description": "Two-column React and Tailwind v4 FAQ layout with a sticky left heading and support card beside expandable Framer Motion accordion items on the right.",
+    "keywords": [
+      "sticky faq section",
+      "side by side faq",
+      "support card faq",
+      "tailwind accordion",
+      "nextjs faq layout"
+    ]
+  },
+  "relatedSlugs": [
+    "faq-accordion-centered",
+    "faq-list-default",
+    "faq-display-accordion",
+    "cta-split-image"
+  ],
+  "promptSpec": {
+    "purpose": "Anchor long FAQ lists beside a persistent title and direct support escape hatch so visitors never hit a dead end.",
+    "visualMood": "Clean SaaS editorial balance using a narrow sticky sidebar and generous hairline-ruled right column.",
+    "layoutStructure": "Max-w-6xl 12-column grid with overflow-x-clip: 4 cols sticky heading + support card left, 8 cols divide-y accordion right.",
+    "typographyAndColor": "Semantic tokens with card-elevated support box, muted body copy, and brand-tinted eyebrow and contact link.",
+    "motionSpec": "AnimatePresence smooth height/opacity collapse (0.24s ease-out) toggling between Minus and Plus square icon buttons; reduced-motion respected.",
+    "responsiveBehavior": "Unsticks smoothly into a vertical stack on mobile/tablet below lg breakpoint.",
+    "adaptationNotes": "Use overflow-x-clip on the section root instead of overflow-hidden so position: sticky works reliably in all browsers.",
+    "customizationHooks": [
+      "Add a live search input inside the sticky left column for large FAQs",
+      "Swap the support card for a Slack or Discord community link",
+      "Group items by category heading on the right rail"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { ArrowUpRight, Minus, Plus } from \"lucide-react\";\n\nexport interface SideBySideFaqItem {\n  id: string;\n  question: string;\n  answer: string;\n}\n\nexport interface FaqSideBySideProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  supportTitle?: string;\n  supportDescription?: string;\n  supportCtaLabel?: string;\n  supportCtaHref?: string;\n  items?: SideBySideFaqItem[];\n  defaultOpenId?: string | null;\n  className?: string;\n}\n\nconst DEFAULT_ITEMS: SideBySideFaqItem[] = [\n  {\n    id: \"setup\",\n    question: \"What prerequisites do I need before copying a component?\",\n    answer:\n      \"A standard React 19 or Next.js project with Tailwind CSS v4 and the semantic CSS variables pasted once into globals.css. Interactive sections list any extra npm dependency such as framer-motion or lucide-react.\",\n  },\n  {\n    id: \"customization\",\n    question: \"How easy is it to restyle spacing, radius, and colors?\",\n    answer:\n      \"Every section uses semantic tokens rather than hardcoded hex colors. Adjust --brand, --radius, or surface variables globally and the entire component updates harmoniously across light and dark modes.\",\n  },\n  {\n    id: \"prompts\",\n    question: \"How do the companion AI prompts work?\",\n    answer:\n      \"Open the AI Prompt tab on any component page to customize target stack, palette mood, motion intensity, and brand context. Copy the resulting Markdown spec straight into Cursor, Claude, or ChatGPT.\",\n  },\n  {\n    id: \"typescript\",\n    question: \"Are all component props strictly typed?\",\n    answer:\n      \"Yes. Every component exports its prop interfaces alongside sensible default sample data so you can render it immediately or override any heading, list, or link with full autocomplete.\",\n  },\n  {\n    id: \"contributing\",\n    question: \"Can our team adapt these into an internal design system?\",\n    answer:\n      \"Absolutely. Copy the files straight into your workspace package, trim unused props, or combine sections into page templates under the permissive MIT License.\",\n  },\n];\n\nconst EASE_OUT = [0.22, 1, 0.36, 1] as const;\n\nexport function FaqSideBySide({\n  eyebrow = \"FAQ\",\n  heading = \"Questions & answers\",\n  description = \"Concise guidance on setup, theming, TypeScript contracts, and adapting sections for production teams.\",\n  supportTitle = \"Need a specific layout?\",\n  supportDescription = \"Reach our team or browse the full Prompt Studio to adapt any component to your stack.\",\n  supportCtaLabel = \"Contact support\",\n  supportCtaHref = \"#contact\",\n  items = DEFAULT_ITEMS,\n  defaultOpenId = \"setup\",\n  className = \"\",\n}: FaqSideBySideProps) {\n  const [openId, setOpenId] = useState<string | null>(defaultOpenId);\n  const prefersReduced = useReducedMotion() ?? false;\n\n  return (\n    <section\n      className={`w-full overflow-x-clip bg-background py-20 text-foreground sm:py-28 ${className}`}\n      aria-labelledby=\"faq-side-by-side-heading\"\n    >\n      <div className=\"mx-auto grid max-w-6xl gap-12 px-6 sm:px-8 lg:grid-cols-12 lg:gap-16\">\n        <div className=\"lg:sticky lg:top-24 lg:col-span-4 lg:self-start\">\n          <p className=\"font-mono text-xs uppercase tracking-[0.16em] text-brand\">\n            {eyebrow}\n          </p>\n          <h2\n            id=\"faq-side-by-side-heading\"\n            className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\"\n          >\n            {heading}\n          </h2>\n          <p className=\"mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base\">\n            {description}\n          </p>\n\n          <div className=\"mt-8 rounded-xl border border-border bg-card p-5\">\n            <h3 className=\"text-sm font-semibold text-foreground\">{supportTitle}</h3>\n            <p className=\"mt-1.5 text-xs leading-relaxed text-muted-foreground\">\n              {supportDescription}\n            </p>\n            <a\n              href={supportCtaHref}\n              className=\"mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-brand hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm\"\n            >\n              {supportCtaLabel}\n              <ArrowUpRight className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n            </a>\n          </div>\n        </div>\n\n        <div className=\"divide-y divide-border border-t border-b border-border lg:col-span-8\">\n          {items.map((item) => {\n            const isOpen = openId === item.id;\n            const panelId = `faq-sbs-panel-${item.id}`;\n            const triggerId = `faq-sbs-trigger-${item.id}`;\n            return (\n              <div key={item.id}>\n                <h3>\n                  <button\n                    id={triggerId}\n                    type=\"button\"\n                    aria-expanded={isOpen}\n                    aria-controls={panelId}\n                    onClick={() => setOpenId(isOpen ? null : item.id)}\n                    className=\"flex w-full items-center justify-between gap-6 py-6 text-left text-base font-medium text-foreground transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm cursor-pointer\"\n                  >\n                    <span>{item.question}</span>\n                    <span className=\"flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border bg-card text-muted-foreground\">\n                      {isOpen ? (\n                        <Minus className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                      ) : (\n                        <Plus className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                      )}\n                    </span>\n                  </button>\n                </h3>\n                <AnimatePresence initial={false}>\n                  {isOpen ? (\n                    <motion.div\n                      id={panelId}\n                      role=\"region\"\n                      aria-labelledby={triggerId}\n                      initial={prefersReduced ? { opacity: 1 } : { height: 0, opacity: 0 }}\n                      animate={prefersReduced ? { opacity: 1 } : { height: \"auto\", opacity: 1 }}\n                      exit={prefersReduced ? { opacity: 0 } : { height: 0, opacity: 0 }}\n                      transition={prefersReduced ? { duration: 0.01 } : { duration: 0.24, ease: EASE_OUT }}\n                      className=\"overflow-hidden\"\n                    >\n                      <p className=\"pb-6 pr-10 text-sm leading-relaxed text-muted-foreground sm:text-[15px]\">\n                        {item.answer}\n                      </p>\n                    </motion.div>\n                  ) : null}\n                </AnimatePresence>\n              </div>\n            );\n          })}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default FaqSideBySide;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "slug": "testimonial-review-marquee",
+  "title": "Review Ticker Marquee",
+  "exportName": "TestimonialReviewMarquee",
+  "description": "Single sleek continuous review ticker bar displaying compact verified rating pills, crisp short quotes, star icons, smooth edge fades, and hover-to-pause control.",
+  "category": "testimonials",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "testimonials",
+    "ticker",
+    "marquee",
+    "rating-pills",
+    "compact",
+    "animated",
+    "dark-mode"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [
+    "/media/avatars/avatar-02.webp",
+    "/media/avatars/avatar-04.webp",
+    "/media/avatars/avatar-05.webp",
+    "/media/avatars/avatar-07.webp",
+    "/media/avatars/avatar-08.webp",
+    "/media/avatars/avatar-10.webp",
+    "/media/avatars/avatar-11.webp",
+    "/media/avatars/avatar-14.webp"
+  ],
+  "props": [
+    {
+      "name": "summaryRating",
+      "type": "string",
+      "defaultValue": "\"4.9 / 5\"",
+      "description": "Compact aggregate score shown inside the summary pill above the ticker."
+    },
+    {
+      "name": "summaryText",
+      "type": "string",
+      "defaultValue": "\"from 1,200+ verified customer reviews\"",
+      "description": "Short context label next to the aggregate score badge."
+    },
+    {
+      "name": "reviews",
+      "type": "TickerReview[]",
+      "defaultValue": "8 compact verified reviews",
+      "description": "Single-line pill quotes scrolled seamlessly across the ticker bar."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional Tailwind classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { TestimonialReviewMarquee } from \"@/components/testimonial-review-marquee\";\n\nexport function ProofTicker() {\n  return <TestimonialReviewMarquee summaryRating=\"4.9 / 5\" summaryText=\"across 1,200+ teams\" />;\n}",
+  "seo": {
+    "title": "Review Ticker Marquee – React & Tailwind UI | Tenon UI",
+    "description": "Sleek continuous testimonial ticker bar showing compact verified rating pills, crisp short quotes, and star scores with edge fade masks and hover-to-pause.",
+    "keywords": [
+      "review ticker marquee",
+      "testimonial pill strip react",
+      "verified rating marquee",
+      "compact social proof bar",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "testimonial-dual-marquee",
+    "testimonial-3d-marquee-wall",
+    "testimonial-centered"
+  ],
+  "promptSpec": {
+    "purpose": "Add lightweight social proof directly beneath a hero, checkout strip, or pricing toggle without pushing key product sections below the fold.",
+    "visualMood": "Minimal, crisp, and kinetic—feels like a refined financial-grade ticker built from capsule rating pills bounded by top and bottom hairlines.",
+    "layoutStructure": "Full-width border-y section containing a compact aggregate rating header above a masked single-row infinite marquee of capsule pills.",
+    "typographyAndColor": "Uses bg-background, bg-card, bg-muted, border-border, text-foreground, text-muted-foreground, and text-brand stars/check icons.",
+    "motionSpec": "Single GPU-composited translate3d keyframe scrolls continuously at 48s. Hovering anywhere along the strip pauses movement. useReducedMotion switches cleanly to a wrapped pill row.",
+    "responsiveBehavior": "Source badges hide cleanly on narrow screens to keep each pill compact while horizontal mask fading prevents abrupt clipping at any viewport width.",
+    "adaptationNotes": "Keep individual quotes under 9 words so pills glide cleanly as a sleek single line. Ideal between a hero section and logo cloud.",
+    "customizationHooks": [
+      "Adjust animation duration (48s) to match the number and length of review pills.",
+      "Replace the aggregate pill text with live G2/Capterra/App Store summary scores.",
+      "Add subtle background tint (bg-muted/20) to visually separate the ticker band from neighboring sections."
+    ]
+  }
+}

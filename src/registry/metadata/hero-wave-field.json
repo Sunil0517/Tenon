@@ -1,0 +1,52 @@
+{
+  "slug": "hero-wave-field",
+  "title": "Sine Wave Field Hero",
+  "exportName": "HeroWaveField",
+  "description": "Atmospheric hero backed by a smooth lightweight Canvas2D sine-wave ribbon field that adapts automatically to light and dark themes with zero WebGL overhead.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["wave", "canvas", "audio", "ambient", "minimal", "animated"],
+  "featured": false,
+  "trending": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    { "name": "badge", "type": "string", "defaultValue": "\"Tidewater Spatial Audio\"", "description": "Icon pill displayed above the hero headline." },
+    { "name": "headline", "type": "string", "defaultValue": "\"Adaptive acoustics sculpted in real time.\"", "description": "Centered display heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"Low-latency DSP engines...\"", "description": "Supporting paragraph beneath the display heading." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Download SDK\"", "description": "Primary pill button label." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#sdk\"", "description": "Primary button URL." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"Audition demos\"", "description": "Secondary outlined pill button label." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#demos\"", "description": "Secondary button URL." },
+    { "name": "specs", "type": "Array<{ label: string; value: string }>", "defaultValue": "[3 audio DSP specs]", "description": "Compact frosted metrics bar anchored beneath the buttons." }
+  ],
+  "usageSnippet": "import HeroWaveField from \"@/registry/components/hero-wave-field\";\n\nexport default function Page() {\n  return <HeroWaveField badge=\"Acoustic Engine\" />;\n}",
+  "seo": {
+    "title": "Sine Wave Field Hero — Tenon UI",
+    "description": "Atmospheric React and Tailwind CSS v4 hero backed by a smooth Canvas2D sine-wave ribbon field adapting automatically to light and dark mode themes.",
+    "keywords": ["wave field hero", "canvas sine wave", "audio landing hero", "ambient hero background", "lightweight canvas react"]
+  },
+  "relatedSlugs": ["flowing-lines-background", "hero-particle-morph", "soft-aurora-background"],
+  "promptSpec": {
+    "purpose": "Frame audio tools, signal-processing SDKs, wellness products, or calm developer platforms with fluid harmonic motion and minimal visual weight.",
+    "visualMood": "Serene, harmonic, technical, luminous, effortlessly modern across both light and dark canvases.",
+    "layoutStructure": "Centered max-w-5xl typographic stack and frosted bottom specification pill floating above a full-bleed Canvas2D field with 7 overlapping sine ribbons.",
+    "typographyAndColor": "High-weight negative-tracked sans heading, pill buttons, monospace spec figures; Canvas2D observes .dark class changes via MutationObserver to re-tint --brand and --foreground strokes instantly.",
+    "motionSpec": "Enveloped dual-harmonic sine equations flow continuously in requestAnimationFrame with edge damping; stops cleanly on a crisp static chord when prefers-reduced-motion is active.",
+    "responsiveBehavior": "ResizeObserver scales DPR up to 2x and adapts ribbon step resolution smoothly from compact mobile screens to ultrawide monitors.",
+    "adaptationNotes": "Increase ribbonCount slightly or add subtle stroke fill gradients beneath the center ribbon for a fuller liquid look.",
+    "customizationHooks": [
+      "Adjust ribbonCount (5–12) and amplitude multiplier for calmer or livelier motion",
+      "Swap the center icon badge for music, voice, or telemetry symbols",
+      "Add subtle pointer-Y modulation to bend wave amplitude live on hover",
+      "Change --brand CSS variable to re-harmonize the core ribbons instantaneously"
+    ]
+  }
+}

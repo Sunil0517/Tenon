@@ -1,0 +1,90 @@
+{
+  "slug": "content-globe-network",
+  "title": "Dotted Canvas Globe Network Section",
+  "exportName": "ContentGlobeNetwork",
+  "description": "Zero-dependency rotating Canvas2D dotted sphere with glowing indigo mesh arcs paired beside edge latency KPI cards.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": [
+    "globe",
+    "network",
+    "canvas",
+    "map",
+    "latency",
+    "edge"
+  ],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Global Network\"",
+      "description": "Small uppercase label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Routed close to every user...\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Requests automatically terminate...\"",
+      "description": "Supporting narrative paragraph."
+    },
+    {
+      "name": "metrics",
+      "type": "GlobeHubMetric[]",
+      "defaultValue": "DEFAULT_METRICS",
+      "description": "Four KPI summary cards."
+    }
+  ],
+  "usageSnippet": "import { ContentGlobeNetwork } from \"@/registry/components/content-globe-network\";\n\nexport default function Demo() {\n  return <ContentGlobeNetwork />;\n}",
+  "seo": {
+    "title": "Dotted Canvas Globe Network Section — Tenon UI",
+    "description": "Zero-dependency rotating 3D dotted globe built with pure Canvas2D, indigo hub arcs, and edge KPI tiles in React and Tailwind CSS v4.",
+    "keywords": [
+      "canvas globe react",
+      "dotted sphere network",
+      "edge latency section",
+      "tailwind globe ui",
+      "nextjs globe"
+    ]
+  },
+  "relatedSlugs": [
+    "interactive-globe",
+    "content-world-map",
+    "dotted-world-map",
+    "map-location-finder"
+  ],
+  "promptSpec": {
+    "purpose": "Illustrate global edge infrastructure, distributed CDNs, or international availability with zero heavy WebGL packages.",
+    "visualMood": "Precision technical telemetry pairing a calm monochrome Fibonacci-dot sphere with crisp indigo hub arcs.",
+    "layoutStructure": "12-column split: left text block with 2×2 KPI metric cards; right circular framed Canvas2D rotating globe.",
+    "typographyAndColor": "Automatic .dark inspection in canvas renderer, tabular KPI numerals, semantic card tokens.",
+    "motionSpec": "Smooth 60fps Y-axis rotation via requestAnimationFrame; renders single static frame under prefers-reduced-motion.",
+    "responsiveBehavior": "Globe scales cleanly from 300px on phones to 380px on sm+.",
+    "adaptationNotes": "Cancels RAF cleanly on unmount and uses Fibonacci lattice distribution for even point density.",
+    "customizationHooks": [
+      "Replace hub index modulo with real lat/lon coordinates",
+      "Add drag-to-rotate pointer controls",
+      "Swap indigo arc stroke to match brand"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useEffect, useRef } from \"react\";\nimport { Globe, Activity, Zap, ShieldCheck } from \"lucide-react\";\n\nexport interface GlobeHubMetric {\n  label: string;\n  value: string;\n  icon: \"globe\" | \"activity\" | \"zap\" | \"shield\";\n}\n\nexport interface ContentGlobeNetworkProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  metrics?: GlobeHubMetric[];\n}\n\nconst DEFAULT_METRICS: GlobeHubMetric[] = [\n  { label: \"Edge regions\", value: \"38\", icon: \"globe\" },\n  { label: \"Median latency\", value: \"21 ms\", icon: \"zap\" },\n  { label: \"Uptime (365d)\", value: \"99.99%\", icon: \"activity\" },\n  { label: \"DDoS mitigation\", value: \"Automatic\", icon: \"shield\" },\n];\n\nfunction renderMetricIcon(icon: GlobeHubMetric[\"icon\"]) {\n  const cls = \"h-4 w-4 text-brand\";\n  switch (icon) {\n    case \"globe\":\n      return <Globe className={cls} aria-hidden=\"true\" />;\n    case \"activity\":\n      return <Activity className={cls} aria-hidden=\"true\" />;\n    case \"zap\":\n      return <Zap className={cls} aria-hidden=\"true\" />;\n    case \"shield\":\n      return <ShieldCheck className={cls} aria-hidden=\"true\" />;\n  }\n}\n\nexport function ContentGlobeNetwork({\n  eyebrow = \"Global Network\",\n  heading = \"Routed close to every user, everywhere\",\n  description = \"Requests automatically terminate at the nearest regional edge node with encrypted mesh replication across continents.\",\n  metrics = DEFAULT_METRICS,\n}: ContentGlobeNetworkProps) {\n  const canvasRef = useRef<HTMLCanvasElement | null>(null);\n\n  useEffect(() => {\n    const canvas = canvasRef.current;\n    if (!canvas) return;\n    const ctx = canvas.getContext(\"2d\");\n    if (!ctx) return;\n\n    const prefersReduced = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n    let rafId = 0;\n    let angle = 0;\n\n    // Precompute deterministic Fibonacci sphere points\n    const count = 320;\n    const golden = Math.PI * (3 - Math.sqrt(5));\n    const points = Array.from({ length: count }, (_, i) => {\n      const y = 1 - (i / (count - 1)) * 2;\n      const radius = Math.sqrt(Math.max(0, 1 - y * y));\n      const theta = golden * i;\n      return {\n        x: Math.cos(theta) * radius,\n        y,\n        z: Math.sin(theta) * radius,\n        isHub: i % 29 === 0,\n      };\n    });\n\n    const size = 380;\n    const dpr = Math.min(window.devicePixelRatio || 1, 2);\n    canvas.width = size * dpr;\n    canvas.height = size * dpr;\n    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n\n    const draw = () => {\n      ctx.clearRect(0, 0, size, size);\n      const isDark = document.documentElement.classList.contains(\"dark\");\n      const cx = size / 2;\n      const cy = size / 2;\n      const r = 148;\n\n      // Soft outer halo ring\n      ctx.strokeStyle = isDark ? \"rgba(255,255,255,0.08)\" : \"rgba(24,24,27,0.08)\";\n      ctx.lineWidth = 1;\n      ctx.beginPath();\n      ctx.arc(cx, cy, r + 14, 0, Math.PI * 2);\n      ctx.stroke();\n\n      const cosA = Math.cos(angle);\n      const sinA = Math.sin(angle);\n      const hubs: { sx: number; sy: number; z: number }[] = [];\n\n      const projected = points.map((p) => {\n        const rx = p.x * cosA - p.z * sinA;\n        const rz = p.x * sinA + p.z * cosA;\n        const sx = cx + rx * r;\n        const sy = cy + p.y * r;\n        if (p.isHub && rz > -0.15) hubs.push({ sx, sy, z: rz });\n        return { sx, sy, z: rz, isHub: p.isHub };\n      });\n\n      // Draw faint connection arcs between visible hubs\n      ctx.strokeStyle = \"rgba(99,102,241,0.35)\";\n      ctx.lineWidth = 1.1;\n      for (let i = 0; i < hubs.length; i += 1) {\n        const a = hubs[i];\n        const b = hubs[(i + 1) % hubs.length];\n        if (!a || !b) continue;\n        const mx = (a.sx + b.sx) / 2;\n        const my = (a.sy + b.sy) / 2 - 22;\n        ctx.beginPath();\n        ctx.moveTo(a.sx, a.sy);\n        ctx.quadraticCurveTo(mx, my, b.sx, b.sy);\n        ctx.stroke();\n      }\n\n      // Draw sphere dots\n      projected.sort((a, b) => a.z - b.z);\n      for (const p of projected) {\n        const depth = (p.z + 1) / 2;\n        if (p.isHub) {\n          ctx.fillStyle = `rgba(99,102,241,${0.35 + depth * 0.65})`;\n          ctx.beginPath();\n          ctx.arc(p.sx, p.sy, 3.6 + depth * 1.4, 0, Math.PI * 2);\n          ctx.fill();\n        } else {\n          ctx.fillStyle = isDark\n            ? `rgba(228,228,231,${0.08 + depth * 0.5})`\n            : `rgba(24,24,27,${0.08 + depth * 0.45})`;\n          ctx.beginPath();\n          ctx.arc(p.sx, p.sy, 1.1 + depth * 1.1, 0, Math.PI * 2);\n          ctx.fill();\n        }\n      }\n\n      if (!prefersReduced) {\n        angle += 0.0045;\n        rafId = window.requestAnimationFrame(draw);\n      }\n    };\n\n    draw();\n    return () => {\n      window.cancelAnimationFrame(rafId);\n    };\n  }, []);\n\n  return (\n    <section className=\"w-full bg-background py-16 text-foreground md:py-24\">\n      <div className=\"mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-12\">\n        <div className=\"space-y-6 lg:col-span-6\">\n          <p className=\"text-xs font-medium tracking-wider text-brand uppercase\">\n            {eyebrow}\n          </p>\n          <h2 className=\"text-3xl leading-tight font-semibold tracking-tight md:text-4xl lg:text-5xl\">\n            {heading}\n          </h2>\n          <p className=\"max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base\">\n            {description}\n          </p>\n\n          <div className=\"grid grid-cols-2 gap-4 pt-2\">\n            {metrics.map((m) => (\n              <div key={m.label} className=\"rounded-2xl border border-border bg-card p-4\">\n                <div className=\"flex items-center gap-2 text-xs text-muted-foreground\">\n                  {renderMetricIcon(m.icon)}\n                  <span>{m.label}</span>\n                </div>\n                <p className=\"mt-2 text-2xl font-semibold tracking-tight tabular-nums text-card-foreground\">\n                  {m.value}\n                </p>\n              </div>\n            ))}\n          </div>\n        </div>\n\n        <div className=\"flex items-center justify-center lg:col-span-6\">\n          <div className=\"relative flex items-center justify-center rounded-full border border-border/60 bg-card/40 p-4\">\n            <canvas\n              ref={canvasRef}\n              className=\"h-[300px] w-[300px] sm:h-[380px] sm:w-[380px]\"\n              role=\"img\"\n              aria-label=\"Rotating dotted 3D globe with connected indigo edge hubs\"\n            />\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default ContentGlobeNetwork;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

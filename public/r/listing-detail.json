@@ -1,0 +1,101 @@
+{
+  "slug": "listing-detail",
+  "title": "Interactive Space Listing Detail",
+  "exportName": "ListingDetail",
+  "description": "Two-column property or venue detail view with clickable thumbnail gallery, rating chip, checklist highlights, and booking CTA panel.",
+  "category": "articles-case-studies",
+  "family": "Dynamic & Media",
+  "tags": [
+    "listing",
+    "detail",
+    "gallery",
+    "booking",
+    "venue",
+    "real-estate"
+  ],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/heroes/hero-01.webp",
+    "/media/heroes/hero-02.webp",
+    "/media/heroes/hero-03.webp",
+    "/media/heroes/hero-08.webp"
+  ],
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Northlight Glass Studio...\"",
+      "description": "Listing headline."
+    },
+    {
+      "name": "location",
+      "type": "string",
+      "defaultValue": "\"Copenhagen · Vesterbro...\"",
+      "description": "City and neighborhood line."
+    },
+    {
+      "name": "pricePerDay",
+      "type": "number",
+      "defaultValue": "640",
+      "description": "Daily booking rate."
+    },
+    {
+      "name": "images",
+      "type": "string[]",
+      "defaultValue": "DEFAULT_IMAGES",
+      "description": "Gallery image URLs."
+    },
+    {
+      "name": "highlights",
+      "type": "string[]",
+      "defaultValue": "DEFAULT_HIGHLIGHTS",
+      "description": "Checklist of space features."
+    }
+  ],
+  "usageSnippet": "import { ListingDetail } from \"@/registry/components/listing-detail\";\n\nexport default function Demo() {\n  return <ListingDetail />;\n}",
+  "seo": {
+    "title": "Interactive Space Listing Detail — Tenon UI",
+    "description": "Split React venue and property detail page with thumbnail switcher, star rating, highlights checklist, and booking summary card in Tailwind CSS v4.",
+    "keywords": [
+      "listing detail page",
+      "property gallery ui",
+      "venue booking card",
+      "tailwind real estate",
+      "nextjs listing"
+    ]
+  },
+  "relatedSlugs": [
+    "listing-amenity-grid",
+    "listing-grid",
+    "portfolio-item-shelf",
+    "listing-product-collection"
+  ],
+  "promptSpec": {
+    "purpose": "Convert browsers evaluating a studio, rental space, or venue with high-resolution gallery exploration and transparent pricing.",
+    "visualMood": "Minimal Scandinavian hospitality aesthetic combining airy architectural photography with a crisp structured booking card.",
+    "layoutStructure": "12-column grid: 7-column main photo + 4-up thumbnail switcher; 5-column card with rating, copy, checklist, rate, and full-width button.",
+    "typographyAndColor": "Semantic tokens, amber star icon, tabular daily price, emerald availability indicator.",
+    "motionSpec": "Instant state swap on gallery thumbnails with active ring highlight.",
+    "responsiveBehavior": "Stacks gallery cleanly above booking panel below lg breakpoint.",
+    "adaptationNotes": "Thumbnails carry aria-label and aria-pressed attributes for keyboard accessibility.",
+    "customizationHooks": [
+      "Add date-range picker above booking button",
+      "Open fullscreen lightbox on main photo click",
+      "Show host profile chip below price"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState } from \"react\";\nimport { MapPin, Star, Check, Calendar } from \"lucide-react\";\n\nexport interface ListingDetailProps {\n  title?: string;\n  location?: string;\n  rating?: string;\n  reviewCount?: number;\n  pricePerDay?: number;\n  currency?: string;\n  description?: string;\n  highlights?: string[];\n  images?: string[];\n  ctaLabel?: string;\n}\n\nconst DEFAULT_IMAGES = [\n  \"/media/heroes/hero-01.webp\",\n  \"/media/heroes/hero-02.webp\",\n  \"/media/heroes/hero-03.webp\",\n  \"/media/heroes/hero-08.webp\",\n];\n\nconst DEFAULT_HIGHLIGHTS = [\n  \"Seats up to 18 collaborators comfortably\",\n  \"Dual 4K laser projection & ceiling mic array\",\n  \"Private terrace and espresso bar access\",\n  \"Same-day cancellation with full refund\",\n];\n\nexport function ListingDetail({\n  title = \"Northlight Glass Studio & Offsite Loft\",\n  location = \"Copenhagen · Vesterbro District\",\n  rating = \"4.94\",\n  reviewCount = 86,\n  pricePerDay = 640,\n  currency = \"$\",\n  description = \"A sun-drenched architectural loft designed for product offsites, design critiques, and intimate workshops. Featuring tall acoustic glazing, modular oak worktables, and curated lighting presets.\",\n  highlights = DEFAULT_HIGHLIGHTS,\n  images = DEFAULT_IMAGES,\n  ctaLabel = \"Request booking\",\n}: ListingDetailProps) {\n  const [selectedIdx, setSelectedIdx] = useState(0);\n  const [booked, setBooked] = useState(false);\n\n  const activeImage = images[selectedIdx] ?? images[0];\n\n  return (\n    <section className=\"w-full bg-background py-16 text-foreground md:py-24\">\n      <div className=\"mx-auto max-w-6xl px-6\">\n        <div className=\"grid gap-10 lg:grid-cols-12\">\n          {/* Gallery */}\n          <div className=\"space-y-3 lg:col-span-7\">\n            <div className=\"aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-muted\">\n              <img\n                src={activeImage}\n                alt={`${title} view ${selectedIdx + 1}`}\n                className=\"h-full w-full object-cover\"\n              />\n            </div>\n            <div className=\"grid grid-cols-4 gap-3\">\n              {images.map((src, idx) => {\n                const selected = idx === selectedIdx;\n                return (\n                  <button\n                    key={src}\n                    type=\"button\"\n                    aria-label={`Show photo ${idx + 1}`}\n                    aria-pressed={selected}\n                    onClick={() => setSelectedIdx(idx)}\n                    className={`aspect-[16/10] overflow-hidden rounded-xl border transition-all ${\n                      selected\n                        ? \"border-primary ring-2 ring-primary/25\"\n                        : \"border-border opacity-75 hover:opacity-100\"\n                    }`}\n                  >\n                    <img\n                      src={src}\n                      alt=\"\"\n                      className=\"h-full w-full object-cover\"\n                    />\n                  </button>\n                );\n              })}\n            </div>\n          </div>\n\n          {/* Booking panel */}\n          <div className=\"flex flex-col justify-between rounded-2xl border border-border bg-card p-6 sm:p-8 lg:col-span-5\">\n            <div className=\"space-y-4\">\n              <div className=\"flex flex-wrap items-center justify-between gap-2 text-xs\">\n                <span className=\"inline-flex items-center gap-1 text-muted-foreground\">\n                  <MapPin className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                  {location}\n                </span>\n                <span className=\"inline-flex items-center gap-1 font-medium text-foreground\">\n                  <Star className=\"h-3.5 w-3.5 fill-amber-400 text-amber-400\" aria-hidden=\"true\" />\n                  {rating}\n                  <span className=\"text-muted-foreground\">({reviewCount})</span>\n                </span>\n              </div>\n\n              <h2 className=\"text-2xl leading-tight font-semibold tracking-tight text-card-foreground sm:text-3xl\">\n                {title}\n              </h2>\n\n              <p className=\"text-sm leading-relaxed text-muted-foreground\">\n                {description}\n              </p>\n\n              <ul className=\"space-y-2.5 border-t border-border pt-4\">\n                {highlights.map((item) => (\n                  <li\n                    key={item}\n                    className=\"flex items-start gap-2.5 text-sm text-foreground\"\n                  >\n                    <Check className=\"mt-0.5 h-4 w-4 shrink-0 text-brand\" aria-hidden=\"true\" />\n                    <span>{item}</span>\n                  </li>\n                ))}\n              </ul>\n            </div>\n\n            <div className=\"mt-8 border-t border-border pt-6\">\n              <div className=\"mb-4 flex items-baseline justify-between\">\n                <div>\n                  <span className=\"text-3xl font-bold tabular-nums text-card-foreground\">\n                    {currency}\n                    {pricePerDay}\n                  </span>\n                  <span className=\"ml-1 text-sm text-muted-foreground\">/ day</span>\n                </div>\n                <span className=\"inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-400\">\n                  <Calendar className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                  Available next week\n                </span>\n              </div>\n\n              <button\n                type=\"button\"\n                onClick={() => setBooked((prev) => !prev)}\n                className=\"w-full rounded-xl bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90\"\n              >\n                {booked ? \"Inquiry saved — we will follow up\" : ctaLabel}\n              </button>\n              <p className=\"mt-2.5 text-center text-[11px] text-muted-foreground\">\n                No payment charged until host confirms dates.\n              </p>\n            </div>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default ListingDetail;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "slug": "kinetic-features-panel",
+  "title": "Kinetic Interactive Features Panel",
+  "exportName": "KineticFeaturesPanel",
+  "description": "Animated split feature panel with a shared layoutId vertical accent bar driving smooth horizontal content slides and ambient glow.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "features",
+    "kinetic",
+    "tabs",
+    "interactive",
+    "framer-motion",
+    "accent-bar"
+  ],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Kinetic Panel\"",
+      "description": "Uppercase eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Fluid interaction meets disciplined engineering\"",
+      "description": "Section title."
+    },
+    {
+      "name": "items",
+      "type": "KineticFeatureItem[]",
+      "defaultValue": "DEFAULT_ITEMS",
+      "description": "Selectable feature tabs with headline, body, badge, and benchmark stat."
+    }
+  ],
+  "usageSnippet": "import { KineticFeaturesPanel } from \"@/registry/components/kinetic-features-panel\";\n\nexport default function Demo() {\n  return <KineticFeaturesPanel />;\n}",
+  "seo": {
+    "title": "Kinetic Interactive Features Panel — Tenon UI",
+    "description": "Sleek React and Tailwind v4 interactive feature switcher featuring a spring layoutId accent bar, sliding Framer Motion detail cards, and ambient glow.",
+    "keywords": [
+      "kinetic features panel",
+      "animated tab panel",
+      "layoutId accent bar",
+      "framer motion features",
+      "tailwind tabs"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-capability-rail",
+    "feature-premium-saas-showcase",
+    "feature-glow-card-grid",
+    "horizon-grid-panel"
+  ],
+  "promptSpec": {
+    "purpose": "Present four technical differentiators cleanly with crisp tactile feedback and subtle corner ambient light.",
+    "visualMood": "Precision modern SaaS panel pairing quiet stacked tabs with a softly illuminated display card.",
+    "layoutStructure": "Max-w-6xl 12-column grid (5 cols vertical tab buttons with layoutId bar, 7 cols relative glow card with AnimatePresence content).",
+    "typographyAndColor": "Semantic tokens with brand icon/bar highlights, subtle blurred brand radial orb, and primary action CTA.",
+    "motionSpec": "Spring layoutId left bar plus AnimatePresence mode=wait horizontal slide (x: 14→0 / 0→-14, 0.24s); respects useReducedMotion.",
+    "responsiveBehavior": "Stacks tablist cleanly above detail card below lg breakpoint.",
+    "adaptationNotes": "Great lightweight alternative to heavy screenshot carousels on developer tool homepages.",
+    "customizationHooks": [
+      "Add auto-advance timer with pause-on-hover",
+      "Embed compact code block inside each detail view",
+      "Add keyboard Up/Down arrow tab switching"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { ArrowUpRight, Gauge, Palette, ShieldCheck, Sparkles } from \"lucide-react\";\n\nexport interface KineticFeatureItem {\n  id: string;\n  label: string;\n  headline: string;\n  copy: string;\n  badge: string;\n  stat: string;\n}\n\nexport interface KineticFeaturesPanelProps {\n  eyebrow?: string;\n  heading?: string;\n  items?: KineticFeatureItem[];\n  className?: string;\n}\n\nconst DEFAULT_ITEMS: KineticFeatureItem[] = [\n  { id: \"speed\", label: \"Sub-second loads\", headline: \"Zero wasted JavaScript on static sections\", copy: \"Keep landing pages effortless to parse by shipping interactive client islands only where motion or state genuinely lives.\", badge: \"Performance\", stat: \"99 Lighthouse\" },\n  { id: \"tokens\", label: \"Semantic theming\", headline: \"One CSS variable file governs every hue\", copy: \"Swap palettes globally across light and dark mode without hunting through dozens of hardcoded utility classes.\", badge: \"Design Tokens\", stat: \"16 Variables\" },\n  { id: \"motion\", label: \"Kinetic polish\", headline: \"Springs tuned for restraint, never distraction\", copy: \"Every reveal and hover indicator honors prefers-reduced-motion out of the box with crisp accessible fallbacks.\", badge: \"Motion Craft\", stat: \"60fps Composited\" },\n  { id: \"safety\", label: \"Clean-room code\", headline: \"Strict TypeScript with zero vendor lock-in\", copy: \"Copy standalone files directly into your app repository with verified local assets and MIT licensing.\", badge: \"Open Source\", stat: \"MIT License\" },\n];\n\nconst EASE_OUT = [0.22, 1, 0.36, 1] as const;\n\nexport function KineticFeaturesPanel({\n  eyebrow = \"Kinetic Panel\",\n  heading = \"Fluid interaction meets disciplined engineering\",\n  items = DEFAULT_ITEMS,\n  className = \"\",\n}: KineticFeaturesPanelProps) {\n  const [activeId, setActiveId] = useState(items[0]?.id ?? \"\");\n  const prefersReduced = useReducedMotion() ?? false;\n  const active = items.find((i) => i.id === activeId) ?? items[0];\n  const icons = [Gauge, Palette, Sparkles, ShieldCheck];\n  const activeIdx = Math.max(items.findIndex((i) => i.id === active?.id), 0);\n  const ActiveIcon = icons[activeIdx % icons.length];\n\n  if (!active) return null;\n\n  return (\n    <section className={`w-full bg-background py-20 text-foreground sm:py-28 ${className}`}>\n      <div className=\"mx-auto max-w-6xl px-6 sm:px-8\">\n        <div className=\"max-w-2xl\">\n          <p className=\"font-mono text-xs uppercase tracking-[0.18em] text-brand\">{eyebrow}</p>\n          <h2 className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\">\n            {heading}\n          </h2>\n        </div>\n\n        <div className=\"mt-12 grid gap-6 lg:grid-cols-12\">\n          <div className=\"flex flex-col gap-2 lg:col-span-5\" role=\"tablist\" aria-label=\"Kinetic features\">\n            {items.map((item, idx) => {\n              const selected = item.id === active.id;\n              const Icon = icons[idx % icons.length];\n              return (\n                <button\n                  key={item.id}\n                  type=\"button\"\n                  role=\"tab\"\n                  aria-selected={selected}\n                  onClick={() => setActiveId(item.id)}\n                  className={`relative flex items-center justify-between overflow-hidden rounded-xl border px-5 py-4 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${\n                    selected\n                      ? \"border-brand/50 bg-card text-foreground shadow-xs\"\n                      : \"border-border bg-transparent text-muted-foreground hover:bg-card/60 hover:text-foreground\"\n                  }`}\n                >\n                  {selected && (\n                    <motion.span\n                      layoutId=\"kinetic-panel-bar\"\n                      aria-hidden=\"true\"\n                      className=\"absolute inset-y-2 left-0 w-1 rounded-r-full bg-brand\"\n                      transition={\n                        prefersReduced\n                          ? { duration: 0.01 }\n                          : { type: \"spring\", stiffness: 380, damping: 32 }\n                      }\n                    />\n                  )}\n                  <span className=\"flex items-center gap-3\">\n                    <Icon className={`h-4 w-4 ${selected ? \"text-brand\" : \"\"}`} aria-hidden=\"true\" />\n                    <span className=\"text-sm font-medium sm:text-base\">{item.label}</span>\n                  </span>\n                  <span className=\"font-mono text-[11px] tabular-nums opacity-65\">0{idx + 1}</span>\n                </button>\n              );\n            })}\n          </div>\n\n          <div className=\"relative overflow-hidden rounded-2xl border border-border bg-card p-8 sm:p-10 lg:col-span-7\">\n            <div\n              aria-hidden=\"true\"\n              className=\"pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand/10 blur-3xl\"\n            />\n            <AnimatePresence mode=\"wait\">\n              <motion.div\n                key={active.id}\n                initial={prefersReduced ? { opacity: 1 } : { opacity: 0, x: 14 }}\n                animate={{ opacity: 1, x: 0 }}\n                exit={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -14 }}\n                transition={prefersReduced ? { duration: 0.01 } : { duration: 0.24, ease: EASE_OUT }}\n                className=\"relative z-10 flex h-full flex-col justify-between gap-10\"\n              >\n                <div>\n                  <div className=\"flex items-center justify-between gap-4\">\n                    <span className=\"inline-flex h-11 w-11 items-center justify-center rounded-xl border border-brand/25 bg-brand/10 text-brand\">\n                      <ActiveIcon className=\"h-5 w-5\" aria-hidden=\"true\" />\n                    </span>\n                    <span className=\"rounded-full border border-border bg-muted px-3 py-1 font-mono text-[11px] text-foreground\">\n                      {active.badge}\n                    </span>\n                  </div>\n                  <h3 className=\"mt-7 text-2xl font-semibold tracking-tight text-card-foreground sm:text-3xl\">\n                    {active.headline}\n                  </h3>\n                  <p className=\"mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base\">\n                    {active.copy}\n                  </p>\n                </div>\n\n                <div className=\"flex items-center justify-between border-t border-border pt-6\">\n                  <div>\n                    <p className=\"font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground\">\n                      Benchmark\n                    </p>\n                    <p className=\"mt-1 text-2xl font-semibold tracking-tight tabular-nums text-foreground\">\n                      {active.stat}\n                    </p>\n                  </div>\n                  <a\n                    href={`#${active.id}`}\n                    className=\"inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90\"\n                  >\n                    Explore\n                    <ArrowUpRight className=\"h-4 w-4\" aria-hidden=\"true\" />\n                  </a>\n                </div>\n              </motion.div>\n            </AnimatePresence>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default KineticFeaturesPanel;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

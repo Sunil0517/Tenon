@@ -1,0 +1,46 @@
+{
+  "slug": "services-process-editorial",
+  "title": "Alternating Editorial Process Stages",
+  "exportName": "ServicesProcessEditorial",
+  "description": "Alternating split editorial workflow section pairing numbered stage pills, timeline durations, narrative copy, and 16:10 photography.",
+  "category": "articles-case-studies",
+  "family": "Dynamic & Media",
+  "tags": ["process", "services", "alternating", "editorial", "workflow", "agency"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/feature-04.webp",
+    "/media/features/feature-05.webp",
+    "/media/features/feature-06.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"How we work\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"A calm, predictable cadence...\"", "description": "Main headline." },
+    { "name": "stages", "type": "EditorialProcessStage[]", "defaultValue": "DEFAULT_STAGES", "description": "Alternating photo and text stages." },
+    { "name": "ctaLabel", "type": "string", "defaultValue": "\"Start a conversation\"", "description": "Right-aligned header CTA label." }
+  ],
+  "usageSnippet": "import { ServicesProcessEditorial } from \"@/registry/components/services-process-editorial\";\n\nexport default function Demo() {\n  return <ServicesProcessEditorial />;\n}",
+  "seo": {
+    "title": "Alternating Editorial Process Stages — Tenon UI",
+    "description": "Alternating image-and-copy services process layout with numbered badges and week durations built with React and Tailwind CSS v4.",
+    "keywords": ["alternating process section", "editorial workflow ui", "agency cadence layout", "tailwind split steps", "nextjs process"]
+  },
+  "relatedSlugs": ["process-steps", "services-editorial-trio", "services-numbered-rows", "content-animated-split"],
+  "promptSpec": {
+    "purpose": "Explain an agency, onboarding, or engineering engagement timeline with calm visual pacing.",
+    "visualMood": "High-craft studio editorial alternating photography left and right with balanced typographic rhythm.",
+    "layoutStructure": "Bordered header with pill CTA above vertically spaced 12-column rows alternating image order via md:order-2.",
+    "typographyAndColor": "Circular mono step badges, uppercase brand phase labels, semantic dark/light surfaces.",
+    "motionSpec": "Static Server Component with subtle arrow nudge on CTA.",
+    "responsiveBehavior": "Always displays photo above text on mobile regardless of desktop alternation.",
+    "adaptationNotes": "Use md:order-1/md:order-2 rather than flex-row-reverse so mobile stacking order stays consistent.",
+    "customizationHooks": ["Add deliverable checklist inside each stage", "Attach subtle scroll-reveal motion via Framer Motion", "Swap images for interactive UI captures"]
+  }
+}

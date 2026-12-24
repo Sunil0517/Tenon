@@ -1,0 +1,90 @@
+{
+  "slug": "not-found-dot-vortex",
+  "title": "Interactive Dot Vortex 404 Canvas",
+  "exportName": "NotFoundDotVortex",
+  "description": "Theme-aware Canvas2D dot lattice that swirls smoothly around the pointer behind a frosted 404 recovery card.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": [
+    "404",
+    "canvas",
+    "dots",
+    "vortex",
+    "cursor",
+    "interactive"
+  ],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Lost in the dot field\"",
+      "description": "Heading inside frosted card."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Move your cursor...\"",
+      "description": "Supporting recovery note."
+    },
+    {
+      "name": "homeHref",
+      "type": "string",
+      "defaultValue": "\"/\"",
+      "description": "Home button URL."
+    },
+    {
+      "name": "exploreHref",
+      "type": "string",
+      "defaultValue": "\"/components\"",
+      "description": "Secondary browse link URL."
+    }
+  ],
+  "usageSnippet": "import { NotFoundDotVortex } from \"@/registry/components/not-found-dot-vortex\";\n\nexport default function NotFound() {\n  return <NotFoundDotVortex />;\n}",
+  "seo": {
+    "title": "Interactive Dot Vortex 404 Page — Tenon UI",
+    "description": "Zero-dependency Canvas2D dot vortex 404 page with cursor swirl physics, dark-mode adaptation, and frosted card UI in Tailwind CSS v4.",
+    "keywords": [
+      "canvas 404 page",
+      "dot vortex react",
+      "cursor effect error page",
+      "tailwind 404",
+      "interactive not found"
+    ]
+  },
+  "relatedSlugs": [
+    "not-found-isometric",
+    "not-found-lamp",
+    "hover-ripple-field",
+    "sparkles-background"
+  ],
+  "promptSpec": {
+    "purpose": "Deliver an elevated, interactive 404 screen using pure Canvas2D with zero external graphics packages.",
+    "visualMood": "Subtle architectural dot grid turning electric indigo near the cursor beneath a crisp glassmorphic center card.",
+    "layoutStructure": "Full-bleed relative section with absolute canvas behind a centered rounded-3xl blurred card.",
+    "typographyAndColor": "Automatic .dark class inspection inside canvas draw loop plus semantic card and button tokens.",
+    "motionSpec": "60fps requestAnimationFrame swirl displacement; halts loop and renders static grid under prefers-reduced-motion.",
+    "responsiveBehavior": "Canvas resizes via window listener with devicePixelRatio capped at 2.",
+    "adaptationNotes": "Cleanly cancels RAF and removes event listeners on unmount to prevent leaks.",
+    "customizationHooks": [
+      "Adjust dot gap and influence radius",
+      "Replace indigo highlight with CSS variable color",
+      "Add search input inside center card"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useEffect, useRef } from \"react\";\nimport { Home, Compass } from \"lucide-react\";\n\nexport interface NotFoundDotVortexProps {\n  heading?: string;\n  description?: string;\n  homeHref?: string;\n  exploreHref?: string;\n}\n\nexport function NotFoundDotVortex({\n  heading = \"Lost in the dot field\",\n  description = \"Move your cursor across the canvas to bend the field, or take the direct route back to known pages.\",\n  homeHref = \"/\",\n  exploreHref = \"/components\",\n}: NotFoundDotVortexProps) {\n  const canvasRef = useRef<HTMLCanvasElement | null>(null);\n\n  useEffect(() => {\n    const canvas = canvasRef.current;\n    if (!canvas) return;\n    const ctx = canvas.getContext(\"2d\");\n    if (!ctx) return;\n\n    const prefersReduced = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;\n    let rafId = 0;\n    const pointer = { x: -999, y: -999 };\n    let width = 0;\n    let height = 0;\n\n    const resize = () => {\n      const rect = canvas.getBoundingClientRect();\n      width = rect.width;\n      height = rect.height;\n      const dpr = Math.min(window.devicePixelRatio || 1, 2);\n      canvas.width = Math.max(1, Math.floor(width * dpr));\n      canvas.height = Math.max(1, Math.floor(height * dpr));\n      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n    };\n\n    const handleMove = (event: MouseEvent) => {\n      const rect = canvas.getBoundingClientRect();\n      pointer.x = event.clientX - rect.left;\n      pointer.y = event.clientY - rect.top;\n    };\n\n    const handleLeave = () => {\n      pointer.x = -999;\n      pointer.y = -999;\n    };\n\n    resize();\n    window.addEventListener(\"resize\", resize);\n    canvas.addEventListener(\"mousemove\", handleMove);\n    canvas.addEventListener(\"mouseleave\", handleLeave);\n\n    const draw = (time: number) => {\n      ctx.clearRect(0, 0, width, height);\n      const isDark = document.documentElement.classList.contains(\"dark\");\n      const gap = 28;\n      const cx = width / 2;\n      const cy = height / 2;\n\n      for (let y = gap / 2; y < height; y += gap) {\n        for (let x = gap / 2; x < width; x += gap) {\n          const dx = x - pointer.x;\n          const dy = y - pointer.y;\n          const dist = Math.hypot(dx, dy);\n          const pull = dist < 140 ? (1 - dist / 140) * 14 : 0;\n          const angle = Math.atan2(dy, dx) + (prefersReduced ? 0 : time * 0.0004);\n\n          const ox = prefersReduced ? x : x + Math.cos(angle) * pull;\n          const oy = prefersReduced ? y : y + Math.sin(angle) * pull;\n\n          const radial = Math.hypot(x - cx, y - cy) / Math.max(width, height);\n          const alpha = Math.max(0.1, 0.55 - radial * 0.65 + (dist < 140 ? 0.35 : 0));\n          ctx.fillStyle = dist < 120\n            ? `rgba(99, 102, 241, ${Math.min(0.95, alpha)})`\n            : isDark\n              ? `rgba(228, 228, 231, ${alpha * 0.45})`\n              : `rgba(24, 24, 27, ${alpha * 0.35})`;\n          ctx.beginPath();\n          ctx.arc(ox, oy, dist < 110 ? 2.6 : 1.7, 0, Math.PI * 2);\n          ctx.fill();\n        }\n      }\n\n      if (!prefersReduced) {\n        rafId = window.requestAnimationFrame(draw);\n      }\n    };\n\n    rafId = window.requestAnimationFrame(draw);\n\n    return () => {\n      window.cancelAnimationFrame(rafId);\n      window.removeEventListener(\"resize\", resize);\n      canvas.removeEventListener(\"mousemove\", handleMove);\n      canvas.removeEventListener(\"mouseleave\", handleLeave);\n    };\n  }, []);\n\n  return (\n    <section className=\"relative flex min-h-[540px] w-full items-center justify-center overflow-hidden bg-background px-6 py-16 text-foreground\">\n      <canvas\n        ref={canvasRef}\n        className=\"absolute inset-0 h-full w-full\"\n        aria-hidden=\"true\"\n      />\n      <div className=\"relative z-10 mx-auto max-w-lg rounded-3xl border border-border/80 bg-background/85 p-8 text-center shadow-sm backdrop-blur-md sm:p-10\">\n        <p className=\"font-mono text-6xl font-bold tracking-tighter text-foreground sm:text-7xl\">\n          404\n        </p>\n        <h1 className=\"mt-3 text-2xl font-semibold tracking-tight sm:text-3xl\">\n          {heading}\n        </h1>\n        <p className=\"mt-3 text-sm leading-relaxed text-muted-foreground\">\n          {description}\n        </p>\n        <div className=\"mt-7 flex flex-wrap items-center justify-center gap-3\">\n          <a\n            href={homeHref}\n            className=\"inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90\"\n          >\n            <Home className=\"h-4 w-4\" aria-hidden=\"true\" />\n            Go home\n          </a>\n          <a\n            href={exploreHref}\n            className=\"inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted\"\n          >\n            <Compass className=\"h-4 w-4\" aria-hidden=\"true\" />\n            Explore library\n          </a>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default NotFoundDotVortex;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

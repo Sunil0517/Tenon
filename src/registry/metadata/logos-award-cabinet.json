@@ -1,0 +1,73 @@
+{
+  "slug": "logos-award-cabinet",
+  "title": "Award Cabinet",
+  "exportName": "LogosAwardCabinet",
+  "description": "Refined editorial awards and recognition strip featuring minimal laurel crest SVG badges, award titles, and year captions.",
+  "category": "logo-clouds",
+  "family": "Social Proof & Conversion",
+  "tags": ["awards", "laurel", "recognition", "logo-cloud", "animated", "editorial"],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Recognition\"",
+      "description": "Short uppercase mono eyebrow above the section heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Selected by independent juries\"",
+      "description": "Centered editorial heading introducing the awards row."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Built with attention to clarity, restraint, and durable engineering across every surface.\"",
+      "description": "Supporting line centered under the heading."
+    },
+    {
+      "name": "awards",
+      "type": "AwardItem[]",
+      "defaultValue": "4 default jury award entries",
+      "description": "List of awards containing id, title, organization, year, and rank badge text."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional extra Tailwind classes applied to the section element."
+    }
+  ],
+  "usageSnippet": "import { LogosAwardCabinet } from \"@/components/logos-award-cabinet\";\n\nexport default function Page() {\n  return <LogosAwardCabinet />;\n}",
+  "seo": {
+    "title": "Award Cabinet Laurel Strip | Tenon UI",
+    "description": "Editorial awards cabinet showcasing minimalist laurel wreath SVG crests, honors, and year captions with subtle Framer Motion reveals and dark mode.",
+    "keywords": ["award cabinet", "laurel wreath svg", "recognition strip", "framer motion awards"]
+  },
+  "relatedSlugs": ["logos-awards-press", "logos-cloud-default", "logos-split"],
+  "promptSpec": {
+    "purpose": "Highlight third-party honors, jury selections, and industry distinctions in a calm cabinet layout that builds credibility without loud badges.",
+    "visualMood": "Editorial, restrained, museum-like, and balanced with crisp hairline partitions.",
+    "layoutStructure": "Centered header block above a rounded card frame divided into four equal columns on desktop using responsive internal hairline borders.",
+    "typographyAndColor": "Inline geometric laurel wreath SVGs inherit currentColor for exact light and dark theme fidelity, paired with tabular mono years and muted organization captions.",
+    "motionSpec": "Staggered Framer Motion scroll-in entrance (opacity + slight upward settle) and subtle hover lift; degrades cleanly to static visibility under prefers-reduced-motion.",
+    "responsiveBehavior": "Stacks as a single vertical divided list on mobile, shifts to a 2x2 grid on tablet (sm), and forms a unified 4-column cabinet strip on desktop (lg).",
+    "adaptationNotes": "Use for design awards, security certifications, annual rankings, or milestone recognitions by updating the awards prop.",
+    "customizationHooks": [
+      "Replace the inline LaurelCrest SVG to render shields, stars, or custom emblem marks.",
+      "Swap rank pills to highlight Winner, Honoree, or Certified labels.",
+      "Adjust stagger delay inside whileInView transition for faster or slower cadence.",
+      "Change lg:grid-cols-4 when displaying three or five honors."
+    ]
+  }
+}

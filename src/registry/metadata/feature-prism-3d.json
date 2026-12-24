@@ -1,0 +1,42 @@
+{
+  "slug": "feature-prism-3d",
+  "title": "Interactive 3D Prism Feature Cube",
+  "exportName": "FeaturePrism3D",
+  "description": "Rotating CSS 3D four-face prism card showcase revealing architecture pillars smoothly as visitors click quadrant selector tabs.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["features", "3d", "prism", "cube", "interactive", "framer-motion"],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"3D Architecture\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Four sides of one reliable core\"", "description": "Primary section title." },
+    { "name": "description", "type": "string", "defaultValue": "\"Rotate the interactive CSS 3D prism...\"", "description": "Lead copy explaining interaction." },
+    { "name": "faces", "type": "PrismFeatureFace[]", "defaultValue": "DEFAULT_FACES", "description": "Four face objects arranged at 90-degree intervals." }
+  ],
+  "usageSnippet": "import { FeaturePrism3D } from \"@/registry/components/feature-prism-3d\";\n\nexport default function Demo() {\n  return <FeaturePrism3D />;\n}",
+  "seo": {
+    "title": "Interactive 3D Prism Feature Cube — Tenon UI",
+    "description": "Interactive React and Tailwind v4 CSS 3D rotating prism cube showcasing four core architecture pillars with Framer Motion spring rotation and dark mode.",
+    "keywords": ["3d prism feature", "css 3d cube react", "interactive rotating card", "framer motion 3d", "tailwind 3d"]
+  },
+  "relatedSlugs": ["hero-glass-cube", "portfolio-cylinder-gallery", "feature-integration-stack", "feature-capability-dial"],
+  "promptSpec": {
+    "purpose": "Explain four interconnected product pillars inside a tactile, memorable CSS 3D object requiring zero WebGL overhead.",
+    "visualMood": "Precision technical artifact pairing clean card faces, crisp brand icon chips, and soft 3D depth shadows.",
+    "layoutStructure": "Max-w-6xl 12-column split: 5 cols heading + 2×2 selector tabs, 7 cols centered perspective stage housing a preserve-3d four-sided cube.",
+    "typographyAndColor": "Semantic tokens with elevated card faces, brand-tinted active tab border, and monospace stat footers.",
+    "motionSpec": "Spring rotateY (stiffness 120, damping 20) turning smoothly across 90-degree faces with backface-visibility hidden; switches to flat card swap under useReducedMotion.",
+    "responsiveBehavior": "Stacks controls above prism cleanly on mobile while clamping cube dimensions so zero horizontal overflow occurs.",
+    "adaptationNotes": "Pure CSS preserve-3d runs GPU-composited at 60fps across desktop and mobile browsers.",
+    "customizationHooks": ["Add subtle pointer drag-to-spin interaction", "Enable gentle auto-rotation paused on hover", "Adjust translateZ when resizing cube width"]
+  }
+}

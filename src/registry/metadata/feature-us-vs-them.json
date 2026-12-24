@@ -1,0 +1,43 @@
+{
+  "slug": "feature-us-vs-them",
+  "title": "Us vs. Them Comparison Cards",
+  "exportName": "FeatureUsVsThem",
+  "description": "High-contrast side-by-side comparison cards contrasting legacy workflow friction against your clean modern approach criterion by criterion.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["features", "comparison", "us-vs-them", "conversion", "framer-motion"],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Why Teams Switch\"", "description": "Centered eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Compare the old workflow...\"", "description": "Main comparison heading." },
+    { "name": "themLabel", "type": "string", "defaultValue": "\"Legacy UI Kits\"", "description": "Left card title." },
+    { "name": "usLabel", "type": "string", "defaultValue": "\"Tenon Approach\"", "description": "Right highlighted card title." },
+    { "name": "points", "type": "ComparisonPoint[]", "defaultValue": "DEFAULT_POINTS", "description": "Rows of criterion, legacy drawback, and modern advantage." }
+  ],
+  "usageSnippet": "import { FeatureUsVsThem } from \"@/registry/components/feature-us-vs-them\";\n\nexport default function Demo() {\n  return <FeatureUsVsThem />;\n}",
+  "seo": {
+    "title": "Us vs. Them Comparison Cards — Tenon UI",
+    "description": "Clean side-by-side React and Tailwind v4 comparison section contrasting legacy drawbacks against your product strengths with brand highlights and checkmarks.",
+    "keywords": ["us vs them section", "comparison cards ui", "product comparison tailwind", "saas conversion block", "framer motion comparison"]
+  },
+  "relatedSlugs": ["feature-before-after-split-cards", "pricing-comparison-table", "pricing-two-tone", "feature-capability-matrix"],
+  "promptSpec": {
+    "purpose": "Frame buyer switching decisions unmistakably by pairing legacy friction directly alongside your product's clear advantages.",
+    "visualMood": "Subtle contrast hierarchy: recessed muted card on the left vs elevated brand-accented card on the right.",
+    "layoutStructure": "Centered header over a balanced 2-column grid matching criterion rows identically inside both cards.",
+    "typographyAndColor": "Semantic tokens with brand border, brand check circles, and muted X markers; zero harsh red/green clash.",
+    "motionSpec": "Gentle staggered whileInView fade-and-rise (80ms offset) honoring useReducedMotion.",
+    "responsiveBehavior": "Stacks left/right cards cleanly on mobile below md breakpoint.",
+    "adaptationNotes": "Convert seamlessly to a pure Server Component by dropping motion wrappers.",
+    "customizationHooks": ["Place primary CTA button at bottom of the right card", "Add subtle 'Save 12 hrs/week' pill header", "Support 3-column 'DIY vs Legacy vs Us' view"]
+  }
+}

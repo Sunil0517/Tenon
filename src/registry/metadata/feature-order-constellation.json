@@ -1,0 +1,95 @@
+{
+  "slug": "feature-order-constellation",
+  "title": "Order Constellation Map",
+  "exportName": "FeatureOrderConstellation",
+  "description": "Interactive circular constellation map positioning six app module pills around a central core with hover highlights and live detail card.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["constellation", "radial", "modules", "interactive", "svg-lines", "diagram"],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Modular System\"",
+      "description": "Uppercase pill label rendered above the section heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Every module orbiting one source of truth\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Hover or select any module pill...\"",
+      "description": "Supporting paragraph explaining the interactive map."
+    },
+    {
+      "name": "coreLabel",
+      "type": "string",
+      "defaultValue": "\"Order Core\"",
+      "description": "Title inside the central hub node."
+    },
+    {
+      "name": "coreSublabel",
+      "type": "string",
+      "defaultValue": "\"Shared ledger\"",
+      "description": "Subtitle inside the central hub node."
+    },
+    {
+      "name": "modules",
+      "type": "ConstellationModule[]",
+      "defaultValue": "DEFAULT_MODULES",
+      "description": "Six module objects rendered around the orbital map with icons, tags, descriptions, and metrics."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional CSS classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { FeatureOrderConstellation } from \"@/registry/components/feature-order-constellation\";\n\nexport default function EcosystemSection() {\n  return (\n    <FeatureOrderConstellation\n      eyebrow=\"Platform Suite\"\n      coreLabel=\"Unified Core\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Interactive Module Constellation Map Section",
+    "description": "Map six connected app modules around a central core with hover connection highlights, animated SVG links, and a synchronized detail card.",
+    "keywords": [
+      "constellation map component",
+      "circular module diagram react",
+      "interactive radial hub ui",
+      "framer motion svg lines",
+      "saas suite overview section"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-capability-dial",
+    "feature-curved-integration",
+    "feature-integration-stack"
+  ],
+  "promptSpec": {
+    "purpose": "Illustrate how six tightly coupled operational modules connect to a single shared ledger or core platform engine.",
+    "visualMood": "Balanced geometric diagram with hairline dashed rings, crisp pill nodes, restrained indigo signal beams, and a calm summary card.",
+    "layoutStructure": "Centered section header sits above a 12-column grid pairing the square orbital constellation SVG/button map on the left with a synchronized description card and 3×2 module index grid on the right.",
+    "typographyAndColor": "Uses semantic Tailwind v4 tokens (`bg-background`, `bg-card`, `bg-accent`, `bg-brand`, `border-border`, `text-foreground`) with crisp mono badges and full `.dark` mode parity.",
+    "motionSpec": "Hovering, focusing, or clicking any module pill illuminates its SVG spoke with an animated flowing dash beam while the detail panel crossfades via `AnimatePresence`. Respects `useReducedMotion()` by disabling flowing dashes and transition motion.",
+    "responsiveBehavior": "Stacks vertically below `lg` with a centered fluid `max-w-[420px]` square constellation diagram above the description card.",
+    "adaptationNotes": "Pass up to 6 concise module names (`label`) so pill buttons sit comfortably around the 37% radius ring without overlapping on narrow screens.",
+    "customizationHooks": [
+      "Replace `modules` with domain workflows and static Lucide icons",
+      "Customize `coreLabel` and `coreSublabel` to match your product architecture",
+      "Adjust ring `radius` inside the position memo for tighter or wider rings",
+      "Re-theme highlighted beams via the `--brand` CSS variable"
+    ]
+  }
+}

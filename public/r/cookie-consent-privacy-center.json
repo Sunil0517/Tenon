@@ -1,0 +1,78 @@
+{
+  "slug": "cookie-consent-privacy-center",
+  "title": "Granular Privacy Preferences Center",
+  "exportName": "CookieConsentPrivacyCenter",
+  "description": "Full GDPR preference panel with locked essential toggle, accessible switch controls, save feedback, and Accept/Reject bulk actions.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": [
+    "privacy",
+    "cookie",
+    "preferences",
+    "gdpr",
+    "toggles",
+    "settings"
+  ],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Privacy & cookie preferences\"",
+      "description": "Panel heading."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Control exactly which...\"",
+      "description": "Short explanation of cookie categories."
+    }
+  ],
+  "usageSnippet": "import { CookieConsentPrivacyCenter } from \"@/registry/components/cookie-consent-privacy-center\";\n\nexport default function Demo() {\n  return <CookieConsentPrivacyCenter />;\n}",
+  "seo": {
+    "title": "Granular Privacy Preferences Center — Tenon UI",
+    "description": "Accessible React GDPR privacy center with category switch toggles, locked essential cookies, and bulk actions built in Tailwind CSS v4.",
+    "keywords": [
+      "privacy preferences modal",
+      "gdpr cookie center",
+      "tailwind switch panel",
+      "consent manager react",
+      "nextjs privacy"
+    ]
+  },
+  "relatedSlugs": [
+    "cookie-consent-card",
+    "cookie-consent-classic",
+    "cookie-consent-pill",
+    "content-legal-toc"
+  ],
+  "promptSpec": {
+    "purpose": "Give users transparent, granular control over analytics, workspace preference, and announcement storage.",
+    "visualMood": "Clean developer settings card with hairline dividers, crisp pill switches, and calm emerald confirmation notice.",
+    "layoutStructure": "Max-w-2xl rounded-3xl card with shield header, divided toggle rows, and footer pairing status text with three action buttons.",
+    "typographyAndColor": "Semantic tokens, brand active switches, muted Always active badge, dark-mode emerald feedback.",
+    "motionSpec": "Smooth CSS thumb translation and track color transition on switches.",
+    "responsiveBehavior": "Action buttons wrap neatly below status note on narrow phones.",
+    "adaptationNotes": "Each toggle button uses role='switch', aria-checked, and an explicit aria-label.",
+    "customizationHooks": [
+      "Wrap inside an accessible Dialog portal",
+      "Persist state JSON inside consent cookie",
+      "Add accordion details listing cookie names per category"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Shield, Check } from \"lucide-react\";\n\ninterface ConsentToggle {\n  id: \"essential\" | \"analytics\" | \"preferences\" | \"marketing\";\n  title: string;\n  description: string;\n  locked?: boolean;\n}\n\nexport interface CookieConsentPrivacyCenterProps {\n  heading?: string;\n  subheading?: string;\n}\n\nconst CATEGORIES: ConsentToggle[] = [\n  { id: \"essential\", title: \"Strictly Necessary\", description: \"Required for authentication, security, and saving your theme preference.\", locked: true },\n  { id: \"analytics\", title: \"Performance Analytics\", description: \"Anonymous page speed and component copy metrics that help us prioritize fixes.\" },\n  { id: \"preferences\", title: \"Workspace Preferences\", description: \"Remembers editor layout, saved filters, and preferred preview viewport.\" },\n  { id: \"marketing\", title: \"Announcements\", description: \"Lets us surface relevant release notes and workshop invitations.\" },\n];\n\nexport function CookieConsentPrivacyCenter({\n  heading = \"Privacy & cookie preferences\",\n  subheading = \"Control exactly which browser storage categories stay active. Essential storage cannot be disabled because core navigation depends on it.\",\n}: CookieConsentPrivacyCenterProps) {\n  const [enabled, setEnabled] = useState<Record<ConsentToggle[\"id\"], boolean>>({\n    essential: true,\n    analytics: true,\n    preferences: true,\n    marketing: false,\n  });\n  const [savedNotice, setSavedNotice] = useState(false);\n\n  function toggleCategory(id: ConsentToggle[\"id\"], locked?: boolean) {\n    if (locked) return;\n    setSavedNotice(false);\n    setEnabled((prev) => ({ ...prev, [id]: !prev[id] }));\n  }\n\n  function applyAll(value: boolean) {\n    setEnabled({ essential: true, analytics: value, preferences: value, marketing: value });\n    setSavedNotice(true);\n  }\n\n  return (\n    <section className=\"flex w-full items-center justify-center bg-background px-6 py-12 text-foreground\">\n      <div className=\"w-full max-w-2xl rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-8\">\n        <div className=\"flex items-start gap-3 border-b border-border pb-5\">\n          <span className=\"inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-muted\">\n            <Shield className=\"h-5 w-5 text-brand\" aria-hidden=\"true\" />\n          </span>\n          <div>\n            <h2 className=\"text-xl font-semibold tracking-tight text-card-foreground\">\n              {heading}\n            </h2>\n            <p className=\"mt-1 text-xs leading-relaxed text-muted-foreground sm:text-sm\">\n              {subheading}\n            </p>\n          </div>\n        </div>\n\n        <div className=\"divide-y divide-border\">\n          {CATEGORIES.map((cat) => {\n            const on = enabled[cat.id];\n            return (\n              <div key={cat.id} className=\"flex items-center justify-between gap-4 py-4\">\n                <div className=\"min-w-0\">\n                  <div className=\"flex items-center gap-2\">\n                    <h3 className=\"text-sm font-semibold text-card-foreground\">\n                      {cat.title}\n                    </h3>\n                    {cat.locked ? (\n                      <span className=\"rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground\">\n                        Always active\n                      </span>\n                    ) : null}\n                  </div>\n                  <p className=\"mt-1 text-xs leading-relaxed text-muted-foreground\">\n                    {cat.description}\n                  </p>\n                </div>\n\n                <button\n                  type=\"button\"\n                  role=\"switch\"\n                  aria-checked={on}\n                  aria-label={`Toggle ${cat.title}`}\n                  disabled={cat.locked}\n                  onClick={() => toggleCategory(cat.id, cat.locked)}\n                  className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${\n                    cat.locked ? \"cursor-not-allowed bg-brand/60\" : on ? \"bg-brand\" : \"bg-muted\"\n                  }`}\n                >\n                  <span\n                    className={`inline-block h-4 w-4 rounded-full bg-white shadow-sm transition-transform ${\n                      on ? \"translate-x-6\" : \"translate-x-1\"\n                    }`}\n                  />\n                </button>\n              </div>\n            );\n          })}\n        </div>\n\n        <div className=\"mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5\">\n          <div className=\"text-xs text-muted-foreground\">\n            {savedNotice ? (\n              <span className=\"inline-flex items-center gap-1.5 font-medium text-emerald-600 dark:text-emerald-400\">\n                <Check className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                Preferences updated\n              </span>\n            ) : (\n              <span>Changes take effect immediately.</span>\n            )}\n          </div>\n\n          <div className=\"flex flex-wrap gap-2\">\n            <button\n              type=\"button\"\n              onClick={() => applyAll(false)}\n              className=\"rounded-xl border border-border bg-background px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted\"\n            >\n              Reject optional\n            </button>\n            <button\n              type=\"button\"\n              onClick={() => setSavedNotice(true)}\n              className=\"rounded-xl border border-border bg-secondary px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted\"\n            >\n              Save choices\n            </button>\n            <button\n              type=\"button\"\n              onClick={() => applyAll(true)}\n              className=\"rounded-xl bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90\"\n            >\n              Accept all\n            </button>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default CookieConsentPrivacyCenter;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

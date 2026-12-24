@@ -1,0 +1,47 @@
+{
+  "slug": "case-study-detail",
+  "title": "Customer Case Study Detail Block",
+  "exportName": "CaseStudyDetail",
+  "description": "Structured customer story section with client logo, KPI summary row, challenge and approach columns, checklist outcomes, and executive quote.",
+  "category": "articles-case-studies",
+  "family": "Dynamic & Media",
+  "tags": ["case-study", "customer-story", "metrics", "quote", "enterprise", "editorial"],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/logos/ledgerly.svg",
+    "/media/portfolios/portfolio-05.webp",
+    "/media/avatars/avatar-06.webp"
+  ],
+  "props": [
+    { "name": "clientName", "type": "string", "defaultValue": "\"Ledgerly\"", "description": "Name of the featured customer." },
+    { "name": "metrics", "type": "CaseStudyMetric[]", "defaultValue": "DEFAULT_METRICS", "description": "Four key quantitative results displayed with tabular numerals." },
+    { "name": "challenge", "type": "string", "defaultValue": "\"Every regional team...\"", "description": "Narrative summary of the initial problem." },
+    { "name": "solution", "type": "string", "defaultValue": "\"We audited 140...\"", "description": "Narrative summary of the implemented solution." },
+    { "name": "outcomes", "type": "string[]", "defaultValue": "DEFAULT_OUTCOMES", "description": "Bullet checklist of verified impact statements." }
+  ],
+  "usageSnippet": "import { CaseStudyDetail } from \"@/registry/components/case-study-detail\";\n\nexport default function Demo() {\n  return <CaseStudyDetail />;\n}",
+  "seo": {
+    "title": "Customer Case Study Detail Layout — Tenon UI",
+    "description": "Complete React case study breakdown featuring KPI cards, challenge vs. approach columns, verified outcomes checklist, and quote in Tailwind CSS v4.",
+    "keywords": ["case study layout", "customer story tailwind", "b2b case study react", "metrics showcase", "nextjs case study"]
+  },
+  "relatedSlugs": ["case-study-grid", "stats-three-column", "testimonial-side-by-side", "article-cover-story"],
+  "promptSpec": {
+    "purpose": "Tell a complete, high-trust customer transformation story combining hard metrics with narrative context and social proof.",
+    "visualMood": "Executive B2B editorial layout using hairline borders, tabular numerals, and balanced muted quote framing.",
+    "layoutStructure": "Hero split (7/5) with logo and 4 KPI tiles, hairline-divided challenge/approach 2-column row, then outcomes card beside quote block.",
+    "typographyAndColor": "Semantic tokens, dark:invert on monochrome client SVG logo, brand accents on section headers and check icons.",
+    "motionSpec": "Static Server Component with subtle hover link state.",
+    "responsiveBehavior": "KPI tiles shift from 2 columns to 4 at sm+; split panels stack cleanly below lg.",
+    "adaptationNotes": "Use figure/figcaption and blockquote semantics for the executive testimonial.",
+    "customizationHooks": ["Swap hero photo for interactive before/after slider", "Add PDF download link for full report", "Link client logo to customer directory"]
+  }
+}

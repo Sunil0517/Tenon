@@ -1,0 +1,78 @@
+{
+  "slug": "services-numbered-rows",
+  "title": "Interactive Numbered Services Index",
+  "exportName": "ServicesNumberedRows",
+  "description": "Full-width typographic services ledger with mono index numbers, hover-or-click expansion, and rounded arrow buttons.",
+  "category": "articles-case-studies",
+  "family": "Dynamic & Media",
+  "tags": [
+    "services",
+    "numbered",
+    "rows",
+    "accordion",
+    "editorial",
+    "index"
+  ],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"What we build together\"",
+      "description": "Header title above the ledger."
+    },
+    {
+      "name": "rows",
+      "type": "NumberedServiceRow[]",
+      "defaultValue": "DEFAULT_ROWS",
+      "description": "Expandable numbered service entries."
+    }
+  ],
+  "usageSnippet": "import { ServicesNumberedRows } from \"@/registry/components/services-numbered-rows\";\n\nexport default function Demo() {\n  return <ServicesNumberedRows />;\n}",
+  "seo": {
+    "title": "Interactive Numbered Services Index — Tenon UI",
+    "description": "Editorial numbered services list with hover/click row expansion, hairline dividers, and accessible aria-expanded controls in Tailwind CSS v4.",
+    "keywords": [
+      "numbered services list",
+      "interactive service rows",
+      "editorial index ui",
+      "tailwind studio ledger",
+      "nextjs services"
+    ]
+  },
+  "relatedSlugs": [
+    "services-editorial-trio",
+    "services-process-editorial",
+    "faq-list-default",
+    "portfolio-interactive-index"
+  ],
+  "promptSpec": {
+    "purpose": "Display an agency or product studio's core capabilities with dramatic editorial restraint and progressive detail disclosure.",
+    "visualMood": "High-fashion Swiss index layout using crisp hairline dividers, monospace row counters, and subtle muted active highlight.",
+    "layoutStructure": "Bordered header over divided 12-column rows containing index number, large title, summary, and circular arrow button; active row reveals detail footer.",
+    "typographyAndColor": "Semantic tokens, monospace brand index numbers, active primary circular action badge.",
+    "motionSpec": "Crisp CSS background and button color transitions on hover/click.",
+    "responsiveBehavior": "Summary wraps cleanly under title on narrow mobile viewports while preserving left alignment with index.",
+    "adaptationNotes": "Use button elements with aria-expanded so keyboard users can toggle rows without a mouse.",
+    "customizationHooks": [
+      "Pair active row with floating preview thumbnail",
+      "Replace onMouseEnter with click-only for touch devices",
+      "Wrap links in Next.js Link"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState } from \"react\";\nimport { ArrowUpRight } from \"lucide-react\";\n\nexport interface NumberedServiceRow {\n  number: string;\n  title: string;\n  summary: string;\n  detail: string;\n  href: string;\n  meta: string;\n}\n\nexport interface ServicesNumberedRowsProps {\n  heading?: string;\n  rows?: NumberedServiceRow[];\n}\n\nconst DEFAULT_ROWS: NumberedServiceRow[] = [\n  {\n    number: \"01\",\n    title: \"Interface Architecture\",\n    summary: \"Scalable layouts, routing, and modular state patterns.\",\n    detail: \"We audit legacy templates, collapse redundant abstractions, and deliver maintainable component boundaries tailored to your engineering team.\",\n    href: \"#interface-architecture\",\n    meta: \"Systems · Frontend\",\n  },\n  {\n    number: \"02\",\n    title: \"Visual Identity & Art Direction\",\n    summary: \"Typography, grid rhythm, and dark-mode color systems.\",\n    detail: \"Cohesive digital expression anchored in accessible contrast ratios, custom iconography, and responsive editorial proportions.\",\n    href: \"#visual-identity\",\n    meta: \"Brand · Web\",\n  },\n  {\n    number: \"03\",\n    title: \"Interactive Prototyping\",\n    summary: \"Production-grade browser prototypes to test real motion.\",\n    detail: \"Validate complex flows, scroll choreography, and responsive ergonomics in code before committing a full sprint.\",\n    href: \"#interactive-prototyping\",\n    meta: \"Motion · UX\",\n  },\n  {\n    number: \"04\",\n    title: \"Technical SEO & Speed\",\n    summary: \"Static generation, structured data, and asset optimization.\",\n    detail: \"Improve crawl efficiency and Core Web Vitals with clean semantic markup, intrinsic media sizing, and lean client bundles.\",\n    href: \"#technical-seo\",\n    meta: \"Growth · Perf\",\n  },\n];\n\nexport function ServicesNumberedRows({\n  heading = \"What we build together\",\n  rows = DEFAULT_ROWS,\n}: ServicesNumberedRowsProps) {\n  const [activeNumber, setActiveNumber] = useState<string>(rows[0]?.number ?? \"01\");\n\n  return (\n    <section className=\"w-full bg-background py-16 text-foreground md:py-24\">\n      <div className=\"mx-auto max-w-6xl px-6\">\n        <div className=\"mb-10 flex items-end justify-between gap-4 border-b border-border pb-6\">\n          <h2 className=\"text-3xl font-semibold tracking-tight md:text-4xl\">\n            {heading}\n          </h2>\n          <span className=\"hidden text-xs font-medium tracking-wider text-muted-foreground uppercase sm:inline\">\n            {rows.length} Core Services\n          </span>\n        </div>\n\n        <div className=\"divide-y divide-border border-b border-border\">\n          {rows.map((row) => {\n            const isOpen = activeNumber === row.number;\n            return (\n              <div\n                key={row.number}\n                onMouseEnter={() => setActiveNumber(row.number)}\n                className={`group transition-colors ${isOpen ? \"bg-muted/40\" : \"bg-transparent\"}`}\n              >\n                <button\n                  type=\"button\"\n                  aria-expanded={isOpen}\n                  onClick={() => setActiveNumber(row.number)}\n                  className=\"grid w-full grid-cols-12 items-start gap-4 px-2 py-7 text-left sm:px-4 md:items-center\"\n                >\n                  <span className=\"col-span-2 font-mono text-xs font-medium text-brand sm:col-span-1\">\n                    {row.number}\n                  </span>\n\n                  <div className=\"col-span-8 sm:col-span-5\">\n                    <h3 className=\"text-xl font-semibold tracking-tight text-foreground sm:text-2xl\">\n                      {row.title}\n                    </h3>\n                  </div>\n\n                  <p className=\"col-span-10 col-start-3 text-sm leading-relaxed text-muted-foreground sm:col-span-4 sm:col-start-auto\">\n                    {row.summary}\n                  </p>\n\n                  <div className=\"col-span-2 flex justify-end self-start md:self-center\">\n                    <span\n                      className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${\n                        isOpen\n                          ? \"border-primary bg-primary text-primary-foreground\"\n                          : \"border-border bg-card text-muted-foreground group-hover:text-foreground\"\n                      }`}\n                    >\n                      <ArrowUpRight className=\"h-4 w-4\" aria-hidden=\"true\" />\n                    </span>\n                  </div>\n                </button>\n\n                {isOpen ? (\n                  <div className=\"grid grid-cols-12 gap-4 px-2 pb-7 sm:px-4\">\n                    <div className=\"col-span-10 col-start-3 flex flex-col justify-between gap-4 sm:col-span-11 sm:col-start-2 md:flex-row md:items-end\">\n                      <p className=\"max-w-2xl text-sm leading-relaxed text-muted-foreground\">\n                        {row.detail}\n                      </p>\n                      <div className=\"flex shrink-0 items-center gap-4 text-xs\">\n                        <span className=\"rounded-full border border-border bg-background px-3 py-1 font-medium text-muted-foreground\">\n                          {row.meta}\n                        </span>\n                        <a\n                          href={row.href}\n                          className=\"font-medium text-foreground underline underline-offset-4 transition-colors hover:text-brand\"\n                        >\n                          See examples\n                        </a>\n                      </div>\n                    </div>\n                  </div>\n                ) : null}\n              </div>\n            );\n          })}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default ServicesNumberedRows;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

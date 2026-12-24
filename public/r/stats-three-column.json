@@ -1,0 +1,86 @@
+{
+  "slug": "stats-three-column",
+  "title": "Three-Column Outcome Strip",
+  "exportName": "StatsThreeColumn",
+  "description": "Bold architectural three-column outcome strip featuring oversized display numerals, crisp top border rules with hover accent bars, and tight supporting copy.",
+  "category": "stats-metrics",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "three-column",
+    "oversized-type",
+    "editorial",
+    "minimal",
+    "server-component",
+    "tabular-nums",
+    "dark-mode"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Measured Impact\"",
+      "description": "Short uppercase category label rendered above the heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Three outcomes that define every rollout\"",
+      "description": "Main section headline."
+    },
+    {
+      "name": "stats",
+      "type": "ThreeColumnStat[]",
+      "defaultValue": "3 sample outcome metrics",
+      "description": "Array of three featured outcomes containing oversized value, label, description, and optional benchmark note."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { StatsThreeColumn } from \"@/components/stats-three-column\";\n\nexport function OutcomesBand() {\n  return <StatsThreeColumn eyebrow=\"Customer Outcomes\" />;\n}",
+  "seo": {
+    "title": "Three-Column Outcome Stats Strip | Tenon UI",
+    "description": "Architectural three-column outcome strip featuring oversized display numerals, crisp top rules, benchmark notes, and Tailwind CSS v4 tokens.",
+    "keywords": [
+      "three column stats section",
+      "large typography metrics",
+      "editorial kpi strip tailwind",
+      "react outcome section",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "stats-simple-grid",
+    "stats-kinetic-story",
+    "stats-timeline"
+  ],
+  "promptSpec": {
+    "purpose": "Anchor a marketing page with three unmistakable, high-conviction proof points framed with editorial restraint and zero card clutter.",
+    "visualMood": "Architectural, confident, and magazine-grade—pure typographic scale over open canvas with sharp horizontal top rules and index numerals.",
+    "layoutStructure": "Max-w-6xl open section without outer card boxes: heading above a 3-column grid where each column begins with a top hairline rule, short accent bar, numeric index, oversized display figure, label, copy, and bottom-aligned benchmark label.",
+    "typographyAndColor": "Oversized text-5xl to text-7xl numerals with tight -0.04em tracking and tabular-nums. Accent bar transitions quietly from foreground to brand cobalt on hover.",
+    "motionSpec": "Static Server Component with zero JS; includes only a subtle CSS color transition on the short accent bar hover.",
+    "responsiveBehavior": "Stacks neatly into a single column with generous vertical gap on mobile, snapping into three balanced equal-height columns at md and above.",
+    "adaptationNotes": "Use crisp short values (3.8×, 62%, 99.99%) so all three display numerals sit cleanly on a single line across desktop widths.",
+    "customizationHooks": [
+      "Swap the three outcome objects to highlight customer savings, speed, and reliability.",
+      "Adjust lg:text-7xl down to lg:text-6xl for longer numeric strings like '$14.2M'.",
+      "Keep benchmark labels omitted when metrics stand on their own."
+    ]
+  },
+  "sourceCode": "import React from \"react\";\n\nexport interface ThreeColumnStat {\n  value: string;\n  label: string;\n  description: string;\n  benchmark?: string;\n}\n\nexport interface StatsThreeColumnProps {\n  eyebrow?: string;\n  title?: string;\n  stats?: ThreeColumnStat[];\n  className?: string;\n}\n\nconst DEFAULT_STATS: ThreeColumnStat[] = [\n  {\n    value: \"3.8×\",\n    label: \"Faster release throughput\",\n    description:\n      \"Teams merge and verify production changes daily without waiting on fragile shared staging windows.\",\n    benchmark: \"Median after 60 days\",\n  },\n  {\n    value: \"62%\",\n    label: \"Lower infrastructure waste\",\n    description:\n      \"Automatic right-sizing and ephemeral preview teardown eliminate idle compute across off-peak hours.\",\n    benchmark: \"Audited cloud spend\",\n  },\n  {\n    value: \"99.99%\",\n    label: \"Multi-region availability\",\n    description:\n      \"Active-active routing shifts customer traffic around regional faults in under two hundred milliseconds.\",\n    benchmark: \"Trailing 12 months\",\n  },\n];\n\nexport function StatsThreeColumn({\n  eyebrow = \"Measured Impact\",\n  title = \"Three outcomes that define every rollout\",\n  stats = DEFAULT_STATS,\n  className = \"\",\n}: StatsThreeColumnProps) {\n  return (\n    <section className={`w-full bg-background py-16 text-foreground sm:py-24 ${className}`.trim()}>\n      <div className=\"mx-auto max-w-6xl px-6\">\n        <div className=\"mb-12 max-w-2xl sm:mb-16\">\n          <p className=\"text-xs font-medium uppercase tracking-[0.16em] text-brand\">\n            {eyebrow}\n          </p>\n          <h2 className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\">\n            {title}\n          </h2>\n        </div>\n\n        <div className=\"grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8 lg:gap-12\">\n          {stats.map((stat, idx) => (\n            <article\n              key={stat.label}\n              className=\"group flex flex-col border-t border-border pt-6\"\n            >\n              <div className=\"mb-6 flex items-center justify-between\">\n                <span className=\"h-[2px] w-10 bg-foreground transition-colors group-hover:bg-brand\" aria-hidden=\"true\" />\n                <span className=\"font-mono text-xs text-muted-foreground tabular-nums\">\n                  {String(idx + 1).padStart(2, \"0\")}\n                </span>\n              </div>\n\n              <p className=\"text-5xl font-semibold leading-none tracking-[-0.04em] text-foreground tabular-nums sm:text-6xl lg:text-7xl\">\n                {stat.value}\n              </p>\n\n              <h3 className=\"mt-5 text-lg font-semibold tracking-tight text-foreground\">\n                {stat.label}\n              </h3>\n\n              <p className=\"mt-2.5 text-sm leading-relaxed text-muted-foreground\">\n                {stat.description}\n              </p>\n\n              {stat.benchmark && (\n                <p className=\"mt-auto pt-5 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground\">\n                  {stat.benchmark}\n                </p>\n              )}\n            </article>\n          ))}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default StatsThreeColumn;\n",
+  "installDependencies": []
+}

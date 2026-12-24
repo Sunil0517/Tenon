@@ -1,0 +1,95 @@
+{
+  "slug": "feature-hotspot-explorer",
+  "title": "Hotspot Explorer",
+  "exportName": "FeatureHotspotExplorer",
+  "description": "Interactive annotated product preview with pulsing hotspot pins that reveal contextual callout cards on click, focus, or hover.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["hotspots", "annotated-preview", "interactive", "dashboard", "pins", "tour"],
+  "featured": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": ["/media/features/analytics-dashboard.svg"],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Interactive Preview\"",
+      "description": "Uppercase eyebrow label rendered above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Inspect every corner of the dashboard\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Hover or select any pulsing pin...\"",
+      "description": "Short explanatory text below the headline."
+    },
+    {
+      "name": "image",
+      "type": "string",
+      "defaultValue": "\"/media/features/analytics-dashboard.svg\"",
+      "description": "Local image path rendered inside the 3:2 preview frame."
+    },
+    {
+      "name": "imageAlt",
+      "type": "string",
+      "defaultValue": "\"Annotated revenue analytics dashboard preview...\"",
+      "description": "Descriptive alternative text for the preview image."
+    },
+    {
+      "name": "hotspots",
+      "type": "HotspotItem[]",
+      "defaultValue": "DEFAULT_HOTSPOTS",
+      "description": "Array of hotspot pins with percentage coordinates, labels, metrics, icons, and descriptions."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional CSS classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { FeatureHotspotExplorer } from \"@/registry/components/feature-hotspot-explorer\";\n\nexport default function DashboardTour() {\n  return (\n    <FeatureHotspotExplorer\n      eyebrow=\"Product Tour\"\n      heading=\"Explore every signal in one view\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Interactive Product Hotspot Explorer Section",
+    "description": "Annotate product dashboards with pulsing interactive hotspot pins, contextual callout cards, and synchronized index tabs using Framer Motion.",
+    "keywords": [
+      "interactive hotspot explorer",
+      "annotated product screenshot react",
+      "pulsing pin callout component",
+      "dashboard tour tailwind v4",
+      "framer motion hotspot ui"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-phone-use-cases",
+    "feature-horizontal-chapters",
+    "feature-dot-navigation-scroll"
+  ],
+  "promptSpec": {
+    "purpose": "Highlight five distinct UI regions on a real product screenshot without cluttering the frame with permanent labels or dense paragraphs.",
+    "visualMood": "Focused SaaS product tour with crisp numbered pins, gentle sonar pulse rings, translucent popover cards, and a synchronized bottom legend bar.",
+    "layoutStructure": "Centered intro header above a 3:2 bordered screenshot frame containing percentage-positioned pins and a smart-anchored floating popover card (desktop). Underneath sits a 5-column synchronized selector grid that also displays full descriptions on mobile.",
+    "typographyAndColor": "Uses semantic Tailwind v4 tokens (`bg-card`, `bg-popover/95`, `bg-brand`, `bg-accent`, `border-border`, `text-foreground`) with crisp tabular pin numbers and full `.dark` support.",
+    "motionSpec": "Pins emit subtle repeating scale/opacity rings and the floating popover transitions smoothly via `AnimatePresence`. Pulse loops and transitions automatically pause when `useReducedMotion()` is enabled.",
+    "responsiveBehavior": "Floating popover displays from `md` upward with automatic left/right and top/bottom edge flipping; mobile screens suppress floating overlays and show copy cleanly inside the stacked bottom selector cards.",
+    "adaptationNotes": "Pin coordinates (`xPct`, `yPct`) are calibrated specifically to `/media/features/analytics-dashboard.svg`. Recalculate percentages if swapping to a different screenshot.",
+    "customizationHooks": [
+      "Replace `image` and `hotspots` coordinates for any 3:2 product visual",
+      "Tune pulse cadence or disable rings by adjusting the motion transition",
+      "Swap pin styling between numbered indices and Lucide icons",
+      "Sync `activeId` with external analytics or guided-tour state"
+    ]
+  }
+}

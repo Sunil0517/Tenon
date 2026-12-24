@@ -1,0 +1,86 @@
+{
+  "slug": "content-form-dark-cinematic",
+  "title": "Dark Cinematic Glass Contact Form",
+  "exportName": "ContentFormDarkCinematic",
+  "description": "Atmospheric always-dark contact showcase pairing a local moody backdrop scrim with a translucent glassmorphism inquiry form card.",
+  "category": "forms-newsletters",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "form",
+    "dark",
+    "cinematic",
+    "glass",
+    "agency",
+    "contact"
+  ],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/heroes/hero-dark-04.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Private Inquiries\"",
+      "description": "Uppercase eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Commission your next flagship release\"",
+      "description": "High-contrast centered heading."
+    },
+    {
+      "name": "backdropSrc",
+      "type": "string",
+      "defaultValue": "\"/media/heroes/hero-dark-04.webp\"",
+      "description": "Moody local background photograph."
+    }
+  ],
+  "usageSnippet": "import { ContentFormDarkCinematic } from \"@/registry/components/content-form-dark-cinematic\";\n\nexport default function Demo() {\n  return <ContentFormDarkCinematic />;\n}",
+  "seo": {
+    "title": "Dark Cinematic Glass Contact Form — Tenon UI",
+    "description": "Atmospheric dark React and Tailwind v4 contact form over a subtle backdrop image with frosted glass inputs, crisp contrast, and confirmation state.",
+    "keywords": [
+      "dark contact form",
+      "glassmorphism form",
+      "cinematic inquiry section",
+      "tailwind dark form",
+      "agency contact"
+    ]
+  },
+  "relatedSlugs": [
+    "pricing-premium-overlay",
+    "cta-aurora-beam",
+    "content-form-centered",
+    "content-form-light-minimal"
+  ],
+  "promptSpec": {
+    "purpose": "Close high-ticket agency, studio, or luxury product sites with an atmospheric, high-contrast inquiry band.",
+    "visualMood": "Deep carbon obsidian backdrop layered with dimmed moody photography and crisp frosted glass form chrome.",
+    "layoutStructure": "Full-bleed dark section with background scrim, centered max-w-4xl display heading, and translucent 2-column form card.",
+    "typographyAndColor": "Always-dark palette (#090a0c ground, white/5 glass card, white/15 borders, soft indigo #8ca6ff eyebrow, crisp white primary button).",
+    "motionSpec": "Subtle hover opacity transitions with zero JS animation dependency.",
+    "responsiveBehavior": "Stacks name/email inputs vertically on narrow screens while preserving generous padding.",
+    "adaptationNotes": "Use decorative empty alt + aria-hidden on the background photograph for clean accessibility.",
+    "customizationHooks": [
+      "Add budget range selector chips",
+      "Replace static photo with subtle WebGL BeamsBackground",
+      "Wire submission to email API route"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState, type FormEvent } from \"react\";\nimport { ArrowRight, CheckCircle2 } from \"lucide-react\";\n\nexport interface ContentFormDarkCinematicProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  backdropSrc?: string;\n  className?: string;\n}\n\nexport function ContentFormDarkCinematic({\n  eyebrow = \"Private Inquiries\",\n  heading = \"Commission your next flagship release\",\n  description = \"We take on two new product partnerships each quarter. Tell us about your vision and timeline.\",\n  backdropSrc = \"/media/heroes/hero-dark-04.webp\",\n  className = \"\",\n}: ContentFormDarkCinematicProps) {\n  const [sent, setSent] = useState(false);\n\n  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {\n    e.preventDefault();\n    setSent(true);\n  };\n\n  return (\n    <section className={`relative w-full overflow-hidden bg-[#090a0c] py-24 text-zinc-100 sm:py-32 ${className}`}>\n      <img\n        src={backdropSrc}\n        alt=\"\"\n        loading=\"lazy\"\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30\"\n      />\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090a0c] via-[#090a0c]/80 to-[#090a0c]/60\"\n      />\n\n      <div className=\"relative z-10 mx-auto max-w-4xl px-6 sm:px-8\">\n        <div className=\"text-center\">\n          <p className=\"font-mono text-xs uppercase tracking-[0.2em] text-[#8ca6ff]\">{eyebrow}</p>\n          <h2 className=\"mt-4 text-3xl font-semibold tracking-tight text-white sm:text-5xl\">\n            {heading}\n          </h2>\n          <p className=\"mx-auto mt-4 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-base\">\n            {description}\n          </p>\n        </div>\n\n        <div className=\"mt-12 rounded-2xl border border-white/15 bg-white/5 p-6 backdrop-blur-md sm:p-8\">\n          {sent ? (\n            <div className=\"py-10 text-center\">\n              <CheckCircle2 className=\"mx-auto h-10 w-10 text-emerald-400\" aria-hidden=\"true\" />\n              <h3 className=\"mt-4 text-xl font-semibold text-white\">Brief received</h3>\n              <p className=\"mt-2 text-sm text-zinc-300\">\n                A partner will respond directly within 48 hours.\n              </p>\n            </div>\n          ) : (\n            <form onSubmit={handleSubmit} className=\"grid gap-5 sm:grid-cols-2\">\n              <div>\n                <label htmlFor=\"dc-name\" className=\"block text-xs font-medium text-zinc-300\">Name</label>\n                <input id=\"dc-name\" required type=\"text\" placeholder=\"Your name\" className=\"mt-1.5 h-11 w-full rounded-lg border border-white/15 bg-black/40 px-3.5 text-sm text-white placeholder:text-zinc-500 focus:border-[#8ca6ff] focus:outline-none\" />\n              </div>\n              <div>\n                <label htmlFor=\"dc-email\" className=\"block text-xs font-medium text-zinc-300\">Email</label>\n                <input id=\"dc-email\" required type=\"email\" placeholder=\"you@studio.com\" className=\"mt-1.5 h-11 w-full rounded-lg border border-white/15 bg-black/40 px-3.5 text-sm text-white placeholder:text-zinc-500 focus:border-[#8ca6ff] focus:outline-none\" />\n              </div>\n              <div className=\"sm:col-span-2\">\n                <label htmlFor=\"dc-brief\" className=\"block text-xs font-medium text-zinc-300\">Project brief</label>\n                <textarea id=\"dc-brief\" required rows={4} placeholder=\"Goals, scope, and target launch window...\" className=\"mt-1.5 w-full resize-none rounded-lg border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-[#8ca6ff] focus:outline-none\" />\n              </div>\n              <div className=\"sm:col-span-2\">\n                <button\n                  type=\"submit\"\n                  className=\"inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-white px-5 text-sm font-medium text-zinc-950 transition-opacity hover:opacity-90 cursor-pointer\"\n                >\n                  Request availability\n                  <ArrowRight className=\"h-4 w-4\" aria-hidden=\"true\" />\n                </button>\n              </div>\n            </form>\n          )}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default ContentFormDarkCinematic;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "slug": "testimonial-grid",
+  "title": "Testimonial Card Grid (3x2)",
+  "exportName": "TestimonialGrid",
+  "description": "Crisp 3-column by 2-row customer review card grid joined by shared 1px hairline borders, featuring star ratings, balanced avatars, and zero client JavaScript.",
+  "category": "testimonials",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "testimonials",
+    "grid",
+    "3x2",
+    "hairline",
+    "server-component",
+    "ratings",
+    "dark-mode"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/avatars/avatar-04.webp",
+    "/media/avatars/avatar-07.webp",
+    "/media/avatars/avatar-10.webp",
+    "/media/avatars/avatar-12.webp",
+    "/media/avatars/avatar-14.webp",
+    "/media/avatars/avatar-16.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Customer reviews\"",
+      "description": "Short uppercase kicker label rendered above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Consistently rated five stars by shipping teams\"",
+      "description": "Primary section heading."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Real feedback from engineering leaders...\"",
+      "description": "Concise supporting copy under the heading."
+    },
+    {
+      "name": "items",
+      "type": "GridTestimonial[]",
+      "defaultValue": "6 customer reviews",
+      "description": "Array of reviews laid out in a hairline-divided 3x2 grid on desktop."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional Tailwind classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { TestimonialGrid } from \"@/components/testimonial-grid\";\n\nexport function ReviewsSection() {\n  return <TestimonialGrid heading=\"Trusted by thousands of builders\" />;\n}",
+  "seo": {
+    "title": "Testimonial Card Grid (3x2) – React & Tailwind | Tenon UI",
+    "description": "Structured 3-column by 2-row customer review card grid with star ratings, author metadata, and crisp hairline borders for Next.js and Tailwind CSS v4 layouts.",
+    "keywords": [
+      "testimonial grid react",
+      "3x2 review card grid",
+      "hairline border testimonials",
+      "tailwind star rating grid",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "testimonial-subtle-grid",
+    "testimonial-community-bento",
+    "testimonial-side-by-side"
+  ],
+  "promptSpec": {
+    "purpose": "Present six verified customer testimonials with maximum scannability and architectural precision—ideal for SaaS marketing pages and pricing proof bands.",
+    "visualMood": "Clean, disciplined, and Swiss-grid inspired—shared 1px internal hairlines eliminate double-border clutter while keeping every quote anchored cleanly.",
+    "layoutStructure": "Centered header block above a rounded container using bg-border and gap-px to paint crisp hairline seams across 3 columns (2 on tablet, 1 on mobile).",
+    "typographyAndColor": "Built with bg-background, bg-card, hover:bg-muted/30, border-border, bg-border, text-foreground, text-muted-foreground, and text-brand stars.",
+    "motionSpec": "Static Server Component with zero client bundle; subtle background tint shifts on card hover.",
+    "responsiveBehavior": "Reflows cleanly from 3x2 on lg to 2x3 on md and a 6-card vertical stack on mobile with identical 1px dividers.",
+    "adaptationNotes": "Pass any multiple of 3 items (3, 6, 9) so the bottom row stays flush without empty hairline cells. Keep quotes between 18 and 32 words for tight row balance.",
+    "customizationHooks": [
+      "Switch from joined hairline cells (gap-px bg-border) to separated cards using gap-5 rounded-xl.",
+      "Replace star ratings with a subtle date stamp or company badge if reviews lack scores.",
+      "Adjust grid-cols to lg:grid-cols-2 for a wider editorial 2x2 testimonial matrix."
+    ]
+  },
+  "sourceCode": "import { Star } from \"lucide-react\";\n\nexport interface GridTestimonial {\n  id: string;\n  quote: string;\n  author: string;\n  role: string;\n  company: string;\n  avatar: string;\n  rating: number;\n}\n\nexport interface TestimonialGridProps {\n  eyebrow?: string;\n  heading?: string;\n  subheading?: string;\n  items?: GridTestimonial[];\n  className?: string;\n}\n\nconst DEFAULT_ITEMS: GridTestimonial[] = [\n  {\n    id: \"g1\",\n    quote:\n      \"Every card aligns to the pixel even when product teams paste longer quotes. Our marketing layout finally stays disciplined across releases.\",\n    author: \"Rachel Okonkwo\",\n    role: \"Director of Design\",\n    company: \"Northwind\",\n    avatar: \"/media/avatars/avatar-04.webp\",\n    rating: 5,\n  },\n  {\n    id: \"g2\",\n    quote:\n      \"We replaced six ad-hoc review blocks with this single Server Component grid and immediately eliminated unnecessary client hydration.\",\n    author: \"Henrik Dahl\",\n    role: \"Principal Engineer\",\n    company: \"Cairn\",\n    avatar: \"/media/avatars/avatar-07.webp\",\n    rating: 5,\n  },\n  {\n    id: \"g3\",\n    quote:\n      \"Hairline borders and calm typography let our customer logos and actual results breathe instead of shouting for attention.\",\n    author: \"Yuki Tanabe\",\n    role: \"VP of Marketing\",\n    company: \"Kestrel\",\n    avatar: \"/media/avatars/avatar-10.webp\",\n    rating: 5,\n  },\n  {\n    id: \"g4\",\n    quote:\n      \"Semantic tokens mean switching between our crisp light docs theme and dark launch theme requires literally zero conditional styling.\",\n    author: \"Gabriel Santos\",\n    role: \"Staff Frontend Dev\",\n    company: \"Pebble\",\n    avatar: \"/media/avatars/avatar-12.webp\",\n    rating: 5,\n  },\n  {\n    id: \"g5\",\n    quote:\n      \"Enterprise buyers read reviews closely during evaluation. Presenting verified roles alongside crisp star ratings increased demo conversion.\",\n    author: \"Farah Haddad\",\n    role: \"Head of Revenue Ops\",\n    company: \"Quarry\",\n    avatar: \"/media/avatars/avatar-14.webp\",\n    rating: 5,\n  },\n  {\n    id: \"g6\",\n    quote:\n      \"Zero external dependencies beyond icons, clean TypeScript interfaces, and instant readability for anyone reviewing a pull request.\",\n    author: \"Owen McAllister\",\n    role: \"Platform Architect\",\n    company: \"Meridian\",\n    avatar: \"/media/avatars/avatar-16.webp\",\n    rating: 5,\n  },\n];\n\nexport function TestimonialGrid({\n  eyebrow = \"Customer reviews\",\n  heading = \"Consistently rated five stars by shipping teams\",\n  subheading = \"Real feedback from engineering leaders, designers, and operators using our platform in production every day.\",\n  items = DEFAULT_ITEMS,\n  className = \"\",\n}: TestimonialGridProps) {\n  return (\n    <section\n      className={`bg-background py-20 sm:py-24 ${className}`}\n      aria-labelledby=\"testimonial-grid-heading\"\n    >\n      <div className=\"mx-auto max-w-6xl px-6\">\n        <div className=\"mx-auto max-w-2xl text-center\">\n          <p className=\"text-xs font-medium uppercase tracking-[0.18em] text-brand\">\n            {eyebrow}\n          </p>\n          <h2\n            id=\"testimonial-grid-heading\"\n            className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\"\n          >\n            {heading}\n          </h2>\n          <p className=\"mt-4 text-base leading-relaxed text-muted-foreground\">\n            {subheading}\n          </p>\n        </div>\n\n        <div className=\"mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-2 lg:grid-cols-3\">\n          {items.map((item) => (\n            <figure\n              key={item.id}\n              className=\"flex flex-col justify-between bg-card p-7 transition-colors hover:bg-muted/30\"\n            >\n              <div>\n                <div\n                  className=\"mb-4 flex items-center gap-0.5 text-brand\"\n                  aria-label={`${item.rating} out of 5 stars`}\n                >\n                  {Array.from({ length: 5 }).map((_, idx) => (\n                    <Star\n                      key={idx}\n                      className={`h-3.5 w-3.5 ${\n                        idx < item.rating\n                          ? \"fill-current\"\n                          : \"text-muted-foreground/30\"\n                      }`}\n                      aria-hidden=\"true\"\n                    />\n                  ))}\n                </div>\n                <blockquote className=\"text-sm leading-relaxed text-card-foreground\">\n                  &ldquo;{item.quote}&rdquo;\n                </blockquote>\n              </div>\n\n              <figcaption className=\"mt-7 flex items-center gap-3\">\n                <img\n                  src={item.avatar}\n                  alt={item.author}\n                  className=\"h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-border\"\n                />\n                <div className=\"min-w-0\">\n                  <div className=\"truncate text-sm font-semibold text-foreground\">\n                    {item.author}\n                  </div>\n                  <div className=\"truncate text-xs text-muted-foreground\">\n                    {item.role}, {item.company}\n                  </div>\n                </div>\n              </figcaption>\n            </figure>\n          ))}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default TestimonialGrid;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

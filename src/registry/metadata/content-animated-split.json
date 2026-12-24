@@ -1,0 +1,45 @@
+{
+  "slug": "content-animated-split",
+  "title": "Masked Editorial Animated Split",
+  "exportName": "ContentAnimatedSplit",
+  "description": "Two-column editorial split pairing staggered copy, KPI stats, and CTA with a clip-path masked studio image reveal.",
+  "category": "content-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["split", "editorial", "clip-path", "reveal", "framer-motion", "storytelling"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": ["/media/features/feature-01.webp"],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Editorial Note\"", "description": "Small uppercase eyebrow." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Quiet structure gives bold ideas...\"", "description": "Display section heading." },
+    { "name": "paragraphs", "type": "string[]", "defaultValue": "2 paragraphs", "description": "Body paragraphs staggered on reveal." },
+    { "name": "stats", "type": "SplitStat[]", "defaultValue": "2 metrics", "description": "Compact hairline-separated metric pair." },
+    { "name": "ctaLabel", "type": "string", "defaultValue": "\"Read the case study\"", "description": "Action button label." },
+    { "name": "imageSrc", "type": "string", "defaultValue": "\"/media/features/feature-01.webp\"", "description": "Local 4:3 visual plate path." },
+    { "name": "imagePosition", "type": "\"left\" | \"right\"", "defaultValue": "\"right\"", "description": "Alternates media placement on desktop." }
+  ],
+  "usageSnippet": "import { ContentAnimatedSplit } from \"@/registry/components/content-animated-split\";\n\nexport default function Demo() {\n  return <ContentAnimatedSplit imagePosition=\"right\" />;\n}",
+  "seo": {
+    "title": "Masked Editorial Animated Split — Tenon UI",
+    "description": "Two-column React and Tailwind v4 editorial split section featuring staggered typography, compact metrics, and a smooth clip-path masked image entrance.",
+    "keywords": ["animated split section", "clip path reveal", "editorial 2 column", "framer motion image reveal", "tailwind split"]
+  },
+  "relatedSlugs": ["feature-split-default", "content-sticky-default", "content-depth-journey", "cta-split-image"],
+  "promptSpec": {
+    "purpose": "Highlight a flagship product narrative or case study with alternating editorial pacing and smooth masked media reveal.",
+    "visualMood": "Calm architectural magazine split balancing generous negative space, crisp 4:3 photography, and subtle motion.",
+    "layoutStructure": "Max-w-6xl 12-column grid (6 cols staggered copy+stats+CTA, 6 cols rounded 4:3 image figure with caption); order flips cleanly via imagePosition prop.",
+    "typographyAndColor": "Semantic tokens with primary button fill, brand eyebrow, tabular-nums stats, and muted body/caption text.",
+    "motionSpec": "Staggered whileInView copy reveals paired with inset clipPath wipe (0.8s) and subtle image zoom settle (1.07 to 1, 0.95s); honors useReducedMotion.",
+    "responsiveBehavior": "Stacks cleanly on mobile with readable spacing and crisp 4:3 aspect ratio.",
+    "adaptationNotes": "Use imagePosition alternating left/right when chaining multiple split bands vertically.",
+    "customizationHooks": ["Toggle imagePosition for zigzag editorial pacing", "Hide stats array for simpler marketing stories", "Swap button for subtle underlined text link"]
+  }
+}

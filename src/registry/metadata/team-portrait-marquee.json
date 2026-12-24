@@ -1,0 +1,81 @@
+{
+  "slug": "team-portrait-marquee",
+  "title": "Continuous Team Portrait Marquee",
+  "exportName": "TeamPortraitMarquee",
+  "description": "Edge-faded infinite horizontal marquee strip framing diverse team portrait cards with role captions and smooth hover-to-pause behavior.",
+  "category": "team-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["team", "marquee", "portraits", "animated", "framer-motion", "carousel"],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/avatars/avatar-01.webp",
+    "/media/avatars/avatar-02.webp",
+    "/media/avatars/avatar-03.webp",
+    "/media/avatars/avatar-04.webp",
+    "/media/avatars/avatar-05.webp",
+    "/media/avatars/avatar-06.webp",
+    "/media/avatars/avatar-07.webp",
+    "/media/avatars/avatar-08.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"The team\"",
+      "description": "Uppercase label above the team heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Distributed builders across eight cities\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"A calm, senior group...\"",
+      "description": "Short narrative describing the team culture."
+    },
+    {
+      "name": "members",
+      "type": "TeamMarqueeMember[]",
+      "defaultValue": "DEFAULT_MEMBERS",
+      "description": "Array of portrait cards cycled across the marquee loop."
+    },
+    {
+      "name": "durationSeconds",
+      "type": "number",
+      "defaultValue": "36",
+      "description": "Loop duration in seconds for one complete horizontal pass."
+    }
+  ],
+  "usageSnippet": "import { TeamPortraitMarquee } from \"@/registry/components/team-portrait-marquee\";\n\nexport default function Demo() {\n  return <TeamPortraitMarquee />;\n}",
+  "seo": {
+    "title": "Continuous Team Portrait Marquee — Tenon UI",
+    "description": "Animated React and Tailwind v4 team portrait marquee with CSS mask edge fades, hover-to-pause interaction, reduced-motion fallback, and dark mode support.",
+    "keywords": ["team marquee", "portrait carousel", "infinite team strip", "framer motion marquee", "tailwind team section"]
+  },
+  "relatedSlugs": ["team-grid-default", "team-spotlight-grid", "team-agent-cards", "content-photo-marquee"],
+  "promptSpec": {
+    "purpose": "Highlight a global or growing team dynamically without crowding vertical space on an About or Careers page.",
+    "visualMood": "Editorial magazine gallery strip featuring crisp 4:5 portraits, subtle edge fade masks, and calm typographic captions.",
+    "layoutStructure": "Max-w-6xl header row above a full-bleed overflow-hidden viewport housing a duplicated horizontal flex track of w-60/w-64 bordered portrait cards.",
+    "typographyAndColor": "Semantic tokens with card surface elevation, muted roles, and monospace brand-tinted location labels.",
+    "motionSpec": "Linear infinite Framer Motion x translation ('0%' to '-50%') pausing gracefully on hover; falls back to native horizontal scroll under prefers-reduced-motion.",
+    "responsiveBehavior": "Card widths adapt slightly from w-60 mobile to w-64 desktop with consistent 8% edge fade masks.",
+    "adaptationNotes": "Mark duplicated loop cards with aria-hidden so screen readers only announce each team member once.",
+    "customizationHooks": [
+      "Add a second opposing marquee row for companies over 20 people",
+      "Wrap cards in profile links to open member bio drawers",
+      "Switch aspect-[4/5] to aspect-square for tighter vertical rhythm"
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "slug": "feature-curved-integration",
+  "title": "Curved Integration Diagram",
+  "exportName": "FeatureCurvedIntegration",
+  "description": "Feature showcase pairing headline and checklist with a curved SVG spoke diagram connecting five tool icons into a central core hub.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["integrations", "svg", "diagram", "hub", "animated", "checklist"],
+  "featured": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Connected Stack\"",
+      "description": "Uppercase label rendered above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Plug directly into the tools your team trusts\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Keep source control, data warehouses...\"",
+      "description": "Introductory paragraph explaining the integration layer."
+    },
+    {
+      "name": "benefits",
+      "type": "string[]",
+      "defaultValue": "DEFAULT_BENEFITS",
+      "description": "List of short value points paired with checkmark icons."
+    },
+    {
+      "name": "hubLabel",
+      "type": "string",
+      "defaultValue": "\"Core Hub\"",
+      "description": "Title inside the central hub card."
+    },
+    {
+      "name": "hubSublabel",
+      "type": "string",
+      "defaultValue": "\"Unified event bus\"",
+      "description": "Secondary caption inside the central hub card."
+    },
+    {
+      "name": "nodes",
+      "type": "CurvedIntegrationNode[]",
+      "defaultValue": "DEFAULT_NODES",
+      "description": "Five tool nodes connected via curved SVG spokes into the core hub."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional CSS classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { FeatureCurvedIntegration } from \"@/registry/components/feature-curved-integration\";\n\nexport default function StackSection() {\n  return (\n    <FeatureCurvedIntegration\n      eyebrow=\"Integrations\"\n      hubLabel=\"Relay Core\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Curved SVG Integration Hub Feature Section",
+    "description": "Showcase connected tools using a curved SVG spoke diagram with animated signal paths, interactive hover states, and a concise feature checklist.",
+    "keywords": [
+      "curved svg integration diagram",
+      "hub and spoke feature section",
+      "animated svg connector react",
+      "framer motion integration ui",
+      "tailwind v4 integration section"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-integration-stack",
+    "feature-order-constellation",
+    "feature-marketplace-basic"
+  ],
+  "promptSpec": {
+    "purpose": "Illustrate how five external tools stream data into a single unified hub while presenting key integration guarantees in a scannable checklist.",
+    "visualMood": "Technical, calm, and trustworthy—flat card surfaces, hairline cubic Bézier curves, crisp Lucide icons, and animated indigo dash pulses.",
+    "layoutStructure": "Asymmetric 12-column split: 5 columns on the left hold eyebrow, heading, copy, checkmark list, and a live connector detail card; 7 columns on the right frame the SVG spoke diagram connecting 5 stacked left-side pills to a focal right-hand hub.",
+    "typographyAndColor": "Built strictly on semantic Tailwind v4 tokens (`bg-card`, `bg-background`, `border-border`, `text-brand`, `bg-accent`) with automatic `.dark` theme support and monospace micro-labels.",
+    "motionSpec": "Animated `strokeDashoffset` pulses travel continuously along each cubic Bézier path and accelerate on the hovered connector, while a soft halo breathes around the hub. All loops disable automatically under `useReducedMotion()`.",
+    "responsiveBehavior": "Stacks into a single column below `lg`. On narrow mobile widths, tool node labels collapse cleanly to crisp icon buttons so SVG spokes never crowd text.",
+    "adaptationNotes": "Pass exactly five items in `nodes` to align with the symmetric SVG Bézier curve coordinates. Avoid dynamic icon imports; provide static Lucide icon references.",
+    "customizationHooks": [
+      "Override `nodes` with product-specific connectors and static Lucide icons",
+      "Rename `hubLabel` and `hubSublabel` to match your platform name",
+      "Tune dash speed or switch `strokeDasharray` for denser pulse traffic",
+      "Swap `benefits` for compliance, SLA, or SDK highlights"
+    ]
+  }
+}

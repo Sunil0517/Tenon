@@ -1,0 +1,120 @@
+{
+  "slug": "stats-savings-calculator",
+  "title": "ROI Savings Calculator",
+  "exportName": "StatsSavingsCalculator",
+  "description": "Interactive engineering ROI and cost savings calculator with accessible range sliders, team presets, live annual savings, payback days, and visual license-to-value bar.",
+  "category": "stats-metrics",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "calculator",
+    "roi",
+    "interactive",
+    "sliders",
+    "pricing-helper",
+    "saas",
+    "dark-mode"
+  ],
+  "featured": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"ROI Estimator\"",
+      "description": "Short uppercase label rendered above the heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Model your annual engineering savings\"",
+      "description": "Section heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "Default description",
+      "description": "Subtitle explaining how the sliders calculate savings."
+    },
+    {
+      "name": "defaultTeamSize",
+      "type": "number",
+      "defaultValue": "40",
+      "description": "Initial number of engineers on the team slider (5–250)."
+    },
+    {
+      "name": "defaultHourlyCost",
+      "type": "number",
+      "defaultValue": "105",
+      "description": "Initial blended hourly engineering cost in USD (45–220)."
+    },
+    {
+      "name": "defaultHoursSaved",
+      "type": "number",
+      "defaultValue": "4",
+      "description": "Initial weekly hours reclaimed per engineer (1–12)."
+    },
+    {
+      "name": "annualPlatformCost",
+      "type": "number",
+      "defaultValue": "24000",
+      "description": "Baseline annual license cost used to derive net savings, payback days, and ROI multiple."
+    },
+    {
+      "name": "presets",
+      "type": "CalculatorPreset[]",
+      "defaultValue": "Startup / Growth / Enterprise",
+      "description": "Quick-select team presets rendered as pill buttons."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { StatsSavingsCalculator } from \"@/components/stats-savings-calculator\";\n\nexport function RoiSection() {\n  return <StatsSavingsCalculator annualPlatformCost={18000} defaultTeamSize={28} />;\n}",
+  "seo": {
+    "title": "Interactive ROI Savings Calculator | Tenon UI",
+    "description": "Interactive React ROI & cost savings calculator with range sliders, preset buttons, live annual savings, payback days, and dark mode styling.",
+    "keywords": [
+      "react roi calculator",
+      "saas savings calculator",
+      "interactive cost estimator",
+      "tailwind range slider",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "stats-interactive-chart",
+    "stats-simple-grid",
+    "stats-three-column"
+  ],
+  "promptSpec": {
+    "purpose": "Help technical buyers quantify annual payroll savings, reclaimed hours, and payback period interactively on pricing or enterprise landing pages.",
+    "visualMood": "Trustworthy, transparent, and tactile—clean white/obsidian split panel with crisp cobalt slider tracks, monospaced numeric badges, and calm live summary figures.",
+    "layoutStructure": "Max-w-6xl section with header and preset pills above a rounded-2xl 12-column split card: 7 columns of labeled accessible sliders on the left and 5 columns of muted-surface live ROI output on the right.",
+    "typographyAndColor": "Uses semantic Tailwind v4 tokens with tabular-nums on every slider readout, total, payback figure, and ratio bar. Custom range tracks fill dynamically via CSS linear-gradient bound to var(--brand).",
+    "motionSpec": "Instant zero-latency React state updates with smooth CSS transitions on preset pills and the horizontal license-to-value allocation bar, guarded with motion-safe utilities.",
+    "responsiveBehavior": "Stacks controls above the live output summary on mobile and tablet; switches to side-by-side split layout with vertical divider at lg.",
+    "adaptationNotes": "Pass your actual annualPlatformCost and customize presets to mirror your pricing tiers or replace hourly cost with domain-specific metrics like ticket deflection.",
+    "customizationHooks": [
+      "Set annualPlatformCost to dynamically match the user's selected pricing tier.",
+      "Customize slider min/max bounds and working weeks constant for different industries.",
+      "Add a CTA button below the summary panel linking directly to checkout or sales."
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport React, { useId, useMemo, useState } from \"react\";\nimport { Calculator, Clock, TrendingUp, Users } from \"lucide-react\";\n\nexport interface CalculatorPreset {\n  id: string;\n  label: string;\n  teamSize: number;\n  hourlyCost: number;\n  hoursSaved: number;\n}\n\nexport interface StatsSavingsCalculatorProps {\n  eyebrow?: string;\n  title?: string;\n  description?: string;\n  defaultTeamSize?: number;\n  defaultHourlyCost?: number;\n  defaultHoursSaved?: number;\n  annualPlatformCost?: number;\n  presets?: CalculatorPreset[];\n  className?: string;\n}\n\nconst DEFAULT_PRESETS: CalculatorPreset[] = [\n  { id: \"startup\", label: \"Startup\", teamSize: 12, hourlyCost: 85, hoursSaved: 3 },\n  { id: \"growth\", label: \"Growth\", teamSize: 40, hourlyCost: 105, hoursSaved: 4 },\n  { id: \"enterprise\", label: \"Enterprise\", teamSize: 120, hourlyCost: 125, hoursSaved: 5 },\n];\n\nconst WORKING_WEEKS_PER_YEAR = 48;\n\nfunction formatCurrency(amount: number): string {\n  return new Intl.NumberFormat(\"en-US\", {\n    style: \"currency\",\n    currency: \"USD\",\n    maximumFractionDigits: 0,\n  }).format(amount);\n}\n\nfunction sliderFillStyle(value: number, min: number, max: number): React.CSSProperties {\n  const pct = ((value - min) / Math.max(max - min, 1)) * 100;\n  return {\n    background: `linear-gradient(to right, var(--brand) 0%, var(--brand) ${pct}%, var(--muted) ${pct}%, var(--muted) 100%)`,\n  };\n}\n\nexport function StatsSavingsCalculator({\n  eyebrow = \"ROI Estimator\",\n  title = \"Model your annual engineering savings\",\n  description = \"Adjust team size, blended hourly rate, and reclaimed hours to estimate direct payroll savings and payback period.\",\n  defaultTeamSize = 40,\n  defaultHourlyCost = 105,\n  defaultHoursSaved = 4,\n  annualPlatformCost = 24000,\n  presets = DEFAULT_PRESETS,\n  className = \"\",\n}: StatsSavingsCalculatorProps) {\n  const baseId = useId();\n  const [teamSize, setTeamSize] = useState(defaultTeamSize);\n  const [hourlyCost, setHourlyCost] = useState(defaultHourlyCost);\n  const [hoursSaved, setHoursSaved] = useState(defaultHoursSaved);\n\n  const metrics = useMemo(() => {\n    const annualHoursReclaimed = teamSize * hoursSaved * WORKING_WEEKS_PER_YEAR;\n    const annualGrossSavings = annualHoursReclaimed * hourlyCost;\n    const annualNetSavings = annualGrossSavings - annualPlatformCost;\n    const monthlySavings = annualGrossSavings / 12;\n    const paybackDays =\n      annualGrossSavings > 0\n        ? Math.max(1, Math.round((annualPlatformCost / annualGrossSavings) * 365))\n        : 0;\n    const roiMultiple =\n      annualPlatformCost > 0 ? annualGrossSavings / annualPlatformCost : 0;\n    const costSharePct =\n      annualGrossSavings > 0\n        ? Math.min(100, Math.max(2, (annualPlatformCost / annualGrossSavings) * 100))\n        : 100;\n\n    return {\n      annualHoursReclaimed,\n      annualGrossSavings,\n      annualNetSavings,\n      monthlySavings,\n      paybackDays,\n      roiMultiple,\n      costSharePct,\n    };\n  }, [annualPlatformCost, hourlyCost, hoursSaved, teamSize]);\n\n  const activePresetId = presets.find(\n    (p) =>\n      p.teamSize === teamSize &&\n      p.hourlyCost === hourlyCost &&\n      p.hoursSaved === hoursSaved\n  )?.id;\n\n  return (\n    <section className={`w-full bg-background py-16 text-foreground sm:py-24 ${className}`.trim()}>\n      <div className=\"mx-auto max-w-6xl px-6\">\n        <div className=\"mb-10 flex flex-col gap-5 md:mb-12 md:flex-row md:items-end md:justify-between\">\n          <div className=\"max-w-xl\">\n            <p className=\"inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.16em] text-brand\">\n              <Calculator className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n              {eyebrow}\n            </p>\n            <h2 className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\">\n              {title}\n            </h2>\n            <p className=\"mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base\">\n              {description}\n            </p>\n          </div>\n\n          <div\n            role=\"group\"\n            aria-label=\"Team size presets\"\n            className=\"inline-flex w-fit items-center gap-1 rounded-full border border-border bg-card p-1\"\n          >\n            {presets.map((preset) => {\n              const isActive = preset.id === activePresetId;\n              return (\n                <button\n                  key={preset.id}\n                  type=\"button\"\n                  onClick={() => {\n                    setTeamSize(preset.teamSize);\n                    setHourlyCost(preset.hourlyCost);\n                    setHoursSaved(preset.hoursSaved);\n                  }}\n                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${\n                    isActive\n                      ? \"bg-primary text-primary-foreground\"\n                      : \"text-muted-foreground hover:text-foreground\"\n                  }`}\n                >\n                  {preset.label}\n                </button>\n              );\n            })}\n          </div>\n        </div>\n\n        <div className=\"grid grid-cols-1 overflow-hidden rounded-2xl border border-border bg-card lg:grid-cols-12\">\n          {/* Controls */}\n          <div className=\"flex flex-col justify-center gap-8 p-6 sm:p-8 lg:col-span-7\">\n            {/* Team size */}\n            <div>\n              <div className=\"mb-3 flex items-center justify-between gap-4\">\n                <label\n                  htmlFor={`${baseId}-team`}\n                  className=\"inline-flex items-center gap-2 text-sm font-medium text-foreground\"\n                >\n                  <Users className=\"h-4 w-4 text-muted-foreground\" aria-hidden=\"true\" />\n                  Engineering team size\n                </label>\n                <span className=\"rounded-md border border-border bg-muted/60 px-2.5 py-1 font-mono text-sm font-semibold text-foreground tabular-nums\">\n                  {teamSize} people\n                </span>\n              </div>\n              <input\n                id={`${baseId}-team`}\n                type=\"range\"\n                min={5}\n                max={250}\n                step={1}\n                value={teamSize}\n                onChange={(e) => setTeamSize(Number(e.target.value))}\n                style={sliderFillStyle(teamSize, 5, 250)}\n                aria-valuetext={`${teamSize} engineers`}\n                className=\"h-2 w-full cursor-pointer appearance-none rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-brand [&::-moz-range-thumb]:bg-card [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-brand [&::-webkit-slider-thumb]:bg-card [&::-webkit-slider-thumb]:shadow-sm\"\n              />\n              <div className=\"mt-2 flex justify-between text-[11px] text-muted-foreground tabular-nums\">\n                <span>5</span>\n                <span>125</span>\n                <span>250</span>\n              </div>\n            </div>\n\n            {/* Hourly cost */}\n            <div>\n              <div className=\"mb-3 flex items-center justify-between gap-4\">\n                <label\n                  htmlFor={`${baseId}-cost`}\n                  className=\"inline-flex items-center gap-2 text-sm font-medium text-foreground\"\n                >\n                  <TrendingUp className=\"h-4 w-4 text-muted-foreground\" aria-hidden=\"true\" />\n                  Blended hourly cost\n                </label>\n                <span className=\"rounded-md border border-border bg-muted/60 px-2.5 py-1 font-mono text-sm font-semibold text-foreground tabular-nums\">\n                  ${hourlyCost}/hr\n                </span>\n              </div>\n              <input\n                id={`${baseId}-cost`}\n                type=\"range\"\n                min={45}\n                max={220}\n                step={5}\n                value={hourlyCost}\n                onChange={(e) => setHourlyCost(Number(e.target.value))}\n                style={sliderFillStyle(hourlyCost, 45, 220)}\n                aria-valuetext={`$${hourlyCost} per hour`}\n                className=\"h-2 w-full cursor-pointer appearance-none rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-brand [&::-moz-range-thumb]:bg-card [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-brand [&::-webkit-slider-thumb]:bg-card [&::-webkit-slider-thumb]:shadow-sm\"\n              />\n              <div className=\"mt-2 flex justify-between text-[11px] text-muted-foreground tabular-nums\">\n                <span>$45/hr</span>\n                <span>$130/hr</span>\n                <span>$220/hr</span>\n              </div>\n            </div>\n\n            {/* Hours saved */}\n            <div>\n              <div className=\"mb-3 flex items-center justify-between gap-4\">\n                <label\n                  htmlFor={`${baseId}-hours`}\n                  className=\"inline-flex items-center gap-2 text-sm font-medium text-foreground\"\n                >\n                  <Clock className=\"h-4 w-4 text-muted-foreground\" aria-hidden=\"true\" />\n                  Weekly hours saved per engineer\n                </label>\n                <span className=\"rounded-md border border-border bg-muted/60 px-2.5 py-1 font-mono text-sm font-semibold text-foreground tabular-nums\">\n                  {hoursSaved} hrs/wk\n                </span>\n              </div>\n              <input\n                id={`${baseId}-hours`}\n                type=\"range\"\n                min={1}\n                max={12}\n                step={0.5}\n                value={hoursSaved}\n                onChange={(e) => setHoursSaved(Number(e.target.value))}\n                style={sliderFillStyle(hoursSaved, 1, 12)}\n                aria-valuetext={`${hoursSaved} hours per week`}\n                className=\"h-2 w-full cursor-pointer appearance-none rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-moz-range-thumb]:h-4 [&::-moz-range-thumb]:w-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-brand [&::-moz-range-thumb]:bg-card [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-brand [&::-webkit-slider-thumb]:bg-card [&::-webkit-slider-thumb]:shadow-sm\"\n              />\n              <div className=\"mt-2 flex justify-between text-[11px] text-muted-foreground tabular-nums\">\n                <span>1 hr</span>\n                <span>6 hrs</span>\n                <span>12 hrs</span>\n              </div>\n            </div>\n\n            <p className=\"border-t border-border pt-5 text-xs text-muted-foreground tabular-nums\">\n              Modeled on {WORKING_WEEKS_PER_YEAR} productive weeks/year against a{\" \"}\n              {formatCurrency(annualPlatformCost)}/yr platform license.\n            </p>\n          </div>\n\n          {/* Live output panel */}\n          <div className=\"flex flex-col justify-between border-t border-border bg-muted/35 p-6 sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0\">\n            <div>\n              <div className=\"flex items-center justify-between gap-2\">\n                <span className=\"text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground\">\n                  Estimated annual savings\n                </span>\n                <span className=\"rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-semibold text-brand tabular-nums\">\n                  {metrics.roiMultiple.toFixed(1)}x ROI\n                </span>\n              </div>\n\n              <div\n                aria-live=\"polite\"\n                className=\"mt-3 text-4xl font-semibold tracking-[-0.03em] text-foreground tabular-nums sm:text-5xl\"\n              >\n                {formatCurrency(metrics.annualGrossSavings)}\n              </div>\n              <p className=\"mt-2 text-sm text-muted-foreground tabular-nums\">\n                {formatCurrency(Math.max(0, metrics.annualNetSavings))} net after platform cost\n              </p>\n\n              {/* Visual ratio bar */}\n              <div className=\"mt-6\">\n                <div className=\"mb-2 flex items-center justify-between text-[11px] text-muted-foreground tabular-nums\">\n                  <span>License share ({metrics.costSharePct.toFixed(1)}%)</span>\n                  <span>Reclaimed value</span>\n                </div>\n                <div className=\"flex h-2.5 w-full overflow-hidden rounded-full bg-border\">\n                  <div\n                    style={{ width: `${metrics.costSharePct}%` }}\n                    className=\"h-full bg-foreground/65 motion-safe:transition-all motion-safe:duration-300\"\n                  />\n                  <div className=\"h-full flex-1 bg-brand\" />\n                </div>\n              </div>\n            </div>\n\n            <dl className=\"mt-8 grid grid-cols-2 gap-4 border-t border-border pt-6\">\n              <div>\n                <dt className=\"text-xs text-muted-foreground\">Payback period</dt>\n                <dd className=\"mt-1 text-2xl font-semibold tracking-tight text-foreground tabular-nums\">\n                  {metrics.paybackDays} days\n                </dd>\n              </div>\n              <div>\n                <dt className=\"text-xs text-muted-foreground\">Monthly value</dt>\n                <dd className=\"mt-1 text-2xl font-semibold tracking-tight text-foreground tabular-nums\">\n                  {formatCurrency(metrics.monthlySavings)}\n                </dd>\n              </div>\n              <div className=\"col-span-2 border-t border-border pt-4\">\n                <dt className=\"text-xs text-muted-foreground\">Engineering hours reclaimed / yr</dt>\n                <dd className=\"mt-1 text-xl font-semibold tracking-tight text-foreground tabular-nums\">\n                  {Math.round(metrics.annualHoursReclaimed).toLocaleString(\"en-US\")} hrs\n                </dd>\n              </div>\n            </dl>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default StatsSavingsCalculator;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

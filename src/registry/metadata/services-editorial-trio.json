@@ -1,0 +1,45 @@
+{
+  "slug": "services-editorial-trio",
+  "title": "Editorial Three-Column Services Trio",
+  "exportName": "ServicesEditorialTrio",
+  "description": "Numbered three-column agency services section pairing crisp hairline headers, 4:3 photography, deliverable chips, and hover links.",
+  "category": "articles-case-studies",
+  "family": "Dynamic & Media",
+  "tags": ["services", "agency", "editorial", "trio", "deliverables", "cards"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/features/feature-01.webp",
+    "/media/features/feature-02.webp",
+    "/media/features/feature-03.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Capabilities\"", "description": "Small uppercase label above heading." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Focused disciplines...\"", "description": "Primary section headline." },
+    { "name": "services", "type": "EditorialServiceItem[]", "defaultValue": "DEFAULT_SERVICES", "description": "Three discipline cards with photos and deliverable tags." }
+  ],
+  "usageSnippet": "import { ServicesEditorialTrio } from \"@/registry/components/services-editorial-trio\";\n\nexport default function Demo() {\n  return <ServicesEditorialTrio />;\n}",
+  "seo": {
+    "title": "Editorial Three-Column Services Trio — Tenon UI",
+    "description": "Minimal studio services layout with numbered hairline headers, 4:3 imagery, and deliverable pills built with React and Tailwind CSS v4.",
+    "keywords": ["agency services section", "editorial trio layout", "studio capabilities ui", "tailwind services cards", "nextjs agency"]
+  },
+  "relatedSlugs": ["services-module-grid", "services-numbered-rows", "services-process-editorial", "case-study-grid"],
+  "promptSpec": {
+    "purpose": "Present three core agency or consultancy practices with refined editorial pacing and clear scope cues.",
+    "visualMood": "Quiet architectural studio aesthetic featuring hairline dividers, numbered indices, and tactile imagery.",
+    "layoutStructure": "Full-width header above 3 equal columns; each column has index rule, 4:3 photo, title, summary, deliverable pills, and link.",
+    "typographyAndColor": "Tabular index numbers, semantic background/muted surfaces, and brand link hover accent.",
+    "motionSpec": "CSS-only slow image zoom and arrow nudge on hover; Server Component compatible.",
+    "responsiveBehavior": "Stacks neatly into a single column below md breakpoint.",
+    "adaptationNotes": "Use flex-1 and mt-auto on the footer link so all three columns align horizontally regardless of copy length.",
+    "customizationHooks": ["Swap photos for custom SVG diagrams", "Add starting-price or timeline line under deliverables", "Link each column to dedicated service pages"]
+  }
+}

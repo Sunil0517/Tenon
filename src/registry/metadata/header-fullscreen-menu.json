@@ -1,0 +1,79 @@
+{
+  "slug": "header-fullscreen-menu",
+  "title": "Fullscreen Typographic Menu Header",
+  "exportName": "HeaderFullscreenMenu",
+  "description": "Minimal top bar opening a high-contrast typographic navigation menu with staggered link reveals and contact/social footer.",
+  "category": "navigation-headers",
+  "family": "Navigation",
+  "tags": ["header", "fullscreen-menu", "typography", "navigation", "drawer", "framer-motion"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Alder & Co.\"",
+      "description": "Foundry or brand name in the top-left corner."
+    },
+    {
+      "name": "brandHref",
+      "type": "string",
+      "defaultValue": "\"#top\"",
+      "description": "Anchor or path target for the brand wordmark."
+    },
+    {
+      "name": "menuLinks",
+      "type": "FullscreenMenuLink[]",
+      "defaultValue": "DEFAULT_MENU_LINKS",
+      "description": "Large indexed navigation entries with short supporting descriptions."
+    },
+    {
+      "name": "socialLinks",
+      "type": "FullscreenSocialLink[]",
+      "defaultValue": "DEFAULT_SOCIAL_LINKS",
+      "description": "Footer links rendered along the bottom edge of the open overlay."
+    },
+    {
+      "name": "contactEmail",
+      "type": "string",
+      "defaultValue": "\"desk@alderandco.type\"",
+      "description": "Primary email link inside the menu footer."
+    },
+    {
+      "name": "address",
+      "type": "string",
+      "defaultValue": "\"24 Clerkenwell Rd, London\"",
+      "description": "Compact studio address paired with the email link."
+    }
+  ],
+  "usageSnippet": "import { HeaderFullscreenMenu } from \"@/registry/components/header-fullscreen-menu\";\n\nexport default function Demo() {\n  return <HeaderFullscreenMenu brandName=\"Alder & Co.\" />;\n}",
+  "seo": {
+    "title": "Fullscreen Typographic Menu Header | Tenon UI",
+    "description": "Restrained top bar that expands into a full-viewport typographic navigation menu with staggered Framer Motion link reveals, index numbers, and studio links.",
+    "keywords": ["fullscreen menu", "typographic navigation", "wipe menu overlay", "react header", "tailwind menu"]
+  },
+  "relatedSlugs": ["header-cinematic-immersive", "header-morph-island", "sidebar-header"],
+  "promptSpec": {
+    "purpose": "Provide a bold, uncluttered navigation experience where secondary pages tuck cleanly behind a single typographic wipe menu.",
+    "visualMood": "High-contrast inverted ink sheet inspired by independent type foundries and contemporary monograph sites.",
+    "layoutStructure": "Simple two-element header bar toggling a clip-path inverted overlay containing stacked numbered links above a two-column contact and social footer.",
+    "typographyAndColor": "Automatic foreground/background token inversion guarantees crisp legibility in both light and dark themes.",
+    "motionSpec": "Smooth vertical clipPath wipe for the panel container paired with staggered upward reveals for links and keyboard Escape dismissal.",
+    "responsiveBehavior": "Stacks link descriptions neatly beneath headings on mobile and aligns them horizontally along baselines at sm and wider.",
+    "adaptationNotes": "Switch the overlay container to fixed inset-0 when used as a site-wide header so it covers the entire browser viewport.",
+    "customizationHooks": [
+      "Adjust menuLinks descriptions to preview section highlights",
+      "Swap clipPath direction to wipe horizontally from the right edge",
+      "Add active-route highlighting based on current pathname",
+      "Extend the footer with newsletter or language-switcher controls"
+    ]
+  }
+}

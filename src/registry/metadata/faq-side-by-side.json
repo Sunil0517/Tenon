@@ -1,0 +1,90 @@
+{
+  "slug": "faq-side-by-side",
+  "title": "Sticky Side-by-Side FAQ",
+  "exportName": "FaqSideBySide",
+  "description": "Classic 2-column FAQ pairing a sticky left intro and support contact card with expandable hairline accordion items on the right.",
+  "category": "faq-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["faq", "accordion", "side-by-side", "sticky", "support-card", "framer-motion"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"FAQ\"",
+      "description": "Small uppercase label above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Questions & answers\"",
+      "description": "Sticky left-column heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Concise guidance on setup...\"",
+      "description": "Short description below the heading."
+    },
+    {
+      "name": "supportTitle",
+      "type": "string",
+      "defaultValue": "\"Need a specific layout?\"",
+      "description": "Title inside the sticky support callout card."
+    },
+    {
+      "name": "supportDescription",
+      "type": "string",
+      "defaultValue": "\"Reach our team or browse...\"",
+      "description": "Body copy inside the support callout card."
+    },
+    {
+      "name": "supportCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Contact support\"",
+      "description": "Anchor link text for the support callout."
+    },
+    {
+      "name": "supportCtaHref",
+      "type": "string",
+      "defaultValue": "\"#contact\"",
+      "description": "Destination URL for the support link."
+    },
+    {
+      "name": "items",
+      "type": "SideBySideFaqItem[]",
+      "defaultValue": "DEFAULT_ITEMS",
+      "description": "Accordion entries displayed in the right 8-column rail."
+    }
+  ],
+  "usageSnippet": "import { FaqSideBySide } from \"@/registry/components/faq-side-by-side\";\n\nexport default function Demo() {\n  return <FaqSideBySide />;\n}",
+  "seo": {
+    "title": "Sticky Side-by-Side FAQ — Tenon UI",
+    "description": "Two-column React and Tailwind v4 FAQ layout with a sticky left heading and support card beside expandable Framer Motion accordion items on the right.",
+    "keywords": ["sticky faq section", "side by side faq", "support card faq", "tailwind accordion", "nextjs faq layout"]
+  },
+  "relatedSlugs": ["faq-accordion-centered", "faq-list-default", "faq-display-accordion", "cta-split-image"],
+  "promptSpec": {
+    "purpose": "Anchor long FAQ lists beside a persistent title and direct support escape hatch so visitors never hit a dead end.",
+    "visualMood": "Clean SaaS editorial balance using a narrow sticky sidebar and generous hairline-ruled right column.",
+    "layoutStructure": "Max-w-6xl 12-column grid with overflow-x-clip: 4 cols sticky heading + support card left, 8 cols divide-y accordion right.",
+    "typographyAndColor": "Semantic tokens with card-elevated support box, muted body copy, and brand-tinted eyebrow and contact link.",
+    "motionSpec": "AnimatePresence smooth height/opacity collapse (0.24s ease-out) toggling between Minus and Plus square icon buttons; reduced-motion respected.",
+    "responsiveBehavior": "Unsticks smoothly into a vertical stack on mobile/tablet below lg breakpoint.",
+    "adaptationNotes": "Use overflow-x-clip on the section root instead of overflow-hidden so position: sticky works reliably in all browsers.",
+    "customizationHooks": [
+      "Add a live search input inside the sticky left column for large FAQs",
+      "Swap the support card for a Slack or Discord community link",
+      "Group items by category heading on the right rail"
+    ]
+  }
+}

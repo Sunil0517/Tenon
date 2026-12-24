@@ -1,0 +1,137 @@
+{
+  "slug": "hero-video-bg-cinematic",
+  "title": "Cinematic Video Backdrop Hero",
+  "exportName": "HeroVideoBgCinematic",
+  "description": "Atmospheric dark hero backed by a local poster with subtle Ken Burns drift, optional videoSrc streaming prop, high-contrast scrims, and showreel modal.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "video",
+    "cinematic",
+    "dark",
+    "modal",
+    "ken-burns",
+    "film"
+  ],
+  "featured": true,
+  "trending": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/heroes/hero-dark-01.webp"
+  ],
+  "props": [
+    {
+      "name": "badge",
+      "type": "string",
+      "defaultValue": "\"Nocturne Film · Reel 2026\"",
+      "description": "Translucent glass eyebrow pill above the headline."
+    },
+    {
+      "name": "headline",
+      "type": "string",
+      "defaultValue": "\"Stories graded for the dark room and the big frame.\"",
+      "description": "Large high-contrast display heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Boutique cinematography, color science...\"",
+      "description": "Supporting narrative paragraph."
+    },
+    {
+      "name": "posterSrc",
+      "type": "string",
+      "defaultValue": "\"/media/heroes/hero-dark-01.webp\"",
+      "description": "Default still backdrop image and video poster path."
+    },
+    {
+      "name": "posterAlt",
+      "type": "string",
+      "defaultValue": "\"Atmospheric cinematic still backdrop...\"",
+      "description": "Accessible alt text for the backdrop poster."
+    },
+    {
+      "name": "videoSrc",
+      "type": "string | undefined",
+      "defaultValue": "undefined",
+      "description": "Optional video URL; when provided, auto-renders a looping muted video backdrop and playable modal."
+    },
+    {
+      "name": "primaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Commission a film\"",
+      "description": "Secondary frosted action button label."
+    },
+    {
+      "name": "primaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#commission\"",
+      "description": "Secondary action link destination."
+    },
+    {
+      "name": "playButtonLabel",
+      "type": "string",
+      "defaultValue": "\"Watch showreel\"",
+      "description": "Label on the modal trigger button."
+    },
+    {
+      "name": "reelDuration",
+      "type": "string",
+      "defaultValue": "\"02:14\"",
+      "description": "Monospace runtime shown inside the play trigger."
+    },
+    {
+      "name": "modalTitle",
+      "type": "string",
+      "defaultValue": "\"Nocturne Film — Director's Reel 2026\"",
+      "description": "Dialog header label when the preview modal opens."
+    }
+  ],
+  "usageSnippet": "import HeroVideoBgCinematic from \"@/registry/components/hero-video-bg-cinematic\";\n\nexport default function Page() {\n  return <HeroVideoBgCinematic posterSrc=\"/media/heroes/hero-dark-01.webp\" videoSrc=\"/videos/reel.mp4\" />;\n}",
+  "seo": {
+    "title": "Cinematic Video Backdrop Hero — Tenon UI",
+    "description": "Atmospheric dark React and Tailwind v4 hero with Ken Burns backdrop drift, optional videoSrc streaming prop, high-contrast scrim, and preview modal.",
+    "keywords": [
+      "cinematic video hero",
+      "dark backdrop hero",
+      "ken burns hero",
+      "showreel modal hero",
+      "film studio landing page"
+    ]
+  },
+  "relatedSlugs": [
+    "hero-background-image",
+    "hero-video-scroll-scale",
+    "hero-object-showcase"
+  ],
+  "promptSpec": {
+    "purpose": "Open film houses, hardware flagships, or luxury launches with widescreen cinema atmosphere while remaining zero-bloat when no video file is loaded yet.",
+    "visualMood": "Moody, widescreen, theatrical, high-contrast dark studio presentation with crisp frosted glass controls.",
+    "layoutStructure": "Bottom-anchored editorial stack inside a min-h-[680px] full-bleed dark frame with dual directional gradient scrims and an accessible full-screen modal dialog.",
+    "typographyAndColor": "Deliberately dark cinema canvas with white display type, muted zinc copy, translucent white pill controls, and subtle brand icon accent.",
+    "motionSpec": "24-second gentle Ken Burns scale/pan loop (1 -> 1.07) powered by Framer Motion plus smooth modal opacity/scale transitions; pauses completely under prefers-reduced-motion.",
+    "responsiveBehavior": "Adapts from min-h-[600px] on mobile to min-h-[680px] on sm+ with wrapped action buttons and responsive 16:9 modal sizing.",
+    "adaptationNotes": "Only pass videoSrc once you have an optimized compressed MP4/WebM; by default the poster image delivers full visual impact with zero video download weight.",
+    "customizationHooks": [
+      "Supply a compressed WebM/MP4 via videoSrc for live ambient motion and modal playback",
+      "Swap gradient scrim stops to center-align headlines over symmetric frames",
+      "Change reelDuration and modalTitle to match product demo walkthroughs",
+      "Add subtle film-grain overlay texture for analog editorial warmth"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { ArrowRight, Film, Play, X } from \"lucide-react\";\n\nexport interface HeroVideoBgCinematicProps {\n  badge?: string;\n  headline?: string;\n  description?: string;\n  posterSrc?: string;\n  posterAlt?: string;\n  videoSrc?: string;\n  primaryCtaLabel?: string;\n  primaryCtaHref?: string;\n  playButtonLabel?: string;\n  reelDuration?: string;\n  modalTitle?: string;\n}\n\nexport function HeroVideoBgCinematic({\n  badge = \"Nocturne Film · Reel 2026\",\n  headline = \"Stories graded for the dark room and the big frame.\",\n  description = \"Boutique cinematography, color science, and sound design crafted for product films, architectural documentaries, and global brand launches.\",\n  posterSrc = \"/media/heroes/hero-dark-01.webp\",\n  posterAlt = \"Atmospheric cinematic still backdrop for Nocturne Film hero reel\",\n  videoSrc,\n  primaryCtaLabel = \"Commission a film\",\n  primaryCtaHref = \"#commission\",\n  playButtonLabel = \"Watch showreel\",\n  reelDuration = \"02:14\",\n  modalTitle = \"Nocturne Film — Director's Reel 2026\",\n}: HeroVideoBgCinematicProps) {\n  const [modalOpen, setModalOpen] = useState(false);\n  const prefersReducedMotion = useReducedMotion();\n\n  useEffect(() => {\n    if (!modalOpen) return;\n    const onKeyDown = (event: KeyboardEvent) => {\n      if (event.key === \"Escape\") {\n        setModalOpen(false);\n      }\n    };\n    window.addEventListener(\"keydown\", onKeyDown);\n    return () => window.removeEventListener(\"keydown\", onKeyDown);\n  }, [modalOpen]);\n\n  return (\n    <section className=\"relative min-h-[600px] w-full overflow-hidden bg-zinc-950 text-zinc-50 sm:min-h-[680px]\">\n      {/* Background Poster / Optional Video with Ken Burns Motion */}\n      <motion.div\n        className=\"absolute inset-0 h-full w-full\"\n        animate={\n          prefersReducedMotion\n            ? undefined\n            : { scale: [1, 1.07, 1], x: [0, -10, 0] }\n        }\n        transition={{\n          duration: 24,\n          repeat: Infinity,\n          ease: \"easeInOut\",\n        }}\n        aria-hidden=\"true\"\n      >\n        {videoSrc ? (\n          <video\n            src={videoSrc}\n            poster={posterSrc}\n            autoPlay\n            muted\n            loop\n            playsInline\n            className=\"h-full w-full object-cover opacity-75\"\n          />\n        ) : (\n          <img\n            src={posterSrc}\n            alt={posterAlt}\n            className=\"h-full w-full object-cover opacity-75\"\n          />\n        )}\n      </motion.div>\n\n      {/* High-Contrast Cinematic Scrims */}\n      <div\n        className=\"pointer-events-none absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/55 to-zinc-950/45\"\n        aria-hidden=\"true\"\n      />\n      <div\n        className=\"pointer-events-none absolute inset-0 bg-gradient-to-r from-zinc-950/85 via-zinc-950/35 to-transparent\"\n        aria-hidden=\"true\"\n      />\n\n      {/* Foreground Content */}\n      <div className=\"relative mx-auto flex min-h-[600px] max-w-6xl flex-col justify-end px-6 pb-16 pt-28 sm:min-h-[680px] sm:px-10 sm:pb-24 lg:px-12\">\n        <motion.div\n          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}\n          animate={{ opacity: 1, y: 0 }}\n          transition={{ duration: 0.5 }}\n          className=\"inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-zinc-100 backdrop-blur-md\"\n        >\n          <Film className=\"h-3.5 w-3.5 text-brand\" aria-hidden=\"true\" />\n          <span>{badge}</span>\n        </motion.div>\n\n        <motion.h1\n          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}\n          animate={{ opacity: 1, y: 0 }}\n          transition={{ duration: 0.58, delay: 0.08 }}\n          className=\"mt-6 max-w-3xl text-4xl font-semibold leading-[1.04] tracking-[-0.04em] text-white sm:text-6xl lg:text-[4.25rem]\"\n        >\n          {headline}\n        </motion.h1>\n\n        <motion.p\n          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}\n          animate={{ opacity: 1, y: 0 }}\n          transition={{ duration: 0.58, delay: 0.14 }}\n          className=\"mt-6 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg\"\n        >\n          {description}\n        </motion.p>\n\n        <motion.div\n          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}\n          animate={{ opacity: 1, y: 0 }}\n          transition={{ duration: 0.52, delay: 0.22 }}\n          className=\"mt-9 flex flex-wrap items-center gap-4\"\n        >\n          <button\n            type=\"button\"\n            onClick={() => setModalOpen(true)}\n            className=\"group inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200\"\n          >\n            <span className=\"flex h-6 w-6 items-center justify-center rounded-full bg-zinc-950 text-white transition-transform group-hover:scale-105\">\n              <Play className=\"ml-0.5 h-3 w-3 fill-current\" aria-hidden=\"true\" />\n            </span>\n            <span>{playButtonLabel}</span>\n            <span className=\"font-mono text-xs text-zinc-500\">{reelDuration}</span>\n          </button>\n\n          <a\n            href={primaryCtaHref}\n            className=\"group inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3 text-sm font-medium text-white backdrop-blur-md transition-colors hover:bg-white/20\"\n          >\n            {primaryCtaLabel}\n            <ArrowRight\n              className=\"h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5\"\n              aria-hidden=\"true\"\n            />\n          </a>\n        </motion.div>\n      </div>\n\n      {/* Preview Reel Modal */}\n      <AnimatePresence>\n        {modalOpen && (\n          <motion.div\n            initial={prefersReducedMotion ? false : { opacity: 0 }}\n            animate={{ opacity: 1 }}\n            exit={prefersReducedMotion ? undefined : { opacity: 0 }}\n            transition={{ duration: 0.2 }}\n            className=\"fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md sm:p-8\"\n            role=\"dialog\"\n            aria-modal=\"true\"\n            aria-label={modalTitle}\n            onClick={() => setModalOpen(false)}\n          >\n            <motion.div\n              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 12 }}\n              animate={{ opacity: 1, scale: 1, y: 0 }}\n              exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.96, y: 12 }}\n              transition={{ duration: 0.24 }}\n              className=\"relative w-full max-w-4xl overflow-hidden rounded-3xl border border-white/15 bg-zinc-950 shadow-2xl\"\n              onClick={(e) => e.stopPropagation()}\n            >\n              <div className=\"flex items-center justify-between border-b border-white/10 px-5 py-3.5\">\n                <span className=\"text-sm font-medium text-zinc-100\">{modalTitle}</span>\n                <button\n                  type=\"button\"\n                  onClick={() => setModalOpen(false)}\n                  aria-label=\"Close showreel modal\"\n                  className=\"inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-zinc-300 transition-colors hover:bg-white/10 hover:text-white\"\n                >\n                  <X className=\"h-4 w-4\" aria-hidden=\"true\" />\n                </button>\n              </div>\n\n              <div className=\"relative aspect-video w-full bg-black\">\n                {videoSrc ? (\n                  <video\n                    src={videoSrc}\n                    poster={posterSrc}\n                    controls\n                    autoPlay\n                    playsInline\n                    className=\"h-full w-full object-cover\"\n                  />\n                ) : (\n                  <div className=\"relative flex h-full w-full items-center justify-center\">\n                    <img\n                      src={posterSrc}\n                      alt={posterAlt}\n                      className=\"h-full w-full object-cover opacity-70\"\n                    />\n                    <div className=\"absolute inset-0 flex flex-col items-center justify-center bg-black/40 p-6 text-center\">\n                      <span className=\"inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/60 px-4 py-1.5 font-mono text-xs text-zinc-200 backdrop-blur-sm\">\n                        Pass videoSrc prop to stream MP4 or WebM playback\n                      </span>\n                    </div>\n                  </div>\n                )}\n              </div>\n            </motion.div>\n          </motion.div>\n        )}\n      </AnimatePresence>\n    </section>\n  );\n}\n\nexport default HeroVideoBgCinematic;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

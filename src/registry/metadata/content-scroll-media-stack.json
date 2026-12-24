@@ -1,0 +1,47 @@
+{
+  "slug": "content-scroll-media-stack",
+  "title": "Scroll-Linked Peeling Media Stack",
+  "exportName": "ContentScrollMediaStack",
+  "description": "Scroll-choreographed card stack where layered visual plates peel upward smoothly with slight rotation alongside narrative prose.",
+  "category": "content-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["scroll-linked", "media-stack", "sticky", "peel", "framer-motion", "storytelling"],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/feature-07.webp",
+    "/media/features/feature-08.webp",
+    "/media/features/feature-09.webp",
+    "/media/features/feature-10.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Process Plates\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Scroll through four layered stages\"", "description": "Section display heading." },
+    { "name": "intro", "type": "string", "defaultValue": "\"A tactile sequence...\"", "description": "Short introductory narrative." },
+    { "name": "plates", "type": "MediaStackPlate[]", "defaultValue": "DEFAULT_PLATES", "description": "Ordered stack of plates with step, copy, caption, and image path." }
+  ],
+  "usageSnippet": "import { ContentScrollMediaStack } from \"@/registry/components/content-scroll-media-stack\";\n\nexport default function Demo() {\n  return <ContentScrollMediaStack />;\n}",
+  "seo": {
+    "title": "Scroll-Linked Peeling Media Stack — Tenon UI",
+    "description": "Tactile React and Tailwind v4 scroll-linked card deck where visual plates peel upward with gentle tilt alongside narrative chapters using Framer Motion.",
+    "keywords": ["scroll media stack", "peeling cards", "useScroll card deck", "framer motion stack", "tailwind storytelling"]
+  },
+  "relatedSlugs": ["content-depth-journey", "content-scroll-scenes", "content-scroll-story", "hero-scroll-showcase"],
+  "promptSpec": {
+    "purpose": "Walk visitors through sequential design artifacts or product stages using a satisfying tactile peeling photo deck.",
+    "visualMood": "Studio proof deck with rounded 3xl bordered plates, soft deep elevation shadows, and crisp caption footers.",
+    "layoutStructure": "Tall scroll track pairing narrative chapter copy beside a sticky aspect-locked frame container stacking AnimatedPlate figures absolutely.",
+    "typographyAndColor": "Semantic tokens with card surface elevation, monospace step numbers, and muted editorial captions.",
+    "motionSpec": "useScroll + useTransform interpolating peelY, subtle alternating rotate (±3.5deg), underScale (0.93→1), and opacity; renders static vertical stack under useReducedMotion.",
+    "responsiveBehavior": "Adapts cleanly to stacked vertical plates on small screens and reduced-motion setups.",
+    "adaptationNotes": "Avoid overflow-hidden on outer containers so sticky scroll pinning works seamlessly.",
+    "customizationHooks": ["Adjust peel rotation angle for straight vertical slides", "Add chapter jump dot buttons next to the deck", "Replace 4 plates with 3 or 5 steps"]
+  }
+}

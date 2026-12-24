@@ -1,0 +1,46 @@
+{
+  "slug": "article-author-related",
+  "title": "Article Author Bio & Related Grid",
+  "exportName": "ArticleAuthorRelated",
+  "description": "Post-article editorial footer combining an author biography card with a three-column related reading grid and metadata.",
+  "category": "articles-case-studies",
+  "family": "Dynamic & Media",
+  "tags": ["article", "author", "bio", "related-posts", "blog", "editorial"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/avatars/avatar-04.webp",
+    "/media/articles/article-02.webp",
+    "/media/articles/article-03.webp",
+    "/media/articles/article-04.webp"
+  ],
+  "props": [
+    { "name": "heading", "type": "string", "defaultValue": "\"Continue reading\"", "description": "Heading above the related articles grid." },
+    { "name": "author", "type": "ArticleAuthor", "defaultValue": "DEFAULT_AUTHOR", "description": "Author portrait, role, bio, and optional handle." },
+    { "name": "related", "type": "RelatedArticleItem[]", "defaultValue": "DEFAULT_RELATED", "description": "List of related essay cards." }
+  ],
+  "usageSnippet": "import { ArticleAuthorRelated } from \"@/registry/components/article-author-related\";\n\nexport default function Demo() {\n  return <ArticleAuthorRelated />;\n}",
+  "seo": {
+    "title": "Article Author Bio & Related Posts Grid — Tenon UI",
+    "description": "Editorial blog footer pairing a clean author bio card with a responsive three-column related articles grid built in React and Tailwind CSS v4.",
+    "keywords": ["blog author bio", "related articles grid", "tailwind editorial section", "article footer ui", "nextjs blog component"]
+  },
+  "relatedSlugs": ["article-cover-story", "article-featured-grid", "case-study-detail", "team-spotlight-grid"],
+  "promptSpec": {
+    "purpose": "Close long-form essays and documentation posts with credible authorship and high-signal next reads.",
+    "visualMood": "Quiet editorial publishing layout with crisp hairline borders, generous whitespace, and restrained hover motion.",
+    "layoutStructure": "Horizontal author card above a bordered section header and a 3-column grid of 16:10 image article cards.",
+    "typographyAndColor": "Semantic card and background tokens with brand role accent and subtle muted category badges.",
+    "motionSpec": "CSS-only image scale and border color transitions on hover; zero client JS.",
+    "responsiveBehavior": "Author avatar stacks above text on mobile; related cards flow from 1 column to 3 columns at md+.",
+    "adaptationNotes": "Keep Server Component compatible so article pages render with zero hydration cost.",
+    "customizationHooks": ["Swap href targets with Next.js Link", "Add social profile icon links in author card", "Show tag filter pills above related posts"]
+  }
+}

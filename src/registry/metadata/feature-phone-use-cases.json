@@ -1,0 +1,88 @@
+{
+  "slug": "feature-phone-use-cases",
+  "title": "Phone Use-Cases Showcase",
+  "exportName": "FeaturePhoneUseCases",
+  "description": "Mobile product showcase pairing interactive use-case cards on left and right with a centered phone frame swapping live preview screens.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["mobile", "phone-mockup", "use-cases", "interactive", "preview", "device"],
+  "featured": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/mobile-app-shell.svg",
+    "/media/features/feature-07.webp",
+    "/media/features/feature-08.webp",
+    "/media/features/feature-09.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Mobile Companion\"",
+      "description": "Uppercase eyebrow label with smartphone icon above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Stay in command away from your desk\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Select any workflow card beside the phone...\"",
+      "description": "Concise introduction below the headline."
+    },
+    {
+      "name": "useCases",
+      "type": "PhoneUseCaseItem[]",
+      "defaultValue": "DEFAULT_USE_CASES",
+      "description": "Four mobile workflow items rendered around the central device mockup with local preview media and screen highlights."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional CSS classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { FeaturePhoneUseCases } from \"@/registry/components/feature-phone-use-cases\";\n\nexport default function MobileShowcase() {\n  return (\n    <FeaturePhoneUseCases\n      eyebrow=\"iOS & Android\"\n      heading=\"Approve releases from anywhere\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Interactive Phone Use-Cases Showcase Section",
+    "description": "Showcase mobile workflows with flanking use-case cards around a crisp centered phone frame that smoothly swaps live preview screens on click.",
+    "keywords": [
+      "phone mockup feature section",
+      "mobile app use cases react",
+      "interactive device showcase",
+      "framer motion screen switcher",
+      "tailwind v4 mobile preview"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-hotspot-explorer",
+    "feature-horizontal-chapters",
+    "feature-capability-dial"
+  ],
+  "promptSpec": {
+    "purpose": "Present four key mobile workflows symmetrically around an interactive phone mockup so visitors can preview each screen state without cluttering the page.",
+    "visualMood": "Clean hardware-framed SaaS showcase balancing crisp neutral cards, dark bezel contrast, signal indigo highlight bars, and compact mobile typography.",
+    "layoutStructure": "Centered header above a 12-column grid placing two interactive cards on the left (4 columns), the centered phone frame (4 columns), and two cards on the right (4 columns).",
+    "typographyAndColor": "Uses semantic Tailwind v4 tokens (`bg-background`, `bg-card`, `bg-primary`, `bg-brand`, `bg-accent`, `border-border`, `text-foreground`) so both the card rails and phone screen adapt seamlessly to `.dark` mode.",
+    "motionSpec": "Clicking any use-case card crossfades and gently shifts the phone screen content via `AnimatePresence`. Respects `useReducedMotion()` by collapsing slides and fades to instant updates.",
+    "responsiveBehavior": "Stacks into a clean vertical flow below `lg`: first pair of cards, centered phone mockup, and second pair of cards with consistent generous spacing.",
+    "adaptationNotes": "Pass exactly four items in `useCases` to keep the left and right columns balanced. Swap `previewImage` paths for 4:3 mobile screenshots stored under `public/media/`.",
+    "customizationHooks": [
+      "Replace `useCases` with domain-specific mobile screens and static Lucide icons",
+      "Swap the phone bezel color tokens for custom hardware finishes",
+      "Replace the static highlights list with interactive mobile widgets",
+      "Add optional auto-cycling with pause on user click"
+    ]
+  }
+}

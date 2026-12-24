@@ -1,0 +1,111 @@
+{
+  "slug": "footer-luxury-editorial",
+  "title": "Luxury Editorial Footer",
+  "exportName": "FooterLuxuryEditorial",
+  "description": "Restrained wide-tracking editorial footer with a serif-style display CTA, minimal hairline newsletter input, and calm column hierarchy.",
+  "category": "footers",
+  "family": "Navigation",
+  "tags": [
+    "footer",
+    "editorial",
+    "luxury",
+    "serif",
+    "newsletter",
+    "minimal",
+    "static"
+  ],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Sable Press\"",
+      "description": "Publishing house or brand name set in refined serif typography."
+    },
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Quarterly Dispatch\"",
+      "description": "Wide-tracked uppercase label above the display headline."
+    },
+    {
+      "name": "headline",
+      "type": "string",
+      "defaultValue": "\"Essays on architecture, quiet craft, and enduring print.\"",
+      "description": "Editorial invitation statement anchored above the hairline rule."
+    },
+    {
+      "name": "newsletterLabel",
+      "type": "string",
+      "defaultValue": "\"Subscribe to the seasonal letter\"",
+      "description": "Accessible label for the minimal bottom-bordered email input."
+    },
+    {
+      "name": "newsletterPlaceholder",
+      "type": "string",
+      "defaultValue": "\"Your email address\"",
+      "description": "Placeholder text inside the email input field."
+    },
+    {
+      "name": "columns",
+      "type": "EditorialFooterColumn[]",
+      "defaultValue": "DEFAULT_COLUMNS",
+      "description": "Navigation column groups rendered across the middle band."
+    },
+    {
+      "name": "copyright",
+      "type": "string",
+      "defaultValue": "\"© 2026 Sable Press\"",
+      "description": "Left-aligned copyright mark."
+    },
+    {
+      "name": "location",
+      "type": "string",
+      "defaultValue": "\"Edinburgh · Kyoto\"",
+      "description": "Centered studio location string."
+    }
+  ],
+  "usageSnippet": "import { FooterLuxuryEditorial } from \"@/registry/components/footer-luxury-editorial\";\n\nexport default function Demo() {\n  return <FooterLuxuryEditorial brandName=\"Sable Press\" location=\"Edinburgh · Kyoto\" />;\n}",
+  "seo": {
+    "title": "Luxury Editorial Footer | Tenon UI",
+    "description": "Restrained wide-tracking editorial footer with a serif-style display CTA, minimal underline newsletter form, calm column hierarchy, and dark mode support.",
+    "keywords": [
+      "editorial footer",
+      "luxury footer",
+      "serif newsletter footer",
+      "minimal footer",
+      "tailwind footer"
+    ]
+  },
+  "relatedSlugs": [
+    "footer-halftone-wordmark",
+    "footer-wordmark-settle",
+    "header-cinematic-immersive"
+  ],
+  "promptSpec": {
+    "purpose": "Deliver an unhurried, gallery-grade closing band for publishers, hospitality brands, architectural firms, and design studios.",
+    "visualMood": "Quiet luxury anchored in generous whitespace, wide uppercase tracking, hairline dividers, and warm classical serif headings.",
+    "layoutStructure": "Three balanced horizontal tiers separated by single-pixel border hairlines: display CTA with underline newsletter form, brand plus 3-column index, and quiet metadata baseline.",
+    "typographyAndColor": "System Georgia serif display stack paired with sans micro-labels over semantic background and border variables supporting light and dark themes cleanly.",
+    "motionSpec": "Pure static React Server Component with zero JavaScript overhead and restrained opacity/color transitions.",
+    "responsiveBehavior": "Stacks the newsletter form under the serif headline below lg and transitions link columns smoothly from 2-column mobile to 3-column desktop.",
+    "adaptationNotes": "Replace the native GET form action with a Server Action or POST API route when connecting to a live mailing list provider.",
+    "customizationHooks": [
+      "Swap inline Georgia fontFamily for your loaded display serif CSS variable (e.g. Playfair or Newsreader)",
+      "Adjust uppercase tracking values for tighter modern editorial tone",
+      "Add an optional language or currency selector to the bottom baseline",
+      "Connect the form element to a Server Action for zero-client-JS signup"
+    ]
+  },
+  "sourceCode": "export interface EditorialFooterColumn {\n  heading: string;\n  links: { label: string; href: string }[];\n}\n\nexport interface FooterLuxuryEditorialProps {\n  brandName?: string;\n  eyebrow?: string;\n  headline?: string;\n  newsletterLabel?: string;\n  newsletterPlaceholder?: string;\n  columns?: EditorialFooterColumn[];\n  copyright?: string;\n  location?: string;\n  className?: string;\n}\n\nconst DEFAULT_COLUMNS: EditorialFooterColumn[] = [\n  {\n    heading: \"Catalogue\",\n    links: [\n      { label: \"New Releases\", href: \"#releases\" },\n      { label: \"Monographs\", href: \"#monographs\" },\n      { label: \"Backlist Archive\", href: \"#archive\" },\n      { label: \"Limited Editions\", href: \"#editions\" },\n    ],\n  },\n  {\n    heading: \"The House\",\n    links: [\n      { label: \"Editorial Desk\", href: \"#editorial\" },\n      { label: \"Bookshops\", href: \"#stockists\" },\n      { label: \"Reading Room\", href: \"#reading-room\" },\n      { label: \"Submissions\", href: \"#submissions\" },\n    ],\n  },\n  {\n    heading: \"Correspondence\",\n    links: [\n      { label: \"Press Office\", href: \"#press\" },\n      { label: \"Rights & Licensing\", href: \"#rights\" },\n      { label: \"desk@sablepress.org\", href: \"mailto:desk@sablepress.org\" },\n    ],\n  },\n];\n\nexport function FooterLuxuryEditorial({\n  brandName = \"Sable Press\",\n  eyebrow = \"Quarterly Dispatch\",\n  headline = \"Essays on architecture, quiet craft, and enduring print.\",\n  newsletterLabel = \"Subscribe to the seasonal letter\",\n  newsletterPlaceholder = \"Your email address\",\n  columns = DEFAULT_COLUMNS,\n  copyright = \"© 2026 Sable Press\",\n  location = \"Edinburgh · Kyoto\",\n  className = \"\",\n}: FooterLuxuryEditorialProps) {\n  return (\n    <footer\n      className={[\n        \"w-full rounded-2xl border border-border bg-background px-6 py-14 text-foreground sm:px-10 sm:py-16 lg:px-14\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n    >\n      <div className=\"mx-auto max-w-6xl\">\n        {/* Top Editorial CTA & Hairline Newsletter Form */}\n        <div className=\"grid gap-10 border-b border-border pb-14 lg:grid-cols-12 lg:items-end\">\n          <div className=\"lg:col-span-7\">\n            <p className=\"text-[11px] font-medium uppercase tracking-[0.28em] text-muted-foreground\">\n              {eyebrow}\n            </p>\n            <h2\n              className=\"mt-4 max-w-xl text-3xl font-normal leading-[1.15] tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem]\"\n              style={{ fontFamily: \"Georgia, 'Times New Roman', serif\" }}\n            >\n              {headline}\n            </h2>\n          </div>\n\n          <form\n            action=\"#subscribed\"\n            method=\"get\"\n            className=\"w-full max-w-md lg:col-span-5 lg:justify-self-end\"\n            aria-label=\"Newsletter subscription\"\n          >\n            <label\n              htmlFor=\"editorial-footer-email\"\n              className=\"block text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground\"\n            >\n              {newsletterLabel}\n            </label>\n            <div className=\"mt-3 flex items-center gap-3 border-b border-foreground/30 pb-2.5 transition-colors focus-within:border-foreground\">\n              <input\n                id=\"editorial-footer-email\"\n                name=\"email\"\n                type=\"email\"\n                required\n                placeholder={newsletterPlaceholder}\n                className=\"w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none\"\n              />\n              <button\n                type=\"submit\"\n                className=\"shrink-0 text-[11px] font-medium uppercase tracking-[0.24em] text-foreground transition-opacity hover:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n              >\n                Join\n              </button>\n            </div>\n            <p className=\"mt-2.5 text-[11px] text-muted-foreground\">\n              Four letters a year. Unsubscribe anytime with one click.\n            </p>\n          </form>\n        </div>\n\n        {/* Calm Column Hierarchy */}\n        <div className=\"grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-12\">\n          <div className=\"lg:col-span-4\">\n            <p\n              className=\"text-xl tracking-[0.06em] text-foreground\"\n              style={{ fontFamily: \"Georgia, 'Times New Roman', serif\" }}\n            >\n              {brandName}\n            </p>\n            <p className=\"mt-3 max-w-xs text-xs leading-relaxed tracking-wide text-muted-foreground\">\n              Independent publisher of clothbound editions, architectural surveys, and contemporary essays since 2012.\n            </p>\n          </div>\n\n          <div className=\"grid grid-cols-2 gap-8 sm:col-span-2 sm:grid-cols-3 lg:col-span-8\">\n            {columns.map((column) => (\n              <div key={column.heading}>\n                <h3 className=\"text-[11px] font-medium uppercase tracking-[0.24em] text-muted-foreground\">\n                  {column.heading}\n                </h3>\n                <ul className=\"mt-4 space-y-2.5\">\n                  {column.links.map((link) => (\n                    <li key={link.label}>\n                      <a\n                        href={link.href}\n                        className=\"text-sm text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n                      >\n                        {link.label}\n                      </a>\n                    </li>\n                  ))}\n                </ul>\n              </div>\n            ))}\n          </div>\n        </div>\n\n        {/* Bottom Quiet Baseline */}\n        <div className=\"flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-[11px] uppercase tracking-[0.2em] text-muted-foreground\">\n          <span>{copyright}</span>\n          <span>{location}</span>\n          <div className=\"flex items-center gap-6\">\n            <a href=\"#colophon\" className=\"transition-colors hover:text-foreground\">\n              Colophon\n            </a>\n            <a href=\"#privacy\" className=\"transition-colors hover:text-foreground\">\n              Privacy\n            </a>\n          </div>\n        </div>\n      </div>\n    </footer>\n  );\n}\n\nexport default FooterLuxuryEditorial;\n",
+  "installDependencies": []
+}

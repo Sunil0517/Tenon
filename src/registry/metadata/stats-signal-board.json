@@ -1,0 +1,116 @@
+{
+  "slug": "stats-signal-board",
+  "title": "Operational Signal Board",
+  "exportName": "StatsSignalBoard",
+  "description": "Compact server-rendered operational metrics board with live-style status indicator, p50/p95/p99 latency percentiles, inline SVG sparklines, and a 42-day uptime bar.",
+  "category": "stats-metrics",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "status-page",
+    "latency",
+    "sparkline",
+    "uptime",
+    "observability",
+    "server-component",
+    "dark-mode"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "subtle",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"System Telemetry\"",
+      "description": "Short uppercase label paired with the activity icon."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Real-time operational posture\"",
+      "description": "Section title positioned on the left."
+    },
+    {
+      "name": "statusLabel",
+      "type": "string",
+      "defaultValue": "\"All core systems operational\"",
+      "description": "Overall status badge text with subtle pulsing emerald dot."
+    },
+    {
+      "name": "regionLabel",
+      "type": "string",
+      "defaultValue": "\"38 edge regions\"",
+      "description": "Geographic coverage string in the metadata strip."
+    },
+    {
+      "name": "lastUpdated",
+      "type": "string",
+      "defaultValue": "\"Snapshot · 12s ago\"",
+      "description": "Monospaced timestamp label displayed on the right of the meta bar."
+    },
+    {
+      "name": "percentiles",
+      "type": "LatencyPercentile[]",
+      "defaultValue": "p50 / p95 / p99 / error rate",
+      "description": "Summary KPI strip displayed across a hairline 4-column grid."
+    },
+    {
+      "name": "services",
+      "type": "SignalServiceRow[]",
+      "defaultValue": "5 sample platform services",
+      "description": "Service status rows containing region, status, p95 latency, uptime, and sparkline values."
+    },
+    {
+      "name": "uptimeHistory",
+      "type": "UptimeDaySegment[]",
+      "defaultValue": "42 daily segments",
+      "description": "Daily status bars rendered along the bottom composite uptime timeline."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { StatsSignalBoard } from \"@/components/stats-signal-board\";\n\nexport function StatusOverview() {\n  return <StatsSignalBoard regionLabel=\"42 global PoPs\" />;\n}",
+  "seo": {
+    "title": "Live Status & Latency Signal Board | Tenon UI",
+    "description": "Server-rendered operational metrics board with p50/p95/p99 latency cards, service sparklines, status pills, 42-day uptime bar, and dark mode.",
+    "keywords": [
+      "react status page component",
+      "latency percentiles dashboard",
+      "svg sparkline table",
+      "uptime bar tailwind",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "stats-progress-rings",
+    "stats-interactive-chart",
+    "stats-simple-grid"
+  ],
+  "promptSpec": {
+    "purpose": "Showcase infrastructure reliability, API latency percentiles, and service uptime transparency inside developer marketing or trust-center pages.",
+    "visualMood": "Crisp, trustworthy, and telemetry-inspired—high-density monospaced data organized cleanly with subtle emerald, amber, and cobalt status cues.",
+    "layoutStructure": "Max-w-6xl section with header and pulsing status pill above a single bordered card stacking a meta strip, 4-cell gap-px percentile grid, hairline service rows with SVG sparklines, and a 42-segment daily uptime bar.",
+    "typographyAndColor": "Pairs clean sans headings with font-mono tabular-nums for latency percentiles, regions, and uptime percentages. Supports operational (emerald), degraded (amber), and maintenance (brand) states across light and dark modes.",
+    "motionSpec": "Subtle motion-safe CSS ping pulse on the top-right status indicator dot with zero client-side JavaScript overhead.",
+    "responsiveBehavior": "Percentile grid adapts 2×2 on mobile to 4-up on sm+; service rows stack sparkline and latency neatly below the service name on narrow screens.",
+    "adaptationNotes": "Feed live data from a Server Component fetch against your monitoring API (with ISR or dynamic rendering) while preserving deterministic sparkline scaling.",
+    "customizationHooks": [
+      "Pass custom SignalServiceRow entries matching your microservices or API regions.",
+      "Adjust uptimeHistory length (30, 42, or 90 days) for shorter or longer SLA windows.",
+      "Customize status dot colors to align with your incident severity palette."
+    ]
+  }
+}

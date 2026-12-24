@@ -1,0 +1,49 @@
+{
+  "slug": "portfolio-staggered-works",
+  "title": "Parallax Staggered Works Grid",
+  "exportName": "PortfolioStaggeredWorks",
+  "description": "Offset editorial two-column staggered portfolio grid where alternating columns drift gently with opposing scroll-linked parallax.",
+  "category": "portfolios-galleries",
+  "family": "Dynamic & Media",
+  "tags": ["portfolio", "staggered", "parallax", "editorial", "scroll-linked", "framer-motion"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/portfolios/portfolio-01.webp",
+    "/media/portfolios/portfolio-04.webp",
+    "/media/portfolios/portfolio-07.webp",
+    "/media/portfolios/portfolio-08.webp",
+    "/media/portfolios/portfolio-11.webp",
+    "/media/articles/article-04.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Editorial Selection\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Works in quiet counterweight.\"", "description": "Primary section title." },
+    { "name": "subheading", "type": "string", "defaultValue": "\"Alternating columns drift gently...\"", "description": "Supporting description." },
+    { "name": "items", "type": "StaggeredWorkItem[]", "defaultValue": "DEFAULT_WORKS", "description": "Evenly split array of project cards across opposing parallax columns." }
+  ],
+  "usageSnippet": "import { PortfolioStaggeredWorks } from \"@/registry/components/portfolio-staggered-works\";\n\nexport default function Demo() {\n  return <PortfolioStaggeredWorks />;\n}",
+  "seo": {
+    "title": "Parallax Staggered Works Grid — Tenon UI",
+    "description": "Editorial two-column React and Tailwind v4 staggered portfolio grid with gentle opposing scroll parallax, 4:5 plates, and crisp hairline metadata footers.",
+    "keywords": ["staggered portfolio grid", "parallax works", "editorial grid react", "useScroll parallax", "tailwind portfolio"]
+  },
+  "relatedSlugs": ["portfolio-masonry-lightbox", "portfolio-interactive-index", "portfolio-featured-project", "hero-parallax-gallery"],
+  "promptSpec": {
+    "purpose": "Present curated creative work with calm gallery asymmetry and subtle opposing vertical scroll drift.",
+    "visualMood": "High-craft design monograph pairing generous 4:5 frames with razor-thin bottom borders and quiet tabular indices.",
+    "layoutStructure": "Max-w-6xl header over a 2-column grid splitting items into leftColumn (even) and rightColumn (odd) motion containers.",
+    "typographyAndColor": "Semantic tokens with muted monospace discipline labels and crisp foreground project titles.",
+    "motionSpec": "useScroll + useTransform shifts left column [24, -24] and right column [-32, 32] smoothly across viewport transit; static under useReducedMotion.",
+    "responsiveBehavior": "Collapses smoothly to a single balanced vertical column on mobile without parallax clipping.",
+    "adaptationNotes": "Use overflow-hidden on outer section wrapper with safe vertical padding to keep drifting frames neatly contained.",
+    "customizationHooks": ["Tune y travel distance for subtler or deeper parallax", "Add hover reveal summary line beneath title", "Support 3 columns on ultra-wide monitors"]
+  }
+}

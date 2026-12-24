@@ -1,0 +1,99 @@
+{
+  "slug": "article-cover-story",
+  "title": "Split Editorial Cover Story",
+  "exportName": "ArticleCoverStory",
+  "description": "Magazine-style 7/5 split lead article card featuring edge-to-edge photography, issue pill, author byline, and action button.",
+  "category": "articles-case-studies",
+  "family": "Dynamic & Media",
+  "tags": [
+    "article",
+    "cover-story",
+    "editorial",
+    "magazine",
+    "featured",
+    "blog"
+  ],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/articles/article-01.webp",
+    "/media/avatars/avatar-02.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Issue 42 · Cover Story\"",
+      "description": "Overlay pill label shown on the cover photo."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Building calm interfaces...\"",
+      "description": "Primary article headline."
+    },
+    {
+      "name": "excerpt",
+      "type": "string",
+      "defaultValue": "\"When teams monitor dozens...\"",
+      "description": "Short teaser paragraph."
+    },
+    {
+      "name": "authorName",
+      "type": "string",
+      "defaultValue": "\"Hannah Reyes\"",
+      "description": "Byline author name."
+    },
+    {
+      "name": "readTime",
+      "type": "string",
+      "defaultValue": "\"11 min read\"",
+      "description": "Estimated reading time label."
+    }
+  ],
+  "usageSnippet": "import { ArticleCoverStory } from \"@/registry/components/article-cover-story\";\n\nexport default function Demo() {\n  return <ArticleCoverStory />;\n}",
+  "seo": {
+    "title": "Split Editorial Cover Story Card — Tenon UI",
+    "description": "Magazine-inspired split cover story layout for featured blog posts and essays, built with React Server Components and Tailwind CSS v4.",
+    "keywords": [
+      "cover story layout",
+      "featured blog post card",
+      "editorial split ui",
+      "tailwind magazine hero",
+      "nextjs blog hero"
+    ]
+  },
+  "relatedSlugs": [
+    "article-featured-grid",
+    "article-author-related",
+    "case-study-detail",
+    "content-animated-split"
+  ],
+  "promptSpec": {
+    "purpose": "Spotlight the flagship article or release essay at the top of a blog, journal, or engineering publication.",
+    "visualMood": "Editorial magazine cover translated to crisp modern SaaS UI with generous border radius and balanced negative space.",
+    "layoutStructure": "12-column rounded-3xl card split 7 columns full-bleed photo with overlaid issue badge and 5 columns structured copy plus author footer.",
+    "typographyAndColor": "Semantic card surface, crisp tight display headline, muted metadata row, and high-contrast primary pill CTA.",
+    "motionSpec": "Subtle hover zoom on cover image and arrow nudge; Server Component friendly.",
+    "responsiveBehavior": "Stacks photo above copy below lg breakpoint; author and CTA stack cleanly below sm.",
+    "adaptationNotes": "Overlay pill uses frosted dark scrim for guaranteed readability over light or dark photography.",
+    "customizationHooks": [
+      "Flip photo to right column on lg+",
+      "Add reading progress or bookmark button",
+      "Replace image with editorial illustration"
+    ]
+  },
+  "sourceCode": "import { ArrowRight, Clock } from \"lucide-react\";\n\nexport interface ArticleCoverStoryProps {\n  eyebrow?: string;\n  title?: string;\n  excerpt?: string;\n  image?: string;\n  imageAlt?: string;\n  authorName?: string;\n  authorAvatar?: string;\n  authorRole?: string;\n  publishedAt?: string;\n  readTime?: string;\n  ctaLabel?: string;\n  href?: string;\n}\n\nexport function ArticleCoverStory({\n  eyebrow = \"Issue 42 · Cover Story\",\n  title = \"Building calm interfaces for high-frequency engineering tools\",\n  excerpt = \"When teams monitor dozens of production streams at once, visual restraint becomes a reliability feature. Here is how we stripped away alert fatigue without hiding critical telemetry.\",\n  image = \"/media/articles/article-01.webp\",\n  imageAlt = \"Minimal desk with pen, notebook, and espresso cup in daylight\",\n  authorName = \"Hannah Reyes\",\n  authorAvatar = \"/media/avatars/avatar-02.webp\",\n  authorRole = \"Staff Product Designer\",\n  publishedAt = \"December 18, 2026\",\n  readTime = \"11 min read\",\n  ctaLabel = \"Read cover story\",\n  href = \"#cover-story\",\n}: ArticleCoverStoryProps) {\n  return (\n    <section className=\"w-full bg-background py-16 text-foreground md:py-24\">\n      <div className=\"mx-auto max-w-6xl px-6\">\n        <article className=\"grid overflow-hidden rounded-3xl border border-border bg-card lg:grid-cols-12\">\n          <div className=\"relative min-h-[280px] overflow-hidden bg-muted lg:col-span-7 lg:min-h-[460px]\">\n            <img\n              src={image}\n              alt={imageAlt}\n              className=\"h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]\"\n            />\n            <div className=\"pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent\" />\n            <span className=\"absolute top-5 left-5 rounded-full border border-white/25 bg-black/45 px-3 py-1 text-xs font-medium tracking-wide text-white backdrop-blur-sm\">\n              {eyebrow}\n            </span>\n          </div>\n\n          <div className=\"flex flex-col justify-between p-7 sm:p-10 lg:col-span-5\">\n            <div className=\"space-y-5\">\n              <div className=\"flex items-center gap-3 text-xs font-medium text-muted-foreground\">\n                <time>{publishedAt}</time>\n                <span aria-hidden=\"true\">·</span>\n                <span className=\"inline-flex items-center gap-1\">\n                  <Clock className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                  {readTime}\n                </span>\n              </div>\n\n              <h2 className=\"text-2xl leading-[1.15] font-semibold tracking-tight text-card-foreground sm:text-3xl lg:text-4xl\">\n                {title}\n              </h2>\n\n              <p className=\"text-sm leading-relaxed text-muted-foreground sm:text-base\">\n                {excerpt}\n              </p>\n            </div>\n\n            <div className=\"mt-8 flex flex-col gap-6 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between\">\n              <div className=\"flex items-center gap-3\">\n                <img\n                  src={authorAvatar}\n                  alt={authorName}\n                  className=\"h-10 w-10 rounded-full border border-border object-cover\"\n                />\n                <div className=\"min-w-0\">\n                  <p className=\"truncate text-sm font-medium text-card-foreground\">\n                    {authorName}\n                  </p>\n                  <p className=\"truncate text-xs text-muted-foreground\">\n                    {authorRole}\n                  </p>\n                </div>\n              </div>\n\n              <a\n                href={href}\n                className=\"group inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90\"\n              >\n                {ctaLabel}\n                <ArrowRight\n                  className=\"h-4 w-4 transition-transform group-hover:translate-x-0.5\"\n                  aria-hidden=\"true\"\n                />\n              </a>\n            </div>\n          </div>\n        </article>\n      </div>\n    </section>\n  );\n}\n\nexport default ArticleCoverStory;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

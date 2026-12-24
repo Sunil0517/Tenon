@@ -1,0 +1,50 @@
+{
+  "slug": "content-category-filter",
+  "title": "Searchable Category Filter Grid",
+  "exportName": "ContentCategoryFilter",
+  "description": "Client-side filterable article and resource grid with category pills, live keyword search, animated transitions, and empty-state reset.",
+  "category": "content-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["filter", "search", "articles", "grid", "interactive", "framer-motion"],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/articles/article-01.webp",
+    "/media/articles/article-02.webp",
+    "/media/articles/article-03.webp",
+    "/media/articles/article-04.webp",
+    "/media/articles/article-05.webp",
+    "/media/articles/article-06.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Library & Notes\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Browse essays by discipline\"", "description": "Section display heading." },
+    { "name": "subtitle", "type": "string", "defaultValue": "\"Filter our field notes...\"", "description": "Short guidance copy." },
+    { "name": "items", "type": "FilterableArticleItem[]", "defaultValue": "DEFAULT_ITEMS", "description": "Array of articles or resources filtered client-side by category and search text." },
+    { "name": "searchPlaceholder", "type": "string", "defaultValue": "\"Search titles or topics...\"", "description": "Placeholder text inside the live search input." }
+  ],
+  "usageSnippet": "import { ContentCategoryFilter } from \"@/registry/components/content-category-filter\";\n\nexport default function Demo() {\n  return <ContentCategoryFilter />;\n}",
+  "seo": {
+    "title": "Searchable Category Filter Grid — Tenon UI",
+    "description": "Interactive React and Tailwind v4 content grid with category filter pills, live search input, clear reset state, and smooth Framer Motion transitions.",
+    "keywords": ["filterable article grid", "category filter pills", "search card grid", "tailwind blog filter", "framer motion grid"]
+  },
+  "relatedSlugs": ["content-changelog-roadmap", "portfolio-project-showcase", "feature-marketplace-basic", "content-agenda-tabs"],
+  "promptSpec": {
+    "purpose": "Let readers filter blog posts, guides, or resources instantaneously by topic pill and keyword query.",
+    "visualMood": "Clean editorial library with pill toggles, hairline search bar, crisp thumbnail cards, and zero clutter.",
+    "layoutStructure": "Max-w-6xl header, split filter toolbar (category pills left, search input right), responsive 3-column article card grid with empty-state reset view.",
+    "typographyAndColor": "Semantic tokens with primary-filled active pill, muted card excerpts, and crisp date/read-time metadata.",
+    "motionSpec": "AnimatePresence layout transitions smoothly filtering cards in/out while honoring useReducedMotion.",
+    "responsiveBehavior": "Stacks pills above full-width search bar on mobile; flows 1 → 2 → 3 columns cleanly across breakpoints.",
+    "adaptationNotes": "Sync selectedCategory and query with URLSearchParams if you want shareable filtered links.",
+    "customizationHooks": ["Add sort dropdown (Newest / Shortest read)", "Display result count beside search box", "Connect items prop to MDX or CMS output"]
+  }
+}

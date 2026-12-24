@@ -1,0 +1,92 @@
+{
+  "slug": "content-changelog-roadmap",
+  "title": "Filterable Changelog & Roadmap",
+  "exportName": "ContentChangelogRoadmap",
+  "description": "Developer changelog and product roadmap timeline with version tags, Shipped/In Progress/Planned filter pills, and release notes.",
+  "category": "content-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "changelog",
+    "roadmap",
+    "timeline",
+    "filter",
+    "developer",
+    "framer-motion"
+  ],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Changelog & Roadmap\"",
+      "description": "Uppercase eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Shipping steadily, in public\"",
+      "description": "Primary section title."
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "defaultValue": "\"Follow recent production releases...\"",
+      "description": "Short lead copy."
+    },
+    {
+      "name": "entries",
+      "type": "ReleaseEntry[]",
+      "defaultValue": "DEFAULT_ENTRIES",
+      "description": "Release items with version, date, status, summary, and bullet notes."
+    }
+  ],
+  "usageSnippet": "import { ContentChangelogRoadmap } from \"@/registry/components/content-changelog-roadmap\";\n\nexport default function Demo() {\n  return <ContentChangelogRoadmap />;\n}",
+  "seo": {
+    "title": "Filterable Changelog & Roadmap — Tenon UI",
+    "description": "Developer-focused React and Tailwind v4 changelog and roadmap timeline with semantic status badges, version tags, filter pills, and animated transitions.",
+    "keywords": [
+      "changelog component",
+      "product roadmap ui",
+      "release notes tailwind",
+      "framer motion changelog",
+      "saas changelog"
+    ]
+  },
+  "relatedSlugs": [
+    "hero-kinetic-timeline",
+    "process-sticky-progress",
+    "content-category-filter",
+    "stats-timeline"
+  ],
+  "promptSpec": {
+    "purpose": "Share product releases and upcoming roadmap bets transparently in a single scannable developer-friendly feed.",
+    "visualMood": "Precision technical log with monospace version numbers, subtle semantic status pills, and calm reading width.",
+    "layoutStructure": "Max-w-4xl header, segmented filter bar (All, Shipped, In Progress, Planned), and vertical timeline feed of structured release entries.",
+    "typographyAndColor": "Semantic tokens with subtle emerald shipped badge, brand in-progress badge, and neutral secondary planned badge.",
+    "motionSpec": "AnimatePresence smooth entry filtering with shared tab indicator keyed via useId(); reduced-motion friendly.",
+    "responsiveBehavior": "Stacks version/date metadata neatly above card body on narrow screens.",
+    "adaptationNotes": "Great for developer tools, open-source docs, and public build-in-public roadmaps.",
+    "customizationHooks": [
+      "Parse releases directly from GitHub Releases or CHANGELOG.md",
+      "Add upvote counters on Planned items",
+      "Include RSS feed link beside the header"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useId, useMemo, useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { CheckCircle2, CircleDashed, Clock3 } from \"lucide-react\";\n\nexport type ReleaseStatus = \"Shipped\" | \"In Progress\" | \"Planned\";\n\nexport interface ReleaseEntry {\n  id: string;\n  version: string;\n  date: string;\n  status: ReleaseStatus;\n  title: string;\n  summary: string;\n  notes: string[];\n}\n\nexport interface ContentChangelogRoadmapProps {\n  eyebrow?: string;\n  heading?: string;\n  subtitle?: string;\n  entries?: ReleaseEntry[];\n  className?: string;\n}\n\nconst DEFAULT_ENTRIES: ReleaseEntry[] = [\n  {\n    id: \"rel-30\",\n    version: \"v3.0\",\n    date: \"Q2 2027\",\n    status: \"Planned\",\n    title: \"Composable edge pipelines & multi-region preview\",\n    summary:\n      \"Bring isolated preview environments closer to your users with zero-config regional failover and live trace sampling.\",\n    notes: [\n      \"Deterministic region pinning per deployment branch.\",\n      \"Inline latency heatmaps inside pull request checks.\",\n      \"Automated rollback policies tied to error-budget thresholds.\",\n    ],\n  },\n  {\n    id: \"rel-25\",\n    version: \"v2.5\",\n    date: \"Jan 2027\",\n    status: \"In Progress\",\n    title: \"Role-scoped audit exports & webhook replay\",\n    summary:\n      \"Security and platform teams gain granular event filtering, signed CSV exports, and one-click failed delivery replay.\",\n    notes: [\n      \"Filter webhook logs by status code, event type, or endpoint.\",\n      \"Scheduled daily digest exports to encrypted object storage.\",\n      \"Granular read-only auditor workspace role.\",\n    ],\n  },\n  {\n    id: \"rel-24\",\n    version: \"v2.4\",\n    date: \"Dec 18, 2026\",\n    status: \"Shipped\",\n    title: \"Semantic diff viewer & instant token sync\",\n    summary:\n      \"Inspect structural config changes side by side and propagate updated design tokens across linked packages in seconds.\",\n    notes: [\n      \"Added syntax-aware JSON and CSS variable diff highlighting.\",\n      \"Cut incremental rebuild times by 38% for large workspaces.\",\n      \"Keyboard shortcut palette for switching branches and logs.\",\n    ],\n  },\n  {\n    id: \"rel-23\",\n    version: \"v2.3\",\n    date: \"Nov 09, 2026\",\n    status: \"Shipped\",\n    title: \"Adaptive rate limits & alert routing rules\",\n    summary:\n      \"Protect public APIs with burst-aware quotas while routing critical threshold breaches straight to on-call teams.\",\n    notes: [\n      \"Per-route sliding window limits editable without redeploying.\",\n      \"Quiet-hours suppression for non-urgent staging alerts.\",\n      \"Expanded CLI output with structured JSON error payloads.\",\n    ],\n  },\n  {\n    id: \"rel-22\",\n    version: \"v2.2\",\n    date: \"Sep 27, 2026\",\n    status: \"Shipped\",\n    title: \"Workspace dark theme & improved accessibility\",\n    summary:\n      \"Complete contrast audit across data tables, drawers, and form controls with full reduced-motion support.\",\n    notes: [\n      \"Upgraded secondary text tokens to exceed 4.5:1 contrast.\",\n      \"Added roving tabindex navigation across dense command lists.\",\n      \"Reduced client bundle overhead by removing legacy polyfills.\",\n    ],\n  },\n];\n\nconst FILTERS: ReadonlyArray<\"All\" | ReleaseStatus> = [\n  \"All\",\n  \"Shipped\",\n  \"In Progress\",\n  \"Planned\",\n];\n\nconst EASE_OUT = [0.22, 1, 0.36, 1] as const;\n\nfunction StatusBadge({ status }: { status: ReleaseStatus }) {\n  if (status === \"Shipped\") {\n    return (\n      <span className=\"inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-300\">\n        <CheckCircle2 className=\"h-3 w-3\" aria-hidden=\"true\" />\n        Shipped\n      </span>\n    );\n  }\n  if (status === \"In Progress\") {\n    return (\n      <span className=\"inline-flex items-center gap-1.5 rounded-full border border-brand/30 bg-brand/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-brand\">\n        <Clock3 className=\"h-3 w-3\" aria-hidden=\"true\" />\n        In Progress\n      </span>\n    );\n  }\n  return (\n    <span className=\"inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-2.5 py-0.5 font-mono text-[11px] font-medium text-secondary-foreground\">\n      <CircleDashed className=\"h-3 w-3\" aria-hidden=\"true\" />\n      Planned\n    </span>\n  );\n}\n\nexport function ContentChangelogRoadmap({\n  eyebrow = \"Changelog & Roadmap\",\n  heading = \"Shipping steadily, in public\",\n  subtitle = \"Follow recent production releases alongside active work and upcoming milestones.\",\n  entries = DEFAULT_ENTRIES,\n  className = \"\",\n}: ContentChangelogRoadmapProps) {\n  const prefersReduced = useReducedMotion() ?? false;\n  const tabGroupId = useId();\n  const [filter, setFilter] = useState<\"All\" | ReleaseStatus>(\"All\");\n\n  const visibleEntries = useMemo(() => {\n    if (filter === \"All\") return entries;\n    return entries.filter((entry) => entry.status === filter);\n  }, [entries, filter]);\n\n  return (\n    <section\n      className={`w-full bg-background py-20 text-foreground sm:py-24 ${className}`}\n      aria-labelledby=\"changelog-roadmap-heading\"\n    >\n      <div className=\"mx-auto max-w-4xl px-6 sm:px-8\">\n        <div className=\"flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between\">\n          <div>\n            <p className=\"font-mono text-xs uppercase tracking-[0.18em] text-brand\">\n              {eyebrow}\n            </p>\n            <h2\n              id=\"changelog-roadmap-heading\"\n              className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\"\n            >\n              {heading}\n            </h2>\n            <p className=\"mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base\">\n              {subtitle}\n            </p>\n          </div>\n        </div>\n\n        <div\n          role=\"group\"\n          aria-label=\"Filter releases by status\"\n          className=\"mt-8 inline-flex flex-wrap items-center gap-1 rounded-xl border border-border bg-muted/60 p-1\"\n        >\n          {FILTERS.map((status) => {\n            const active = filter === status;\n            return (\n              <button\n                key={status}\n                type=\"button\"\n                aria-pressed={active}\n                onClick={() => setFilter(status)}\n                className={`relative rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm ${\n                  active\n                    ? \"text-foreground\"\n                    : \"text-muted-foreground hover:text-foreground\"\n                }`}\n              >\n                {active && (\n                  <motion.span\n                    layoutId={`${tabGroupId}-filter-pill`}\n                    transition={\n                      prefersReduced\n                        ? { duration: 0 }\n                        : { type: \"spring\", stiffness: 430, damping: 34 }\n                    }\n                    className=\"absolute inset-0 rounded-lg border border-border bg-card shadow-xs\"\n                  />\n                )}\n                <span className=\"relative z-10\">{status}</span>\n              </button>\n            );\n          })}\n        </div>\n\n        <div className=\"relative mt-10\">\n          <div\n            className=\"absolute bottom-2 left-[5px] top-2 w-px bg-border sm:left-[124px]\"\n            aria-hidden=\"true\"\n          />\n\n          <div className=\"space-y-10\">\n            <AnimatePresence mode=\"popLayout\">\n              {visibleEntries.map((entry) => (\n                <motion.article\n                  key={entry.id}\n                  layout={!prefersReduced}\n                  initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}\n                  animate={{ opacity: 1, y: 0 }}\n                  exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}\n                  transition={{ duration: prefersReduced ? 0 : 0.28, ease: EASE_OUT }}\n                  className=\"relative grid gap-4 pl-7 sm:grid-cols-[104px_1fr] sm:gap-10 sm:pl-0\"\n                >\n                  <span\n                    className={`absolute left-0 top-2 h-[11px] w-[11px] rounded-full border-2 border-background sm:left-[119px] ${\n                      entry.status === \"Shipped\"\n                        ? \"bg-emerald-500\"\n                        : entry.status === \"In Progress\"\n                          ? \"bg-brand\"\n                          : \"bg-muted-foreground/60\"\n                    }`}\n                    aria-hidden=\"true\"\n                  />\n\n                  <div className=\"flex flex-wrap items-center gap-2 sm:flex-col sm:items-end sm:gap-1 sm:pt-0.5 sm:text-right\">\n                    <span className=\"rounded-md border border-border bg-card px-2 py-0.5 font-mono text-xs font-semibold text-foreground\">\n                      {entry.version}\n                    </span>\n                    <span className=\"font-mono text-xs tabular-nums text-muted-foreground\">\n                      {entry.date}\n                    </span>\n                  </div>\n\n                  <div className=\"rounded-xl border border-border bg-card p-6\">\n                    <div className=\"flex flex-wrap items-center justify-between gap-2\">\n                      <StatusBadge status={entry.status} />\n                    </div>\n                    <h3 className=\"mt-3 text-lg font-semibold tracking-tight text-card-foreground sm:text-xl\">\n                      {entry.title}\n                    </h3>\n                    <p className=\"mt-2 text-sm leading-relaxed text-muted-foreground\">\n                      {entry.summary}\n                    </p>\n                    <ul className=\"mt-4 space-y-2 border-t border-border/70 pt-4\">\n                      {entry.notes.map((note, idx) => (\n                        <li\n                          key={idx}\n                          className=\"flex items-start gap-2.5 text-sm text-foreground/90\"\n                        >\n                          <span\n                            className=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand\"\n                            aria-hidden=\"true\"\n                          />\n                          <span>{note}</span>\n                        </li>\n                      ))}\n                    </ul>\n                  </div>\n                </motion.article>\n              ))}\n            </AnimatePresence>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default ContentChangelogRoadmap;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

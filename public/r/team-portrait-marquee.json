@@ -1,0 +1,105 @@
+{
+  "slug": "team-portrait-marquee",
+  "title": "Continuous Team Portrait Marquee",
+  "exportName": "TeamPortraitMarquee",
+  "description": "Edge-faded infinite horizontal marquee strip framing diverse team portrait cards with role captions and smooth hover-to-pause behavior.",
+  "category": "team-sections",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "team",
+    "marquee",
+    "portraits",
+    "animated",
+    "framer-motion",
+    "carousel"
+  ],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/avatars/avatar-01.webp",
+    "/media/avatars/avatar-02.webp",
+    "/media/avatars/avatar-03.webp",
+    "/media/avatars/avatar-04.webp",
+    "/media/avatars/avatar-05.webp",
+    "/media/avatars/avatar-06.webp",
+    "/media/avatars/avatar-07.webp",
+    "/media/avatars/avatar-08.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"The team\"",
+      "description": "Uppercase label above the team heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Distributed builders across eight cities\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"A calm, senior group...\"",
+      "description": "Short narrative describing the team culture."
+    },
+    {
+      "name": "members",
+      "type": "TeamMarqueeMember[]",
+      "defaultValue": "DEFAULT_MEMBERS",
+      "description": "Array of portrait cards cycled across the marquee loop."
+    },
+    {
+      "name": "durationSeconds",
+      "type": "number",
+      "defaultValue": "36",
+      "description": "Loop duration in seconds for one complete horizontal pass."
+    }
+  ],
+  "usageSnippet": "import { TeamPortraitMarquee } from \"@/registry/components/team-portrait-marquee\";\n\nexport default function Demo() {\n  return <TeamPortraitMarquee />;\n}",
+  "seo": {
+    "title": "Continuous Team Portrait Marquee — Tenon UI",
+    "description": "Animated React and Tailwind v4 team portrait marquee with CSS mask edge fades, hover-to-pause interaction, reduced-motion fallback, and dark mode support.",
+    "keywords": [
+      "team marquee",
+      "portrait carousel",
+      "infinite team strip",
+      "framer motion marquee",
+      "tailwind team section"
+    ]
+  },
+  "relatedSlugs": [
+    "team-grid-default",
+    "team-spotlight-grid",
+    "team-agent-cards",
+    "content-photo-marquee"
+  ],
+  "promptSpec": {
+    "purpose": "Highlight a global or growing team dynamically without crowding vertical space on an About or Careers page.",
+    "visualMood": "Editorial magazine gallery strip featuring crisp 4:5 portraits, subtle edge fade masks, and calm typographic captions.",
+    "layoutStructure": "Max-w-6xl header row above a full-bleed overflow-hidden viewport housing a duplicated horizontal flex track of w-60/w-64 bordered portrait cards.",
+    "typographyAndColor": "Semantic tokens with card surface elevation, muted roles, and monospace brand-tinted location labels.",
+    "motionSpec": "Linear infinite Framer Motion x translation ('0%' to '-50%') pausing gracefully on hover; falls back to native horizontal scroll under prefers-reduced-motion.",
+    "responsiveBehavior": "Card widths adapt slightly from w-60 mobile to w-64 desktop with consistent 8% edge fade masks.",
+    "adaptationNotes": "Mark duplicated loop cards with aria-hidden so screen readers only announce each team member once.",
+    "customizationHooks": [
+      "Add a second opposing marquee row for companies over 20 people",
+      "Wrap cards in profile links to open member bio drawers",
+      "Switch aspect-[4/5] to aspect-square for tighter vertical rhythm"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState } from \"react\";\nimport { motion, useReducedMotion } from \"framer-motion\";\n\nexport interface TeamMarqueeMember {\n  id: string;\n  name: string;\n  role: string;\n  location: string;\n  avatarSrc: string;\n  avatarAlt: string;\n}\n\nexport interface TeamPortraitMarqueeProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  members?: TeamMarqueeMember[];\n  durationSeconds?: number;\n  className?: string;\n}\n\nconst DEFAULT_MEMBERS: TeamMarqueeMember[] = [\n  {\n    id: \"m-1\",\n    name: \"Nadia Okafor\",\n    role: \"Principal Architect\",\n    location: \"Lagos\",\n    avatarSrc: \"/media/avatars/avatar-01.webp\",\n    avatarAlt: \"Portrait of Nadia Okafor\",\n  },\n  {\n    id: \"m-2\",\n    name: \"Tomas Lindholm\",\n    role: \"Design Director\",\n    location: \"Gothenburg\",\n    avatarSrc: \"/media/avatars/avatar-02.webp\",\n    avatarAlt: \"Portrait of Tomas Lindholm\",\n  },\n  {\n    id: \"m-3\",\n    name: \"Priya Subramanian\",\n    role: \"Staff Frontend\",\n    location: \"Bengaluru\",\n    avatarSrc: \"/media/avatars/avatar-03.webp\",\n    avatarAlt: \"Portrait of Priya Subramanian\",\n  },\n  {\n    id: \"m-4\",\n    name: \"Tariq Al-Rashid\",\n    role: \"Infrastructure\",\n    location: \"Dubai\",\n    avatarSrc: \"/media/avatars/avatar-04.webp\",\n    avatarAlt: \"Portrait of Tariq Al-Rashid\",\n  },\n  {\n    id: \"m-5\",\n    name: \"Yuna Watanabe\",\n    role: \"Design Systems\",\n    location: \"Fukuoka\",\n    avatarSrc: \"/media/avatars/avatar-05.webp\",\n    avatarAlt: \"Portrait of Yuna Watanabe\",\n  },\n  {\n    id: \"m-6\",\n    name: \"Benji Osei\",\n    role: \"Product Engineering\",\n    location: \"London\",\n    avatarSrc: \"/media/avatars/avatar-06.webp\",\n    avatarAlt: \"Portrait of Benji Osei\",\n  },\n  {\n    id: \"m-7\",\n    name: \"Amira Haddad\",\n    role: \"VP Engineering\",\n    location: \"Amman\",\n    avatarSrc: \"/media/avatars/avatar-07.webp\",\n    avatarAlt: \"Portrait of Amira Haddad\",\n  },\n  {\n    id: \"m-8\",\n    name: \"Kenji Takahashi\",\n    role: \"Motion Craft\",\n    location: \"Osaka\",\n    avatarSrc: \"/media/avatars/avatar-08.webp\",\n    avatarAlt: \"Portrait of Kenji Takahashi\",\n  },\n];\n\nexport function TeamPortraitMarquee({\n  eyebrow = \"The team\",\n  heading = \"Distributed builders across eight cities\",\n  description = \"A calm, senior group of designers and engineers collaborating asynchronously across time zones.\",\n  members = DEFAULT_MEMBERS,\n  durationSeconds = 36,\n  className = \"\",\n}: TeamPortraitMarqueeProps) {\n  const [paused, setPaused] = useState(false);\n  const prefersReduced = useReducedMotion() ?? false;\n  const track = [...members, ...members];\n\n  return (\n    <section\n      className={`w-full overflow-hidden bg-background py-20 text-foreground sm:py-28 ${className}`}\n      aria-labelledby=\"team-marquee-heading\"\n    >\n      <div className=\"mx-auto max-w-6xl px-6 sm:px-8\">\n        <div className=\"flex flex-col gap-3 md:flex-row md:items-end md:justify-between\">\n          <div className=\"max-w-2xl\">\n            <p className=\"font-mono text-xs uppercase tracking-[0.16em] text-brand\">\n              {eyebrow}\n            </p>\n            <h2\n              id=\"team-marquee-heading\"\n              className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\"\n            >\n              {heading}\n            </h2>\n            <p className=\"mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base\">\n              {description}\n            </p>\n          </div>\n          <p className=\"font-mono text-xs text-muted-foreground\">\n            {prefersReduced ? \"Reduced motion active\" : \"Hover strip to pause\"}\n          </p>\n        </div>\n      </div>\n\n      <div\n        className=\"relative mt-12 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]\"\n        onMouseEnter={() => setPaused(true)}\n        onMouseLeave={() => setPaused(false)}\n      >\n        {prefersReduced ? (\n          <div className=\"mx-auto flex max-w-6xl gap-5 overflow-x-auto px-6 pb-4 sm:px-8\">\n            {members.map((member) => (\n              <article\n                key={member.id}\n                className=\"w-60 shrink-0 overflow-hidden rounded-2xl border border-border bg-card\"\n              >\n                <div className=\"aspect-[4/5] w-full overflow-hidden bg-muted\">\n                  <img\n                    src={member.avatarSrc}\n                    alt={member.avatarAlt}\n                    loading=\"lazy\"\n                    className=\"h-full w-full object-cover\"\n                  />\n                </div>\n                <div className=\"p-4\">\n                  <h3 className=\"text-sm font-semibold text-foreground\">{member.name}</h3>\n                  <p className=\"mt-0.5 text-xs text-muted-foreground\">{member.role}</p>\n                  <p className=\"mt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-brand\">\n                    {member.location}\n                  </p>\n                </div>\n              </article>\n            ))}\n          </div>\n        ) : (\n          <motion.div\n            className=\"flex w-max gap-5 pr-5\"\n            animate={{ x: paused ? undefined : [\"0%\", \"-50%\"] }}\n            transition={{\n              repeat: Infinity,\n              repeatType: \"loop\",\n              ease: \"linear\",\n              duration: durationSeconds,\n            }}\n          >\n            {track.map((member, idx) => (\n              <article\n                key={`${member.id}-${idx}`}\n                aria-hidden={idx >= members.length ? true : undefined}\n                className=\"group w-60 shrink-0 overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-brand/40 sm:w-64\"\n              >\n                <div className=\"aspect-[4/5] w-full overflow-hidden bg-muted\">\n                  <img\n                    src={member.avatarSrc}\n                    alt={member.avatarAlt}\n                    loading=\"lazy\"\n                    className=\"h-full w-full object-cover transition-transform duration-500 group-hover:scale-105\"\n                  />\n                </div>\n                <div className=\"p-4\">\n                  <h3 className=\"text-sm font-semibold text-foreground\">{member.name}</h3>\n                  <p className=\"mt-0.5 text-xs text-muted-foreground\">{member.role}</p>\n                  <p className=\"mt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-brand\">\n                    {member.location}\n                  </p>\n                </div>\n              </article>\n            ))}\n          </motion.div>\n        )}\n      </div>\n    </section>\n  );\n}\n\nexport default TeamPortraitMarquee;\n",
+  "installDependencies": [
+    "framer-motion"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "slug": "testimonial-image-slider",
+  "title": "Split Image Testimonial Slider",
+  "exportName": "TestimonialImageSlider",
+  "description": "Interactive split quote slider pairing editorial portrait photography with animated customer stories, monochrome logos, impact metrics, and expanding dot controls.",
+  "category": "testimonials",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "testimonials",
+    "slider",
+    "carousel",
+    "framer-motion",
+    "interactive",
+    "portrait",
+    "dark-mode"
+  ],
+  "featured": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/avatars/avatar-03.webp",
+    "/media/avatars/avatar-07.webp",
+    "/media/avatars/avatar-11.webp",
+    "/media/avatars/avatar-15.webp",
+    "/media/logos/meridian.svg",
+    "/media/logos/gridline.svg",
+    "/media/logos/northwind.svg",
+    "/media/logos/halcyon.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Customer stories\"",
+      "description": "Short uppercase kicker label displayed at the top of the quote panel."
+    },
+    {
+      "name": "stories",
+      "type": "ImageSliderStory[]",
+      "defaultValue": "4 customer case stories",
+      "description": "Array of stories pairing portrait photography, logo mark, quote, and headline metric."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional Tailwind classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { TestimonialImageSlider } from \"@/components/testimonial-image-slider\";\n\nexport function CaseStudySlider() {\n  return <TestimonialImageSlider eyebrow=\"Featured outcomes\" />;\n}",
+  "seo": {
+    "title": "Split Image Testimonial Slider – React & Motion | Tenon UI",
+    "description": "Interactive split testimonial slider pairing editorial portrait photography with animated customer stories, logo marks, arrow buttons, and dot indicators.",
+    "keywords": [
+      "image testimonial slider react",
+      "split quote carousel",
+      "framer motion testimonial slider",
+      "editorial portrait testimonial",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "testimonial-portrait-slider",
+    "testimonial-spotlight-reel",
+    "testimonial-story-deck"
+  ],
+  "promptSpec": {
+    "purpose": "Elevate high-value enterprise case studies by combining human portrait photography, quantified ROI metrics, and fluid animated story switching.",
+    "visualMood": "Warm, editorial, and composed—balances rich portrait photography on the left with spacious typographic storytelling on the right.",
+    "layoutStructure": "12-column rounded card split: 5 columns hold a full-bleed portrait with subtle bottom gradient scrim, metric numeral, and slide counter; 7 columns display eyebrow, logo mark, blockquote, attribution, expanding pill dots, and prev/next buttons.",
+    "typographyAndColor": "Uses bg-card, bg-background, bg-muted, border-border, text-foreground, text-muted-foreground, and text-brand. Monochrome logo marks invert smoothly in dark mode.",
+    "motionSpec": "AnimatePresence mode='wait' crossfades and subtly scales portraits while sliding text horizontally in the direction of navigation. Dot pills animate width with a crisp spring. Respects useReducedMotion.",
+    "responsiveBehavior": "Stacks the portrait cleanly above the quote panel below lg using aspect-[4/3], expanding to min-h-[480px] full-height split on desktop.",
+    "adaptationNotes": "Support keyboard Left/Right arrow navigation automatically when focused. Swap portraitSrc values for high-resolution vertical headshots with object-top framing.",
+    "customizationHooks": [
+      "Flip the grid column order for right-aligned portrait compositions.",
+      "Replace the overlaid metric badge with a direct link to the written case study.",
+      "Add an optional interval timer if automatic carousel advancement is desired."
+    ]
+  }
+}

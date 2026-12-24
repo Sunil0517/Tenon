@@ -1,0 +1,106 @@
+{
+  "slug": "content-sticky-default",
+  "title": "Sticky Narrative & Stacked Cards",
+  "exportName": "ContentStickyDefault",
+  "description": "Classic two-column Server Component pairing a sticky left narrative introduction with cleanly stacked editorial cards on the right.",
+  "category": "content-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "sticky",
+    "editorial",
+    "server-component",
+    "cards",
+    "static",
+    "two-column"
+  ],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/feature-07.webp",
+    "/media/features/feature-08.webp",
+    "/media/portfolios/portfolio-06.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Editorial Architecture\"",
+      "description": "Uppercase monospace eyebrow."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Anchor your core argument...\"",
+      "description": "Sticky left-column heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"A calm two-column Server Component...\"",
+      "description": "Supporting narrative copy."
+    },
+    {
+      "name": "principles",
+      "type": "string[]",
+      "defaultValue": "3 checklist bullets",
+      "description": "Compact check-icon bullets under the intro."
+    },
+    {
+      "name": "ctaLabel",
+      "type": "string",
+      "defaultValue": "\"Explore specifications\"",
+      "description": "Primary pill link label."
+    },
+    {
+      "name": "cards",
+      "type": "StickyFeatureCard[]",
+      "defaultValue": "DEFAULT_CARDS",
+      "description": "Right-column stacked cards with optional imagery and highlights."
+    }
+  ],
+  "usageSnippet": "import { ContentStickyDefault } from \"@/registry/components/content-sticky-default\";\n\nexport default function Demo() {\n  return <ContentStickyDefault />;\n}",
+  "seo": {
+    "title": "Sticky Narrative & Stacked Cards — Tenon UI",
+    "description": "Zero-JavaScript React and Tailwind v4 sticky split layout pairing a pinned left narrative column with stacked editorial cards and framed photography.",
+    "keywords": [
+      "sticky split section",
+      "server component layout",
+      "stacked editorial cards",
+      "tailwind sticky",
+      "two column content"
+    ]
+  },
+  "relatedSlugs": [
+    "content-legal-toc",
+    "content-about-three-column",
+    "faq-side-by-side",
+    "feature-offset-checklist"
+  ],
+  "promptSpec": {
+    "purpose": "Keep your primary thesis and CTA pinned in view while readers scroll through four supporting arguments and visual plates.",
+    "visualMood": "Quiet editorial architecture with crisp borders, generous column gutters, and zero client JavaScript.",
+    "layoutStructure": "Max-w-7xl 12-column split (overflow-x-clip): 5 cols sticky intro + checklist + pill CTA, 7 cols vertically stacked editorial cards.",
+    "typographyAndColor": "Semantic tokens with inverted primary pill CTA (bg-foreground text-background) and muted secondary descriptions.",
+    "motionSpec": "Static Server Component using native CSS position: sticky with zero hydration cost.",
+    "responsiveBehavior": "Stacks intro cleanly above cards below lg breakpoint.",
+    "adaptationNotes": "Mix image and text-only cards inside DEFAULT_CARDS for lively editorial pacing.",
+    "customizationHooks": [
+      "Flip sticky column to right side with lg:order-2",
+      "Add index jump links under the principles list",
+      "Keep all cards text-only for technical specs"
+    ]
+  },
+  "sourceCode": "import type { ComponentType } from \"react\";\nimport {\n  ArrowUpRight,\n  CheckCircle2,\n  Clock,\n  Compass,\n  Layers,\n  ShieldCheck,\n} from \"lucide-react\";\n\nexport type StickyCardIcon = \"layers\" | \"shield\" | \"clock\" | \"compass\";\n\nexport interface StickyFeatureCard {\n  id: string;\n  number: string;\n  label: string;\n  title: string;\n  description: string;\n  highlights: string[];\n  icon: StickyCardIcon;\n  image?: string;\n  imageAlt?: string;\n}\n\nexport interface ContentStickyDefaultProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  principles?: string[];\n  ctaLabel?: string;\n  ctaHref?: string;\n  cards?: StickyFeatureCard[];\n  className?: string;\n}\n\nconst ICON_MAP: Record<StickyCardIcon, ComponentType<{ className?: string }>> = {\n  layers: Layers,\n  shield: ShieldCheck,\n  clock: Clock,\n  compass: Compass,\n};\n\nconst DEFAULT_PRINCIPLES = [\n  \"Zero client JavaScript required for instant paint\",\n  \"Balanced 12-column sticky reading cadence\",\n  \"Full light and dark mode token compliance\",\n];\n\nconst DEFAULT_CARDS: StickyFeatureCard[] = [\n  {\n    id: \"card-01\",\n    number: \"01\",\n    label: \"Foundation\",\n    title: \"Modular sections built on predictable spacing scales\",\n    description:\n      \"Every editorial card shares identical outer radii, border weights, and typographic baselines so pages stay harmonious as content teams iterate.\",\n    highlights: [\"Consistent 4px rhythm\", \"Fluid container padding\"],\n    icon: \"layers\",\n    image: \"/media/features/feature-07.webp\",\n    imageAlt: \"Clean structured interface grid preview on neutral backdrop\",\n  },\n  {\n    id: \"card-02\",\n    number: \"02\",\n    label: \"Reliability\",\n    title: \"Accessible semantics before visual ornamentation\",\n    description:\n      \"Clear heading hierarchies, high-contrast metadata labels, and native anchor focus rings guarantee legibility across assistive tools and displays.\",\n    highlights: [\"WCAG AA ink contrast\", \"Logical DOM reading order\"],\n    icon: \"shield\",\n  },\n  {\n    id: \"card-03\",\n    number: \"03\",\n    label: \"Presentation\",\n    title: \"Framed photography paired with concise prose\",\n    description:\n      \"Supporting imagery lives inside crisp aspect-locked frames that avoid layout shift while keeping narrative statements uncluttered.\",\n    highlights: [\"Intrinsic aspect ratios\", \"Balanced dark-mode scrims\"],\n    icon: \"compass\",\n    image: \"/media/features/feature-08.webp\",\n    imageAlt: \"Editorial software presentation layered on matte surface\",\n  },\n  {\n    id: \"card-04\",\n    number: \"04\",\n    label: \"Velocity\",\n    title: \"Copy-paste architecture ready for production shipping\",\n    description:\n      \"No hidden context providers or build-time magic. Drop the section straight into a server-rendered route and adapt typed props in minutes.\",\n    highlights: [\"Server Component safe\", \"Zero runtime bundle cost\"],\n    icon: \"clock\",\n    image: \"/media/portfolios/portfolio-06.webp\",\n    imageAlt: \"Minimal studio workspace composition captured in daylight\",\n  },\n];\n\nexport function ContentStickyDefault({\n  eyebrow = \"Editorial Architecture\",\n  heading = \"Anchor your core argument while evidence unfolds beside it\",\n  description = \"A calm two-column Server Component layout pairing a sticky narrative introduction with cleanly stacked feature plates—engineered for zero client overhead.\",\n  principles = DEFAULT_PRINCIPLES,\n  ctaLabel = \"Explore specifications\",\n  ctaHref = \"#specifications\",\n  cards = DEFAULT_CARDS,\n  className = \"\",\n}: ContentStickyDefaultProps) {\n  return (\n    <section\n      className={`relative w-full overflow-x-clip bg-background py-20 text-foreground md:py-28 ${className}`}\n      aria-labelledby=\"sticky-default-heading\"\n    >\n      <div className=\"mx-auto max-w-7xl px-6 md:px-10\">\n        <div className=\"grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16\">\n          {/* Sticky left narrative column */}\n          <div className=\"lg:col-span-5 lg:sticky lg:top-24 lg:self-start\">\n            <p className=\"mb-4 font-mono text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase\">\n              {eyebrow}\n            </p>\n            <h2\n              id=\"sticky-default-heading\"\n              className=\"text-3xl font-medium tracking-[-0.03em] text-balance sm:text-4xl md:text-[2.75rem] md:leading-[1.12]\"\n            >\n              {heading}\n            </h2>\n            <p className=\"mt-5 max-w-md text-base leading-relaxed text-muted-foreground\">\n              {description}\n            </p>\n\n            <ul className=\"mt-8 space-y-3 border-t border-border pt-7\">\n              {principles.map((item) => (\n                <li key={item} className=\"flex items-start gap-3 text-sm text-foreground/90\">\n                  <CheckCircle2\n                    aria-hidden=\"true\"\n                    className=\"mt-0.5 h-4 w-4 shrink-0 text-muted-foreground\"\n                  />\n                  <span>{item}</span>\n                </li>\n              ))}\n            </ul>\n\n            {ctaLabel && ctaHref ? (\n              <div className=\"mt-9\">\n                <a\n                  href={ctaHref}\n                  className=\"inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background\"\n                >\n                  <span>{ctaLabel}</span>\n                  <ArrowUpRight className=\"h-4 w-4\" />\n                </a>\n              </div>\n            ) : null}\n          </div>\n\n          {/* Right stacked editorial cards */}\n          <div className=\"space-y-6 lg:col-span-7 md:space-y-8\">\n            {cards.map((card) => {\n              const Icon = ICON_MAP[card.icon];\n              return (\n                <article\n                  key={card.id}\n                  className=\"overflow-hidden rounded-3xl border border-border bg-card transition-colors hover:border-foreground/20\"\n                >\n                  {card.image ? (\n                    <div className=\"aspect-[16/9] w-full overflow-hidden border-b border-border bg-muted\">\n                      <img\n                        src={card.image}\n                        alt={card.imageAlt ?? card.title}\n                        loading=\"lazy\"\n                        className=\"h-full w-full object-cover\"\n                      />\n                    </div>\n                  ) : null}\n\n                  <div className=\"p-7 md:p-9\">\n                    <div className=\"mb-5 flex items-center justify-between gap-4\">\n                      <div className=\"flex items-center gap-3\">\n                        <span className=\"inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-background text-foreground\">\n                          <Icon className=\"h-4 w-4 stroke-[1.75]\" />\n                        </span>\n                        <span className=\"font-mono text-[11px] font-medium tracking-[0.16em] text-muted-foreground uppercase\">\n                          {card.label}\n                        </span>\n                      </div>\n                      <span className=\"font-mono text-xs text-muted-foreground\">\n                        {card.number}\n                      </span>\n                    </div>\n\n                    <h3 className=\"text-xl font-medium tracking-[-0.02em] text-balance sm:text-2xl\">\n                      {card.title}\n                    </h3>\n                    <p className=\"mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base\">\n                      {card.description}\n                    </p>\n\n                    <div className=\"mt-6 flex flex-wrap gap-2 border-t border-border/80 pt-5\">\n                      {card.highlights.map((highlight) => (\n                        <span\n                          key={highlight}\n                          className=\"rounded-full border border-border bg-muted/60 px-3 py-1 text-xs font-medium text-foreground/85\"\n                        >\n                          {highlight}\n                        </span>\n                      ))}\n                    </div>\n                  </div>\n                </article>\n              );\n            })}\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default ContentStickyDefault;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

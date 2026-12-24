@@ -1,0 +1,102 @@
+{
+  "slug": "testimonial-spotlight-reel",
+  "title": "Spotlight Reel Testimonials",
+  "exportName": "TestimonialSpotlightReel",
+  "description": "Featured customer spotlight card that cycles through stories with an interactive play/pause button, animated progress indicator bar, and thumbnail jump rail.",
+  "category": "testimonials",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "testimonials",
+    "spotlight",
+    "reel",
+    "autoplay",
+    "progress-bar",
+    "framer-motion",
+    "interactive"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/avatars/avatar-03.webp",
+    "/media/avatars/avatar-08.webp",
+    "/media/avatars/avatar-12.webp",
+    "/media/avatars/avatar-15.webp",
+    "/media/logos/halcyon.svg",
+    "/media/logos/fieldnote.svg",
+    "/media/logos/gridline.svg",
+    "/media/logos/cairn.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Customer spotlight\"",
+      "description": "Short uppercase kicker label above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Measured outcomes across real launches\"",
+      "description": "Primary section heading."
+    },
+    {
+      "name": "stories",
+      "type": "SpotlightStory[]",
+      "defaultValue": "4 spotlight stories",
+      "description": "Array of stories cycled in the spotlight card and indexed in the bottom thumbnail rail."
+    },
+    {
+      "name": "intervalMs",
+      "type": "number",
+      "defaultValue": "6000",
+      "description": "Milliseconds each story displays before auto-advancing while playing."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional Tailwind classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { TestimonialSpotlightReel } from \"@/components/testimonial-spotlight-reel\";\n\nexport function OutcomeReel() {\n  return <TestimonialSpotlightReel intervalMs={7000} />;\n}",
+  "seo": {
+    "title": "Spotlight Reel Testimonials – React & Motion | Tenon UI",
+    "description": "Auto-advancing customer spotlight reel with play/pause toggle, live progress bar, thumbnail jump rail, impact stats, and accessible keyboard navigation.",
+    "keywords": [
+      "testimonial spotlight reel",
+      "auto advancing quote slider",
+      "progress bar testimonial react",
+      "framer motion story reel",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "testimonial-image-slider",
+    "testimonial-portrait-slider",
+    "testimonial-video-grid"
+  ],
+  "promptSpec": {
+    "purpose": "Present four distinct customer proof points in an interactive, self-paced reel where buyers can jump directly to relevant industries or pause to read closely.",
+    "visualMood": "Focused, calm, and product-led—linear progress bars and muted thumbnail chips lend subtle momentum reminiscent of modern product release tours.",
+    "layoutStructure": "Header row with Play/Pause pill toggle above a spacious rounded spotlight card (category chip, logo, quote, attribution, hairline-divided stat). Beneath sits a 4-column thumbnail jump rail (2x2 on mobile) with embedded progress bars.",
+    "typographyAndColor": "Uses bg-card, bg-muted/30, border-border, border-foreground/30, text-foreground, text-muted-foreground, and bg-brand/text-brand accents.",
+    "motionSpec": "AnimatePresence mode='wait' transitions active quotes vertically while Framer Motion linearly scales the active tab progress bar over intervalMs. Respects useReducedMotion by disabling autoplay automatically.",
+    "responsiveBehavior": "Reflows the spotlight stat cleanly beneath the quote on mobile and collapses the 4-up jump rail to a comfortable 2x2 grid.",
+    "adaptationNotes": "Pause-on-click is accessible via the header button. Adjust intervalMs to 7000–9000 for longer quotes so readers finish comfortably.",
+    "customizationHooks": [
+      "Pass intervalMs to tune cycling speed across stories.",
+      "Swap the category tag chip for industry verticals such as Fintech, Healthcare, or DevTools.",
+      "Style the progress bar fill with bg-foreground for an ultra-monochrome look."
+    ]
+  }
+}

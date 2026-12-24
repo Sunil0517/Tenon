@@ -1,0 +1,41 @@
+{
+  "slug": "content-form-light-minimal",
+  "title": "Minimal Underline Editorial Form",
+  "exportName": "ContentFormLightMinimal",
+  "description": "Ultra-minimal open-canvas contact form using bottom-hairline underline inputs and refined typographic submit link without box chrome.",
+  "category": "forms-newsletters",
+  "family": "Social Proof & Conversion",
+  "tags": ["form", "minimal", "editorial", "underline", "contact", "light-dark"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Say Hello\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Quiet, direct correspondence\"", "description": "Left-column editorial heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"No bloated fields...\"", "description": "Supporting paragraph." }
+  ],
+  "usageSnippet": "import { ContentFormLightMinimal } from \"@/registry/components/content-form-light-minimal\";\n\nexport default function Demo() {\n  return <ContentFormLightMinimal />;\n}",
+  "seo": {
+    "title": "Minimal Underline Editorial Form — Tenon UI",
+    "description": "Ultra-clean React and Tailwind v4 editorial contact form built with bottom-hairline underline inputs, zero box clutter, and full light/dark token parity.",
+    "keywords": ["minimal contact form", "underline input form", "editorial form ui", "tailwind minimal form", "studio contact"]
+  },
+  "relatedSlugs": ["footer-luxury-editorial", "content-form-centered", "content-form-dark-cinematic", "content-about-three-column"],
+  "promptSpec": {
+    "purpose": "Match serene editorial, architecture, or independent studio brands where heavy boxed inputs feel out of place.",
+    "visualMood": "Print-inspired stationery minimalism relying purely on bottom hairline rules, generous vertical spacing, and uppercase labels.",
+    "layoutStructure": "Max-w-5xl 12-column split (5 cols heading/note, 7 cols border-b stacked inputs and underlined submit link).",
+    "typographyAndColor": "Semantic tokens shifting bottom borders cleanly from border-border to border-foreground on focus.",
+    "motionSpec": "Subtle focus border shift and diagonal arrow nudge on hover.",
+    "responsiveBehavior": "Stacks left intro above underline form seamlessly below md.",
+    "adaptationNotes": "Great match for portfolio sites, boutique retail, and design advisories.",
+    "customizationHooks": ["Pair with serif display font on heading", "Add inline validation messages per underline field", "Swap ArrowUpRight for pill button if higher conversion prominence is needed"]
+  }
+}

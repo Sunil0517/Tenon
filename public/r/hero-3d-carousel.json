@@ -1,0 +1,123 @@
+{
+  "slug": "hero-3d-carousel",
+  "title": "3D Perspective Carousel Hero",
+  "exportName": "Hero3DCarousel",
+  "description": "Interactive 3D rotating perspective card showcase hero with spring depth transitions, clickable flanking cards, indicator dots, and keyboard arrow controls.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "carousel",
+    "3d",
+    "perspective",
+    "portfolio",
+    "keyboard",
+    "interactive"
+  ],
+  "featured": true,
+  "trending": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/portfolios/portfolio-01.webp",
+    "/media/portfolios/portfolio-02.webp",
+    "/media/portfolios/portfolio-03.webp",
+    "/media/portfolios/portfolio-04.webp",
+    "/media/portfolios/portfolio-05.webp"
+  ],
+  "props": [
+    {
+      "name": "badge",
+      "type": "string",
+      "defaultValue": "\"Kestrel Archive\"",
+      "description": "Icon pill displayed above the hero headline."
+    },
+    {
+      "name": "headline",
+      "type": "string",
+      "defaultValue": "\"Selected works staged in spatial depth.\"",
+      "description": "Centered display heading above the 3D carousel stage."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Browse commissioned brand systems...\"",
+      "description": "Supporting summary line below the headline."
+    },
+    {
+      "name": "primaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Explore archive\"",
+      "description": "Primary solid button text."
+    },
+    {
+      "name": "primaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#archive\"",
+      "description": "Primary button URL."
+    },
+    {
+      "name": "secondaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Book a review\"",
+      "description": "Secondary outlined button text."
+    },
+    {
+      "name": "secondaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#contact\"",
+      "description": "Secondary button URL."
+    },
+    {
+      "name": "items",
+      "type": "CarouselCardItem[]",
+      "defaultValue": "[5 portfolio items]",
+      "description": "Array of cards rendered along the circular 3D perspective rail."
+    }
+  ],
+  "usageSnippet": "import Hero3DCarousel from \"@/registry/components/hero-3d-carousel\";\n\nexport default function Page() {\n  return <Hero3DCarousel badge=\"Selected Archive\" headline=\"Work framed in depth.\" />;\n}",
+  "seo": {
+    "title": "3D Perspective Carousel Hero — Tenon UI",
+    "description": "Interactive React and Tailwind CSS v4 3D carousel hero with perspective card depth, Framer Motion springs, keyboard arrow navigation, and dark mode.",
+    "keywords": [
+      "3d carousel hero",
+      "perspective card slider",
+      "framer motion carousel",
+      "portfolio hero section",
+      "interactive hero"
+    ]
+  },
+  "relatedSlugs": [
+    "hero-product-carousel",
+    "hero-thumbnail-slideshow",
+    "hero-scroll-perspective"
+  ],
+  "promptSpec": {
+    "purpose": "Present flagship visual work, launches, or editorial editions in an interactive 3D stack that rewards clicking and keyboard browsing without leaving the hero.",
+    "visualMood": "Curatorial, tactile, luminous, and gallery-grade with deep ambient card shadows and a soft top brand glow.",
+    "layoutStructure": "Centered header block with badge, display title, copy, and dual CTAs over a 1300px CSS perspective stage holding 5 layered cards, finished by a hairline control bar.",
+    "typographyAndColor": "Tight negative tracking on the display heading, crisp white gradient overlays on photography, monospace slide counter, and semantic Tailwind v4 tokens throughout.",
+    "motionSpec": "Framer Motion spring transforms interpolate x, z, rotateY, scale, and opacity by circular offset; flattens rotation and shortens timing under prefers-reduced-motion.",
+    "responsiveBehavior": "Cards resize from 240x300 on mobile to 300x370 on tablet+, and the control bar wraps gracefully below narrow viewports with zero horizontal overflow.",
+    "adaptationNotes": "Use 5 or more portrait or 4:5 images for balanced symmetry across both flanks of the active centerpiece.",
+    "customizationHooks": [
+      "Adjust translateX and rotateY multipliers for tighter or wider card fan spreads",
+      "Swap the bottom control bar for autoplay controls with pause-on-hover",
+      "Wrap card captions in links to route directly to individual case study pages",
+      "Change card aspect ratios to landscape by adjusting container width and height classes"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useCallback, useState } from \"react\";\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport { ArrowLeft, ArrowRight, ArrowUpRight, Layers } from \"lucide-react\";\n\nexport interface CarouselCardItem {\n  id: string;\n  title: string;\n  category: string;\n  year: string;\n  imageSrc: string;\n  imageAlt: string;\n  href?: string;\n}\n\nexport interface Hero3DCarouselProps {\n  badge?: string;\n  headline?: string;\n  description?: string;\n  primaryCtaLabel?: string;\n  primaryCtaHref?: string;\n  secondaryCtaLabel?: string;\n  secondaryCtaHref?: string;\n  items?: CarouselCardItem[];\n}\n\nconst DEFAULT_ITEMS: CarouselCardItem[] = [\n  {\n    id: \"north-pavilion\",\n    title: \"North Pavilion\",\n    category: \"Spatial Identity\",\n    year: \"2026\",\n    imageSrc: \"/media/portfolios/portfolio-01.webp\",\n    imageAlt: \"Minimalist architectural showcase for North Pavilion spatial identity\",\n    href: \"#north-pavilion\",\n  },\n  {\n    id: \"halcyon-press\",\n    title: \"Halcyon Press\",\n    category: \"Editorial System\",\n    year: \"2026\",\n    imageSrc: \"/media/portfolios/portfolio-02.webp\",\n    imageAlt: \"Editorial print and digital monograph series for Halcyon Press\",\n    href: \"#halcyon-press\",\n  },\n  {\n    id: \"vesper-audio\",\n    title: \"Vesper Audio\",\n    category: \"Hardware Launch\",\n    year: \"2026\",\n    imageSrc: \"/media/portfolios/portfolio-03.webp\",\n    imageAlt: \"Industrial design photography for Vesper Audio launch campaign\",\n    href: \"#vesper-audio\",\n  },\n  {\n    id: \"lumen-transit\",\n    title: \"Lumen Transit\",\n    category: \"Wayfinding UI\",\n    year: \"2025\",\n    imageSrc: \"/media/portfolios/portfolio-04.webp\",\n    imageAlt: \"Digital wayfinding and signage design for Lumen Transit\",\n    href: \"#lumen-transit\",\n  },\n  {\n    id: \"atelier-kora\",\n    title: \"Atelier Kora\",\n    category: \"Digital Flagship\",\n    year: \"2025\",\n    imageSrc: \"/media/portfolios/portfolio-05.webp\",\n    imageAlt: \"Sculptural digital flagship presentation for Atelier Kora\",\n    href: \"#atelier-kora\",\n  },\n];\n\nfunction getCircularOffset(index: number, active: number, total: number): number {\n  let diff = index - active;\n  if (diff > total / 2) diff -= total;\n  if (diff < -total / 2) diff += total;\n  return diff;\n}\n\nexport function Hero3DCarousel({\n  badge = \"Kestrel Archive\",\n  headline = \"Selected works staged in spatial depth.\",\n  description = \"Browse commissioned brand systems, interactive flagships, and architectural launches across a tactile perspective carousel built for keyboard and pointer exploration.\",\n  primaryCtaLabel = \"Explore archive\",\n  primaryCtaHref = \"#archive\",\n  secondaryCtaLabel = \"Book a review\",\n  secondaryCtaHref = \"#contact\",\n  items = DEFAULT_ITEMS,\n}: Hero3DCarouselProps) {\n  const safeItems = items.length > 0 ? items : DEFAULT_ITEMS;\n  const [activeIndex, setActiveIndex] = useState(Math.min(2, safeItems.length - 1));\n  const prefersReducedMotion = useReducedMotion();\n\n  const total = safeItems.length;\n\n  const goPrev = useCallback(() => {\n    setActiveIndex((prev) => (prev - 1 + total) % total);\n  }, [total]);\n\n  const goNext = useCallback(() => {\n    setActiveIndex((prev) => (prev + 1) % total);\n  }, [total]);\n\n  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {\n    if (event.key === \"ArrowLeft\") {\n      event.preventDefault();\n      goPrev();\n    } else if (event.key === \"ArrowRight\") {\n      event.preventDefault();\n      goNext();\n    }\n  };\n\n  const activeItem = safeItems[activeIndex % total];\n\n  return (\n    <section\n      className=\"relative w-full overflow-hidden bg-background text-foreground\"\n      onKeyDown={handleKeyDown}\n    >\n      <div\n        className=\"pointer-events-none absolute inset-x-0 top-0 h-[440px] bg-[radial-gradient(ellipse_65%_55%_at_50%_0%,color-mix(in_srgb,var(--brand)_12%,transparent),transparent_72%)]\"\n        aria-hidden=\"true\"\n      />\n\n      <div className=\"relative mx-auto max-w-6xl px-6 pb-20 pt-16 sm:px-10 sm:pb-24 sm:pt-24 lg:px-12\">\n        <div className=\"mx-auto max-w-3xl text-center\">\n          <div className=\"inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground\">\n            <Layers className=\"h-3.5 w-3.5 text-brand\" aria-hidden=\"true\" />\n            <span>{badge}</span>\n          </div>\n\n          <h1 className=\"mt-6 text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-foreground sm:text-5xl lg:text-6xl\">\n            {headline}\n          </h1>\n\n          <p className=\"mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg\">\n            {description}\n          </p>\n\n          <div className=\"mt-8 flex flex-wrap items-center justify-center gap-3.5\">\n            <a\n              href={primaryCtaHref}\n              className=\"group inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90\"\n            >\n              {primaryCtaLabel}\n              <ArrowUpRight\n                className=\"h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5\"\n                aria-hidden=\"true\"\n              />\n            </a>\n            <a\n              href={secondaryCtaHref}\n              className=\"inline-flex items-center rounded-lg border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted\"\n            >\n              {secondaryCtaLabel}\n            </a>\n          </div>\n        </div>\n\n        {/* 3D Perspective Stage */}\n        <div\n          className=\"relative mt-14 h-[340px] w-full select-none outline-none focus-visible:ring-2 focus-visible:ring-brand/40 sm:mt-16 sm:h-[420px]\"\n          style={{ perspective: \"1300px\" }}\n          tabIndex={0}\n          role=\"region\"\n          aria-roledescription=\"carousel\"\n          aria-label=\"Featured works carousel\"\n        >\n          <div className=\"relative flex h-full w-full items-center justify-center [transform-style:preserve-3d]\">\n            {safeItems.map((item, idx) => {\n              const offset = getCircularOffset(idx, activeIndex % total, total);\n              const absOffset = Math.abs(offset);\n              const isVisible = absOffset <= 2;\n              const isActive = offset === 0;\n\n              const translateX = offset * 185;\n              const translateZ = isActive ? 0 : -absOffset * 130;\n              const rotateY = offset * -20;\n              const scale = isActive ? 1 : absOffset === 1 ? 0.86 : 0.72;\n              const opacity = !isVisible ? 0 : isActive ? 1 : absOffset === 1 ? 0.72 : 0.36;\n\n              return (\n                <motion.button\n                  key={item.id}\n                  type=\"button\"\n                  onClick={() => setActiveIndex(idx)}\n                  aria-label={`View ${item.title} (${idx + 1} of ${total})`}\n                  aria-pressed={isActive}\n                  initial={false}\n                  animate={{\n                    x: translateX,\n                    z: translateZ,\n                    rotateY: prefersReducedMotion ? 0 : rotateY,\n                    scale,\n                    opacity,\n                  }}\n                  transition={\n                    prefersReducedMotion\n                      ? { duration: 0.15 }\n                      : { type: \"spring\", stiffness: 220, damping: 28, mass: 0.9 }\n                  }\n                  style={{\n                    zIndex: total - absOffset,\n                    pointerEvents: isVisible ? \"auto\" : \"none\",\n                  }}\n                  className={`group absolute h-[300px] w-[240px] overflow-hidden rounded-2xl border bg-card text-left shadow-[0_28px_70px_-28px_rgba(15,17,21,0.32)] transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand dark:shadow-[0_28px_70px_-28px_rgba(0,0,0,0.85)] sm:h-[370px] sm:w-[300px] ${\n                    isActive ? \"border-brand/50\" : \"border-border hover:border-foreground/30\"\n                  }`}\n                >\n                  <div className=\"relative h-full w-full overflow-hidden bg-muted\">\n                    <img\n                      src={item.imageSrc}\n                      alt={item.imageAlt}\n                      className=\"h-full w-full object-cover transition-transform duration-500 group-hover:scale-105\"\n                      draggable={false}\n                    />\n                    <div\n                      className=\"pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent\"\n                      aria-hidden=\"true\"\n                    />\n                    <div className=\"absolute inset-x-0 bottom-0 p-5 text-white\">\n                      <div className=\"flex items-center justify-between text-[11px] font-medium uppercase tracking-wider text-white/75\">\n                        <span>{item.category}</span>\n                        <span className=\"font-mono\">{item.year}</span>\n                      </div>\n                      <p className=\"mt-1.5 text-lg font-semibold tracking-tight\">{item.title}</p>\n                    </div>\n                  </div>\n                </motion.button>\n              );\n            })}\n          </div>\n        </div>\n\n        {/* Controls Bar */}\n        <div className=\"mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6\">\n          <div className=\"flex items-center gap-3\">\n            <span className=\"font-mono text-xs text-muted-foreground\">\n              {String((activeIndex % total) + 1).padStart(2, \"0\")} /{\" \"}\n              {String(total).padStart(2, \"0\")}\n            </span>\n            <span className=\"h-3.5 w-px bg-border\" aria-hidden=\"true\" />\n            <span className=\"text-sm font-medium text-foreground\">{activeItem.title}</span>\n            <span className=\"hidden text-xs text-muted-foreground sm:inline\">\n              {activeItem.category}\n            </span>\n          </div>\n\n          <div className=\"flex items-center gap-4\">\n            <div className=\"flex items-center gap-1.5\" role=\"tablist\" aria-label=\"Choose slide\">\n              {safeItems.map((item, idx) => {\n                const isSelected = idx === activeIndex % total;\n                return (\n                  <button\n                    key={item.id}\n                    type=\"button\"\n                    role=\"tab\"\n                    aria-selected={isSelected}\n                    aria-label={`Jump to ${item.title}`}\n                    onClick={() => setActiveIndex(idx)}\n                    className={`h-1.5 rounded-full transition-all duration-300 ${\n                      isSelected ? \"w-6 bg-brand\" : \"w-1.5 bg-border hover:bg-muted-foreground\"\n                    }`}\n                  />\n                );\n              })}\n            </div>\n\n            <div className=\"flex items-center gap-2\">\n              <button\n                type=\"button\"\n                onClick={goPrev}\n                aria-label=\"Previous slide\"\n                className=\"inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:bg-muted\"\n              >\n                <ArrowLeft className=\"h-4 w-4\" aria-hidden=\"true\" />\n              </button>\n              <button\n                type=\"button\"\n                onClick={goNext}\n                aria-label=\"Next slide\"\n                className=\"inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:bg-muted\"\n              >\n                <ArrowRight className=\"h-4 w-4\" aria-hidden=\"true\" />\n              </button>\n            </div>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default Hero3DCarousel;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

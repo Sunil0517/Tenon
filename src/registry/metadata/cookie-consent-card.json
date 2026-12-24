@@ -1,0 +1,43 @@
+{
+  "slug": "cookie-consent-card",
+  "title": "Floating Corner Cookie Consent Card",
+  "exportName": "CookieConsentCard",
+  "description": "Compact bottom-left cookie consent card with cookie icon badge, privacy policy link, equal accept/reject actions, and reopen chip.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": ["cookie", "consent", "gdpr", "privacy", "banner", "card"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    { "name": "title", "type": "string", "defaultValue": "\"We value your privacy\"", "description": "Dialog heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"We use essential cookies...\"", "description": "Consent explanation." },
+    { "name": "policyHref", "type": "string", "defaultValue": "\"#privacy\"", "description": "Link to full privacy policy." },
+    { "name": "onAccept", "type": "() => void", "defaultValue": "undefined", "description": "Callback when user accepts all cookies." },
+    { "name": "onReject", "type": "() => void", "defaultValue": "undefined", "description": "Callback when user chooses essential only." }
+  ],
+  "usageSnippet": "import { CookieConsentCard } from \"@/registry/components/cookie-consent-card\";\n\nexport default function Demo() {\n  return <CookieConsentCard />;\n}",
+  "seo": {
+    "title": "Floating Corner Cookie Consent Card — Tenon UI",
+    "description": "GDPR-friendly floating React cookie consent card with equal Accept/Essential buttons and dark-mode semantic tokens in Tailwind CSS v4.",
+    "keywords": ["cookie consent card", "gdpr banner react", "tailwind cookie popup", "privacy dialog ui", "nextjs cookie banner"]
+  },
+  "relatedSlugs": ["cookie-consent-classic", "cookie-consent-pill", "cookie-consent-privacy-center", "content-legal-toc"],
+  "promptSpec": {
+    "purpose": "Collect clear, non-dark-pattern cookie consent in the corner of a marketing site or web app.",
+    "visualMood": "Tactile, unobtrusive card with crisp hairline borders, balanced dual buttons, and calm brand icon chip.",
+    "layoutStructure": "Contained demo viewport anchoring a max-w-sm rounded-2xl dialog in the bottom-left corner with saved-state confirmation chip.",
+    "typographyAndColor": "Semantic tokens, equal-weight primary/outline action buttons, emerald saved icon.",
+    "motionSpec": "Crisp CSS hover states and instant dialog-to-chip transition.",
+    "responsiveBehavior": "Spans comfortably up to max-w-sm on mobile and desktop.",
+    "adaptationNotes": "Rendered inside a relative preview container so it never hijacks parent layouts; swap to fixed bottom-4 left-4 z-50 in production and persist choices in localStorage or cookies.",
+    "customizationHooks": ["Persist preference via cookie or localStorage", "Add Customize button opening granular modal", "Switch anchor to bottom-right"]
+  }
+}

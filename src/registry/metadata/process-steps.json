@@ -1,0 +1,42 @@
+{
+  "slug": "process-steps",
+  "title": "Classic Four-Step Workflow Grid",
+  "exportName": "ProcessSteps",
+  "description": "Clean static horizontal 4-step workflow grid with numbered monospace badges, dashed connectors, and icons as a Server Component.",
+  "category": "process-timelines",
+  "family": "Marketing & Narrative",
+  "tags": ["process", "steps", "static", "grid", "workflow", "server-component"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Simple process\"", "description": "Uppercase label above the centered heading." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Four crisp steps from idea to shipped product\"", "description": "Primary section title." },
+    { "name": "description", "type": "string", "defaultValue": "\"A predictable cadence built...\"", "description": "Supporting lead sentence." },
+    { "name": "steps", "type": "StaticProcessStep[]", "defaultValue": "DEFAULT_STEPS", "description": "Ordered array of numbered workflow steps with timeframe and Lucide icon key." }
+  ],
+  "usageSnippet": "import { ProcessSteps } from \"@/registry/components/process-steps\";\n\nexport default function Demo() {\n  return <ProcessSteps />;\n}",
+  "seo": {
+    "title": "Classic Four-Step Workflow Grid — Tenon UI",
+    "description": "Zero-JavaScript React and Tailwind v4 four-step workflow grid featuring numbered badges, dashed horizontal connectors, timeframe pills, and semantic dark mode.",
+    "keywords": ["4 step workflow", "static process section", "tailwind steps", "server component steps", "how it works grid"]
+  },
+  "relatedSlugs": ["process-rising-steps", "process-journey-rail", "feature-centered-grid", "faq-list-default"],
+  "promptSpec": {
+    "purpose": "Explain a simple 4-step 'How it works' workflow clearly with zero runtime JavaScript and immediate scannability.",
+    "visualMood": "Balanced minimal SaaS geometry with crisp rounded index chips, dashed connector rules, and uniform bordered cards.",
+    "layoutStructure": "Centered max-w-2xl header above an ordered 4-column grid (<ol>) linking numbered badges via dashed borders on lg+.",
+    "typographyAndColor": "Semantic tokens with brand-colored monospace index numerals, muted body copy, and secondary pill timeframe labels.",
+    "motionSpec": "Static Server Component with zero animation libraries; subtle CSS hover border highlight on cards.",
+    "responsiveBehavior": "Flows from 1 column mobile to 2 columns tablet (md) and 4 columns desktop (lg), hiding horizontal dashed connectors below lg.",
+    "adaptationNotes": "Ideal for fast-loading marketing pages, docs getting-started strips, and pricing companion blocks.",
+    "customizationHooks": ["Adjust to 3 columns for concise onboarding flows", "Replace dashed lines with solid arrow icons", "Add optional CTA button inside each step card"]
+  }
+}

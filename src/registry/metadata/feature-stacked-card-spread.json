@@ -1,0 +1,46 @@
+{
+  "slug": "feature-stacked-card-spread",
+  "title": "Interactive Stacked Card Spread",
+  "exportName": "FeatureStackedCardSpread",
+  "description": "Layered fan of product module cards that smoothly springs apart into a balanced horizontal row on hover or button toggle.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["features", "card-spread", "fan", "interactive", "spring", "framer-motion"],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/features/api-metrics.svg",
+    "/media/features/analytics-dashboard.svg",
+    "/media/features/workflow-canvas.svg",
+    "/media/features/design-tokens.svg"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Modular Suite\"", "description": "Centered eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Four focused modules...\"", "description": "Section display heading." },
+    { "name": "cards", "type": "SpreadCardItem[]", "defaultValue": "DEFAULT_CARDS", "description": "Four module cards with resting rotation/offset and illustration paths." }
+  ],
+  "usageSnippet": "import { FeatureStackedCardSpread } from \"@/registry/components/feature-stacked-card-spread\";\n\nexport default function Demo() {\n  return <FeatureStackedCardSpread />;\n}",
+  "seo": {
+    "title": "Interactive Stacked Card Spread — Tenon UI",
+    "description": "Tactile React and Tailwind v4 fanned card deck that smoothly springs open into a neat horizontal showcase on hover or toggle click with Framer Motion.",
+    "keywords": ["stacked card spread", "fanning cards react", "hover card deck", "framer motion spring", "tailwind feature deck"]
+  },
+  "relatedSlugs": ["bento-motion-lab", "testimonial-story-deck", "pricing-deck", "feature-integration-stack"],
+  "promptSpec": {
+    "purpose": "Showcase four complementary product surfaces with a playful physical fanning interaction that keeps the resting footprint tight.",
+    "visualMood": "Tactile studio card deck combining clean borders, soft elevation shadows, and spring choreography.",
+    "layoutStructure": "Centered header with toggle pill above a desktop 330px relative deck fanning 4 cards horizontally; clean 2×2 grid on mobile.",
+    "typographyAndColor": "Semantic tokens with brand index captions and card surface elevation.",
+    "motionSpec": "Framer Motion spring (stiffness 220, damping 24) interpolating x, rotate, and y between stacked fan and aligned row; static row under useReducedMotion.",
+    "responsiveBehavior": "Switches cleanly to a responsive 1/2-column card grid below md breakpoint.",
+    "adaptationNotes": "Explicit Stack/Spread toggle button ensures touch and keyboard users experience the same reveal as hover users.",
+    "customizationHooks": ["Click any spread card to open its module detail route", "Trigger spread automatically on whileInView", "Swap illustrations for real app screenshots"]
+  }
+}

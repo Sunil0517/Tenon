@@ -1,0 +1,92 @@
+{
+  "slug": "faq-ink-fill",
+  "title": "Ink Fill Hover FAQ Accordion",
+  "exportName": "FaqInkFill",
+  "description": "High-contrast editorial FAQ where hovering or expanding any row smoothly inverts the surface fill using semantic primary ink tokens.",
+  "category": "faq-sections",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "faq",
+    "accordion",
+    "hover-effect",
+    "contrast",
+    "editorial",
+    "framer-motion"
+  ],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Support\"",
+      "description": "Small uppercase label above the FAQ heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Direct answers, zero guesswork\"",
+      "description": "Section title above the bordered stack."
+    },
+    {
+      "name": "items",
+      "type": "InkFaqItem[]",
+      "defaultValue": "DEFAULT_ITEMS",
+      "description": "List of questions and answers displayed in the inverted-fill stack."
+    },
+    {
+      "name": "defaultOpenId",
+      "type": "string | null",
+      "defaultValue": "\"custom-styles\"",
+      "description": "ID of the row initially opened and filled."
+    }
+  ],
+  "usageSnippet": "import { FaqInkFill } from \"@/registry/components/faq-ink-fill\";\n\nexport default function Demo() {\n  return <FaqInkFill />;\n}",
+  "seo": {
+    "title": "Ink Fill Hover FAQ Accordion — Tenon UI",
+    "description": "Editorial React and Tailwind v4 FAQ stack where hovering or expanding rows smoothly fills the panel with inverted semantic primary ink colors in light and dark mode.",
+    "keywords": [
+      "hover faq accordion",
+      "inverted contrast ui",
+      "tailwind faq stack",
+      "framer motion accordion",
+      "dark mode faq"
+    ]
+  },
+  "relatedSlugs": [
+    "faq-display-accordion",
+    "faq-accordion-centered",
+    "faq-side-by-side",
+    "cta-aurora-beam"
+  ],
+  "promptSpec": {
+    "purpose": "Add tactile editorial emphasis to product FAQs by inverting the active or hovered question row for unmistakable focus.",
+    "visualMood": "Graphic studio clarity combining rounded bordered hairline stacks with crisp monochrome ink inversion.",
+    "layoutStructure": "Max-w-5xl left-aligned header above a single rounded bordered container with divide-y rows toggling between card and primary surfaces.",
+    "typographyAndColor": "Uses bg-card/text-card-foreground at rest and bg-primary/text-primary-foreground when hovered or open so both light and dark modes invert cleanly.",
+    "motionSpec": "200ms background/text transition plus AnimatePresence height/opacity panel expansion (0.25s ease-out) respecting prefers-reduced-motion.",
+    "responsiveBehavior": "Stacks comfortably down to 375px with generous px-6/px-8 inset padding and full-row touch targets.",
+    "adaptationNotes": "Swap bg-primary for bg-brand to give the active row a signature accent highlight instead of pure monochrome inversion.",
+    "customizationHooks": [
+      "Replace bg-primary fill with bg-brand for accent-colored active rows",
+      "Swap AnimatePresence for native CSS grid-rows animation to drop framer-motion",
+      "Add subtle index numbers alongside each question"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { Minus, Plus } from \"lucide-react\";\n\nexport interface InkFaqItem {\n  id: string;\n  question: string;\n  answer: string;\n}\n\nexport interface FaqInkFillProps {\n  eyebrow?: string;\n  heading?: string;\n  items?: InkFaqItem[];\n  defaultOpenId?: string | null;\n  className?: string;\n}\n\nconst DEFAULT_ITEMS: InkFaqItem[] = [\n  {\n    id: \"custom-styles\",\n    question: \"How does dark mode inversion stay readable on hover?\",\n    answer:\n      \"Rows transition to semantic bg-primary and text-primary-foreground tokens, so light mode shifts cleanly to deep charcoal ink with pale text while dark mode inverts gracefully to crisp alabaster with dark text.\",\n  },\n  {\n    id: \"dependencies\",\n    question: \"Can I strip out Framer Motion if I prefer pure CSS?\",\n    answer:\n      \"Yes. Replace the motion wrappers with standard grid-template-rows transitions or a native HTML details/summary element while keeping the exact spacing and ink-fill hover tokens.\",\n  },\n  {\n    id: \"accessibility\",\n    question: \"Is keyboard focus clearly visible on inverted rows?\",\n    answer:\n      \"Each trigger button applies explicit focus-visible ring styling tuned to your --ring token so keyboard navigation stands out clearly against both resting and inverted backgrounds.\",\n  },\n  {\n    id: \"updates\",\n    question: \"Are the FAQ items easy to drive from a CMS or MDX file?\",\n    answer:\n      \"Yes. Simply pass an array of { id, question, answer } objects into the items prop from any Server Component, Markdown frontmatter, or headless CMS query.\",\n  },\n];\n\nconst EASE_OUT = [0.22, 1, 0.36, 1] as const;\n\nexport function FaqInkFill({\n  eyebrow = \"Support\",\n  heading = \"Direct answers, zero guesswork\",\n  items = DEFAULT_ITEMS,\n  defaultOpenId = \"custom-styles\",\n  className = \"\",\n}: FaqInkFillProps) {\n  const [openId, setOpenId] = useState<string | null>(defaultOpenId);\n  const [hoveredId, setHoveredId] = useState<string | null>(null);\n  const prefersReduced = useReducedMotion() ?? false;\n\n  return (\n    <section\n      className={`w-full bg-background py-20 text-foreground sm:py-28 ${className}`}\n      aria-labelledby=\"faq-ink-heading\"\n    >\n      <div className=\"mx-auto max-w-5xl px-6 sm:px-8\">\n        <div className=\"max-w-2xl\">\n          <p className=\"font-mono text-xs uppercase tracking-[0.16em] text-brand\">\n            {eyebrow}\n          </p>\n          <h2\n            id=\"faq-ink-heading\"\n            className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\"\n          >\n            {heading}\n          </h2>\n        </div>\n\n        <div className=\"mt-12 overflow-hidden rounded-2xl border border-border divide-y divide-border\">\n          {items.map((item) => {\n            const isOpen = openId === item.id;\n            const isFilled = isOpen || hoveredId === item.id;\n            const panelId = `faq-ink-panel-${item.id}`;\n            const triggerId = `faq-ink-trigger-${item.id}`;\n            return (\n              <div\n                key={item.id}\n                onMouseEnter={() => setHoveredId(item.id)}\n                onMouseLeave={() => setHoveredId((cur) => (cur === item.id ? null : cur))}\n                className={`transition-colors duration-200 ${\n                  isFilled\n                    ? \"bg-primary text-primary-foreground\"\n                    : \"bg-card text-card-foreground\"\n                }`}\n              >\n                <h3>\n                  <button\n                    id={triggerId}\n                    type=\"button\"\n                    aria-expanded={isOpen}\n                    aria-controls={panelId}\n                    onClick={() => setOpenId(isOpen ? null : item.id)}\n                    className=\"flex w-full items-center justify-between gap-6 px-6 py-6 text-left text-base font-medium sm:px-8 sm:text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring cursor-pointer\"\n                  >\n                    <span>{item.question}</span>\n                    <span\n                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors ${\n                        isFilled\n                          ? \"border-primary-foreground/30 text-primary-foreground\"\n                          : \"border-border text-muted-foreground\"\n                      }`}\n                    >\n                      {isOpen ? (\n                        <Minus className=\"h-4 w-4\" aria-hidden=\"true\" />\n                      ) : (\n                        <Plus className=\"h-4 w-4\" aria-hidden=\"true\" />\n                      )}\n                    </span>\n                  </button>\n                </h3>\n                <AnimatePresence initial={false}>\n                  {isOpen ? (\n                    <motion.div\n                      id={panelId}\n                      role=\"region\"\n                      aria-labelledby={triggerId}\n                      initial={prefersReduced ? { opacity: 1 } : { height: 0, opacity: 0 }}\n                      animate={prefersReduced ? { opacity: 1 } : { height: \"auto\", opacity: 1 }}\n                      exit={prefersReduced ? { opacity: 0 } : { height: 0, opacity: 0 }}\n                      transition={prefersReduced ? { duration: 0.01 } : { duration: 0.25, ease: EASE_OUT }}\n                      className=\"overflow-hidden\"\n                    >\n                      <p className=\"max-w-3xl px-6 pb-6 text-sm leading-relaxed opacity-85 sm:px-8 sm:text-[15px]\">\n                        {item.answer}\n                      </p>\n                    </motion.div>\n                  ) : null}\n                </AnimatePresence>\n              </div>\n            );\n          })}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default FaqInkFill;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "slug": "hero-gradient-line-reveal",
+  "title": "Gradient Hairline Reveal Hero",
+  "exportName": "HeroGradientLineReveal",
+  "description": "Crisp editorial hero framed by animated horizontal and vertical brand gradient hairlines that trace cleanly into place on mount.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["editorial", "hairline", "gradient", "minimal", "typography", "animated"],
+  "featured": false,
+  "trending": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "subtle",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "edition", "type": "string", "defaultValue": "\"ISSUE 04 · SYSTEMS & CRAFT\"", "description": "Monospace eyebrow caption above the headline." },
+    { "name": "headline", "type": "string", "defaultValue": "\"Clarity drawn along a\"", "description": "Primary foreground line of the display heading." },
+    { "name": "accentLine", "type": "string", "defaultValue": "\"single quiet hairline.\"", "description": "Muted second line providing visual contrast." },
+    { "name": "description", "type": "string", "defaultValue": "\"Cairn Editorial partners with engineering leaders...\"", "description": "Right-column editorial summary paragraph." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Start a conversation\"", "description": "Primary button label." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#contact\"", "description": "Primary button link destination." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"Read case index\"", "description": "Secondary button label." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#index\"", "description": "Secondary button link destination." },
+    { "name": "notes", "type": "string[]", "defaultValue": "[\"Brand Architecture\", \"Design Systems\", \"Interactive Web\"]", "description": "Numbered list of disciplines rendered in the right rail." }
+  ],
+  "usageSnippet": "import HeroGradientLineReveal from \"@/registry/components/hero-gradient-line-reveal\";\n\nexport default function Page() {\n  return <HeroGradientLineReveal edition=\"EDITION 09\" headline=\"Software shaped by\" accentLine=\"precision typography.\" />;\n}",
+  "seo": {
+    "title": "Gradient Hairline Reveal Hero — Tenon UI",
+    "description": "Minimal editorial React and Tailwind v4 hero framed by animated horizontal and vertical brand gradient hairlines using Framer Motion scale transforms.",
+    "keywords": ["editorial hero section", "gradient hairline reveal", "minimal studio hero", "animated border hero", "framer motion editorial"]
+  },
+  "relatedSlugs": ["gradient-line-reveal", "hero-wordmark-stage", "hero-kinetic-type"],
+  "promptSpec": {
+    "purpose": "Establish an architectural, print-inspired opening statement for design studios, advisory firms, or documentation flagships with disciplined motion.",
+    "visualMood": "Quiet, editorial, structured, and gallery-crisp with generous negative space and razor-thin gradient rules.",
+    "layoutStructure": "Asymmetric 8/4 desktop grid boxed between top and bottom 1px horizontal rules and divided by a vertical hairline rule.",
+    "typographyAndColor": "Two-tone display headline contrasting foreground and muted-foreground, monospace eyebrow and index numbers, and brand-tinted gradient hairlines.",
+    "motionSpec": "Three staggered GPU-composited scaleX/scaleY hairline reveals (0.85s–0.9s cubic bezier) paired with subtle upward text fades; immediately static under prefers-reduced-motion.",
+    "responsiveBehavior": "Vertical divider hides below lg and switches to a horizontal top border separating the summary column cleanly on mobile and tablet.",
+    "adaptationNotes": "Swap the 3 numbered discipline items for launch dates, office locations, or key release specs.",
+    "customizationHooks": [
+      "Reverse hairline transformOrigin values to alter the drafting sequence direction",
+      "Replace monospace eyebrow with a date stamp or version tag",
+      "Pair the gradient hairlines with a subtle paper dot-grid background",
+      "Adjust editorial vertical padding for compact above-the-fold previews"
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "slug": "testimonial-video-grid",
+  "title": "Video Testimonial Grid & Modal",
+  "exportName": "TestimonialVideoGrid",
+  "description": "Three-column video testimonial grid pairing local editorial poster imagery, frosted play triggers, and duration badges with an accessible story preview modal.",
+  "category": "testimonials",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "testimonials",
+    "video-grid",
+    "modal",
+    "accessible",
+    "interactive",
+    "framer-motion",
+    "dark-mode"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/articles/article-01.webp",
+    "/media/articles/article-02.webp",
+    "/media/articles/article-03.webp",
+    "/media/avatars/avatar-04.webp",
+    "/media/avatars/avatar-09.webp",
+    "/media/avatars/avatar-15.webp",
+    "/media/logos/quarry.svg",
+    "/media/logos/halcyon.svg",
+    "/media/logos/meridian.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Customer films\"",
+      "description": "Short uppercase kicker label above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Watch how teams ship with clarity\"",
+      "description": "Primary section heading."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Short studio interviews covering migration milestones...\"",
+      "description": "Supporting description under the heading."
+    },
+    {
+      "name": "items",
+      "type": "VideoTestimonialItem[]",
+      "defaultValue": "3 local poster video stories",
+      "description": "Array of video poster cards with duration badges, speaker info, summary quote, and chapter highlights."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional Tailwind classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { TestimonialVideoGrid } from \"@/components/testimonial-video-grid\";\n\nexport function VideoProof() {\n  return <TestimonialVideoGrid eyebrow=\"Customer films\" />;\n}",
+  "seo": {
+    "title": "Video Testimonial Grid & Modal – React & Tailwind | Tenon UI",
+    "description": "Three-column video testimonial grid with local poster imagery, play buttons, duration badges, speaker cards, and an accessible transcript preview modal.",
+    "keywords": [
+      "video testimonial grid react",
+      "testimonial modal preview",
+      "tailwind video cards",
+      "accessible dialog testimonials",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "testimonial-spotlight-reel",
+    "testimonial-image-slider",
+    "testimonial-portrait-slider"
+  ],
+  "promptSpec": {
+    "purpose": "Present high-impact customer interview stories using crisp poster stills and an instant accessible preview modal without relying on third-party video embeds or slow iframes.",
+    "visualMood": "Cinematic, restrained, and crisp—editorial 4:3 photography sits beneath subtle bottom scrims, frosted play discs, and tabular duration pills.",
+    "layoutStructure": "Centered header above a 3-column poster grid. Clicking any card launches a centered modal dialog featuring a 16:9 poster banner, pull-quote, timestamped story chapters, and speaker/logo attribution.",
+    "typographyAndColor": "Uses bg-background, bg-card, bg-muted, border-border, text-foreground, text-muted-foreground, and text-brand. Monochrome logo marks invert cleanly in dark mode.",
+    "motionSpec": "Subtle hover scale on poster images; modal backdrop and card animate cleanly with AnimatePresence while respecting useReducedMotion. Supports Escape key dismissal and locks body scroll while open.",
+    "responsiveBehavior": "Stacks posters vertically below md and switches cleanly to a 3-up row on md+. Modal pads gracefully on small screens and constrains cleanly to max-w-2xl.",
+    "adaptationNotes": "To connect real video playback later, swap the modal's top 16:9 poster banner for a native <video controls> element or Mux/Cloudflare player while keeping the chapter outline intact.",
+    "customizationHooks": [
+      "Replace the simulated chapter preview header with a native HTML5 video player.",
+      "Swap aspect-[4/3] to aspect-[9/16] for vertical social-style customer clips.",
+      "Turn the chapter timestamps into interactive seek buttons when wiring a live player."
+    ]
+  }
+}

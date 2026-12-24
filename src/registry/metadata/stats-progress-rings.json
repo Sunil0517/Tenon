@@ -1,0 +1,93 @@
+{
+  "slug": "stats-progress-rings",
+  "title": "Animated Progress Rings",
+  "exportName": "StatsProgressRings",
+  "description": "Four animated circular SVG progress gauges displaying SLA, edge cache hit rate, team adoption, and first-pass resolution with crisp center count-up numerals.",
+  "category": "stats-metrics",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "progress-ring",
+    "gauge",
+    "svg",
+    "sla",
+    "animated",
+    "framer-motion",
+    "dark-mode"
+  ],
+  "featured": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Reliability & Adoption\"",
+      "description": "Short uppercase label with shield icon above the heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Precision gauges across every SLA promise\"",
+      "description": "Main section heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "Default description",
+      "description": "Supporting subtitle describing the measured quarter."
+    },
+    {
+      "name": "items",
+      "type": "ProgressRingItem[]",
+      "defaultValue": "4 sample SLA & adoption gauges",
+      "description": "Array of gauge cards with numeric value (0–100), decimals, suffix, target pill, description, and accent tone."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { StatsProgressRings } from \"@/components/stats-progress-rings\";\n\nexport function SlaSection() {\n  return <StatsProgressRings eyebrow=\"Service Guarantees\" />;\n}",
+  "seo": {
+    "title": "Animated SVG Progress Rings | Tenon UI",
+    "description": "Animated SVG circular progress gauge cards built with React, Framer Motion, and Tailwind CSS v4 for SLA, cache hit, adoption, and uptime KPIs.",
+    "keywords": [
+      "react circular progress ring",
+      "svg gauge component",
+      "animated sla metrics",
+      "tailwind progress circle",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "stats-signal-board",
+    "stats-odometer-rows",
+    "stats-simple-grid"
+  ],
+  "promptSpec": {
+    "purpose": "Communicate percentage-based SLA guarantees, reliability scores, adoption benchmarks, and performance targets visually with high precision.",
+    "visualMood": "Technical, calm, and instrument-grade—like calibrated cockpit dials rendered inside minimalist rounded cards with dashed inner reference ticks.",
+    "layoutStructure": "Max-w-6xl section with a split header above a responsive 1/2/4-column grid of rounded-2xl cards, each centering a 148px SVG ring gauge above title, target pill, and concise caption.",
+    "typographyAndColor": "Supports semantic tone presets (brand, emerald, foreground, amber) with matching badge tints and accessible contrast in both light and dark modes. Center numerals use tabular-nums.",
+    "motionSpec": "Triggers once on viewport entry via useInView: each foreground arc sweeps smoothly with pathLength while the center counter animates directly via Framer Motion animate() ref updates for zero React re-renders per frame. Respects prefers-reduced-motion.",
+    "responsiveBehavior": "Flows cleanly from 1 column on mobile, 2x2 grid on tablet, to 4 equal columns on lg desktop without distorting SVG ring aspect ratios.",
+    "adaptationNotes": "Override items with your own 0–100 percentage KPIs, set decimals to 0/1/2, or supply a custom suffix for scores and ratings.",
+    "customizationHooks": [
+      "Pass custom RingTone values ('brand', 'emerald', 'foreground', 'amber') per gauge.",
+      "Adjust ring radius and strokeWidth for bolder or finer hairline dials.",
+      "Swap the center numeral decimals and suffix for raw score gauges (e.g., '/100')."
+    ]
+  }
+}

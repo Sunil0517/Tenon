@@ -1,0 +1,116 @@
+{
+  "slug": "logos-cycling-wall",
+  "title": "Cycling Logo Wall",
+  "exportName": "LogosCyclingWall",
+  "description": "Structured 3x2 logo wall that periodically cross-fades between two curated groups of customer wordmarks with pause and tab controls.",
+  "category": "logo-clouds",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "logo-wall",
+    "cycling",
+    "cross-fade",
+    "interactive",
+    "framer-motion",
+    "logo-cloud"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/logos/kestrel.svg",
+    "/media/logos/fieldnote.svg",
+    "/media/logos/gridline.svg",
+    "/media/logos/northwind.svg",
+    "/media/logos/pebble.svg",
+    "/media/logos/halcyon.svg",
+    "/media/logos/bramble.svg",
+    "/media/logos/cairn.svg",
+    "/media/logos/ledgerly.svg",
+    "/media/logos/meridian.svg",
+    "/media/logos/trellis.svg",
+    "/media/logos/quarry.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Customer wall\"",
+      "description": "Short uppercase label rendered above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Teams standardizing on clean foundations\"",
+      "description": "Main heading introducing the rotating customer cohorts."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Hover to pause or switch cohorts to browse teams across product and infrastructure.\"",
+      "description": "Helper copy explaining interactive controls."
+    },
+    {
+      "name": "groups",
+      "type": "LogoGroup[]",
+      "defaultValue": "2 cohorts of 6 SVG wordmarks each",
+      "description": "Ordered cohorts of logos cycled inside the 3x2 grid slots."
+    },
+    {
+      "name": "intervalMs",
+      "type": "number",
+      "defaultValue": "4200",
+      "description": "Auto-advance interval duration in milliseconds."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional extra Tailwind classes merged on the outer section."
+    }
+  ],
+  "usageSnippet": "import { LogosCyclingWall } from \"@/components/logos-cycling-wall\";\n\nexport default function Page() {\n  return <LogosCyclingWall intervalMs={4200} />;\n}",
+  "seo": {
+    "title": "Cycling Customer Logo Wall | Tenon UI",
+    "description": "Interactive 3x2 customer logo wall that cross-fades between curated wordmark cohorts with pause controls, progress bars, and full dark mode support.",
+    "keywords": [
+      "cycling logo wall",
+      "rotating logo grid",
+      "interactive logo cloud",
+      "framer motion logo swap"
+    ]
+  },
+  "relatedSlugs": [
+    "logos-crossing-ribbons",
+    "logos-split",
+    "logos-cloud-default"
+  ],
+  "promptSpec": {
+    "purpose": "Present twelve or more customer logos in a calm, compact 3x2 footprint without overwhelming visitors or relying on a continuous ticker.",
+    "visualMood": "Poised, structured, precise, and quietly interactive with crisp hairline cell geometry.",
+    "layoutStructure": "Split header pairing title copy on the left with a segmented cohort tablist and pause/play button on the right, sitting above a bordered 3x2 gap-px grid.",
+    "typographyAndColor": "Semantic card and border tokens frame dark:invert monochrome SVG wordmarks; active tab displays a slim bg-brand progress bar synchronized to the rotation timer.",
+    "motionSpec": "Per-cell staggered AnimatePresence cross-fade with subtle y-shift and blur; auto-rotation pauses on hover, focus, manual pause toggle, or prefers-reduced-motion.",
+    "responsiveBehavior": "Reflows cleanly from 3 columns (md) to 2 columns on compact mobile widths while keeping the cohort switcher accessible and left-aligned.",
+    "adaptationNotes": "Add a third or fourth cohort to the groups array to cycle through regions, verticals, or product lines.",
+    "customizationHooks": [
+      "Adjust intervalMs to slow down or speed up automatic cohort transitions.",
+      "Remove blur from the AnimatePresence transition for a strictly planar fade.",
+      "Change grid columns or cohort array sizes for 4x2 or 2x2 walls.",
+      "Customize tablist labels to segment logos by Startup, Enterprise, or Global."
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { Pause, Play } from \"lucide-react\";\n\nexport interface CyclingLogo {\n  name: string;\n  src: string;\n}\n\nexport interface LogoGroup {\n  id: string;\n  label: string;\n  logos: CyclingLogo[];\n}\n\nexport interface LogosCyclingWallProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  groups?: LogoGroup[];\n  intervalMs?: number;\n  className?: string;\n}\n\nconst DEFAULT_GROUPS: LogoGroup[] = [\n  {\n    id: \"product\",\n    label: \"Product Teams\",\n    logos: [\n      { name: \"Kestrel\", src: \"/media/logos/kestrel.svg\" },\n      { name: \"fieldnote\", src: \"/media/logos/fieldnote.svg\" },\n      { name: \"Gridline\", src: \"/media/logos/gridline.svg\" },\n      { name: \"Northwind\", src: \"/media/logos/northwind.svg\" },\n      { name: \"pebble\", src: \"/media/logos/pebble.svg\" },\n      { name: \"Halcyon\", src: \"/media/logos/halcyon.svg\" },\n    ],\n  },\n  {\n    id: \"platform\",\n    label: \"Platform Teams\",\n    logos: [\n      { name: \"Bramble\", src: \"/media/logos/bramble.svg\" },\n      { name: \"cairn\", src: \"/media/logos/cairn.svg\" },\n      { name: \"Ledgerly\", src: \"/media/logos/ledgerly.svg\" },\n      { name: \"Meridian\", src: \"/media/logos/meridian.svg\" },\n      { name: \"Trellis\", src: \"/media/logos/trellis.svg\" },\n      { name: \"Quarry\", src: \"/media/logos/quarry.svg\" },\n    ],\n  },\n];\n\nexport function LogosCyclingWall({\n  eyebrow = \"Customer wall\",\n  heading = \"Teams standardizing on clean foundations\",\n  description = \"Hover to pause or switch cohorts to browse teams across product and infrastructure.\",\n  groups = DEFAULT_GROUPS,\n  intervalMs = 4200,\n  className = \"\",\n}: LogosCyclingWallProps) {\n  const shouldReduceMotion = Boolean(useReducedMotion());\n  const [activeIndex, setActiveIndex] = useState(0);\n  const [isPaused, setIsPaused] = useState(false);\n  const [isHovered, setIsHovered] = useState(false);\n\n  const groupCount = groups.length;\n  const safeIndex = groupCount > 0 ? activeIndex % groupCount : 0;\n  const activeGroup = groups[safeIndex];\n  const isAutoPlaying =\n    !shouldReduceMotion && !isPaused && !isHovered && groupCount > 1;\n\n  useEffect(() => {\n    if (!isAutoPlaying) return;\n    const timer = window.setInterval(() => {\n      setActiveIndex((prev) => (prev + 1) % groupCount);\n    }, intervalMs);\n    return () => window.clearInterval(timer);\n  }, [isAutoPlaying, intervalMs, groupCount]);\n\n  if (!activeGroup) return null;\n\n  return (\n    <section\n      className={`w-full bg-background py-16 text-foreground md:py-24 ${className}`.trim()}\n    >\n      <div className=\"mx-auto max-w-5xl px-6\">\n        <div className=\"flex flex-col justify-between gap-6 md:flex-row md:items-end\">\n          <div className=\"max-w-lg\">\n            {eyebrow ? (\n              <p className=\"font-mono text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground\">\n                {eyebrow}\n              </p>\n            ) : null}\n            {heading ? (\n              <h2 className=\"mt-2.5 text-balance text-2xl font-semibold tracking-tight text-foreground md:text-3xl\">\n                {heading}\n              </h2>\n            ) : null}\n            {description ? (\n              <p className=\"mt-2 text-sm leading-relaxed text-muted-foreground\">\n                {description}\n              </p>\n            ) : null}\n          </div>\n\n          {groupCount > 1 ? (\n            <div className=\"flex items-center gap-2 self-start md:self-auto\">\n              <div\n                className=\"inline-flex items-center gap-1 rounded-lg border border-border bg-muted/60 p-1\"\n                role=\"tablist\"\n                aria-label=\"Customer logo cohorts\"\n              >\n                {groups.map((group, index) => {\n                  const selected = index === safeIndex;\n                  return (\n                    <button\n                      key={group.id}\n                      type=\"button\"\n                      role=\"tab\"\n                      aria-selected={selected}\n                      onClick={() => setActiveIndex(index)}\n                      className={`relative overflow-hidden rounded-md px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${\n                        selected\n                          ? \"bg-card text-foreground shadow-xs\"\n                          : \"text-muted-foreground hover:text-foreground\"\n                      }`}\n                    >\n                      <span className=\"relative z-10\">{group.label}</span>\n                      {selected && isAutoPlaying ? (\n                        <motion.span\n                          key={`progress-${safeIndex}`}\n                          initial={{ scaleX: 0 }}\n                          animate={{ scaleX: 1 }}\n                          transition={{\n                            duration: intervalMs / 1000,\n                            ease: \"linear\",\n                          }}\n                          style={{ transformOrigin: \"left\" }}\n                          className=\"absolute inset-x-0 bottom-0 h-0.5 bg-brand\"\n                          aria-hidden=\"true\"\n                        />\n                      ) : null}\n                    </button>\n                  );\n                })}\n              </div>\n\n              <button\n                type=\"button\"\n                onClick={() => setIsPaused((prev) => !prev)}\n                disabled={shouldReduceMotion}\n                aria-label={\n                  isPaused ? \"Resume logo rotation\" : \"Pause logo rotation\"\n                }\n                aria-pressed={isPaused}\n                className=\"inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40\"\n              >\n                {isPaused || shouldReduceMotion ? (\n                  <Play className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                ) : (\n                  <Pause className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                )}\n              </button>\n            </div>\n          ) : null}\n        </div>\n\n        <div\n          className=\"mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-3\"\n          onMouseEnter={() => setIsHovered(true)}\n          onMouseLeave={() => setIsHovered(false)}\n          onFocus={() => setIsHovered(true)}\n          onBlur={() => setIsHovered(false)}\n        >\n          {activeGroup.logos.map((logo, cellIndex) => (\n            <div\n              key={`slot-${cellIndex}`}\n              className=\"relative flex h-28 items-center justify-center bg-card px-6 sm:h-32\"\n            >\n              <AnimatePresence mode=\"wait\" initial={false}>\n                <motion.div\n                  key={`${activeGroup.id}-${logo.name}`}\n                  initial={\n                    shouldReduceMotion\n                      ? { opacity: 1 }\n                      : { opacity: 0, y: 8, filter: \"blur(4px)\" }\n                  }\n                  animate={{ opacity: 1, y: 0, filter: \"blur(0px)\" }}\n                  exit={\n                    shouldReduceMotion\n                      ? { opacity: 0 }\n                      : { opacity: 0, y: -8, filter: \"blur(4px)\" }\n                  }\n                  transition={\n                    shouldReduceMotion\n                      ? { duration: 0 }\n                      : {\n                          duration: 0.35,\n                          delay: cellIndex * 0.04,\n                          ease: [0.22, 1, 0.36, 1],\n                        }\n                  }\n                  className=\"flex items-center justify-center\"\n                >\n                  <img\n                    src={logo.src}\n                    alt={logo.name}\n                    width={140}\n                    height={36}\n                    className=\"h-7 w-auto opacity-80 transition-opacity duration-200 hover:opacity-100 dark:invert\"\n                  />\n                </motion.div>\n              </AnimatePresence>\n            </div>\n          ))}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default LogosCyclingWall;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

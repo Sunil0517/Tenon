@@ -1,0 +1,98 @@
+{
+  "slug": "feature-showcase-bridge",
+  "title": "Animated Pipeline Bridge Diagram",
+  "exportName": "FeatureShowcaseBridge",
+  "description": "Balanced input-to-output bridge diagram illustrating how design source tokens compile into standalone code with an animated signal pulse.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "features",
+    "bridge",
+    "pipeline",
+    "diagram",
+    "animated",
+    "framer-motion"
+  ],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Unified Pipeline\"",
+      "description": "Uppercase eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Bridge raw design tokens...\"",
+      "description": "Main section heading."
+    },
+    {
+      "name": "leftTitle",
+      "type": "string",
+      "defaultValue": "\"Design Source\"",
+      "description": "Source card heading."
+    },
+    {
+      "name": "rightTitle",
+      "type": "string",
+      "defaultValue": "\"Production Output\"",
+      "description": "Destination card heading."
+    },
+    {
+      "name": "bridgeLabel",
+      "type": "string",
+      "defaultValue": "\"Zero-config sync\"",
+      "description": "Label pill inside the center connector."
+    }
+  ],
+  "usageSnippet": "import { FeatureShowcaseBridge } from \"@/registry/components/feature-showcase-bridge\";\n\nexport default function Demo() {\n  return <FeatureShowcaseBridge />;\n}",
+  "seo": {
+    "title": "Animated Pipeline Bridge Diagram — Tenon UI",
+    "description": "Clean React and Tailwind v4 input-to-output bridge diagram with animated glowing signal pulse, monospace token previews, and full dark mode support.",
+    "keywords": [
+      "pipeline bridge ui",
+      "animated connector diagram",
+      "token sync diagram",
+      "framer motion pulse",
+      "developer feature"
+    ]
+  },
+  "relatedSlugs": [
+    "curved-integration-flow",
+    "feature-signal-flow",
+    "feature-integration-stack",
+    "feature-before-after-split-cards"
+  ],
+  "promptSpec": {
+    "purpose": "Explain a two-stage data sync, transformation, or compiler bridge cleanly at a single glance.",
+    "visualMood": "Minimal technical architecture diagram pairing two hairline spec cards with a luminous central signal connector.",
+    "layoutStructure": "Centered header above a 3-track grid (1fr left source card, auto center animated bridge, 1fr right output card).",
+    "typographyAndColor": "Semantic tokens with brand pulse dot, emerald compiled status text, and monospace key/value rows.",
+    "motionSpec": "Continuous infinite horizontal pulse dot traveling along the center hairline (2.2s ease-in-out); hidden under useReducedMotion.",
+    "responsiveBehavior": "Switches horizontal connector to a vertical connector cleanly below lg breakpoint.",
+    "adaptationNotes": "Reuse for ETL pipelines, webhooks, CMS-to-CDN flows, or design-to-code handoffs.",
+    "customizationHooks": [
+      "Replace bottom key/value pairs with real schema snippets",
+      "Add bi-directional return pulse for two-way sync",
+      "Swap icons for database/cloud metaphors"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport { ArrowRight, Database, Layers, Sparkles } from \"lucide-react\";\n\nexport interface FeatureShowcaseBridgeProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  leftTitle?: string;\n  leftDescription?: string;\n  rightTitle?: string;\n  rightDescription?: string;\n  bridgeLabel?: string;\n  className?: string;\n}\n\nexport function FeatureShowcaseBridge({\n  eyebrow = \"Unified Pipeline\",\n  heading = \"Bridge raw design tokens to production React cleanly\",\n  description = \"One transparent compilation layer keeps visual systems, source files, and AI prompt specifications permanently aligned.\",\n  leftTitle = \"Design Source\",\n  leftDescription = \"Tokens, typography ramps, layout rules, and dark-mode contrast pairs.\",\n  rightTitle = \"Production Output\",\n  rightDescription = \"Standalone TypeScript files, live previews, and structured AI prompts.\",\n  bridgeLabel = \"Zero-config sync\",\n  className = \"\",\n}: FeatureShowcaseBridgeProps) {\n  const prefersReduced = useReducedMotion() ?? false;\n\n  return (\n    <section className={`w-full bg-background py-20 text-foreground sm:py-28 ${className}`}>\n      <div className=\"mx-auto max-w-6xl px-6 sm:px-8\">\n        <div className=\"mx-auto max-w-2xl text-center\">\n          <p className=\"font-mono text-xs uppercase tracking-[0.18em] text-brand\">{eyebrow}</p>\n          <h2 className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\">\n            {heading}\n          </h2>\n          <p className=\"mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base\">\n            {description}\n          </p>\n        </div>\n\n        <div className=\"mt-14 grid items-center gap-6 lg:grid-cols-[1fr_auto_1fr]\">\n          <div className=\"rounded-2xl border border-border bg-card p-7 shadow-xs\">\n            <span className=\"inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-muted text-foreground\">\n              <Database className=\"h-5 w-5\" aria-hidden=\"true\" />\n            </span>\n            <h3 className=\"mt-5 text-lg font-semibold text-card-foreground\">{leftTitle}</h3>\n            <p className=\"mt-2 text-sm leading-relaxed text-muted-foreground\">\n              {leftDescription}\n            </p>\n            <div className=\"mt-5 space-y-2 border-t border-border pt-4 font-mono text-xs text-muted-foreground\">\n              <div className=\"flex justify-between\">\n                <span>--color-brand</span>\n                <span className=\"text-foreground\">#3B5BDB</span>\n              </div>\n              <div className=\"flex justify-between\">\n                <span>--radius</span>\n                <span className=\"text-foreground\">0.625rem</span>\n              </div>\n            </div>\n          </div>\n\n          <div className=\"flex flex-col items-center justify-center gap-3 py-2 lg:w-44\">\n            <span className=\"rounded-full border border-brand/30 bg-brand/10 px-3 py-1 font-mono text-[11px] font-medium text-brand\">\n              {bridgeLabel}\n            </span>\n            <div className=\"relative flex h-12 w-full items-center justify-center\">\n              <div className=\"h-px w-full bg-border lg:block hidden\" />\n              <div className=\"w-px h-12 bg-border lg:hidden\" />\n              {!prefersReduced && (\n                <motion.span\n                  aria-hidden=\"true\"\n                  className=\"absolute hidden h-2 w-2 rounded-full bg-brand shadow-[0_0_12px_var(--brand)] lg:block\"\n                  initial={{ left: \"0%\" }}\n                  animate={{ left: \"100%\" }}\n                  transition={{ repeat: Infinity, duration: 2.2, ease: \"easeInOut\" }}\n                />\n              )}\n              <span className=\"relative z-10 flex h-9 w-9 items-center justify-center rounded-full border border-brand/40 bg-card text-brand shadow-xs\">\n                <Sparkles className=\"h-4 w-4\" aria-hidden=\"true\" />\n              </span>\n            </div>\n            <ArrowRight className=\"hidden h-4 w-4 text-muted-foreground lg:block\" aria-hidden=\"true\" />\n          </div>\n\n          <div className=\"rounded-2xl border border-brand/35 bg-card p-7 shadow-xs\">\n            <span className=\"inline-flex h-10 w-10 items-center justify-center rounded-xl border border-brand/25 bg-brand/10 text-brand\">\n              <Layers className=\"h-5 w-5\" aria-hidden=\"true\" />\n            </span>\n            <h3 className=\"mt-5 text-lg font-semibold text-card-foreground\">{rightTitle}</h3>\n            <p className=\"mt-2 text-sm leading-relaxed text-muted-foreground\">\n              {rightDescription}\n            </p>\n            <div className=\"mt-5 space-y-2 border-t border-border pt-4 font-mono text-xs text-muted-foreground\">\n              <div className=\"flex justify-between\">\n                <span>components/*.tsx</span>\n                <span className=\"text-emerald-600 dark:text-emerald-400\">Compiled</span>\n              </div>\n              <div className=\"flex justify-between\">\n                <span>prompts/*.md</span>\n                <span className=\"text-emerald-600 dark:text-emerald-400\">Synced</span>\n              </div>\n            </div>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default FeatureShowcaseBridge;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

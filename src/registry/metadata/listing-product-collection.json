@@ -1,0 +1,46 @@
+{
+  "slug": "listing-product-collection",
+  "title": "Minimal E-Commerce Product Collection",
+  "exportName": "ListingProductCollection",
+  "description": "Four-column shop collection featuring 4:5 studio product cards, subtle status tags, live bag counter, and inline add-to-bag state.",
+  "category": "articles-case-studies",
+  "family": "Dynamic & Media",
+  "tags": ["ecommerce", "products", "collection", "shop", "cart", "listing"],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/portfolios/portfolio-07.webp",
+    "/media/portfolios/portfolio-08.webp",
+    "/media/portfolios/portfolio-09.webp",
+    "/media/portfolios/portfolio-10.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Autumn Edition\"", "description": "Collection label above headline." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Objects for quiet workspaces\"", "description": "Main collection heading." },
+    { "name": "products", "type": "ProductCollectionItem[]", "defaultValue": "DEFAULT_PRODUCTS", "description": "Product cards with finish and price." }
+  ],
+  "usageSnippet": "import { ListingProductCollection } from \"@/registry/components/listing-product-collection\";\n\nexport default function Demo() {\n  return <ListingProductCollection />;\n}",
+  "seo": {
+    "title": "Minimal E-Commerce Product Collection — Tenon UI",
+    "description": "Four-column React product shelf with 4:5 photography, optional New/Bestseller badges, live bag count, and add-to-bag toggles in Tailwind CSS v4.",
+    "keywords": ["ecommerce product grid", "tailwind shop section", "product collection react", "add to bag card", "nextjs storefront"]
+  },
+  "relatedSlugs": ["listing-grid", "listing-detail", "portfolio-item-shelf", "hero-product-carousel"],
+  "promptSpec": {
+    "purpose": "Showcase a curated product drop or studio store line with instant, low-friction bag interaction.",
+    "visualMood": "Quiet industrial design storefront featuring tall portrait frames, frosted action overlays, and clean tabular pricing.",
+    "layoutStructure": "Bordered header with live Bag (n) pill above a 4-column grid of 4:5 rounded-2xl product cards and name/price metadata rows.",
+    "typographyAndColor": "Semantic tokens, frosted button overlays with emerald Added confirmation, crisp muted finish subtitles.",
+    "motionSpec": "Slow 700ms hover zoom on studio imagery and smooth button color transition.",
+    "responsiveBehavior": "Flows 1 column (mobile) → 2 columns (sm) → 4 columns (lg).",
+    "adaptationNotes": "Keep Add to bag buttons always visible (not hover-only) so touch devices can interact seamlessly.",
+    "customizationHooks": ["Connect bag state to Zustand or React Context drawer", "Add color-swatch selector below finish text", "Link product title to PDP route"]
+  }
+}

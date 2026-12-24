@@ -1,0 +1,91 @@
+{
+  "slug": "footer-luxury-editorial",
+  "title": "Luxury Editorial Footer",
+  "exportName": "FooterLuxuryEditorial",
+  "description": "Restrained wide-tracking editorial footer with a serif-style display CTA, minimal hairline newsletter input, and calm column hierarchy.",
+  "category": "footers",
+  "family": "Navigation",
+  "tags": ["footer", "editorial", "luxury", "serif", "newsletter", "minimal", "static"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Sable Press\"",
+      "description": "Publishing house or brand name set in refined serif typography."
+    },
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Quarterly Dispatch\"",
+      "description": "Wide-tracked uppercase label above the display headline."
+    },
+    {
+      "name": "headline",
+      "type": "string",
+      "defaultValue": "\"Essays on architecture, quiet craft, and enduring print.\"",
+      "description": "Editorial invitation statement anchored above the hairline rule."
+    },
+    {
+      "name": "newsletterLabel",
+      "type": "string",
+      "defaultValue": "\"Subscribe to the seasonal letter\"",
+      "description": "Accessible label for the minimal bottom-bordered email input."
+    },
+    {
+      "name": "newsletterPlaceholder",
+      "type": "string",
+      "defaultValue": "\"Your email address\"",
+      "description": "Placeholder text inside the email input field."
+    },
+    {
+      "name": "columns",
+      "type": "EditorialFooterColumn[]",
+      "defaultValue": "DEFAULT_COLUMNS",
+      "description": "Navigation column groups rendered across the middle band."
+    },
+    {
+      "name": "copyright",
+      "type": "string",
+      "defaultValue": "\"© 2026 Sable Press\"",
+      "description": "Left-aligned copyright mark."
+    },
+    {
+      "name": "location",
+      "type": "string",
+      "defaultValue": "\"Edinburgh · Kyoto\"",
+      "description": "Centered studio location string."
+    }
+  ],
+  "usageSnippet": "import { FooterLuxuryEditorial } from \"@/registry/components/footer-luxury-editorial\";\n\nexport default function Demo() {\n  return <FooterLuxuryEditorial brandName=\"Sable Press\" location=\"Edinburgh · Kyoto\" />;\n}",
+  "seo": {
+    "title": "Luxury Editorial Footer | Tenon UI",
+    "description": "Restrained wide-tracking editorial footer with a serif-style display CTA, minimal underline newsletter form, calm column hierarchy, and dark mode support.",
+    "keywords": ["editorial footer", "luxury footer", "serif newsletter footer", "minimal footer", "tailwind footer"]
+  },
+  "relatedSlugs": ["footer-halftone-wordmark", "footer-wordmark-settle", "header-cinematic-immersive"],
+  "promptSpec": {
+    "purpose": "Deliver an unhurried, gallery-grade closing band for publishers, hospitality brands, architectural firms, and design studios.",
+    "visualMood": "Quiet luxury anchored in generous whitespace, wide uppercase tracking, hairline dividers, and warm classical serif headings.",
+    "layoutStructure": "Three balanced horizontal tiers separated by single-pixel border hairlines: display CTA with underline newsletter form, brand plus 3-column index, and quiet metadata baseline.",
+    "typographyAndColor": "System Georgia serif display stack paired with sans micro-labels over semantic background and border variables supporting light and dark themes cleanly.",
+    "motionSpec": "Pure static React Server Component with zero JavaScript overhead and restrained opacity/color transitions.",
+    "responsiveBehavior": "Stacks the newsletter form under the serif headline below lg and transitions link columns smoothly from 2-column mobile to 3-column desktop.",
+    "adaptationNotes": "Replace the native GET form action with a Server Action or POST API route when connecting to a live mailing list provider.",
+    "customizationHooks": [
+      "Swap inline Georgia fontFamily for your loaded display serif CSS variable (e.g. Playfair or Newsreader)",
+      "Adjust uppercase tracking values for tighter modern editorial tone",
+      "Add an optional language or currency selector to the bottom baseline",
+      "Connect the form element to a Server Action for zero-client-JS signup"
+    ]
+  }
+}

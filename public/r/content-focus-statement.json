@@ -1,0 +1,84 @@
+{
+  "slug": "content-focus-statement",
+  "title": "Scroll-Lit Manifesto Statement",
+  "exportName": "ContentFocusStatement",
+  "description": "Bold centered manifesto block progressively illuminating each word from muted ink to crisp full contrast as you scroll through.",
+  "category": "content-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "manifesto",
+    "scroll-reveal",
+    "typography",
+    "statement",
+    "framer-motion",
+    "useScroll"
+  ],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Manifesto\"",
+      "description": "Centered uppercase eyebrow label."
+    },
+    {
+      "name": "statement",
+      "type": "string",
+      "defaultValue": "\"Software earns trust...\"",
+      "description": "Manifesto sentence split into individually scroll-lit word tokens."
+    },
+    {
+      "name": "attribution",
+      "type": "string",
+      "defaultValue": "\"Principles for calm interfaces...\"",
+      "description": "Small caption rendered below the progress hairline."
+    }
+  ],
+  "usageSnippet": "import { ContentFocusStatement } from \"@/registry/components/content-focus-statement\";\n\nexport default function Demo() {\n  return <ContentFocusStatement />;\n}",
+  "seo": {
+    "title": "Scroll-Lit Manifesto Statement — Tenon UI",
+    "description": "Centered React and Tailwind v4 manifesto block illuminating words smoothly on scroll using Framer Motion useScroll with a hairline progress indicator.",
+    "keywords": [
+      "scroll text reveal",
+      "word opacity scroll",
+      "manifesto section",
+      "framer motion typography",
+      "tailwind statement"
+    ]
+  },
+  "relatedSlugs": [
+    "content-statement-reveal",
+    "hero-staggered-wordmark",
+    "testimonial-centered",
+    "content-about-three-column"
+  ],
+  "promptSpec": {
+    "purpose": "Create a quiet, memorable editorial pause between dense feature blocks that pulls attention to your core product thesis.",
+    "visualMood": "High-contrast minimalist typographic centerpiece surrounded by generous vertical whitespace.",
+    "layoutStructure": "Max-w-4xl centered stack: monospace eyebrow, large balanced h2 word tokens, narrow 1px scroll progress rule, and muted attribution line.",
+    "typographyAndColor": "Semantic foreground ink sweeping from 0.22 opacity to 1.0 over bg-background with brand progress bar fill.",
+    "motionSpec": "Single container useScroll mapped across per-word ManifestoWord components via useTransform plus barScaleX; instant opacity: 1 under useReducedMotion.",
+    "responsiveBehavior": "Scales smoothly from text-3xl mobile to lg:text-[3.1rem] desktop with comfortable horizontal padding.",
+    "adaptationNotes": "Wrap each word in its own child component so useTransform runs strictly at top level (React Rules of Hooks compliant).",
+    "customizationHooks": [
+      "Adjust scroll offset range for slower or faster illumination",
+      "Left-align for editorial essay layouts",
+      "Highlight select keywords in text-brand"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useMemo, useRef } from \"react\";\nimport {\n  type MotionValue,\n  motion,\n  useReducedMotion,\n  useScroll,\n  useTransform,\n} from \"framer-motion\";\n\nexport interface ContentFocusStatementProps {\n  eyebrow?: string;\n  statement?: string;\n  attribution?: string;\n  className?: string;\n}\n\nfunction ManifestoWord({\n  word,\n  progress,\n  range,\n  prefersReduced,\n}: {\n  word: string;\n  progress: MotionValue<number>;\n  range: readonly [number, number];\n  prefersReduced: boolean;\n}) {\n  const opacity = useTransform(progress, [range[0], range[1]], [0.22, 1]);\n\n  return (\n    <motion.span\n      style={prefersReduced ? { opacity: 1 } : { opacity }}\n      className=\"inline-block mr-[0.26em] last:mr-0 text-foreground will-change-[opacity]\"\n    >\n      {word}\n    </motion.span>\n  );\n}\n\nexport function ContentFocusStatement({\n  eyebrow = \"Manifesto\",\n  statement = \"Software earns trust when every decision feels intentional. Strip away the noise, honor the reader’s attention, and let speed and clarity carry the message.\",\n  attribution = \"Principles for calm interfaces · Edition 04\",\n  className = \"\",\n}: ContentFocusStatementProps) {\n  const prefersReduced = useReducedMotion() ?? false;\n  const containerRef = useRef<HTMLDivElement>(null);\n\n  const { scrollYProgress } = useScroll({\n    target: containerRef,\n    offset: [\"start 0.85\", \"end 0.4\"],\n  });\n\n  const barScaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);\n\n  const words = useMemo(\n    () => statement.trim().split(/\\s+/).filter(Boolean),\n    [statement]\n  );\n\n  return (\n    <section\n      ref={containerRef}\n      className={`w-full bg-background py-24 text-foreground sm:py-32 ${className}`}\n      aria-label={eyebrow}\n    >\n      <div className=\"mx-auto max-w-4xl px-6 text-center sm:px-8\">\n        <p className=\"font-mono text-xs uppercase tracking-[0.2em] text-brand\">\n          {eyebrow}\n        </p>\n\n        <h2 className=\"mt-8 text-balance text-3xl font-semibold leading-[1.22] tracking-tight sm:text-4xl lg:text-[3.1rem] lg:leading-[1.16]\">\n          {words.map((word, idx) => {\n            const start = idx / Math.max(words.length, 1);\n            const end = Math.min(1, start + 1 / Math.max(words.length, 1) + 0.08);\n            return (\n              <ManifestoWord\n                key={`${word}-${idx}`}\n                word={word}\n                progress={scrollYProgress}\n                range={[start * 0.9, end * 0.95] as const}\n                prefersReduced={prefersReduced}\n              />\n            );\n          })}\n        </h2>\n\n        <div className=\"mx-auto mt-12 h-px max-w-xs overflow-hidden bg-border\">\n          <motion.div\n            style={\n              prefersReduced\n                ? { scaleX: 1 }\n                : { scaleX: barScaleX, transformOrigin: \"left center\" }\n            }\n            className=\"h-full w-full bg-brand\"\n            aria-hidden=\"true\"\n          />\n        </div>\n\n        {attribution && (\n          <p className=\"mt-5 font-mono text-xs text-muted-foreground\">\n            {attribution}\n          </p>\n        )}\n      </div>\n    </section>\n  );\n}\n\nexport default ContentFocusStatement;\n",
+  "installDependencies": [
+    "framer-motion"
+  ]
+}

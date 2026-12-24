@@ -1,0 +1,71 @@
+{
+  "slug": "team-spotlight-grid",
+  "title": "Interactive Team Spotlight Grid",
+  "exportName": "TeamSpotlightGrid",
+  "description": "Interactive leadership showcase where selecting any portrait card smoothly highlights that member in a spacious editorial spotlight panel.",
+  "category": "team-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["team", "spotlight", "interactive", "leadership", "framer-motion", "tabs"],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/avatars/avatar-01.webp",
+    "/media/avatars/avatar-02.webp",
+    "/media/avatars/avatar-03.webp",
+    "/media/avatars/avatar-04.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Leadership\"",
+      "description": "Small uppercase label above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Meet the people shaping the product\"",
+      "description": "Primary section title."
+    },
+    {
+      "name": "members",
+      "type": "TeamSpotlightMember[]",
+      "defaultValue": "DEFAULT_MEMBERS",
+      "description": "Leadership profiles rendered in the spotlight panel and selector tabs."
+    },
+    {
+      "name": "defaultMemberId",
+      "type": "string",
+      "defaultValue": "\"sp-1\"",
+      "description": "Initially spotlighted member ID."
+    }
+  ],
+  "usageSnippet": "import { TeamSpotlightGrid } from \"@/registry/components/team-spotlight-grid\";\n\nexport default function Demo() {\n  return <TeamSpotlightGrid />;\n}",
+  "seo": {
+    "title": "Interactive Team Spotlight Grid — Tenon UI",
+    "description": "Interactive React and Tailwind v4 leadership team showcase with animated spotlight panel, member quotes, focus tags, and selectable portrait selector tabs.",
+    "keywords": ["team spotlight", "interactive team grid", "leadership showcase", "framer motion tabs", "tailwind team"]
+  },
+  "relatedSlugs": ["team-grid-default", "team-agent-cards", "team-portrait-marquee", "testimonial-portrait-slider"],
+  "promptSpec": {
+    "purpose": "Give key leadership profiles editorial depth with a large quote, biography, and focus tags without rendering a wall of dense text cards.",
+    "visualMood": "Refined executive showcase combining a calm bordered spotlight frame with compact interactive thumbnail tabs below.",
+    "layoutStructure": "Max-w-6xl top 12-column spotlight card (4 cols 4:5 portrait, 8 cols role/location/quote/bio/tags) above a 2/4-column tablist selector row.",
+    "typographyAndColor": "Semantic tokens with brand-tinted active border, left-bordered blockquote rule, and monospace focus area pills.",
+    "motionSpec": "AnimatePresence mode=wait fade/y transition (0.25s ease-out) swapping spotlight member details; honors prefers-reduced-motion.",
+    "responsiveBehavior": "Stacks portrait above copy on mobile and renders selector tabs in a 2×2 grid below sm breakpoint.",
+    "adaptationNotes": "Use empty alt on thumbnail selector images when the adjacent name text already identifies the person to keep screen readers concise.",
+    "customizationHooks": [
+      "Add keyboard Left/Right navigation on the role=tablist selector bar",
+      "Include LinkedIn or X link icons beside the Full profile link",
+      "Auto-cycle spotlight members with pause-on-interaction"
+    ]
+  }
+}

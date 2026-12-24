@@ -1,0 +1,42 @@
+{
+  "slug": "not-found-split-links",
+  "title": "Split Directory Recovery 404 Page",
+  "exportName": "NotFoundSplitLinks",
+  "description": "High-utility 404 page pairing concise left-aligned messaging with a four-row bordered directory of helpful destinations.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": ["404", "split", "directory", "links", "navigation", "ssr"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "heading", "type": "string", "defaultValue": "\"We couldn't find that route\"", "description": "Left column heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"Here are four popular...\"", "description": "Supporting recovery explanation." },
+    { "name": "homeHref", "type": "string", "defaultValue": "\"/\"", "description": "Destination URL for the homepage recovery link." },
+    { "name": "links", "type": "QuickRecoveryLink[]", "defaultValue": "DEFAULT_LINKS", "description": "Array of quick destination rows." }
+  ],
+  "usageSnippet": "import { NotFoundSplitLinks } from \"@/registry/components/not-found-split-links\";\n\nexport default function NotFound() {\n  return <NotFoundSplitLinks />;\n}",
+  "seo": {
+    "title": "Split Directory Recovery 404 Page — Tenon UI",
+    "description": "Practical React and Tailwind CSS v4 404 page featuring a divided list of popular site destinations to keep visitors engaged.",
+    "keywords": ["404 recovery links", "split not found page", "tailwind docs 404", "useful error page", "nextjs not-found"]
+  },
+  "relatedSlugs": ["not-found-simple", "not-found-isometric", "services-numbered-rows", "not-found-cable-crew"],
+  "promptSpec": {
+    "purpose": "Reduce bounce rate on broken documentation and marketing URLs by surfacing top destinations right beside the error notice.",
+    "visualMood": "Clean developer docs recovery layout with crisp hairline dividers and balanced icon tiles.",
+    "layoutStructure": "12-column grid: 5-column error intro and homepage link; 7-column rounded card containing divided clickable destination rows.",
+    "typographyAndColor": "Semantic tokens, mono 404 badge, brand icon accents, subtle hover background tint.",
+    "motionSpec": "Static Server Component with subtle diagonal arrow nudge on hover.",
+    "responsiveBehavior": "Stacks directory card cleanly beneath error summary below lg breakpoint.",
+    "adaptationNotes": "Explicit icon union switch preserves strict tree-shaking across bundlers.",
+    "customizationHooks": ["Add live search input inside left column", "Pass dynamic popular pages from analytics", "Swap anchors for next/link"]
+  }
+}

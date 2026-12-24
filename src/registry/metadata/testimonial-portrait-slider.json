@@ -1,0 +1,100 @@
+{
+  "slug": "testimonial-portrait-slider",
+  "title": "Portrait Strip Testimonial Slider",
+  "exportName": "TestimonialPortraitSlider",
+  "description": "Horizontal portrait strip where clicking any leader smoothly animates a shared active ring and spotlights their full quote, company logo, and measurable impact.",
+  "category": "testimonials",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "testimonials",
+    "portrait-strip",
+    "interactive",
+    "framer-motion",
+    "layout-id",
+    "impact-metrics",
+    "dark-mode"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/avatars/avatar-01.webp",
+    "/media/avatars/avatar-04.webp",
+    "/media/avatars/avatar-06.webp",
+    "/media/avatars/avatar-09.webp",
+    "/media/avatars/avatar-13.webp",
+    "/media/avatars/avatar-16.webp",
+    "/media/logos/cairn.svg",
+    "/media/logos/pebble.svg",
+    "/media/logos/trellis.svg",
+    "/media/logos/quarry.svg",
+    "/media/logos/kestrel.svg",
+    "/media/logos/northwind.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Voices across our customers\"",
+      "description": "Short uppercase kicker label above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Click a leader to read their story\"",
+      "description": "Primary section heading."
+    },
+    {
+      "name": "customers",
+      "type": "PortraitCustomer[]",
+      "defaultValue": "6 customer leaders",
+      "description": "Selectable list of customer portraits, quotes, logos, and headline metrics."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional Tailwind classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { TestimonialPortraitSlider } from \"@/components/testimonial-portrait-slider\";\n\nexport function LeadershipVoices() {\n  return <TestimonialPortraitSlider heading=\"Meet the teams building with us\" />;\n}",
+  "seo": {
+    "title": "Portrait Strip Testimonial Slider – React UI | Tenon UI",
+    "description": "Interactive portrait strip where selecting a customer smoothly spotlights their full quote, company logo, and measurable impact using Framer Motion layouts.",
+    "keywords": [
+      "portrait strip testimonials",
+      "interactive avatar quote switcher",
+      "framer motion layoutId tabs",
+      "customer impact spotlight",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "testimonial-image-slider",
+    "testimonial-spotlight-reel",
+    "testimonial-story-deck"
+  ],
+  "promptSpec": {
+    "purpose": "Invite visitors to browse multiple customer leaders interactively without crowding the page with six full-length quote blocks at once.",
+    "visualMood": "Tactile, human, and editorial—muted monochrome portraits wake into crisp full color when spotlighted beneath a shared sliding outline.",
+    "layoutStructure": "Heading row above a 6-up accessible tablist portrait strip (scrollable horizontal snap strip on mobile). Directly below sits a 12-column rounded spotlight card pairing the quote and logo (8 cols) with a measured impact callout tile (4 cols).",
+    "typographyAndColor": "Uses semantic tokens (bg-card, bg-muted/40, border-border, border-foreground, text-foreground, text-muted-foreground, text-brand) with tabular numerals on metrics.",
+    "motionSpec": "Framer Motion layoutId animates the active frame smoothly between portrait tabs, while AnimatePresence mode='wait' transitions the quote and impact panel vertically. Honors useReducedMotion.",
+    "responsiveBehavior": "Converts the 6-column portrait strip into a horizontal snap-scrolling carousel on mobile screens and a 3x2 grid on small tablets while stacking the impact tile cleanly below the quote.",
+    "adaptationNotes": "Use consistent portrait crops with object-top so eyes sit along a balanced horizontal line. Pass 4–6 entries to preserve comfortable column widths on desktop.",
+    "customizationHooks": [
+      "Turn off grayscale filters on inactive portraits if vibrant team photography is preferred.",
+      "Swap the impact tile's ArrowUpRight icon into an interactive case-study link.",
+      "Customize border-2 border-foreground on layoutId ring to border-brand for branded focus."
+    ]
+  }
+}

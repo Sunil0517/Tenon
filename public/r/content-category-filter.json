@@ -1,0 +1,105 @@
+{
+  "slug": "content-category-filter",
+  "title": "Searchable Category Filter Grid",
+  "exportName": "ContentCategoryFilter",
+  "description": "Client-side filterable article and resource grid with category pills, live keyword search, animated transitions, and empty-state reset.",
+  "category": "content-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "filter",
+    "search",
+    "articles",
+    "grid",
+    "interactive",
+    "framer-motion"
+  ],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/articles/article-01.webp",
+    "/media/articles/article-02.webp",
+    "/media/articles/article-03.webp",
+    "/media/articles/article-04.webp",
+    "/media/articles/article-05.webp",
+    "/media/articles/article-06.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Library & Notes\"",
+      "description": "Uppercase eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Browse essays by discipline\"",
+      "description": "Section display heading."
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "defaultValue": "\"Filter our field notes...\"",
+      "description": "Short guidance copy."
+    },
+    {
+      "name": "items",
+      "type": "FilterableArticleItem[]",
+      "defaultValue": "DEFAULT_ITEMS",
+      "description": "Array of articles or resources filtered client-side by category and search text."
+    },
+    {
+      "name": "searchPlaceholder",
+      "type": "string",
+      "defaultValue": "\"Search titles or topics...\"",
+      "description": "Placeholder text inside the live search input."
+    }
+  ],
+  "usageSnippet": "import { ContentCategoryFilter } from \"@/registry/components/content-category-filter\";\n\nexport default function Demo() {\n  return <ContentCategoryFilter />;\n}",
+  "seo": {
+    "title": "Searchable Category Filter Grid — Tenon UI",
+    "description": "Interactive React and Tailwind v4 content grid with category filter pills, live search input, clear reset state, and smooth Framer Motion transitions.",
+    "keywords": [
+      "filterable article grid",
+      "category filter pills",
+      "search card grid",
+      "tailwind blog filter",
+      "framer motion grid"
+    ]
+  },
+  "relatedSlugs": [
+    "content-changelog-roadmap",
+    "portfolio-project-showcase",
+    "feature-marketplace-basic",
+    "content-agenda-tabs"
+  ],
+  "promptSpec": {
+    "purpose": "Let readers filter blog posts, guides, or resources instantaneously by topic pill and keyword query.",
+    "visualMood": "Clean editorial library with pill toggles, hairline search bar, crisp thumbnail cards, and zero clutter.",
+    "layoutStructure": "Max-w-6xl header, split filter toolbar (category pills left, search input right), responsive 3-column article card grid with empty-state reset view.",
+    "typographyAndColor": "Semantic tokens with primary-filled active pill, muted card excerpts, and crisp date/read-time metadata.",
+    "motionSpec": "AnimatePresence layout transitions smoothly filtering cards in/out while honoring useReducedMotion.",
+    "responsiveBehavior": "Stacks pills above full-width search bar on mobile; flows 1 → 2 → 3 columns cleanly across breakpoints.",
+    "adaptationNotes": "Sync selectedCategory and query with URLSearchParams if you want shareable filtered links.",
+    "customizationHooks": [
+      "Add sort dropdown (Newest / Shortest read)",
+      "Display result count beside search box",
+      "Connect items prop to MDX or CMS output"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useMemo, useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { ArrowUpRight, RotateCcw, Search, X } from \"lucide-react\";\n\nexport interface FilterableArticleItem {\n  id: string;\n  title: string;\n  excerpt: string;\n  category: string;\n  date: string;\n  readTime: string;\n  imageSrc: string;\n  imageAlt: string;\n  href: string;\n}\n\nexport interface ContentCategoryFilterProps {\n  eyebrow?: string;\n  heading?: string;\n  subtitle?: string;\n  items?: FilterableArticleItem[];\n  searchPlaceholder?: string;\n  className?: string;\n}\n\nconst DEFAULT_ITEMS: FilterableArticleItem[] = [\n  {\n    id: \"art-1\",\n    title: \"Designing multi-theme tokens that scale past one product\",\n    excerpt:\n      \"How semantic color roles eliminate drift across marketing pages, web apps, and embedded widgets.\",\n    category: \"Design Systems\",\n    date: \"Dec 12, 2026\",\n    readTime: \"6 min\",\n    imageSrc: \"/media/articles/article-01.webp\",\n    imageAlt: \"Clean studio desk displaying modular grid sketches\",\n    href: \"#article-1\",\n  },\n  {\n    id: \"art-2\",\n    title: \"Predicting Core Web Vitals regressions before merge\",\n    excerpt:\n      \"Automated checks that isolate layout shifts and oversized media bundles inside every pull request.\",\n    category: \"Engineering\",\n    date: \"Dec 04, 2026\",\n    readTime: \"8 min\",\n    imageSrc: \"/media/articles/article-02.webp\",\n    imageAlt: \"Architectural glass facade reflecting daylight geometry\",\n    href: \"#article-2\",\n  },\n  {\n    id: \"art-3\",\n    title: \"Structuring information architecture for growing docs sites\",\n    excerpt:\n      \"When flat navigation breaks down and how progressive grouping keeps search and browsing fast.\",\n    category: \"Architecture\",\n    date: \"Nov 22, 2026\",\n    readTime: \"5 min\",\n    imageSrc: \"/media/articles/article-03.webp\",\n    imageAlt: \"Minimalist wooden workspace with organized notebooks\",\n    href: \"#article-3\",\n  },\n  {\n    id: \"art-4\",\n    title: \"Writing interface microcopy people actually trust\",\n    excerpt:\n      \"Practical patterns for empty states, billing notices, and error recovery that calm frustrated readers.\",\n    category: \"Strategy\",\n    date: \"Nov 15, 2026\",\n    readTime: \"4 min\",\n    imageSrc: \"/media/articles/article-04.webp\",\n    imageAlt: \"Editorial print layout resting on a textured stone table\",\n    href: \"#article-4\",\n  },\n  {\n    id: \"art-5\",\n    title: \"Accessible motion recipes with Framer Motion\",\n    excerpt:\n      \"Balancing tactile feedback and crisp transitions while honoring reduced-motion preferences everywhere.\",\n    category: \"Engineering\",\n    date: \"Nov 03, 2026\",\n    readTime: \"7 min\",\n    imageSrc: \"/media/articles/article-05.webp\",\n    imageAlt: \"Soft studio lighting across sculpted concrete curves\",\n    href: \"#article-5\",\n  },\n  {\n    id: \"art-6\",\n    title: \"Auditing contrast across nested card surfaces\",\n    excerpt:\n      \"A field checklist for checking borders, secondary labels, and interactive states in dark mode.\",\n    category: \"Design Systems\",\n    date: \"Oct 21, 2026\",\n    readTime: \"5 min\",\n    imageSrc: \"/media/articles/article-06.webp\",\n    imageAlt: \"Balanced monochrome interior shadow study\",\n    href: \"#article-6\",\n  },\n];\n\nconst EASE_OUT = [0.22, 1, 0.36, 1] as const;\n\nexport function ContentCategoryFilter({\n  eyebrow = \"Library & Notes\",\n  heading = \"Browse essays by discipline\",\n  subtitle = \"Filter our field notes across systems, architecture, engineering, and product strategy.\",\n  items = DEFAULT_ITEMS,\n  searchPlaceholder = \"Search titles or topics...\",\n  className = \"\",\n}: ContentCategoryFilterProps) {\n  const prefersReduced = useReducedMotion() ?? false;\n  const [selectedCategory, setSelectedCategory] = useState<string>(\"All\");\n  const [query, setQuery] = useState<string>(\"\");\n\n  const categories = useMemo(() => {\n    const unique = Array.from(new Set(items.map((item) => item.category)));\n    return [\"All\", ...unique];\n  }, [items]);\n\n  const filteredItems = useMemo(() => {\n    const normalized = query.trim().toLowerCase();\n    return items.filter((item) => {\n      const matchesCat =\n        selectedCategory === \"All\" || item.category === selectedCategory;\n      const matchesQuery =\n        normalized.length === 0 ||\n        item.title.toLowerCase().includes(normalized) ||\n        item.excerpt.toLowerCase().includes(normalized) ||\n        item.category.toLowerCase().includes(normalized);\n      return matchesCat && matchesQuery;\n    });\n  }, [items, query, selectedCategory]);\n\n  const resetFilters = () => {\n    setSelectedCategory(\"All\");\n    setQuery(\"\");\n  };\n\n  return (\n    <section\n      className={`w-full bg-background py-20 text-foreground sm:py-24 ${className}`}\n      aria-labelledby=\"category-filter-heading\"\n    >\n      <div className=\"mx-auto max-w-6xl px-6 sm:px-8\">\n        <div className=\"max-w-2xl\">\n          <p className=\"font-mono text-xs uppercase tracking-[0.18em] text-brand\">\n            {eyebrow}\n          </p>\n          <h2\n            id=\"category-filter-heading\"\n            className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\"\n          >\n            {heading}\n          </h2>\n          <p className=\"mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base\">\n            {subtitle}\n          </p>\n        </div>\n\n        <div className=\"mt-10 flex flex-col gap-4 border-b border-border pb-6 lg:flex-row lg:items-center lg:justify-between\">\n          <div\n            className=\"flex flex-wrap items-center gap-2\"\n            role=\"group\"\n            aria-label=\"Filter by category\"\n          >\n            {categories.map((category) => {\n              const active = category === selectedCategory;\n              return (\n                <button\n                  key={category}\n                  type=\"button\"\n                  aria-pressed={active}\n                  onClick={() => setSelectedCategory(category)}\n                  className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm ${\n                    active\n                      ? \"border-primary bg-primary text-primary-foreground\"\n                      : \"border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground\"\n                  }`}\n                >\n                  {category}\n                </button>\n              );\n            })}\n          </div>\n\n          <div className=\"relative w-full lg:max-w-xs\">\n            <Search\n              className=\"pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground\"\n              aria-hidden=\"true\"\n            />\n            <input\n              type=\"search\"\n              value={query}\n              onChange={(e) => setQuery(e.target.value)}\n              placeholder={searchPlaceholder}\n              aria-label=\"Search articles\"\n              className=\"w-full rounded-lg border border-input bg-card py-2 pl-9 pr-9 text-sm text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/25\"\n            />\n            {query.length > 0 && (\n              <button\n                type=\"button\"\n                onClick={() => setQuery(\"\")}\n                aria-label=\"Clear search\"\n                className=\"absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-muted-foreground transition-colors hover:text-foreground\"\n              >\n                <X className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n              </button>\n            )}\n          </div>\n        </div>\n\n        <div className=\"mt-5 flex items-center justify-between text-xs text-muted-foreground\">\n          <span className=\"font-mono tabular-nums\">\n            Showing {filteredItems.length} of {items.length} entries\n          </span>\n          {(selectedCategory !== \"All\" || query.length > 0) && (\n            <button\n              type=\"button\"\n              onClick={resetFilters}\n              className=\"inline-flex items-center gap-1.5 font-medium text-foreground underline-offset-4 hover:underline\"\n            >\n              <RotateCcw className=\"h-3 w-3\" aria-hidden=\"true\" />\n              Reset filters\n            </button>\n          )}\n        </div>\n\n        {filteredItems.length > 0 ? (\n          <motion.div\n            layout={!prefersReduced}\n            className=\"mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3\"\n          >\n            <AnimatePresence mode=\"popLayout\">\n              {filteredItems.map((item) => (\n                <motion.article\n                  key={item.id}\n                  layout={!prefersReduced}\n                  initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.96 }}\n                  animate={{ opacity: 1, scale: 1 }}\n                  exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}\n                  transition={{ duration: prefersReduced ? 0 : 0.25, ease: EASE_OUT }}\n                  className=\"group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-foreground/25\"\n                >\n                  <div className=\"relative aspect-[16/10] overflow-hidden bg-muted\">\n                    <img\n                      src={item.imageSrc}\n                      alt={item.imageAlt}\n                      className=\"h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]\"\n                    />\n                  </div>\n                  <div className=\"flex flex-1 flex-col p-5\">\n                    <div className=\"flex items-center justify-between gap-2 text-xs text-muted-foreground\">\n                      <span className=\"rounded-md bg-secondary px-2 py-0.5 font-mono text-[11px] font-medium text-secondary-foreground\">\n                        {item.category}\n                      </span>\n                      <span className=\"font-mono tabular-nums\">{item.readTime}</span>\n                    </div>\n                    <h3 className=\"mt-3.5 text-lg font-semibold leading-snug tracking-tight text-card-foreground\">\n                      <a\n                        href={item.href}\n                        className=\"inline-flex items-start justify-between gap-2 hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n                      >\n                        <span>{item.title}</span>\n                        <ArrowUpRight\n                          className=\"mt-1 h-4 w-4 shrink-0 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100\"\n                          aria-hidden=\"true\"\n                        />\n                      </a>\n                    </h3>\n                    <p className=\"mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground\">\n                      {item.excerpt}\n                    </p>\n                    <p className=\"mt-5 border-t border-border/70 pt-3 font-mono text-[11px] text-muted-foreground\">\n                      {item.date}\n                    </p>\n                  </div>\n                </motion.article>\n              ))}\n            </AnimatePresence>\n          </motion.div>\n        ) : (\n          <motion.div\n            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 8 }}\n            animate={{ opacity: 1, y: 0 }}\n            className=\"mt-10 flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card/60 px-6 py-16 text-center\"\n          >\n            <Search\n              className=\"h-8 w-8 text-muted-foreground/70\"\n              aria-hidden=\"true\"\n            />\n            <h3 className=\"mt-4 text-base font-semibold text-foreground\">\n              No matching articles found\n            </h3>\n            <p className=\"mt-1.5 max-w-sm text-sm text-muted-foreground\">\n              Try a broader search term or switch back to all categories to explore the full archive.\n            </p>\n            <button\n              type=\"button\"\n              onClick={resetFilters}\n              className=\"mt-5 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n            >\n              <RotateCcw className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n              Show all articles\n            </button>\n          </motion.div>\n        )}\n      </div>\n    </section>\n  );\n}\n\nexport default ContentCategoryFilter;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

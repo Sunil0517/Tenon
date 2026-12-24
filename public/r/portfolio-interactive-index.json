@@ -1,0 +1,94 @@
+{
+  "slug": "portfolio-interactive-index",
+  "title": "Swiss Interactive Project Index",
+  "exportName": "PortfolioInteractiveIndex",
+  "description": "Clean Swiss-style ledger table where hovering any project row smoothly glides a spring-physics floating preview plate beside the cursor.",
+  "category": "portfolios-galleries",
+  "family": "Dynamic & Media",
+  "tags": [
+    "portfolio",
+    "index",
+    "hover-preview",
+    "swiss",
+    "interactive",
+    "framer-motion"
+  ],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/portfolios/portfolio-01.webp",
+    "/media/portfolios/portfolio-03.webp",
+    "/media/portfolios/portfolio-05.webp",
+    "/media/portfolios/portfolio-07.webp",
+    "/media/portfolios/portfolio-09.webp",
+    "/media/portfolios/portfolio-11.webp",
+    "/media/heroes/hero-02.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Project Index\"",
+      "description": "Uppercase eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Complete archive ledger.\"",
+      "description": "Main index title."
+    },
+    {
+      "name": "items",
+      "type": "ProjectIndexEntry[]",
+      "defaultValue": "DEFAULT_ENTRIES",
+      "description": "Tabular archive rows with client, discipline, year, summary, and preview image."
+    }
+  ],
+  "usageSnippet": "import { PortfolioInteractiveIndex } from \"@/registry/components/portfolio-interactive-index\";\n\nexport default function Demo() {\n  return <PortfolioInteractiveIndex />;\n}",
+  "seo": {
+    "title": "Swiss Interactive Project Index — Tenon UI",
+    "description": "Minimal Swiss-ruled React and Tailwind v4 project index table with a spring-animated floating image preview tracking hovered rows on desktop and accordion mobile.",
+    "keywords": [
+      "interactive project index",
+      "hover image preview list",
+      "swiss portfolio table",
+      "framer motion cursor preview",
+      "tailwind archive"
+    ]
+  },
+  "relatedSlugs": [
+    "team-full-width-vertical",
+    "portfolio-staggered-works",
+    "portfolio-featured-project",
+    "faq-display-accordion"
+  ],
+  "promptSpec": {
+    "purpose": "Display a deep archive of 7–30 projects compactly while revealing rich visual thumbnails instantaneously on hover.",
+    "visualMood": "Timeless Swiss typography ledger with razor-thin horizontal rules, tabular indices, and a floating rounded preview plate.",
+    "layoutStructure": "Max-w-6xl header over hairline-divided project rows inside a relative container holding a clamped pointer-tracking floating preview card (desktop).",
+    "typographyAndColor": "Semantic tokens with subtle row hover wash, monospace index/year columns, and disciplined discipline badges.",
+    "motionSpec": "useMotionValue + useSpring (stiffness 260, damping 28) tracking cursor coordinates inside container bounds plus AnimatePresence preview fade; honors useReducedMotion.",
+    "responsiveBehavior": "Switches smoothly from floating hover preview on md+ to expandable inline accordion thumbnail cards on mobile.",
+    "adaptationNotes": "Clamping previewX/previewY inside container rect prevents edge clipping near the right or bottom row.",
+    "customizationHooks": [
+      "Add discipline filter pills above the table",
+      "Sort rows by Year or Alphabetical",
+      "Link each row to a full dynamic case-study page"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState, useRef, useCallback, type MouseEvent } from \"react\";\nimport {\n  motion,\n  useMotionValue,\n  useSpring,\n  useReducedMotion,\n  AnimatePresence,\n} from \"framer-motion\";\nimport { ArrowUpRight } from \"lucide-react\";\n\nexport interface ProjectIndexEntry {\n  id: string;\n  index: string;\n  title: string;\n  discipline: string;\n  client: string;\n  year: string;\n  summary: string;\n  image: string;\n  alt: string;\n  href?: string;\n}\n\nexport interface PortfolioInteractiveIndexProps {\n  eyebrow?: string;\n  heading?: string;\n  items?: ProjectIndexEntry[];\n  className?: string;\n}\n\nconst DEFAULT_ENTRIES: ProjectIndexEntry[] = [\n  {\n    id: \"kanso-optics\",\n    index: \"01\",\n    title: \"Kanso Optical Pavilion\",\n    discipline: \"Spatial\",\n    client: \"Kanso Optics\",\n    year: \"2026\",\n    summary: \"Architectural showroom and diffused daylight optics archive.\",\n    image: \"/media/portfolios/portfolio-01.webp\",\n    alt: \"Kanso Optical Pavilion preview plate\",\n  },\n  {\n    id: \"calder-kiln\",\n    index: \"02\",\n    title: \"Calder Kiln Series\",\n    discipline: \"Art Direction\",\n    client: \"Calder Glass\",\n    year: \"2026\",\n    summary: \"Still-life catalog documenting hand-blown borosilicate forms.\",\n    image: \"/media/portfolios/portfolio-03.webp\",\n    alt: \"Calder Kiln Series preview plate\",\n  },\n  {\n    id: \"marrow-archive\",\n    index: \"03\",\n    title: \"Marrow Vessel Archive\",\n    discipline: \"Identity\",\n    client: \"Marrow Ceramics\",\n    year: \"2025\",\n    summary: \"Minimal packaging system and numbered ceramic edition books.\",\n    image: \"/media/portfolios/portfolio-05.webp\",\n    alt: \"Marrow Vessel Archive preview plate\",\n  },\n  {\n    id: \"quarry-monolith\",\n    index: \"04\",\n    title: \"Quarry Basalt Study\",\n    discipline: \"Material\",\n    client: \"Quarry Stoneworks\",\n    year: \"2025\",\n    summary: \"Surface specimen taxonomy and architectural specification guide.\",\n    image: \"/media/portfolios/portfolio-07.webp\",\n    alt: \"Quarry Basalt Study preview plate\",\n  },\n  {\n    id: \"kestrel-lens\",\n    index: \"05\",\n    title: \"Kestrel Rangefinder 09\",\n    discipline: \"Industrial\",\n    client: \"Kestrel Camera\",\n    year: \"2025\",\n    summary: \"Compact anodized body styling and precision dial typography.\",\n    image: \"/media/portfolios/portfolio-09.webp\",\n    alt: \"Kestrel Rangefinder 09 preview plate\",\n  },\n  {\n    id: \"sable-synth\",\n    index: \"06\",\n    title: \"Sable Modular Field\",\n    discipline: \"Hardware\",\n    client: \"Sable Instruments\",\n    year: \"2024\",\n    summary: \"Tactile aluminum control matrix for portable sound synthesis.\",\n    image: \"/media/portfolios/portfolio-11.webp\",\n    alt: \"Sable Modular Field preview plate\",\n  },\n  {\n    id: \"lumen-foundry\",\n    index: \"07\",\n    title: \"Lumen Type Specimen\",\n    discipline: \"Editorial\",\n    client: \"Lumen Foundry\",\n    year: \"2024\",\n    summary: \"Swiss-ruled specimen edition showcasing neo-grotesk weight axes.\",\n    image: \"/media/heroes/hero-02.webp\",\n    alt: \"Lumen Type Specimen preview plate\",\n  },\n];\n\nconst EASE_OUT = [0.22, 1, 0.36, 1] as const;\n\nexport function PortfolioInteractiveIndex({\n  eyebrow = \"Project Index\",\n  heading = \"Complete archive ledger.\",\n  items = DEFAULT_ENTRIES,\n  className = \"\",\n}: PortfolioInteractiveIndexProps) {\n  const shouldReduceMotion = useReducedMotion() ?? false;\n  const listRef = useRef<HTMLDivElement>(null);\n\n  const [hoveredId, setHoveredId] = useState<string | null>(null);\n  const [expandedId, setExpandedId] = useState<string | null>(items[0]?.id ?? null);\n\n  const rawX = useMotionValue(0);\n  const rawY = useMotionValue(0);\n  const previewX = useSpring(rawX, { stiffness: 260, damping: 28, mass: 0.5 });\n  const previewY = useSpring(rawY, { stiffness: 260, damping: 28, mass: 0.5 });\n\n  const handleMouseMove = useCallback(\n    (event: MouseEvent<HTMLDivElement>) => {\n      const rect = listRef.current?.getBoundingClientRect();\n      if (!rect) return;\n      const offsetX = event.clientX - rect.left + 28;\n      const offsetY = event.clientY - rect.top - 96;\n      const clampedX = Math.max(0, Math.min(rect.width - 280, offsetX));\n      const clampedY = Math.max(-24, Math.min(rect.height - 190, offsetY));\n      rawX.set(clampedX);\n      rawY.set(clampedY);\n    },\n    [rawX, rawY]\n  );\n\n  const activeEntry = items.find((item) => item.id === hoveredId) ?? null;\n\n  return (\n    <section\n      className={`w-full bg-background text-foreground py-16 md:py-24 px-5 sm:px-8 lg:px-12 ${className}`}\n    >\n      <div className=\"mx-auto max-w-6xl\">\n        <div className=\"flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b border-border pb-6\">\n          <div>\n            <p className=\"text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground\">\n              {eyebrow}\n            </p>\n            <h2 className=\"mt-2.5 text-3xl sm:text-4xl font-semibold tracking-tight text-foreground\">\n              {heading}\n            </h2>\n          </div>\n          <p className=\"text-xs font-medium text-muted-foreground tabular-nums\">\n            {String(items.length).padStart(2, \"0\")} Indexed Works · 2024–2026\n          </p>\n        </div>\n\n        {/* Column headers */}\n        <div\n          aria-hidden=\"true\"\n          className=\"hidden md:grid grid-cols-12 gap-4 border-b border-border py-3 text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground\"\n        >\n          <span className=\"col-span-1\">No.</span>\n          <span className=\"col-span-5\">Project</span>\n          <span className=\"col-span-2\">Discipline</span>\n          <span className=\"col-span-2\">Client</span>\n          <span className=\"col-span-2 text-right\">Year</span>\n        </div>\n\n        {/* Interactive Swiss rows + floating plate container */}\n        <div\n          ref={listRef}\n          onMouseMove={handleMouseMove}\n          onMouseLeave={() => setHoveredId(null)}\n          className=\"relative divide-y divide-border border-b border-border\"\n        >\n          {items.map((item) => {\n            const isHovered = hoveredId === item.id;\n            const isExpanded = expandedId === item.id;\n\n            return (\n              <div key={item.id} className=\"group\">\n                <button\n                  type=\"button\"\n                  onMouseEnter={() => setHoveredId(item.id)}\n                  onFocus={() => setHoveredId(item.id)}\n                  onBlur={() => setHoveredId((prev) => (prev === item.id ? null : prev))}\n                  onClick={() =>\n                    setExpandedId((prev) => (prev === item.id ? null : item.id))\n                  }\n                  aria-expanded={isExpanded}\n                  className=\"grid w-full grid-cols-12 items-center gap-3 md:gap-4 py-5 text-left transition-colors hover:bg-muted/45 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring px-2 -mx-2 rounded-lg\"\n                >\n                  <span className=\"col-span-2 md:col-span-1 text-xs font-medium text-muted-foreground tabular-nums\">\n                    {item.index}\n                  </span>\n\n                  <span className=\"col-span-8 md:col-span-5 flex items-center gap-3 min-w-0\">\n                    <span\n                      className={`truncate text-base sm:text-lg font-medium tracking-tight transition-transform duration-200 ${\n                        isHovered && !shouldReduceMotion ? \"translate-x-1\" : \"\"\n                      } text-foreground`}\n                    >\n                      {item.title}\n                    </span>\n                  </span>\n\n                  <span className=\"hidden md:flex col-span-2\">\n                    <span className=\"inline-flex items-center rounded-full border border-border bg-card px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground transition-colors group-hover:border-foreground/30 group-hover:text-foreground\">\n                      {item.discipline}\n                    </span>\n                  </span>\n\n                  <span className=\"hidden md:block col-span-2 truncate text-sm text-muted-foreground\">\n                    {item.client}\n                  </span>\n\n                  <span className=\"col-span-2 flex items-center justify-end gap-2 text-sm text-muted-foreground tabular-nums\">\n                    <span>{item.year}</span>\n                    <ArrowUpRight\n                      className={`h-4 w-4 transition-all duration-200 ${\n                        isHovered\n                          ? \"opacity-100 text-foreground translate-x-0.5 -translate-y-0.5\"\n                          : \"opacity-35\"\n                      }`}\n                      aria-hidden=\"true\"\n                    />\n                  </span>\n                </button>\n\n                {/* Mobile & tablet inline preview accordion */}\n                <AnimatePresence initial={false}>\n                  {isExpanded && (\n                    <motion.div\n                      initial={shouldReduceMotion ? false : { opacity: 0, height: 0 }}\n                      animate={{ opacity: 1, height: \"auto\" }}\n                      exit={shouldReduceMotion ? undefined : { opacity: 0, height: 0 }}\n                      transition={{ duration: 0.28, ease: EASE_OUT }}\n                      className=\"overflow-hidden lg:hidden\"\n                    >\n                      <div className=\"mb-5 grid grid-cols-1 sm:grid-cols-12 gap-4 rounded-xl border border-border bg-card p-3\">\n                        <div className=\"sm:col-span-5 aspect-[16/10] overflow-hidden rounded-lg bg-muted\">\n                          <img\n                            src={item.image}\n                            alt={item.alt}\n                            loading=\"lazy\"\n                            className=\"h-full w-full object-cover\"\n                          />\n                        </div>\n                        <div className=\"sm:col-span-7 flex flex-col justify-between gap-2 py-1\">\n                          <div>\n                            <span className=\"inline-flex rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11px] font-medium text-foreground\">\n                              {item.discipline}\n                            </span>\n                            <p className=\"mt-2 text-sm leading-relaxed text-muted-foreground\">\n                              {item.summary}\n                            </p>\n                          </div>\n                          <p className=\"text-xs text-muted-foreground tabular-nums\">\n                            Client: {item.client} · {item.year}\n                          </p>\n                        </div>\n                      </div>\n                    </motion.div>\n                  )}\n                </AnimatePresence>\n              </div>\n            );\n          })}\n\n          {/* Desktop floating preview plate */}\n          <AnimatePresence>\n            {activeEntry && (\n              <motion.div\n                key=\"floating-plate\"\n                aria-hidden=\"true\"\n                initial={\n                  shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.92 }\n                }\n                animate={{ opacity: 1, scale: 1 }}\n                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}\n                transition={{ duration: 0.2, ease: EASE_OUT }}\n                style={{\n                  x: shouldReduceMotion ? rawX : previewX,\n                  y: shouldReduceMotion ? rawY : previewY,\n                }}\n                className=\"pointer-events-none absolute top-0 left-0 z-20 hidden lg:block w-[270px] overflow-hidden rounded-xl border border-border bg-card p-2 shadow-2xl\"\n              >\n                <div className=\"aspect-[16/11] w-full overflow-hidden rounded-lg bg-muted\">\n                  <img\n                    src={activeEntry.image}\n                    alt=\"\"\n                    className=\"h-full w-full object-cover\"\n                  />\n                </div>\n                <div className=\"mt-2 flex items-center justify-between gap-2 px-1 pb-0.5\">\n                  <span className=\"rounded-full bg-accent px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-accent-foreground\">\n                    {activeEntry.discipline}\n                  </span>\n                  <span className=\"text-[11px] text-muted-foreground tabular-nums\">\n                    {activeEntry.index} / {activeEntry.year}\n                  </span>\n                </div>\n              </motion.div>\n            )}\n          </AnimatePresence>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default PortfolioInteractiveIndex;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

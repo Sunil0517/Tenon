@@ -1,0 +1,84 @@
+{
+  "slug": "cookie-consent-pill",
+  "title": "Floating Cookie Consent Pill Bar",
+  "exportName": "CookieConsentPill",
+  "description": "Ultra-minimal frosted pill cookie prompt designed for indie apps and developer sites that want polite, unobtrusive consent.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": [
+    "cookie",
+    "pill",
+    "compact",
+    "minimal",
+    "floating",
+    "privacy"
+  ],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "defaultValue": "\"Cookies keep analytics anonymous.\"",
+      "description": "Short inline message."
+    },
+    {
+      "name": "acceptLabel",
+      "type": "string",
+      "defaultValue": "\"Allow\"",
+      "description": "Confirm button text."
+    },
+    {
+      "name": "declineLabel",
+      "type": "string",
+      "defaultValue": "\"Decline\"",
+      "description": "Reject button text."
+    }
+  ],
+  "usageSnippet": "import { CookieConsentPill } from \"@/registry/components/cookie-consent-pill\";\n\nexport default function Demo() {\n  return <CookieConsentPill />;\n}",
+  "seo": {
+    "title": "Floating Cookie Consent Pill Bar — Tenon UI",
+    "description": "Compact frosted floating pill cookie banner built in React and Tailwind CSS v4 with inline Undo feedback and dark mode.",
+    "keywords": [
+      "cookie pill banner",
+      "compact cookie prompt",
+      "minimal gdpr ui",
+      "tailwind floating pill",
+      "nextjs privacy"
+    ]
+  },
+  "relatedSlugs": [
+    "cookie-consent-card",
+    "cookie-consent-classic",
+    "cookie-consent-privacy-center",
+    "header-capsule"
+  ],
+  "promptSpec": {
+    "purpose": "Present a tasteful, space-saving cookie consent control that avoids obscuring landing page heroes.",
+    "visualMood": "Modern translucent floating capsule matching capsule navbars and command bars.",
+    "layoutStructure": "Centered bottom rounded-full pill combining cookie icon, one-line copy, ghost Decline, and primary Allow buttons.",
+    "typographyAndColor": "Semantic frosted card tokens with subtle backdrop blur and emerald confirmation state.",
+    "motionSpec": "Crisp CSS hover states and instant inline status swap.",
+    "responsiveBehavior": "Wraps gracefully if label exceeds viewport width on small phones.",
+    "adaptationNotes": "Mount with fixed bottom-5 left-1/2 -translate-x-1/2 z-50 when integrating globally.",
+    "customizationHooks": [
+      "Auto-dismiss pill 2 seconds after selection",
+      "Add inline info link to privacy policy",
+      "Sync state with localStorage"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState } from \"react\";\nimport { Cookie, Check } from \"lucide-react\";\n\nexport interface CookieConsentPillProps {\n  label?: string;\n  acceptLabel?: string;\n  declineLabel?: string;\n}\n\nexport function CookieConsentPill({\n  label = \"Cookies keep analytics anonymous.\",\n  acceptLabel = \"Allow\",\n  declineLabel = \"Decline\",\n}: CookieConsentPillProps) {\n  const [status, setStatus] = useState<\"idle\" | \"allowed\" | \"declined\">(\"idle\");\n\n  return (\n    <section className=\"relative flex min-h-[280px] w-full items-end justify-center overflow-hidden rounded-2xl border border-border bg-muted/30 p-6 text-foreground\">\n      <div className=\"pointer-events-none absolute inset-0 space-y-4 p-8 opacity-35\" aria-hidden=\"true\">\n        <div className=\"h-4 w-36 rounded-full bg-border\" />\n        <div className=\"h-9 w-2/3 max-w-md rounded-xl bg-border/80\" />\n        <div className=\"h-3 w-4/5 max-w-lg rounded-full bg-border/60\" />\n      </div>\n\n      <div\n        role=\"region\"\n        aria-label=\"Compact cookie notice\"\n        className=\"relative z-10 flex flex-wrap items-center justify-center gap-3 rounded-full border border-border bg-card/95 py-2 pr-2 pl-4 shadow-xl backdrop-blur-md\"\n      >\n        {status === \"idle\" ? (\n          <>\n            <span className=\"inline-flex items-center gap-2 text-xs font-medium text-card-foreground sm:text-sm\">\n              <Cookie className=\"h-4 w-4 text-brand\" aria-hidden=\"true\" />\n              {label}\n            </span>\n            <div className=\"flex items-center gap-1.5\">\n              <button\n                type=\"button\"\n                onClick={() => setStatus(\"declined\")}\n                className=\"rounded-full px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground\"\n              >\n                {declineLabel}\n              </button>\n              <button\n                type=\"button\"\n                onClick={() => setStatus(\"allowed\")}\n                className=\"rounded-full bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90\"\n              >\n                {acceptLabel}\n              </button>\n            </div>\n          </>\n        ) : (\n          <div className=\"flex items-center gap-3 pr-2 text-xs font-medium text-card-foreground sm:text-sm\">\n            <Check className=\"h-4 w-4 text-emerald-500\" aria-hidden=\"true\" />\n            <span>\n              {status === \"allowed\" ? \"Analytics enabled\" : \"Essential cookies only\"}\n            </span>\n            <button\n              type=\"button\"\n              onClick={() => setStatus(\"idle\")}\n              className=\"text-xs text-brand underline underline-offset-4\"\n            >\n              Undo\n            </button>\n          </div>\n        )}\n      </div>\n    </section>\n  );\n}\n\nexport default CookieConsentPill;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

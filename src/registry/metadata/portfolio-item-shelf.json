@@ -1,0 +1,48 @@
+{
+  "slug": "portfolio-item-shelf",
+  "title": "Angled Case Study Item Shelf",
+  "exportName": "PortfolioItemShelf",
+  "description": "Horizontal scrollable shelf of case-study cards with prev/next buttons, subtle hover leveling, and an Escape-dismissible quick-inspect drawer.",
+  "category": "portfolios-galleries",
+  "family": "Dynamic & Media",
+  "tags": ["portfolio", "shelf", "horizontal-scroll", "modal", "interactive", "framer-motion"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/portfolios/portfolio-02.webp",
+    "/media/portfolios/portfolio-05.webp",
+    "/media/portfolios/portfolio-08.webp",
+    "/media/portfolios/portfolio-11.webp",
+    "/media/articles/article-01.webp",
+    "/media/articles/article-02.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Curated Shelf\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Case studies ready to inspect.\"", "description": "Primary section heading." },
+    { "name": "items", "type": "ShelfCaseItem[]", "defaultValue": "DEFAULT_ITEMS", "description": "Case-study cards displaying summary, deliverables, client, year, and image." }
+  ],
+  "usageSnippet": "import { PortfolioItemShelf } from \"@/registry/components/portfolio-item-shelf\";\n\nexport default function Demo() {\n  return <PortfolioItemShelf />;\n}",
+  "seo": {
+    "title": "Angled Case Study Item Shelf — Tenon UI",
+    "description": "Scrollable React and Tailwind v4 portfolio shelf with prev/next scroll controls, subtle angled hover cards, and an accessible Escape-dismissible detail modal.",
+    "keywords": ["case study shelf", "horizontal portfolio scroll", "quick inspect modal", "tailwind shelf", "framer motion modal"]
+  },
+  "relatedSlugs": ["portfolio-focus-reel", "portfolio-masonry-lightbox", "feature-card-carousel", "portfolio-project-showcase"],
+  "promptSpec": {
+    "purpose": "Offer a browsable shelf of compact case studies where visitors can quickly peek at deliverables without leaving the current page.",
+    "visualMood": "Curated design library shelf combining clean scroll snap cards, gentle resting tilt, and a crisp modal inspect sheet.",
+    "layoutStructure": "Max-w-6xl header with prev/next circular buttons above a horizontal scroll-snap container opening an AnimatePresence inspect modal on click.",
+    "typographyAndColor": "Semantic tokens with subtle card borders, discipline tags, and structured deliverable pills inside the modal.",
+    "motionSpec": "Smooth scrollBy stepping, subtle CSS hover tilt leveling, and Escape-dismissible modal transition locking body scroll; honors useReducedMotion.",
+    "responsiveBehavior": "Supports native touch horizontal swipe on mobile and button navigation on desktop.",
+    "adaptationNotes": "Clean pattern for e-commerce lookbooks, design archives, or product template pickers.",
+    "customizationHooks": ["Replace inspect modal with right-hand slide-over sheet", "Add category filter pills above the shelf", "Wire live external demo link inside modal footer"]
+  }
+}

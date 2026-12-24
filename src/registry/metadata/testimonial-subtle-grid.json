@@ -1,0 +1,91 @@
+{
+  "slug": "testimonial-subtle-grid",
+  "title": "Subtle Borderless Quote Grid",
+  "exportName": "TestimonialSubtleGrid",
+  "description": "Ultra-minimal borderless masonry-feel testimonial grid rendered as a Server Component with quiet typography, top hairline ticks, and generous editorial whitespace.",
+  "category": "testimonials",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "testimonials",
+    "minimal",
+    "borderless",
+    "masonry",
+    "editorial",
+    "server-component",
+    "dark-mode"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/avatars/avatar-02.webp",
+    "/media/avatars/avatar-05.webp",
+    "/media/avatars/avatar-07.webp",
+    "/media/avatars/avatar-10.webp",
+    "/media/avatars/avatar-13.webp",
+    "/media/avatars/avatar-14.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Kind words\"",
+      "description": "Quiet uppercase label rendered above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Quietly trusted by thoughtful teams\"",
+      "description": "Main editorial section heading."
+    },
+    {
+      "name": "quotes",
+      "type": "SubtleQuote[]",
+      "defaultValue": "6 varied-length quotes",
+      "description": "Array of quotes distributed naturally across CSS masonry columns."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional Tailwind classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { TestimonialSubtleGrid } from \"@/components/testimonial-subtle-grid\";\n\nexport function EditorialProof() {\n  return <TestimonialSubtleGrid eyebrow=\"Customer notes\" heading=\"Built for teams who value restraint\" />;\n}",
+  "seo": {
+    "title": "Subtle Borderless Quote Grid – React & Tailwind | Tenon UI",
+    "description": "Minimal borderless masonry-style testimonial grid featuring quiet typography, generous whitespace, varied quote lengths, and clean dark mode token support.",
+    "keywords": [
+      "minimal testimonial grid",
+      "borderless masonry quotes",
+      "editorial quote wall react",
+      "tailwind quiet testimonials",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "testimonial-centered",
+    "testimonial-side-by-side",
+    "testimonial-grid"
+  ],
+  "promptSpec": {
+    "purpose": "Display candid customer commentary with gallery-like restraint for design studios, developer tools, and calm editorial SaaS brands.",
+    "visualMood": "Airy, literary, and unhurried—zero card fills or drop shadows; single top hairline dividers create quiet structure across an organic masonry flow.",
+    "layoutStructure": "Left-aligned heading block above a CSS multi-column layout (columns-1 md:columns-2 lg:columns-3 gap-x-12). Each quote sits inside a break-inside-avoid figure with border-t and generous vertical rhythm.",
+    "typographyAndColor": "Uses bg-background, border-border, text-foreground/90, text-foreground, and text-muted-foreground. Intentionally monochrome with no loud accent icons.",
+    "motionSpec": "Static Server Component with zero client JavaScript and zero runtime dependencies.",
+    "responsiveBehavior": "Flows gracefully from 3 natural masonry columns on lg to 2 columns on md and a crisp single column stack on mobile without awkward empty gaps.",
+    "adaptationNotes": "Mix short 1-sentence remarks with longer 2–3 sentence reflections so column heights feel natural and editorial.",
+    "customizationHooks": [
+      "Add subtle text-brand hover accent on author names if linking to case studies.",
+      "Increase gap-x-12 to gap-x-16 for an even roomier broadsheet aesthetic.",
+      "Drop the avatar images for a pure typographic monograph look."
+    ]
+  }
+}

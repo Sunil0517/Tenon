@@ -1,0 +1,46 @@
+{
+  "slug": "article-cover-story",
+  "title": "Split Editorial Cover Story",
+  "exportName": "ArticleCoverStory",
+  "description": "Magazine-style 7/5 split lead article card featuring edge-to-edge photography, issue pill, author byline, and action button.",
+  "category": "articles-case-studies",
+  "family": "Dynamic & Media",
+  "tags": ["article", "cover-story", "editorial", "magazine", "featured", "blog"],
+  "featured": true,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/articles/article-01.webp",
+    "/media/avatars/avatar-02.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Issue 42 · Cover Story\"", "description": "Overlay pill label shown on the cover photo." },
+    { "name": "title", "type": "string", "defaultValue": "\"Building calm interfaces...\"", "description": "Primary article headline." },
+    { "name": "excerpt", "type": "string", "defaultValue": "\"When teams monitor dozens...\"", "description": "Short teaser paragraph." },
+    { "name": "authorName", "type": "string", "defaultValue": "\"Hannah Reyes\"", "description": "Byline author name." },
+    { "name": "readTime", "type": "string", "defaultValue": "\"11 min read\"", "description": "Estimated reading time label." }
+  ],
+  "usageSnippet": "import { ArticleCoverStory } from \"@/registry/components/article-cover-story\";\n\nexport default function Demo() {\n  return <ArticleCoverStory />;\n}",
+  "seo": {
+    "title": "Split Editorial Cover Story Card — Tenon UI",
+    "description": "Magazine-inspired split cover story layout for featured blog posts and essays, built with React Server Components and Tailwind CSS v4.",
+    "keywords": ["cover story layout", "featured blog post card", "editorial split ui", "tailwind magazine hero", "nextjs blog hero"]
+  },
+  "relatedSlugs": ["article-featured-grid", "article-author-related", "case-study-detail", "content-animated-split"],
+  "promptSpec": {
+    "purpose": "Spotlight the flagship article or release essay at the top of a blog, journal, or engineering publication.",
+    "visualMood": "Editorial magazine cover translated to crisp modern SaaS UI with generous border radius and balanced negative space.",
+    "layoutStructure": "12-column rounded-3xl card split 7 columns full-bleed photo with overlaid issue badge and 5 columns structured copy plus author footer.",
+    "typographyAndColor": "Semantic card surface, crisp tight display headline, muted metadata row, and high-contrast primary pill CTA.",
+    "motionSpec": "Subtle hover zoom on cover image and arrow nudge; Server Component friendly.",
+    "responsiveBehavior": "Stacks photo above copy below lg breakpoint; author and CTA stack cleanly below sm.",
+    "adaptationNotes": "Overlay pill uses frosted dark scrim for guaranteed readability over light or dark photography.",
+    "customizationHooks": ["Flip photo to right column on lg+", "Add reading progress or bookmark button", "Replace image with editorial illustration"]
+  }
+}

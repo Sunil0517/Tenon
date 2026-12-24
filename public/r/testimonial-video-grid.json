@@ -1,0 +1,108 @@
+{
+  "slug": "testimonial-video-grid",
+  "title": "Video Testimonial Grid & Modal",
+  "exportName": "TestimonialVideoGrid",
+  "description": "Three-column video testimonial grid pairing local editorial poster imagery, frosted play triggers, and duration badges with an accessible story preview modal.",
+  "category": "testimonials",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "testimonials",
+    "video-grid",
+    "modal",
+    "accessible",
+    "interactive",
+    "framer-motion",
+    "dark-mode"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/articles/article-01.webp",
+    "/media/articles/article-02.webp",
+    "/media/articles/article-03.webp",
+    "/media/avatars/avatar-04.webp",
+    "/media/avatars/avatar-09.webp",
+    "/media/avatars/avatar-15.webp",
+    "/media/logos/quarry.svg",
+    "/media/logos/halcyon.svg",
+    "/media/logos/meridian.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Customer films\"",
+      "description": "Short uppercase kicker label above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Watch how teams ship with clarity\"",
+      "description": "Primary section heading."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Short studio interviews covering migration milestones...\"",
+      "description": "Supporting description under the heading."
+    },
+    {
+      "name": "items",
+      "type": "VideoTestimonialItem[]",
+      "defaultValue": "3 local poster video stories",
+      "description": "Array of video poster cards with duration badges, speaker info, summary quote, and chapter highlights."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional Tailwind classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { TestimonialVideoGrid } from \"@/components/testimonial-video-grid\";\n\nexport function VideoProof() {\n  return <TestimonialVideoGrid eyebrow=\"Customer films\" />;\n}",
+  "seo": {
+    "title": "Video Testimonial Grid & Modal – React & Tailwind | Tenon UI",
+    "description": "Three-column video testimonial grid with local poster imagery, play buttons, duration badges, speaker cards, and an accessible transcript preview modal.",
+    "keywords": [
+      "video testimonial grid react",
+      "testimonial modal preview",
+      "tailwind video cards",
+      "accessible dialog testimonials",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "testimonial-spotlight-reel",
+    "testimonial-image-slider",
+    "testimonial-portrait-slider"
+  ],
+  "promptSpec": {
+    "purpose": "Present high-impact customer interview stories using crisp poster stills and an instant accessible preview modal without relying on third-party video embeds or slow iframes.",
+    "visualMood": "Cinematic, restrained, and crisp—editorial 4:3 photography sits beneath subtle bottom scrims, frosted play discs, and tabular duration pills.",
+    "layoutStructure": "Centered header above a 3-column poster grid. Clicking any card launches a centered modal dialog featuring a 16:9 poster banner, pull-quote, timestamped story chapters, and speaker/logo attribution.",
+    "typographyAndColor": "Uses bg-background, bg-card, bg-muted, border-border, text-foreground, text-muted-foreground, and text-brand. Monochrome logo marks invert cleanly in dark mode.",
+    "motionSpec": "Subtle hover scale on poster images; modal backdrop and card animate cleanly with AnimatePresence while respecting useReducedMotion. Supports Escape key dismissal and locks body scroll while open.",
+    "responsiveBehavior": "Stacks posters vertically below md and switches cleanly to a 3-up row on md+. Modal pads gracefully on small screens and constrains cleanly to max-w-2xl.",
+    "adaptationNotes": "To connect real video playback later, swap the modal's top 16:9 poster banner for a native <video controls> element or Mux/Cloudflare player while keeping the chapter outline intact.",
+    "customizationHooks": [
+      "Replace the simulated chapter preview header with a native HTML5 video player.",
+      "Swap aspect-[4/3] to aspect-[9/16] for vertical social-style customer clips.",
+      "Turn the chapter timestamps into interactive seek buttons when wiring a live player."
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { Play, Quote, X } from \"lucide-react\";\nimport { useEffect, useState } from \"react\";\n\nexport interface VideoTestimonialItem {\n  id: string;\n  title: string;\n  duration: string;\n  posterSrc: string;\n  avatarSrc: string;\n  logoSrc: string;\n  speaker: string;\n  role: string;\n  company: string;\n  summaryQuote: string;\n  highlights: { time: string; text: string }[];\n}\n\nexport interface TestimonialVideoGridProps {\n  eyebrow?: string;\n  heading?: string;\n  subheading?: string;\n  items?: VideoTestimonialItem[];\n  className?: string;\n}\n\nconst DEFAULT_ITEMS: VideoTestimonialItem[] = [\n  {\n    id: \"v1\",\n    title: \"Rebuilding our checkout in under two weeks\",\n    duration: \"02:14\",\n    posterSrc: \"/media/articles/article-01.webp\",\n    avatarSrc: \"/media/avatars/avatar-04.webp\",\n    logoSrc: \"/media/logos/quarry.svg\",\n    speaker: \"Caleb Donovan\",\n    role: \"VP of Engineering\",\n    company: \"Quarry\",\n    summaryQuote:\n      \"We moved our entire buyer journey off a brittle legacy theme and watched mobile checkout latency drop by more than 40% overnight.\",\n    highlights: [\n      {\n        time: \"00:22\",\n        text: \"Audit of our legacy component bundle and CSS cascade bottlenecks.\",\n      },\n      {\n        time: \"01:05\",\n        text: \"Mapping brand light and dark variables onto semantic Tailwind tokens.\",\n      },\n      {\n        time: \"01:48\",\n        text: \"Production rollout results: faster LCP and zero visual regressions.\",\n      },\n    ],\n  },\n  {\n    id: \"v2\",\n    title: \"How design and eng ship from one vocabulary\",\n    duration: \"01:48\",\n    posterSrc: \"/media/articles/article-02.webp\",\n    avatarSrc: \"/media/avatars/avatar-09.webp\",\n    logoSrc: \"/media/logos/halcyon.svg\",\n    speaker: \"Beatrice Silva\",\n    role: \"Director of Design Systems\",\n    company: \"Halcyon\",\n    summaryQuote:\n      \"Accessibility and dark-mode parity stopped being end-of-quarter cleanups. They are just built into every section we assemble.\",\n    highlights: [\n      {\n        time: \"00:18\",\n        text: \"Cutting design review back-and-forth across four distributed squads.\",\n      },\n      {\n        time: \"00:54\",\n        text: \"Keeping focus states and reduced-motion behavior consistent everywhere.\",\n      },\n      {\n        time: \"01:31\",\n        text: \"Measuring 99% adoption across marketing, docs, and web app surfaces.\",\n      },\n    ],\n  },\n  {\n    id: \"v3\",\n    title: \"Scaling enterprise launch pages globally\",\n    duration: \"03:05\",\n    posterSrc: \"/media/articles/article-03.webp\",\n    avatarSrc: \"/media/avatars/avatar-15.webp\",\n    logoSrc: \"/media/logos/meridian.svg\",\n    speaker: \"Youssef Mansour\",\n    role: \"Head of Web Experience\",\n    company: \"Meridian\",\n    summaryQuote:\n      \"Our regional teams launched six localized campaign hubs in one month with calm typography that holds up cleanly in every language.\",\n    highlights: [\n      {\n        time: \"00:36\",\n        text: \"Stress-testing headlines and quote cards with longer European strings.\",\n      },\n      {\n        time: \"01:42\",\n        text: \"Replacing external animation bloat with lean Server Components.\",\n      },\n      {\n        time: \"02:38\",\n        text: \"Doubling qualified enterprise demo submissions inside six weeks.\",\n      },\n    ],\n  },\n];\n\nexport function TestimonialVideoGrid({\n  eyebrow = \"Customer films\",\n  heading = \"Watch how teams ship with clarity\",\n  subheading = \"Short studio interviews covering migration milestones, measurable gains, and day-to-day craft.\",\n  items = DEFAULT_ITEMS,\n  className = \"\",\n}: TestimonialVideoGridProps) {\n  const [selected, setSelected] = useState<VideoTestimonialItem | null>(null);\n  const prefersReducedMotion = useReducedMotion();\n\n  useEffect(() => {\n    if (!selected) return;\n\n    const onKeyDown = (event: KeyboardEvent) => {\n      if (event.key === \"Escape\") {\n        setSelected(null);\n      }\n    };\n\n    const prevOverflow = document.body.style.overflow;\n    document.body.style.overflow = \"hidden\";\n    window.addEventListener(\"keydown\", onKeyDown);\n\n    return () => {\n      document.body.style.overflow = prevOverflow;\n      window.removeEventListener(\"keydown\", onKeyDown);\n    };\n  }, [selected]);\n\n  return (\n    <section\n      className={`bg-background py-20 sm:py-24 ${className}`}\n      aria-labelledby=\"video-grid-heading\"\n    >\n      <div className=\"mx-auto max-w-6xl px-6\">\n        <div className=\"mx-auto max-w-2xl text-center\">\n          <p className=\"text-xs font-medium uppercase tracking-[0.18em] text-brand\">\n            {eyebrow}\n          </p>\n          <h2\n            id=\"video-grid-heading\"\n            className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\"\n          >\n            {heading}\n          </h2>\n          <p className=\"mt-4 text-base leading-relaxed text-muted-foreground\">\n            {subheading}\n          </p>\n        </div>\n\n        <div className=\"mt-14 grid grid-cols-1 gap-6 md:grid-cols-3\">\n          {items.map((item) => (\n            <article key={item.id} className=\"group flex flex-col\">\n              <button\n                type=\"button\"\n                onClick={() => setSelected(item)}\n                aria-label={`Preview story from ${item.speaker} at ${item.company}: ${item.title}`}\n                className=\"relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-2xl border border-border bg-muted text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n              >\n                <img\n                  src={item.posterSrc}\n                  alt={item.title}\n                  className=\"h-full w-full object-cover transition-transform duration-500 group-hover:scale-105\"\n                />\n                <div\n                  className=\"absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10 transition-opacity duration-300 group-hover:from-black/80\"\n                  aria-hidden=\"true\"\n                />\n\n                {/* Duration Badge */}\n                <span className=\"absolute right-3.5 top-3.5 rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm tabular-nums\">\n                  {item.duration}\n                </span>\n\n                {/* Centered Play Trigger */}\n                <span className=\"absolute inset-0 flex items-center justify-center\">\n                  <span className=\"flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-white/20 text-white backdrop-blur-md transition-transform duration-300 group-hover:scale-110 group-hover:bg-white/30\">\n                    <Play\n                      className=\"ml-0.5 h-5 w-5 fill-current\"\n                      aria-hidden=\"true\"\n                    />\n                  </span>\n                </span>\n\n                {/* Bottom Title Overlay */}\n                <div className=\"absolute inset-x-0 bottom-0 p-4\">\n                  <p className=\"text-sm font-medium leading-snug text-white\">\n                    {item.title}\n                  </p>\n                </div>\n              </button>\n\n              <div className=\"mt-4 flex items-center justify-between gap-3 px-1\">\n                <div className=\"flex min-w-0 items-center gap-3\">\n                  <img\n                    src={item.avatarSrc}\n                    alt={item.speaker}\n                    className=\"h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-border\"\n                  />\n                  <div className=\"min-w-0\">\n                    <div className=\"truncate text-sm font-semibold text-foreground\">\n                      {item.speaker}\n                    </div>\n                    <div className=\"truncate text-xs text-muted-foreground\">\n                      {item.role}, {item.company}\n                    </div>\n                  </div>\n                </div>\n                <img\n                  src={item.logoSrc}\n                  alt={item.company}\n                  className=\"hidden h-4 w-auto shrink-0 opacity-70 dark:invert sm:block\"\n                />\n              </div>\n            </article>\n          ))}\n        </div>\n      </div>\n\n      {/* Accessible Preview Modal */}\n      <AnimatePresence>\n        {selected && (\n          <div\n            className=\"fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6\"\n            role=\"dialog\"\n            aria-modal=\"true\"\n            aria-labelledby=\"video-modal-title\"\n          >\n            <motion.div\n              initial={{ opacity: 0 }}\n              animate={{ opacity: 1 }}\n              exit={{ opacity: 0 }}\n              transition={{ duration: 0.2 }}\n              onClick={() => setSelected(null)}\n              className=\"absolute inset-0 bg-black/70 backdrop-blur-sm\"\n              aria-hidden=\"true\"\n            />\n\n            <motion.div\n              initial={\n                prefersReducedMotion\n                  ? { opacity: 1 }\n                  : { opacity: 0, scale: 0.96, y: 12 }\n              }\n              animate={{ opacity: 1, scale: 1, y: 0 }}\n              exit={\n                prefersReducedMotion\n                  ? { opacity: 0 }\n                  : { opacity: 0, scale: 0.96, y: 12 }\n              }\n              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}\n              className=\"relative z-10 w-full max-w-2xl overflow-hidden rounded-3xl border border-border bg-card shadow-2xl\"\n            >\n              {/* Modal Header Poster */}\n              <div className=\"relative aspect-[16/9] w-full overflow-hidden bg-muted\">\n                <img\n                  src={selected.posterSrc}\n                  alt={selected.title}\n                  className=\"h-full w-full object-cover\"\n                />\n                <div\n                  className=\"absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/20\"\n                  aria-hidden=\"true\"\n                />\n\n                <button\n                  type=\"button\"\n                  onClick={() => setSelected(null)}\n                  aria-label=\"Close preview modal\"\n                  className=\"absolute right-4 top-4 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/75 focus:outline-none focus-visible:ring-2 focus-visible:ring-white\"\n                >\n                  <X className=\"h-4 w-4\" aria-hidden=\"true\" />\n                </button>\n\n                <div className=\"absolute inset-x-0 bottom-0 p-6 text-white\">\n                  <span className=\"inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-medium backdrop-blur-sm tabular-nums\">\n                    Preview Reel &middot; {selected.duration}\n                  </span>\n                  <h3\n                    id=\"video-modal-title\"\n                    className=\"mt-2.5 text-xl font-semibold leading-tight sm:text-2xl\"\n                  >\n                    {selected.title}\n                  </h3>\n                </div>\n              </div>\n\n              {/* Story Summary & Chapter Highlights */}\n              <div className=\"p-6 sm:p-8\">\n                <div className=\"flex items-start gap-3\">\n                  <Quote\n                    className=\"mt-0.5 h-5 w-5 shrink-0 text-brand\"\n                    aria-hidden=\"true\"\n                  />\n                  <blockquote className=\"text-base leading-relaxed text-card-foreground\">\n                    {selected.summaryQuote}\n                  </blockquote>\n                </div>\n\n                <div className=\"mt-6 border-t border-border pt-5\">\n                  <p className=\"text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground\">\n                    Story chapters\n                  </p>\n                  <ul className=\"mt-3 space-y-2.5\">\n                    {selected.highlights.map((chapter) => (\n                      <li\n                        key={chapter.time}\n                        className=\"flex items-baseline gap-3 text-sm\"\n                      >\n                        <span className=\"shrink-0 font-mono text-xs text-brand tabular-nums\">\n                          {chapter.time}\n                        </span>\n                        <span className=\"text-muted-foreground\">\n                          {chapter.text}\n                        </span>\n                      </li>\n                    ))}\n                  </ul>\n                </div>\n\n                <div className=\"mt-6 flex items-center justify-between border-t border-border pt-5\">\n                  <div className=\"flex items-center gap-3\">\n                    <img\n                      src={selected.avatarSrc}\n                      alt={selected.speaker}\n                      className=\"h-10 w-10 rounded-full object-cover ring-1 ring-border\"\n                    />\n                    <div>\n                      <div className=\"text-sm font-semibold text-foreground\">\n                        {selected.speaker}\n                      </div>\n                      <div className=\"text-xs text-muted-foreground\">\n                        {selected.role}, {selected.company}\n                      </div>\n                    </div>\n                  </div>\n                  <img\n                    src={selected.logoSrc}\n                    alt={selected.company}\n                    className=\"h-5 w-auto opacity-80 dark:invert\"\n                  />\n                </div>\n              </div>\n            </motion.div>\n          </div>\n        )}\n      </AnimatePresence>\n    </section>\n  );\n}\n\nexport default TestimonialVideoGrid;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

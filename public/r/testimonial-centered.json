@@ -1,0 +1,113 @@
+{
+  "slug": "testimonial-centered",
+  "title": "Centered Editorial Testimonial",
+  "exportName": "TestimonialCentered",
+  "description": "Calm single featured editorial quote rendered as a zero-JS Server Component with an oversized quotation mark, centered avatar attribution, and minimal monochrome logo.",
+  "category": "testimonials",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "testimonials",
+    "editorial",
+    "centered",
+    "server-component",
+    "minimal",
+    "quote",
+    "dark-mode"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/avatars/avatar-10.webp",
+    "/media/logos/kestrel.svg"
+  ],
+  "props": [
+    {
+      "name": "quote",
+      "type": "string",
+      "defaultValue": "\"Switching our marketing and product interfaces...\"",
+      "description": "Primary featured endorsement quote displayed at large editorial scale."
+    },
+    {
+      "name": "author",
+      "type": "string",
+      "defaultValue": "\"Elena Kowalski\"",
+      "description": "Full name of the quoted customer."
+    },
+    {
+      "name": "role",
+      "type": "string",
+      "defaultValue": "\"VP of Design\"",
+      "description": "Job title of the quoted author."
+    },
+    {
+      "name": "company",
+      "type": "string",
+      "defaultValue": "\"Kestrel\"",
+      "description": "Organization name shown next to the author role."
+    },
+    {
+      "name": "avatarSrc",
+      "type": "string",
+      "defaultValue": "\"/media/avatars/avatar-10.webp\"",
+      "description": "Local image path for the speaker portrait."
+    },
+    {
+      "name": "logoSrc",
+      "type": "string",
+      "defaultValue": "\"/media/logos/kestrel.svg\"",
+      "description": "Local monochrome SVG wordmark displayed beneath the attribution."
+    },
+    {
+      "name": "logoAlt",
+      "type": "string",
+      "defaultValue": "\"Kestrel\"",
+      "description": "Accessible alt text for the company logo image."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional Tailwind classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { TestimonialCentered } from \"@/components/testimonial-centered\";\n\nexport function FlagshipQuote() {\n  return (\n    <TestimonialCentered\n      author=\"Elena Kowalski\"\n      role=\"VP of Design\"\n      company=\"Kestrel\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Centered Editorial Testimonial – React Component | Tenon UI",
+    "description": "Calm single featured testimonial section with oversized quotation mark, centered editorial copy, author avatar, and monochrome company logo for Tailwind CSS.",
+    "keywords": [
+      "centered testimonial react",
+      "editorial quote section",
+      "tailwind single testimonial",
+      "server component quote block",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "testimonial-side-by-side",
+    "testimonial-subtle-grid",
+    "testimonial-image-slider"
+  ],
+  "promptSpec": {
+    "purpose": "Anchor a landing page, pricing section, or case-study transition with one high-signal executive endorsement free of competing chrome.",
+    "visualMood": "Quiet, confident, and print-editorial—generous vertical breathing room lets typography and a single company mark carry the authority.",
+    "layoutStructure": "Single centered column constrained to max-w-3xl. Vertical stack: oversized subtle quotation glyph, balanced display blockquote, horizontal avatar + author lockup, and hairline-flanked company logo.",
+    "typographyAndColor": "Uses text-foreground for the quote (text-2xl/3xl font-medium tracking-tight), text-muted-foreground/25 for the decorative SVG quote mark, border-border for hairlines, and dark:invert on monochrome SVG logos.",
+    "motionSpec": "Static Server Component with zero client JavaScript; only a subtle opacity transition on logo hover.",
+    "responsiveBehavior": "Scales smoothly from compact mobile padding (py-24 text-2xl) to expansive desktop cadence (py-32 text-3xl) with text-balance preventing awkward orphan lines.",
+    "adaptationNotes": "Ideal directly beneath a hero or above a final CTA. Pair with dark-ink SVG wordmarks so automatic dark:invert keeps contrast balanced in both color schemes.",
+    "customizationHooks": [
+      "Swap the inline SVG quote mark color to text-brand/30 for subtle accent warmth.",
+      "Replace the logo lockup with a link wrapping the customer's full case study.",
+      "Adjust vertical padding (py-24 sm:py-32) to tighten transitions inside dense SaaS pages."
+    ]
+  },
+  "sourceCode": "export interface TestimonialCenteredProps {\n  quote?: string;\n  author?: string;\n  role?: string;\n  company?: string;\n  avatarSrc?: string;\n  logoSrc?: string;\n  logoAlt?: string;\n  className?: string;\n}\n\nexport function TestimonialCentered({\n  quote = \"Switching our marketing and product interfaces onto one disciplined component baseline saved months of visual drift. Our engineers ship faster, and every page finally reads like it came from the same studio.\",\n  author = \"Elena Kowalski\",\n  role = \"VP of Design\",\n  company = \"Kestrel\",\n  avatarSrc = \"/media/avatars/avatar-10.webp\",\n  logoSrc = \"/media/logos/kestrel.svg\",\n  logoAlt = \"Kestrel\",\n  className = \"\",\n}: TestimonialCenteredProps) {\n  return (\n    <section\n      className={`bg-background py-24 sm:py-32 ${className}`}\n      aria-label=\"Featured customer testimonial\"\n    >\n      <div className=\"mx-auto max-w-3xl px-6 text-center\">\n        <div\n          className=\"mb-8 flex justify-center text-muted-foreground/25 select-none\"\n          aria-hidden=\"true\"\n        >\n          <svg\n            width=\"52\"\n            height=\"40\"\n            viewBox=\"0 0 52 40\"\n            fill=\"currentColor\"\n            className=\"h-10 w-13\"\n          >\n            <path d=\"M13.2 40C5.9 40 0 34.4 0 26.1 0 15.2 7.6 5.9 20.3 0l2.8 5.2C14.7 9.4 10.7 14.3 10.1 19.6c1-.3 2.1-.5 3.3-.5 6.4 0 10.9 4.5 10.9 10.4 0 6.1-4.8 10.5-11.1 10.5Zm27.5 0c-7.3 0-13.2-5.6-13.2-13.9 0-10.9 7.6-20.2 20.3-26.1l2.8 5.2C42.2 9.4 38.2 14.3 37.6 19.6c1-.3 2.1-.5 3.3-.5 6.4 0 10.9 4.5 10.9 10.4 0 6.1-4.8 10.5-11.1 10.5Z\" />\n          </svg>\n        </div>\n\n        <figure>\n          <blockquote className=\"text-balance text-2xl font-medium leading-[1.45] tracking-tight text-foreground sm:text-3xl\">\n            {quote}\n          </blockquote>\n\n          <figcaption className=\"mt-10 flex flex-col items-center gap-6\">\n            <div className=\"flex items-center gap-3.5\">\n              <img\n                src={avatarSrc}\n                alt={author}\n                className=\"h-12 w-12 rounded-full object-cover ring-1 ring-border\"\n              />\n              <div className=\"text-left\">\n                <div className=\"text-sm font-semibold text-foreground\">\n                  {author}\n                </div>\n                <div className=\"text-sm text-muted-foreground\">\n                  {role}, {company}\n                </div>\n              </div>\n            </div>\n\n            <div className=\"flex items-center gap-5\">\n              <span className=\"h-px w-10 bg-border\" aria-hidden=\"true\" />\n              <img\n                src={logoSrc}\n                alt={logoAlt}\n                className=\"h-6 w-auto opacity-75 grayscale transition-opacity hover:opacity-100 dark:invert\"\n              />\n              <span className=\"h-px w-10 bg-border\" aria-hidden=\"true\" />\n            </div>\n          </figcaption>\n        </figure>\n      </div>\n    </section>\n  );\n}\n\nexport default TestimonialCentered;\n",
+  "installDependencies": []
+}

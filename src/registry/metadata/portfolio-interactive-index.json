@@ -1,0 +1,49 @@
+{
+  "slug": "portfolio-interactive-index",
+  "title": "Swiss Interactive Project Index",
+  "exportName": "PortfolioInteractiveIndex",
+  "description": "Clean Swiss-style ledger table where hovering any project row smoothly glides a spring-physics floating preview plate beside the cursor.",
+  "category": "portfolios-galleries",
+  "family": "Dynamic & Media",
+  "tags": ["portfolio", "index", "hover-preview", "swiss", "interactive", "framer-motion"],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/portfolios/portfolio-01.webp",
+    "/media/portfolios/portfolio-03.webp",
+    "/media/portfolios/portfolio-05.webp",
+    "/media/portfolios/portfolio-07.webp",
+    "/media/portfolios/portfolio-09.webp",
+    "/media/portfolios/portfolio-11.webp",
+    "/media/heroes/hero-02.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Project Index\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Complete archive ledger.\"", "description": "Main index title." },
+    { "name": "items", "type": "ProjectIndexEntry[]", "defaultValue": "DEFAULT_ENTRIES", "description": "Tabular archive rows with client, discipline, year, summary, and preview image." }
+  ],
+  "usageSnippet": "import { PortfolioInteractiveIndex } from \"@/registry/components/portfolio-interactive-index\";\n\nexport default function Demo() {\n  return <PortfolioInteractiveIndex />;\n}",
+  "seo": {
+    "title": "Swiss Interactive Project Index — Tenon UI",
+    "description": "Minimal Swiss-ruled React and Tailwind v4 project index table with a spring-animated floating image preview tracking hovered rows on desktop and accordion mobile.",
+    "keywords": ["interactive project index", "hover image preview list", "swiss portfolio table", "framer motion cursor preview", "tailwind archive"]
+  },
+  "relatedSlugs": ["team-full-width-vertical", "portfolio-staggered-works", "portfolio-featured-project", "faq-display-accordion"],
+  "promptSpec": {
+    "purpose": "Display a deep archive of 7–30 projects compactly while revealing rich visual thumbnails instantaneously on hover.",
+    "visualMood": "Timeless Swiss typography ledger with razor-thin horizontal rules, tabular indices, and a floating rounded preview plate.",
+    "layoutStructure": "Max-w-6xl header over hairline-divided project rows inside a relative container holding a clamped pointer-tracking floating preview card (desktop).",
+    "typographyAndColor": "Semantic tokens with subtle row hover wash, monospace index/year columns, and disciplined discipline badges.",
+    "motionSpec": "useMotionValue + useSpring (stiffness 260, damping 28) tracking cursor coordinates inside container bounds plus AnimatePresence preview fade; honors useReducedMotion.",
+    "responsiveBehavior": "Switches smoothly from floating hover preview on md+ to expandable inline accordion thumbnail cards on mobile.",
+    "adaptationNotes": "Clamping previewX/previewY inside container rect prevents edge clipping near the right or bottom row.",
+    "customizationHooks": ["Add discipline filter pills above the table", "Sort rows by Year or Alphabetical", "Link each row to a full dynamic case-study page"]
+  }
+}

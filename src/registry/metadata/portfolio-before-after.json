@@ -1,0 +1,49 @@
+{
+  "slug": "portfolio-before-after",
+  "title": "Before & After Comparison Slider",
+  "exportName": "PortfolioBeforeAfter",
+  "description": "Interactive draggable split-handle Before/After comparison slider with keyboard arrow accessibility and selectable study tabs.",
+  "category": "portfolios-galleries",
+  "family": "Dynamic & Media",
+  "tags": ["portfolio", "before-after", "comparison", "slider", "interactive", "framer-motion"],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/portfolios/portfolio-01.webp",
+    "/media/portfolios/portfolio-02.webp",
+    "/media/heroes/hero-studio-monolith.jpg",
+    "/media/heroes/hero-glass-prism.jpg",
+    "/media/portfolios/portfolio-05.webp",
+    "/media/portfolios/portfolio-06.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Visual Comparison\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Transformation in sharp relief.\"", "description": "Primary section title." },
+    { "name": "items", "type": "BeforeAfterComparison[]", "defaultValue": "DEFAULT_COMPARISONS", "description": "Comparison studies pairing before and after plate URLs with labels and summaries." },
+    { "name": "initialPosition", "type": "number", "defaultValue": "50", "description": "Starting horizontal divider percentage (0–100)." }
+  ],
+  "usageSnippet": "import { PortfolioBeforeAfter } from \"@/registry/components/portfolio-before-after\";\n\nexport default function Demo() {\n  return <PortfolioBeforeAfter initialPosition={50} />;\n}",
+  "seo": {
+    "title": "Before & After Comparison Slider — Tenon UI",
+    "description": "Interactive React and Tailwind v4 before-and-after image comparison slider with pointer dragging, keyboard arrows, reset button, and study switcher tabs.",
+    "keywords": ["before after slider", "image comparison react", "split slider tailwind", "draggable divider", "portfolio comparison"]
+  },
+  "relatedSlugs": ["portfolio-featured-project", "portfolio-masonry-lightbox", "feature-before-after-split-cards", "portfolio-project-showcase"],
+  "promptSpec": {
+    "purpose": "Demonstrate visual upgrades, retouching, architectural finishes, or redesigns side by side inside one tactile frame.",
+    "visualMood": "Precision studio inspection plate with sharp vertical hairline handle, subtle badge labels, and clean metadata bar.",
+    "layoutStructure": "Max-w-6xl header with study selector pills above a pointer-capture 16:10 comparison stage with clipped overlay and bottom client/year bar.",
+    "typographyAndColor": "Semantic tokens with high-contrast overlay badges and crisp circular drag handle with ArrowLeftRight icon.",
+    "motionSpec": "Direct pointer-capture drag + ArrowLeft/ArrowRight/Home/End stepping plus AnimatePresence crossfade when swapping studies; respects useReducedMotion.",
+    "responsiveBehavior": "Scales smoothly across touch and mouse viewports using pointer events and touch-none on the interactive divider.",
+    "adaptationNotes": "Set role=slider with aria-valuemin, aria-valuemax, and aria-valuenow for complete keyboard and screen-reader support.",
+    "customizationHooks": ["Add vertical comparison orientation toggle", "Label drag handle percentage readout", "Link each study tab to a full case study URL"]
+  }
+}

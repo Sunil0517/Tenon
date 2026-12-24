@@ -1,0 +1,118 @@
+{
+  "slug": "stats-interactive-chart",
+  "title": "Interactive Area Chart",
+  "exportName": "StatsInteractiveChart",
+  "description": "Pure SVG interactive revenue and performance area chart with animated 7D/30D/90D/1Y period switching, dashed prior-period baseline, hover crosshair tooltip, and tabular-nums KPI header.",
+  "category": "stats-metrics",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "chart",
+    "svg",
+    "interactive",
+    "revenue",
+    "kpi",
+    "tooltip",
+    "dark-mode"
+  ],
+  "featured": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Revenue Velocity\"",
+      "description": "Short uppercase category label rendered above the heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Compounding growth you can inspect down to the day\"",
+      "description": "Main section heading paired with the period switcher."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "Default copy",
+      "description": "Supporting subtitle explaining the reporting series."
+    },
+    {
+      "name": "periods",
+      "type": "ChartPeriodSeries[]",
+      "defaultValue": "4 sample periods (7D–1Y)",
+      "description": "Array of time-window series containing headline KPIs, deltas, and plotted points."
+    },
+    {
+      "name": "defaultPeriod",
+      "type": "ChartPeriodKey",
+      "defaultValue": "\"30D\"",
+      "description": "Initially selected reporting period tab."
+    },
+    {
+      "name": "unitPrefix",
+      "type": "string",
+      "defaultValue": "\"$\"",
+      "description": "Prefix prepended to axis ticks, active KPI header, and tooltip figures."
+    },
+    {
+      "name": "unitSuffix",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional suffix appended to formatted numeric values."
+    },
+    {
+      "name": "showComparison",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Toggle the dashed prior-period baseline curve and comparison dot."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { StatsInteractiveChart } from \"@/components/stats-interactive-chart\";\n\nexport function MetricsShowcase() {\n  return <StatsInteractiveChart defaultPeriod=\"30D\" unitPrefix=\"$\" showComparison />;\n}",
+  "seo": {
+    "title": "Interactive SVG Revenue Chart | Tenon UI",
+    "description": "Copy-paste React & Tailwind pure SVG interactive area chart with 7D/30D/90D/1Y tabs, hover crosshair tooltip, baseline curve, and dark mode.",
+    "keywords": [
+      "react svg area chart",
+      "interactive metrics chart",
+      "tailwind revenue chart",
+      "no recharts svg chart",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "stats-odometer-rows",
+    "stats-savings-calculator",
+    "stats-signal-board"
+  ],
+  "promptSpec": {
+    "purpose": "Present time-series revenue, usage, or throughput performance interactively without pulling in heavy charting libraries.",
+    "visualMood": "Analytical, crisp, and restrained—like a high-precision financial instrument built on hairline cards and cobalt signal strokes.",
+    "layoutStructure": "Max-w-6xl section with split header and pill tablist above a single bordered card divided into a tabular KPI header strip and a responsive pure SVG plot canvas with floating popover tooltip.",
+    "typographyAndColor": "Semantic Tailwind v4 tokens (bg-background, bg-card, border-border, text-foreground, text-muted-foreground, var(--brand)). All figures use tabular-nums; positive/negative deltas use emerald/destructive tint badges.",
+    "motionSpec": "Shared layoutId spring pill glides between period tabs, the SVG curve draws in via pathLength with cubic-out easing, and the area fades in cleanly. Instant state updates under prefers-reduced-motion.",
+    "responsiveBehavior": "Header and KPI rows stack vertically on mobile; the SVG scales cleanly with viewBox and touch-none pointer scrubbing across viewports from 375px to desktop.",
+    "adaptationNotes": "Swap unitPrefix/unitSuffix and pass your own ChartPeriodSeries array to plot API calls, active seats, conversion rates, or latency instead of revenue.",
+    "customizationHooks": [
+      "Replace DEFAULT_PERIODS with live API-fetched series for 7D, 30D, 90D, and 1Y windows.",
+      "Toggle showComparison off for minimalist single-series charts.",
+      "Bind unitPrefix and unitSuffix for currencies, percentages, or millisecond metrics.",
+      "Customize the SVG linearGradient stops to harmonize with your brand accent."
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "slug": "content-agenda-tabs",
+  "title": "Multi-Day Conference Agenda Tabs",
+  "exportName": "ContentAgendaTabs",
+  "description": "Interactive multi-day conference schedule with animated tab indicator, track badges, speaker rows, and keyboard arrow navigation.",
+  "category": "content-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["agenda", "schedule", "tabs", "event", "conference", "framer-motion"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Conference Schedule\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Three days of practical sessions\"", "description": "Section display title." },
+    { "name": "subtitle", "type": "string", "defaultValue": "\"Switch between daily tracks...\"", "description": "Short lead sentence." },
+    { "name": "days", "type": "AgendaDay[]", "defaultValue": "DEFAULT_DAYS", "description": "Ordered days containing session time slots, tracks, speakers, and rooms." },
+    { "name": "defaultDayId", "type": "string", "defaultValue": "first day id", "description": "Initial active schedule tab ID." }
+  ],
+  "usageSnippet": "import { ContentAgendaTabs } from \"@/registry/components/content-agenda-tabs\";\n\nexport default function Demo() {\n  return <ContentAgendaTabs />;\n}",
+  "seo": {
+    "title": "Multi-Day Conference Agenda Tabs — Tenon UI",
+    "description": "Interactive React and Tailwind v4 event schedule featuring animated day tabs, track badges, speaker metadata, room icons, and full keyboard arrow support.",
+    "keywords": ["conference agenda", "event schedule tabs", "tailwind timetable", "framer motion tabs", "speaker schedule"]
+  },
+  "relatedSlugs": ["content-weekly-timetable", "content-changelog-roadmap", "feature-capability-rail", "process-journey-rail"],
+  "promptSpec": {
+    "purpose": "Present multi-day event or summit schedules clearly with instant day switching and scannable session rows.",
+    "visualMood": "Structured editorial timetable with crisp time columns, subtle track pills, and smooth active tab choreography.",
+    "layoutStructure": "Header stack, accessible role=tablist day selector with shared layoutId indicator, and hairline-divided session rows.",
+    "typographyAndColor": "Semantic tokens with tabular-nums session times, brand active accents, and muted speaker/room metadata.",
+    "motionSpec": "layoutId spring tab indicator plus AnimatePresence day panel transitions; honors useReducedMotion.",
+    "responsiveBehavior": "Adapts multi-column desktop session rows into clean stacked cards on narrow mobile viewports.",
+    "adaptationNotes": "Supports keyboard arrow navigation across day tabs with scoped useId() IDs for safe multi-instance use.",
+    "customizationHooks": ["Add track filter pills inside each day panel", "Include Add-to-Calendar (.ics) download actions per row", "Highlight live/current sessions dynamically"]
+  }
+}

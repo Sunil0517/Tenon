@@ -1,0 +1,123 @@
+{
+  "slug": "hero-kinetic-matrix",
+  "title": "Kinetic Dot Matrix Hero",
+  "exportName": "HeroKineticMatrix",
+  "description": "Developer-focused centered hero set over an animated Canvas2D dot-matrix grid with shimmering wave highlights, pointer proximity glow, and copyable CLI command.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "matrix",
+    "canvas",
+    "developer",
+    "cli",
+    "dots",
+    "interactive"
+  ],
+  "featured": true,
+  "trending": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "badge",
+      "type": "string",
+      "defaultValue": "\"Buildforge Compute v3\"",
+      "description": "Leading pill label above the display heading."
+    },
+    {
+      "name": "headline",
+      "type": "string",
+      "defaultValue": "\"Deterministic builds running on a kinetic grid.\"",
+      "description": "Centered display headline."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Execute hermetic CI pipelines...\"",
+      "description": "Supporting developer-focused copy."
+    },
+    {
+      "name": "installCommand",
+      "type": "string",
+      "defaultValue": "\"npx buildforge@latest init\"",
+      "description": "One-click copyable CLI snippet displayed below the buttons."
+    },
+    {
+      "name": "primaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Launch workspace\"",
+      "description": "Primary action button label."
+    },
+    {
+      "name": "primaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#launch\"",
+      "description": "Primary button link destination."
+    },
+    {
+      "name": "secondaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Read benchmarks\"",
+      "description": "Secondary action button label."
+    },
+    {
+      "name": "secondaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#benchmarks\"",
+      "description": "Secondary button link destination."
+    },
+    {
+      "name": "metaItems",
+      "type": "Array<{ value: string; label: string }>",
+      "defaultValue": "[3 performance metrics]",
+      "description": "Monospace benchmark stats shown along the bottom divider."
+    }
+  ],
+  "usageSnippet": "import HeroKineticMatrix from \"@/registry/components/hero-kinetic-matrix\";\n\nexport default function Page() {\n  return <HeroKineticMatrix installCommand=\"npm create my-app@latest\" />;\n}",
+  "seo": {
+    "title": "Kinetic Dot Matrix Hero — Tenon UI",
+    "description": "Developer React and Tailwind CSS v4 hero overlaid on an animated Canvas2D dot-matrix grid with shimmering highlights, pointer reactivity, and CLI copy button.",
+    "keywords": [
+      "dot matrix hero",
+      "developer hero section",
+      "canvas grid background",
+      "cli install hero",
+      "animated matrix react"
+    ]
+  },
+  "relatedSlugs": [
+    "hero-kinetic-type",
+    "hero-globe-showcase",
+    "sparkles-background"
+  ],
+  "promptSpec": {
+    "purpose": "Give developer tools, CI platforms, and SDKs a crisp, energetic opening canvas with immediate CLI onboarding right above the fold.",
+    "visualMood": "Precision technical, sharp, atmospheric, and modern with subtle brand-tinted shimmer waves across a muted dot field.",
+    "layoutStructure": "Centered max-w-5xl stack (badge, large display title, copy, dual CTAs, copyable CLI pill, 3-column benchmark strip) layered above a full-bleed Canvas2D field with a soft center readability scrim.",
+    "typographyAndColor": "Heavy negative-tracked sans heading contrasted with monospace CLI pill and metric numerals; Canvas2D automatically syncs foreground and brand variables on theme changes.",
+    "motionSpec": "Diagonal sine shimmer wave across the 28px dot grid plus smooth pointer proximity radius brightening; pauses RAF animation automatically when prefers-reduced-motion is active.",
+    "responsiveBehavior": "Canvas resizes fluidly via ResizeObserver while benchmark stats collapse cleanly to a single column below sm.",
+    "adaptationNotes": "Change the CLI command string to your package manager snippet and swap benchmarks for latency, throughput, or bundle-size proofs.",
+    "customizationHooks": [
+      "Tune grid spacing (20px–36px) to control dot density and CPU draw cost",
+      "Swap pointer radius (170px) for tighter or broader cursor illumination",
+      "Replace the radial center scrim opacity for stronger or softer text contrast",
+      "Add package-manager tabs (npm / bun / pnpm) above the CLI copy pill"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport { ArrowRight, Check, Copy, Cpu } from \"lucide-react\";\n\nexport interface HeroKineticMatrixProps {\n  badge?: string;\n  headline?: string;\n  description?: string;\n  installCommand?: string;\n  primaryCtaLabel?: string;\n  primaryCtaHref?: string;\n  secondaryCtaLabel?: string;\n  secondaryCtaHref?: string;\n  metaItems?: Array<{ value: string; label: string }>;\n}\n\nexport function HeroKineticMatrix({\n  badge = \"Buildforge Compute v3\",\n  headline = \"Deterministic builds running on a kinetic grid.\",\n  description = \"Execute hermetic CI pipelines, remote cache shards, and preview sandboxes with sub-second cold starts across every pull request.\",\n  installCommand = \"npx buildforge@latest init\",\n  primaryCtaLabel = \"Launch workspace\",\n  primaryCtaHref = \"#launch\",\n  secondaryCtaLabel = \"Read benchmarks\",\n  secondaryCtaHref = \"#benchmarks\",\n  metaItems = [\n    { value: \"420ms\", label: \"Warm sandbox start\" },\n    { value: \"99.98%\", label: \"Cache hit reliability\" },\n    { value: \"38×\", label: \"Faster monorepo CI\" },\n  ],\n}: HeroKineticMatrixProps) {\n  const canvasRef = useRef<HTMLCanvasElement>(null);\n  const sectionRef = useRef<HTMLElement>(null);\n  const copyTimerRef = useRef<number | null>(null);\n  const [copied, setCopied] = useState(false);\n  const prefersReducedMotion = useReducedMotion();\n\n  useEffect(() => {\n    return () => {\n      if (copyTimerRef.current !== null) {\n        window.clearTimeout(copyTimerRef.current);\n      }\n    };\n  }, []);\n\n  const handleCopy = async () => {\n    try {\n      await navigator.clipboard.writeText(installCommand);\n      setCopied(true);\n      if (copyTimerRef.current !== null) {\n        window.clearTimeout(copyTimerRef.current);\n      }\n      copyTimerRef.current = window.setTimeout(() => setCopied(false), 1800);\n    } catch {\n      setCopied(false);\n    }\n  };\n\n  useEffect(() => {\n    const canvas = canvasRef.current;\n    const section = sectionRef.current;\n    if (!canvas || !section) return;\n\n    const ctx = canvas.getContext(\"2d\");\n    if (!ctx) return;\n\n    let rafId = 0;\n    let width = 800;\n    let height = 560;\n    let pointerX = -9999;\n    let pointerY = -9999;\n    let time = 0;\n\n    const readPalette = () => {\n      const styles = getComputedStyle(document.documentElement);\n      const isDark = document.documentElement.classList.contains(\"dark\");\n      return {\n        fg: styles.getPropertyValue(\"--foreground\").trim() || (isDark ? \"#f4f4f5\" : \"#0f1115\"),\n        brand: styles.getPropertyValue(\"--brand\").trim() || (isDark ? \"#6c8cff\" : \"#3b5bdb\"),\n      };\n    };\n\n    let palette = readPalette();\n\n    const resize = () => {\n      const rect = section.getBoundingClientRect();\n      width = Math.max(300, rect.width);\n      height = Math.max(360, rect.height);\n      const dpr = Math.min(window.devicePixelRatio || 1, 2);\n      canvas.width = Math.round(width * dpr);\n      canvas.height = Math.round(height * dpr);\n      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n    };\n\n    const draw = () => {\n      ctx.clearRect(0, 0, width, height);\n      const spacing = 28;\n      const cols = Math.ceil(width / spacing) + 1;\n      const rows = Math.ceil(height / spacing) + 1;\n      const cx = width * 0.5;\n      const cy = height * 0.45;\n      const maxDist = Math.hypot(width, height) * 0.6;\n\n      for (let r = 0; r < rows; r++) {\n        for (let c = 0; c < cols; c++) {\n          const x = c * spacing;\n          const y = r * spacing;\n\n          const centerDist = Math.hypot(x - cx, y - cy);\n          const vignette = Math.max(0, 1 - centerDist / maxDist);\n\n          const wave = Math.sin(c * 0.35 + r * 0.28 - time * 1.4);\n          const shimmer = Math.pow(Math.max(0, wave), 6);\n\n          const ptrDist = Math.hypot(x - pointerX, y - pointerY);\n          const ptrBoost = ptrDist < 170 ? (1 - ptrDist / 170) : 0;\n\n          const useBrand = shimmer > 0.45 || ptrBoost > 0.22;\n          const radius = 1.15 + shimmer * 1.3 + ptrBoost * 1.6;\n          const alpha = Math.min(\n            0.9,\n            (0.08 + shimmer * 0.42 + ptrBoost * 0.55) * (0.35 + vignette * 0.75)\n          );\n\n          ctx.globalAlpha = alpha;\n          ctx.fillStyle = useBrand ? palette.brand : palette.fg;\n          ctx.beginPath();\n          ctx.arc(x, y, radius, 0, Math.PI * 2);\n          ctx.fill();\n        }\n      }\n\n      ctx.globalAlpha = 1;\n    };\n\n    const tick = () => {\n      if (!prefersReducedMotion) {\n        time += 0.025;\n      }\n      draw();\n      if (!prefersReducedMotion) {\n        rafId = window.requestAnimationFrame(tick);\n      }\n    };\n\n    const onPointerMove = (e: PointerEvent) => {\n      const rect = section.getBoundingClientRect();\n      pointerX = e.clientX - rect.left;\n      pointerY = e.clientY - rect.top;\n    };\n\n    const onPointerLeave = () => {\n      pointerX = -9999;\n      pointerY = -9999;\n    };\n\n    resize();\n    draw();\n    if (!prefersReducedMotion) {\n      rafId = window.requestAnimationFrame(tick);\n    }\n\n    const resizeObserver = new ResizeObserver(() => {\n      resize();\n      draw();\n    });\n    resizeObserver.observe(section);\n\n    const themeObserver = new MutationObserver(() => {\n      palette = readPalette();\n      draw();\n    });\n    themeObserver.observe(document.documentElement, {\n      attributes: true,\n      attributeFilter: [\"class\"],\n    });\n\n    section.addEventListener(\"pointermove\", onPointerMove);\n    section.addEventListener(\"pointerleave\", onPointerLeave);\n\n    return () => {\n      window.cancelAnimationFrame(rafId);\n      resizeObserver.disconnect();\n      themeObserver.disconnect();\n      section.removeEventListener(\"pointermove\", onPointerMove);\n      section.removeEventListener(\"pointerleave\", onPointerLeave);\n    };\n  }, [prefersReducedMotion]);\n\n  return (\n    <section\n      ref={sectionRef}\n      className=\"relative w-full overflow-hidden bg-background text-foreground\"\n    >\n      <canvas\n        ref={canvasRef}\n        className=\"pointer-events-none absolute inset-0 h-full w-full\"\n        aria-hidden=\"true\"\n      />\n      <div\n        className=\"pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_48%,color-mix(in_srgb,var(--background)_88%,transparent),transparent_80%)]\"\n        aria-hidden=\"true\"\n      />\n\n      <div className=\"relative mx-auto max-w-5xl px-6 py-24 text-center sm:px-10 sm:py-32 lg:px-12\">\n        <motion.div\n          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}\n          animate={{ opacity: 1, y: 0 }}\n          transition={{ duration: 0.45 }}\n          className=\"inline-flex items-center gap-2 rounded-full border border-border bg-card/90 px-3.5 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur-sm\"\n        >\n          <Cpu className=\"h-3.5 w-3.5 text-brand\" aria-hidden=\"true\" />\n          <span>{badge}</span>\n        </motion.div>\n\n        <motion.h1\n          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}\n          animate={{ opacity: 1, y: 0 }}\n          transition={{ duration: 0.52, delay: 0.06 }}\n          className=\"mx-auto mt-7 max-w-4xl text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-foreground sm:text-6xl lg:text-[4.25rem]\"\n        >\n          {headline}\n        </motion.h1>\n\n        <motion.p\n          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}\n          animate={{ opacity: 1, y: 0 }}\n          transition={{ duration: 0.52, delay: 0.12 }}\n          className=\"mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg\"\n        >\n          {description}\n        </motion.p>\n\n        {/* Actions + CLI Pill */}\n        <div className=\"mt-9 flex flex-wrap items-center justify-center gap-3.5\">\n          <a\n            href={primaryCtaHref}\n            className=\"group inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90\"\n          >\n            {primaryCtaLabel}\n            <ArrowRight\n              className=\"h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5\"\n              aria-hidden=\"true\"\n            />\n          </a>\n          <a\n            href={secondaryCtaHref}\n            className=\"inline-flex items-center rounded-lg border border-border bg-card/90 px-6 py-3 text-sm font-medium text-foreground backdrop-blur-sm transition-colors hover:bg-muted\"\n          >\n            {secondaryCtaLabel}\n          </a>\n        </div>\n\n        <div className=\"mt-6 flex justify-center\">\n          <button\n            type=\"button\"\n            onClick={handleCopy}\n            className=\"inline-flex items-center gap-3 rounded-xl border border-border bg-card/95 px-4 py-2.5 font-mono text-xs text-foreground shadow-sm backdrop-blur-sm transition-colors hover:border-brand/50\"\n            aria-label={`Copy command ${installCommand}`}\n          >\n            <span className=\"select-none text-brand\">$</span>\n            <span>{installCommand}</span>\n            {copied ? (\n              <Check className=\"h-3.5 w-3.5 text-brand\" aria-hidden=\"true\" />\n            ) : (\n              <Copy className=\"h-3.5 w-3.5 text-muted-foreground\" aria-hidden=\"true\" />\n            )}\n          </button>\n        </div>\n\n        {/* Bottom Stats */}\n        <div className=\"mx-auto mt-14 grid max-w-3xl grid-cols-1 gap-6 border-t border-border/80 pt-8 sm:grid-cols-3\">\n          {metaItems.map((item) => (\n            <div key={item.label} className=\"flex flex-col items-center gap-1\">\n              <span className=\"font-mono text-2xl font-semibold tracking-tight text-foreground\">\n                {item.value}\n              </span>\n              <span className=\"text-xs text-muted-foreground\">{item.label}</span>\n            </div>\n          ))}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default HeroKineticMatrix;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

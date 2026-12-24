@@ -1,0 +1,116 @@
+{
+  "slug": "feature-curved-integration",
+  "title": "Curved Integration Diagram",
+  "exportName": "FeatureCurvedIntegration",
+  "description": "Feature showcase pairing headline and checklist with a curved SVG spoke diagram connecting five tool icons into a central core hub.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "integrations",
+    "svg",
+    "diagram",
+    "hub",
+    "animated",
+    "checklist"
+  ],
+  "featured": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Connected Stack\"",
+      "description": "Uppercase label rendered above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Plug directly into the tools your team trusts\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Keep source control, data warehouses...\"",
+      "description": "Introductory paragraph explaining the integration layer."
+    },
+    {
+      "name": "benefits",
+      "type": "string[]",
+      "defaultValue": "DEFAULT_BENEFITS",
+      "description": "List of short value points paired with checkmark icons."
+    },
+    {
+      "name": "hubLabel",
+      "type": "string",
+      "defaultValue": "\"Core Hub\"",
+      "description": "Title inside the central hub card."
+    },
+    {
+      "name": "hubSublabel",
+      "type": "string",
+      "defaultValue": "\"Unified event bus\"",
+      "description": "Secondary caption inside the central hub card."
+    },
+    {
+      "name": "nodes",
+      "type": "CurvedIntegrationNode[]",
+      "defaultValue": "DEFAULT_NODES",
+      "description": "Five tool nodes connected via curved SVG spokes into the core hub."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional CSS classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { FeatureCurvedIntegration } from \"@/registry/components/feature-curved-integration\";\n\nexport default function StackSection() {\n  return (\n    <FeatureCurvedIntegration\n      eyebrow=\"Integrations\"\n      hubLabel=\"Relay Core\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Curved SVG Integration Hub Feature Section",
+    "description": "Showcase connected tools using a curved SVG spoke diagram with animated signal paths, interactive hover states, and a concise feature checklist.",
+    "keywords": [
+      "curved svg integration diagram",
+      "hub and spoke feature section",
+      "animated svg connector react",
+      "framer motion integration ui",
+      "tailwind v4 integration section"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-integration-stack",
+    "feature-order-constellation",
+    "feature-marketplace-basic"
+  ],
+  "promptSpec": {
+    "purpose": "Illustrate how five external tools stream data into a single unified hub while presenting key integration guarantees in a scannable checklist.",
+    "visualMood": "Technical, calm, and trustworthy—flat card surfaces, hairline cubic Bézier curves, crisp Lucide icons, and animated indigo dash pulses.",
+    "layoutStructure": "Asymmetric 12-column split: 5 columns on the left hold eyebrow, heading, copy, checkmark list, and a live connector detail card; 7 columns on the right frame the SVG spoke diagram connecting 5 stacked left-side pills to a focal right-hand hub.",
+    "typographyAndColor": "Built strictly on semantic Tailwind v4 tokens (`bg-card`, `bg-background`, `border-border`, `text-brand`, `bg-accent`) with automatic `.dark` theme support and monospace micro-labels.",
+    "motionSpec": "Animated `strokeDashoffset` pulses travel continuously along each cubic Bézier path and accelerate on the hovered connector, while a soft halo breathes around the hub. All loops disable automatically under `useReducedMotion()`.",
+    "responsiveBehavior": "Stacks into a single column below `lg`. On narrow mobile widths, tool node labels collapse cleanly to crisp icon buttons so SVG spokes never crowd text.",
+    "adaptationNotes": "Pass exactly five items in `nodes` to align with the symmetric SVG Bézier curve coordinates. Avoid dynamic icon imports; provide static Lucide icon references.",
+    "customizationHooks": [
+      "Override `nodes` with product-specific connectors and static Lucide icons",
+      "Rename `hubLabel` and `hubSublabel` to match your platform name",
+      "Tune dash speed or switch `strokeDasharray` for denser pulse traffic",
+      "Swap `benefits` for compliance, SLA, or SDK highlights"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport * as React from \"react\";\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport {\n  Check,\n  Database,\n  GitBranch,\n  Layers,\n  MessageSquare,\n  Send,\n  ShieldCheck,\n} from \"lucide-react\";\nimport type { LucideIcon } from \"lucide-react\";\n\nexport interface CurvedIntegrationNode {\n  id: string;\n  label: string;\n  category: string;\n  detail: string;\n  icon: LucideIcon;\n}\n\nexport interface FeatureCurvedIntegrationProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  benefits?: string[];\n  hubLabel?: string;\n  hubSublabel?: string;\n  nodes?: CurvedIntegrationNode[];\n  className?: string;\n}\n\nconst DEFAULT_BENEFITS = [\n  \"Bi-directional sync with automatic conflict resolution\",\n  \"Signed webhooks with configurable retry backoff\",\n  \"Field-level mapping without writing cron scripts\",\n];\n\nconst DEFAULT_NODES: CurvedIntegrationNode[] = [\n  {\n    id: \"git\",\n    label: \"Repositories\",\n    category: \"Source\",\n    detail: \"Links commits, pull requests, and release tags to live features.\",\n    icon: GitBranch,\n  },\n  {\n    id: \"data\",\n    label: \"Warehouse\",\n    category: \"Storage\",\n    detail: \"Streams clean event rows into analytics tables every minute.\",\n    icon: Database,\n  },\n  {\n    id: \"chat\",\n    label: \"Team Chat\",\n    category: \"Alerts\",\n    detail: \"Routes approvals and incident summaries straight to active channels.\",\n    icon: MessageSquare,\n  },\n  {\n    id: \"mail\",\n    label: \"Lifecycle Mail\",\n    category: \"Messaging\",\n    detail: \"Triggers contextual onboarding updates from verified user events.\",\n    icon: Send,\n  },\n  {\n    id: \"auth\",\n    label: \"Identity Vault\",\n    category: \"Security\",\n    detail: \"Mirrors workspace groups and revokes access instantaneously.\",\n    icon: ShieldCheck,\n  },\n];\n\nconst SPOKE_PATHS = [\n  \"M 84 62 C 190 62, 224 205, 344 205\",\n  \"M 84 134 C 180 134, 224 205, 344 205\",\n  \"M 84 205 C 185 205, 240 205, 344 205\",\n  \"M 84 276 C 180 276, 224 205, 344 205\",\n  \"M 84 348 C 190 348, 224 205, 344 205\",\n];\n\nconst SPOKE_Y_PCT = [15.1, 32.7, 50, 67.3, 84.9];\n\nexport function FeatureCurvedIntegration({\n  eyebrow = \"Connected Stack\",\n  heading = \"Plug directly into the tools your team trusts\",\n  description = \"Keep source control, data warehouses, messaging, and identity aligned through a single resilient event hub—no brittle middleware required.\",\n  benefits = DEFAULT_BENEFITS,\n  hubLabel = \"Core Hub\",\n  hubSublabel = \"Unified event bus\",\n  nodes = DEFAULT_NODES,\n  className = \"\",\n}: FeatureCurvedIntegrationProps) {\n  const prefersReducedMotion = useReducedMotion();\n  const safeNodes = nodes.length >= 5 ? nodes.slice(0, 5) : DEFAULT_NODES;\n  const [hoveredId, setHoveredId] = React.useState<string>(safeNodes[2]?.id ?? \"chat\");\n\n  const activeNode = safeNodes.find((n) => n.id === hoveredId) ?? safeNodes[0];\n\n  return (\n    <section\n      className={`w-full bg-background py-20 text-foreground md:py-28 ${className}`.trim()}\n      aria-label={heading}\n    >\n      <div className=\"mx-auto max-w-6xl px-6\">\n        <div className=\"grid items-center gap-12 lg:grid-cols-12 lg:gap-16\">\n          {/* Left Narrative + Checklist */}\n          <div className=\"lg:col-span-5\">\n            <p className=\"mb-3 inline-flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-brand uppercase\">\n              {eyebrow}\n            </p>\n            <h2 className=\"text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\">\n              {heading}\n            </h2>\n            <p className=\"mt-4 text-base leading-relaxed text-muted-foreground\">\n              {description}\n            </p>\n\n            <ul className=\"mt-8 space-y-4\">\n              {benefits.map((item) => (\n                <li key={item} className=\"flex items-start gap-3\">\n                  <span className=\"mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-brand\">\n                    <Check className=\"h-3.5 w-3.5\" strokeWidth={2.4} aria-hidden=\"true\" />\n                  </span>\n                  <span className=\"text-sm leading-relaxed text-foreground sm:text-[15px]\">\n                    {item}\n                  </span>\n                </li>\n              ))}\n            </ul>\n\n            <div className=\"mt-8 rounded-xl border border-border bg-card p-4\">\n              <p className=\"font-mono text-[10px] font-semibold tracking-wider text-muted-foreground uppercase\">\n                Selected Connector · {activeNode.category}\n              </p>\n              <p className=\"mt-1 text-sm font-semibold text-foreground\">\n                {activeNode.label}\n              </p>\n              <p className=\"mt-1 text-sm text-muted-foreground\">{activeNode.detail}</p>\n            </div>\n          </div>\n\n          {/* Right Curved SVG Spoke Diagram */}\n          <div className=\"lg:col-span-7\">\n            <div className=\"relative rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-8\">\n              <div className=\"relative mx-auto h-[380px] w-full max-w-[520px] sm:h-[410px]\">\n                {/* SVG Curves */}\n                <svg\n                  viewBox=\"0 0 460 410\"\n                  preserveAspectRatio=\"none\"\n                  className=\"pointer-events-none absolute inset-0 h-full w-full\"\n                  aria-hidden=\"true\"\n                >\n                  {SPOKE_PATHS.map((d, index) => {\n                    const node = safeNodes[index];\n                    const isActive = node?.id === hoveredId;\n                    return (\n                      <g key={node?.id ?? index}>\n                        <path\n                          d={d}\n                          fill=\"none\"\n                          stroke={isActive ? \"var(--brand)\" : \"var(--border)\"}\n                          strokeWidth={isActive ? 2.25 : 1.5}\n                          strokeLinecap=\"round\"\n                          className=\"transition-colors duration-200\"\n                        />\n                        {!prefersReducedMotion && (\n                          <motion.path\n                            d={d}\n                            fill=\"none\"\n                            stroke=\"var(--brand)\"\n                            strokeWidth={isActive ? 2.5 : 1.5}\n                            strokeLinecap=\"round\"\n                            strokeDasharray=\"6 14\"\n                            initial={{ strokeDashoffset: 40 }}\n                            animate={{ strokeDashoffset: 0 }}\n                            transition={{\n                              duration: isActive ? 1.1 : 2.6,\n                              repeat: Infinity,\n                              ease: \"linear\",\n                            }}\n                            opacity={isActive ? 0.95 : 0.35}\n                          />\n                        )}\n                      </g>\n                    );\n                  })}\n                </svg>\n\n                {/* 5 Static Tool Icon Nodes (Left Column) */}\n                {safeNodes.map((node, index) => {\n                  const Icon = node.icon;\n                  const isActive = node.id === hoveredId;\n                  const topPct = SPOKE_Y_PCT[index] ?? 50;\n\n                  return (\n                    <button\n                      key={node.id}\n                      type=\"button\"\n                      onMouseEnter={() => setHoveredId(node.id)}\n                      onFocus={() => setHoveredId(node.id)}\n                      onClick={() => setHoveredId(node.id)}\n                      aria-pressed={isActive}\n                      style={{ top: `${topPct}%`, transform: \"translateY(-50%)\" }}\n                      className={`absolute left-0 z-10 flex items-center gap-2.5 rounded-xl border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-3.5 ${\n                        isActive\n                          ? \"border-brand bg-background text-foreground shadow-sm\"\n                          : \"border-border bg-background/90 text-muted-foreground hover:border-foreground/30 hover:text-foreground\"\n                      }`}\n                    >\n                      <span\n                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${\n                          isActive\n                            ? \"bg-accent text-brand\"\n                            : \"bg-secondary text-muted-foreground\"\n                        }`}\n                      >\n                        <Icon className=\"h-4 w-4\" aria-hidden=\"true\" />\n                      </span>\n                      <span className=\"hidden text-xs font-medium whitespace-nowrap sm:inline\">\n                        {node.label}\n                      </span>\n                    </button>\n                  );\n                })}\n\n                {/* Central Core Hub (Right Focal Point) */}\n                <div\n                  className=\"absolute right-1 z-10 flex flex-col items-center sm:right-4\"\n                  style={{ top: \"50%\", transform: \"translateY(-50%)\" }}\n                >\n                  <div className=\"relative flex h-28 w-28 flex-col items-center justify-center rounded-2xl border border-brand/40 bg-background p-3 text-center shadow-sm sm:h-32 sm:w-32\">\n                    {!prefersReducedMotion && (\n                      <motion.span\n                        className=\"pointer-events-none absolute -inset-2 rounded-[20px] border border-brand/25\"\n                        aria-hidden=\"true\"\n                        animate={{ scale: [1, 1.07, 1], opacity: [0.55, 0.15, 0.55] }}\n                        transition={{ duration: 3, repeat: Infinity, ease: \"easeInOut\" }}\n                      />\n                    )}\n                    <div className=\"mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-brand-foreground\">\n                      <Layers className=\"h-5 w-5\" aria-hidden=\"true\" />\n                    </div>\n                    <span className=\"text-xs font-semibold text-foreground sm:text-sm\">\n                      {hubLabel}\n                    </span>\n                    <span className=\"mt-0.5 text-[10px] text-muted-foreground\">\n                      {hubSublabel}\n                    </span>\n                  </div>\n                </div>\n              </div>\n            </div>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default FeatureCurvedIntegration;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

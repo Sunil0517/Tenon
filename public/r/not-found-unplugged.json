@@ -1,0 +1,90 @@
+{
+  "slug": "not-found-unplugged",
+  "title": "Unplugged Dashed Card 404 State",
+  "exportName": "NotFoundUnplugged",
+  "description": "Contained dashed-border 404 recovery panel with power-off icon chip, amber status pill, and clean return/reload buttons.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": [
+    "404",
+    "unplugged",
+    "offline",
+    "card",
+    "empty-state",
+    "minimal"
+  ],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"No signal at this endpoint\"",
+      "description": "Primary title inside dashed panel."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"The page you requested...\"",
+      "description": "Concise explanation."
+    },
+    {
+      "name": "statusNote",
+      "type": "string",
+      "defaultValue": "\"HTTP 404 · Route offline\"",
+      "description": "Mono status badge text."
+    },
+    {
+      "name": "homeHref",
+      "type": "string",
+      "defaultValue": "\"/\"",
+      "description": "Primary home button URL."
+    }
+  ],
+  "usageSnippet": "import { NotFoundUnplugged } from \"@/registry/components/not-found-unplugged\";\n\nexport default function NotFound() {\n  return <NotFoundUnplugged />;\n}",
+  "seo": {
+    "title": "Unplugged Dashed Card 404 State — Tenon UI",
+    "description": "Clean React and Tailwind CSS v4 unplugged 404 empty-state card with amber status dot and SSR-safe recovery buttons.",
+    "keywords": [
+      "unplugged 404 card",
+      "offline empty state",
+      "tailwind dashed card",
+      "react error panel",
+      "nextjs 404"
+    ]
+  },
+  "relatedSlugs": [
+    "not-found-cable-crew",
+    "not-found-simple",
+    "not-found-lamp",
+    "not-found-split-links"
+  ],
+  "promptSpec": {
+    "purpose": "Serve as a compact inline 404 or missing-resource panel inside dashboards, sub-routes, or full-page fallbacks.",
+    "visualMood": "Tactile technical empty state framed by a soft dashed hairline border and crisp icon tile.",
+    "layoutStructure": "Centered max-w-lg rounded-3xl dashed card holding icon box, status pill with amber dot, headline, copy, and two pill buttons.",
+    "typographyAndColor": "Semantic tokens, brand icon, subtle amber indicator dot, muted mono badge.",
+    "motionSpec": "Static Server Component with clean hover feedback.",
+    "responsiveBehavior": "Compact vertical padding adapts cleanly from mobile to desktop.",
+    "adaptationNotes": "Works equally well embedded inside an app shell layout or standalone as a full-screen 404.",
+    "customizationHooks": [
+      "Reuse for 503 maintenance notices",
+      "Add request-ID debug pill beneath status",
+      "Swap Reload anchor for router.refresh()"
+    ]
+  },
+  "sourceCode": "import { Home, PowerOff, RefreshCw } from \"lucide-react\";\n\nexport interface NotFoundUnpluggedProps {\n  heading?: string;\n  description?: string;\n  homeHref?: string;\n  statusNote?: string;\n}\n\nexport function NotFoundUnplugged({\n  heading = \"No signal at this endpoint\",\n  description = \"The page you requested has been unplugged, archived, or moved to a different path.\",\n  homeHref = \"/\",\n  statusNote = \"HTTP 404 · Route offline\",\n}: NotFoundUnpluggedProps) {\n  return (\n    <section className=\"flex min-h-[500px] w-full items-center justify-center bg-background px-6 py-16 text-foreground\">\n      <div className=\"mx-auto flex w-full max-w-lg flex-col items-center rounded-3xl border border-dashed border-border bg-card/60 p-8 text-center sm:p-12\">\n        <div className=\"mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border border-border bg-background shadow-sm\">\n          <PowerOff className=\"h-9 w-9 text-brand\" aria-hidden=\"true\" />\n        </div>\n\n        <span className=\"inline-flex items-center gap-2 rounded-full border border-border bg-muted px-3 py-1 font-mono text-[11px] font-medium text-muted-foreground\">\n          <span className=\"h-1.5 w-1.5 rounded-full bg-amber-500\" aria-hidden=\"true\" />\n          {statusNote}\n        </span>\n\n        <h1 className=\"mt-4 text-3xl font-semibold tracking-tight sm:text-4xl\">\n          {heading}\n        </h1>\n        <p className=\"mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base\">\n          {description}\n        </p>\n\n        <div className=\"mt-8 flex flex-wrap items-center justify-center gap-3\">\n          <a\n            href={homeHref}\n            className=\"inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90\"\n          >\n            <Home className=\"h-4 w-4\" aria-hidden=\"true\" />\n            Return home\n          </a>\n          <a\n            href=\"\"\n            className=\"inline-flex items-center gap-2 rounded-full border border-border bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-muted\"\n          >\n            <RefreshCw className=\"h-4 w-4\" aria-hidden=\"true\" />\n            Reload page\n          </a>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default NotFoundUnplugged;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

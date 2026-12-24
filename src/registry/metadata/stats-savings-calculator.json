@@ -1,0 +1,116 @@
+{
+  "slug": "stats-savings-calculator",
+  "title": "ROI Savings Calculator",
+  "exportName": "StatsSavingsCalculator",
+  "description": "Interactive engineering ROI and cost savings calculator with accessible range sliders, team presets, live annual savings, payback days, and visual license-to-value bar.",
+  "category": "stats-metrics",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "calculator",
+    "roi",
+    "interactive",
+    "sliders",
+    "pricing-helper",
+    "saas",
+    "dark-mode"
+  ],
+  "featured": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"ROI Estimator\"",
+      "description": "Short uppercase label rendered above the heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Model your annual engineering savings\"",
+      "description": "Section heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "Default description",
+      "description": "Subtitle explaining how the sliders calculate savings."
+    },
+    {
+      "name": "defaultTeamSize",
+      "type": "number",
+      "defaultValue": "40",
+      "description": "Initial number of engineers on the team slider (5–250)."
+    },
+    {
+      "name": "defaultHourlyCost",
+      "type": "number",
+      "defaultValue": "105",
+      "description": "Initial blended hourly engineering cost in USD (45–220)."
+    },
+    {
+      "name": "defaultHoursSaved",
+      "type": "number",
+      "defaultValue": "4",
+      "description": "Initial weekly hours reclaimed per engineer (1–12)."
+    },
+    {
+      "name": "annualPlatformCost",
+      "type": "number",
+      "defaultValue": "24000",
+      "description": "Baseline annual license cost used to derive net savings, payback days, and ROI multiple."
+    },
+    {
+      "name": "presets",
+      "type": "CalculatorPreset[]",
+      "defaultValue": "Startup / Growth / Enterprise",
+      "description": "Quick-select team presets rendered as pill buttons."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { StatsSavingsCalculator } from \"@/components/stats-savings-calculator\";\n\nexport function RoiSection() {\n  return <StatsSavingsCalculator annualPlatformCost={18000} defaultTeamSize={28} />;\n}",
+  "seo": {
+    "title": "Interactive ROI Savings Calculator | Tenon UI",
+    "description": "Interactive React ROI & cost savings calculator with range sliders, preset buttons, live annual savings, payback days, and dark mode styling.",
+    "keywords": [
+      "react roi calculator",
+      "saas savings calculator",
+      "interactive cost estimator",
+      "tailwind range slider",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "stats-interactive-chart",
+    "stats-simple-grid",
+    "stats-three-column"
+  ],
+  "promptSpec": {
+    "purpose": "Help technical buyers quantify annual payroll savings, reclaimed hours, and payback period interactively on pricing or enterprise landing pages.",
+    "visualMood": "Trustworthy, transparent, and tactile—clean white/obsidian split panel with crisp cobalt slider tracks, monospaced numeric badges, and calm live summary figures.",
+    "layoutStructure": "Max-w-6xl section with header and preset pills above a rounded-2xl 12-column split card: 7 columns of labeled accessible sliders on the left and 5 columns of muted-surface live ROI output on the right.",
+    "typographyAndColor": "Uses semantic Tailwind v4 tokens with tabular-nums on every slider readout, total, payback figure, and ratio bar. Custom range tracks fill dynamically via CSS linear-gradient bound to var(--brand).",
+    "motionSpec": "Instant zero-latency React state updates with smooth CSS transitions on preset pills and the horizontal license-to-value allocation bar, guarded with motion-safe utilities.",
+    "responsiveBehavior": "Stacks controls above the live output summary on mobile and tablet; switches to side-by-side split layout with vertical divider at lg.",
+    "adaptationNotes": "Pass your actual annualPlatformCost and customize presets to mirror your pricing tiers or replace hourly cost with domain-specific metrics like ticket deflection.",
+    "customizationHooks": [
+      "Set annualPlatformCost to dynamically match the user's selected pricing tier.",
+      "Customize slider min/max bounds and working weeks constant for different industries.",
+      "Add a CTA button below the summary panel linking directly to checkout or sales."
+    ]
+  }
+}

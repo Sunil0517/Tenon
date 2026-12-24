@@ -1,0 +1,110 @@
+{
+  "slug": "logos-split",
+  "title": "Logos Split",
+  "exportName": "LogosSplit",
+  "description": "Asymmetric two-column strip with a concise social-proof headline on the left and a crisp 3x2 bordered monochrome logo grid on the right.",
+  "category": "logo-clouds",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "logo-cloud",
+    "split",
+    "asymmetric",
+    "monochrome",
+    "server-component",
+    "grid"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [
+    "/media/logos/lumen.svg",
+    "/media/logos/sable.svg",
+    "/media/logos/harbor.svg",
+    "/media/logos/anvil.svg",
+    "/media/logos/bramble.svg",
+    "/media/logos/cairn.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Customer proof\"",
+      "description": "Short uppercase mono eyebrow above the headline."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Chosen by teams that care about every pixel\"",
+      "description": "Concise social-proof headline on the left column."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Independent studios and global engineering organizations rely on consistent, accessible primitives to ship faster.\"",
+      "description": "Supporting paragraph directly beneath the headline."
+    },
+    {
+      "name": "statValue",
+      "type": "string",
+      "defaultValue": "\"140+\"",
+      "description": "Optional tabular metric displayed below the divider line."
+    },
+    {
+      "name": "statLabel",
+      "type": "string",
+      "defaultValue": "\"production workspaces running weekly\"",
+      "description": "Caption accompanying the optional metric."
+    },
+    {
+      "name": "logos",
+      "type": "SplitLogoItem[]",
+      "defaultValue": "6 default SVG wordmarks",
+      "description": "Array of logo entries populating the right-side 3x2 grid."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional extra Tailwind classes merged on the outer section."
+    }
+  ],
+  "usageSnippet": "import { LogosSplit } from \"@/components/logos-split\";\n\nexport default function Page() {\n  return <LogosSplit />;\n}",
+  "seo": {
+    "title": "Asymmetric Split Logo Grid | Tenon UI",
+    "description": "Asymmetric two-column logo cloud pairing a concise social-proof headline and metric on the left with a bordered 3x2 monochrome grid on the right.",
+    "keywords": [
+      "split logo cloud",
+      "asymmetric logo grid",
+      "bordered logos",
+      "tailwind social proof"
+    ]
+  },
+  "relatedSlugs": [
+    "logos-cloud-default",
+    "logos-tiered-board",
+    "logos-cycling-wall"
+  ],
+  "promptSpec": {
+    "purpose": "Pair narrative social proof and a headline adoption metric directly beside a crisp 3x2 grid of customer logos.",
+    "visualMood": "Editorial, asymmetric, structured, and calm—suits B2B SaaS, design studios, and developer platforms.",
+    "layoutStructure": "12-column grid splitting a 5-column text and metric stack on the left from a 7-column gap-px rounded hairline 3x2 logo grid on the right.",
+    "typographyAndColor": "Balanced dark-aware monochrome SVG wordmarks (dark:invert) inside bg-card tiles with soft bg-accent hover shading and tabular numerals for statValue.",
+    "motionSpec": "Static Server Component with zero animation libraries; relies on subtle CSS background and opacity transitions on tile hover.",
+    "responsiveBehavior": "Stacks vertically below lg with copy on top and a 2x3 logo grid expanding to 3x2 at sm before locking into the 5/7 asymmetric split on desktop.",
+    "adaptationNotes": "Pass an empty statValue to keep the left column purely editorial without a metric footer.",
+    "customizationHooks": [
+      "Flip lg:order-first/last to place the logo grid on the left instead.",
+      "Switch sm:grid-cols-3 to sm:grid-cols-2 when presenting four featured customers.",
+      "Replace the metric divider block with a quiet CTA link to customer stories.",
+      "Swap cell height classes (h-24 sm:h-28) for tighter or airier tile proportions."
+    ]
+  },
+  "sourceCode": "export interface SplitLogoItem {\n  name: string;\n  src: string;\n  alt?: string;\n}\n\nexport interface LogosSplitProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  statValue?: string;\n  statLabel?: string;\n  logos?: SplitLogoItem[];\n  className?: string;\n}\n\nconst DEFAULT_LOGOS: SplitLogoItem[] = [\n  { name: \"Lumen\", src: \"/media/logos/lumen.svg\", alt: \"Lumen\" },\n  { name: \"Sable\", src: \"/media/logos/sable.svg\", alt: \"Sable\" },\n  { name: \"Harbor\", src: \"/media/logos/harbor.svg\", alt: \"Harbor\" },\n  { name: \"Anvil\", src: \"/media/logos/anvil.svg\", alt: \"Anvil\" },\n  { name: \"Bramble\", src: \"/media/logos/bramble.svg\", alt: \"Bramble\" },\n  { name: \"cairn\", src: \"/media/logos/cairn.svg\", alt: \"cairn\" },\n];\n\nexport function LogosSplit({\n  eyebrow = \"Customer proof\",\n  heading = \"Chosen by teams that care about every pixel\",\n  description = \"Independent studios and global engineering organizations rely on consistent, accessible primitives to ship faster.\",\n  statValue = \"140+\",\n  statLabel = \"production workspaces running weekly\",\n  logos = DEFAULT_LOGOS,\n  className = \"\",\n}: LogosSplitProps) {\n  return (\n    <section\n      className={`w-full bg-background py-16 text-foreground md:py-24 ${className}`.trim()}\n    >\n      <div className=\"mx-auto max-w-6xl px-6\">\n        <div className=\"grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12\">\n          <div className=\"lg:col-span-5\">\n            {eyebrow ? (\n              <p className=\"font-mono text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground\">\n                {eyebrow}\n              </p>\n            ) : null}\n            {heading ? (\n              <h2 className=\"mt-3 text-balance text-2xl font-semibold tracking-tight text-foreground md:text-3xl\">\n                {heading}\n              </h2>\n            ) : null}\n            {description ? (\n              <p className=\"mt-3 max-w-md text-sm leading-relaxed text-muted-foreground md:text-base\">\n                {description}\n              </p>\n            ) : null}\n\n            {statValue ? (\n              <div className=\"mt-6 flex items-baseline gap-3 border-t border-border pt-5\">\n                <span className=\"text-2xl font-semibold tracking-tight text-foreground tabular-nums\">\n                  {statValue}\n                </span>\n                {statLabel ? (\n                  <span className=\"text-xs text-muted-foreground\">\n                    {statLabel}\n                  </span>\n                ) : null}\n              </div>\n            ) : null}\n          </div>\n\n          <div className=\"lg:col-span-7\">\n            <ul className=\"grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3\">\n              {logos.map((logo) => (\n                <li\n                  key={logo.name}\n                  className=\"flex h-24 items-center justify-center bg-card px-5 transition-colors duration-200 hover:bg-accent/50 sm:h-28\"\n                >\n                  <img\n                    src={logo.src}\n                    alt={logo.alt ?? logo.name}\n                    width={140}\n                    height={36}\n                    className=\"h-6 w-auto opacity-75 transition-opacity duration-200 hover:opacity-100 dark:invert sm:h-7\"\n                  />\n                </li>\n              ))}\n            </ul>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default LogosSplit;\n",
+  "installDependencies": []
+}

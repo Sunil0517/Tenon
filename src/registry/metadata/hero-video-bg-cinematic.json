@@ -1,0 +1,55 @@
+{
+  "slug": "hero-video-bg-cinematic",
+  "title": "Cinematic Video Backdrop Hero",
+  "exportName": "HeroVideoBgCinematic",
+  "description": "Atmospheric dark hero backed by a local poster with subtle Ken Burns drift, optional videoSrc streaming prop, high-contrast scrims, and showreel modal.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["video", "cinematic", "dark", "modal", "ken-burns", "film"],
+  "featured": true,
+  "trending": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": ["/media/heroes/hero-dark-01.webp"],
+  "props": [
+    { "name": "badge", "type": "string", "defaultValue": "\"Nocturne Film · Reel 2026\"", "description": "Translucent glass eyebrow pill above the headline." },
+    { "name": "headline", "type": "string", "defaultValue": "\"Stories graded for the dark room and the big frame.\"", "description": "Large high-contrast display heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"Boutique cinematography, color science...\"", "description": "Supporting narrative paragraph." },
+    { "name": "posterSrc", "type": "string", "defaultValue": "\"/media/heroes/hero-dark-01.webp\"", "description": "Default still backdrop image and video poster path." },
+    { "name": "posterAlt", "type": "string", "defaultValue": "\"Atmospheric cinematic still backdrop...\"", "description": "Accessible alt text for the backdrop poster." },
+    { "name": "videoSrc", "type": "string | undefined", "defaultValue": "undefined", "description": "Optional video URL; when provided, auto-renders a looping muted video backdrop and playable modal." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Commission a film\"", "description": "Secondary frosted action button label." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#commission\"", "description": "Secondary action link destination." },
+    { "name": "playButtonLabel", "type": "string", "defaultValue": "\"Watch showreel\"", "description": "Label on the modal trigger button." },
+    { "name": "reelDuration", "type": "string", "defaultValue": "\"02:14\"", "description": "Monospace runtime shown inside the play trigger." },
+    { "name": "modalTitle", "type": "string", "defaultValue": "\"Nocturne Film — Director's Reel 2026\"", "description": "Dialog header label when the preview modal opens." }
+  ],
+  "usageSnippet": "import HeroVideoBgCinematic from \"@/registry/components/hero-video-bg-cinematic\";\n\nexport default function Page() {\n  return <HeroVideoBgCinematic posterSrc=\"/media/heroes/hero-dark-01.webp\" videoSrc=\"/videos/reel.mp4\" />;\n}",
+  "seo": {
+    "title": "Cinematic Video Backdrop Hero — Tenon UI",
+    "description": "Atmospheric dark React and Tailwind v4 hero with Ken Burns backdrop drift, optional videoSrc streaming prop, high-contrast scrim, and preview modal.",
+    "keywords": ["cinematic video hero", "dark backdrop hero", "ken burns hero", "showreel modal hero", "film studio landing page"]
+  },
+  "relatedSlugs": ["hero-background-image", "hero-video-scroll-scale", "hero-object-showcase"],
+  "promptSpec": {
+    "purpose": "Open film houses, hardware flagships, or luxury launches with widescreen cinema atmosphere while remaining zero-bloat when no video file is loaded yet.",
+    "visualMood": "Moody, widescreen, theatrical, high-contrast dark studio presentation with crisp frosted glass controls.",
+    "layoutStructure": "Bottom-anchored editorial stack inside a min-h-[680px] full-bleed dark frame with dual directional gradient scrims and an accessible full-screen modal dialog.",
+    "typographyAndColor": "Deliberately dark cinema canvas with white display type, muted zinc copy, translucent white pill controls, and subtle brand icon accent.",
+    "motionSpec": "24-second gentle Ken Burns scale/pan loop (1 -> 1.07) powered by Framer Motion plus smooth modal opacity/scale transitions; pauses completely under prefers-reduced-motion.",
+    "responsiveBehavior": "Adapts from min-h-[600px] on mobile to min-h-[680px] on sm+ with wrapped action buttons and responsive 16:9 modal sizing.",
+    "adaptationNotes": "Only pass videoSrc once you have an optimized compressed MP4/WebM; by default the poster image delivers full visual impact with zero video download weight.",
+    "customizationHooks": [
+      "Supply a compressed WebM/MP4 via videoSrc for live ambient motion and modal playback",
+      "Swap gradient scrim stops to center-align headlines over symmetric frames",
+      "Change reelDuration and modalTitle to match product demo walkthroughs",
+      "Add subtle film-grain overlay texture for analog editorial warmth"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "slug": "faq-ink-fill",
+  "title": "Ink Fill Hover FAQ Accordion",
+  "exportName": "FaqInkFill",
+  "description": "High-contrast editorial FAQ where hovering or expanding any row smoothly inverts the surface fill using semantic primary ink tokens.",
+  "category": "faq-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["faq", "accordion", "hover-effect", "contrast", "editorial", "framer-motion"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Support\"",
+      "description": "Small uppercase label above the FAQ heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Direct answers, zero guesswork\"",
+      "description": "Section title above the bordered stack."
+    },
+    {
+      "name": "items",
+      "type": "InkFaqItem[]",
+      "defaultValue": "DEFAULT_ITEMS",
+      "description": "List of questions and answers displayed in the inverted-fill stack."
+    },
+    {
+      "name": "defaultOpenId",
+      "type": "string | null",
+      "defaultValue": "\"custom-styles\"",
+      "description": "ID of the row initially opened and filled."
+    }
+  ],
+  "usageSnippet": "import { FaqInkFill } from \"@/registry/components/faq-ink-fill\";\n\nexport default function Demo() {\n  return <FaqInkFill />;\n}",
+  "seo": {
+    "title": "Ink Fill Hover FAQ Accordion — Tenon UI",
+    "description": "Editorial React and Tailwind v4 FAQ stack where hovering or expanding rows smoothly fills the panel with inverted semantic primary ink colors in light and dark mode.",
+    "keywords": ["hover faq accordion", "inverted contrast ui", "tailwind faq stack", "framer motion accordion", "dark mode faq"]
+  },
+  "relatedSlugs": ["faq-display-accordion", "faq-accordion-centered", "faq-side-by-side", "cta-aurora-beam"],
+  "promptSpec": {
+    "purpose": "Add tactile editorial emphasis to product FAQs by inverting the active or hovered question row for unmistakable focus.",
+    "visualMood": "Graphic studio clarity combining rounded bordered hairline stacks with crisp monochrome ink inversion.",
+    "layoutStructure": "Max-w-5xl left-aligned header above a single rounded bordered container with divide-y rows toggling between card and primary surfaces.",
+    "typographyAndColor": "Uses bg-card/text-card-foreground at rest and bg-primary/text-primary-foreground when hovered or open so both light and dark modes invert cleanly.",
+    "motionSpec": "200ms background/text transition plus AnimatePresence height/opacity panel expansion (0.25s ease-out) respecting prefers-reduced-motion.",
+    "responsiveBehavior": "Stacks comfortably down to 375px with generous px-6/px-8 inset padding and full-row touch targets.",
+    "adaptationNotes": "Swap bg-primary for bg-brand to give the active row a signature accent highlight instead of pure monochrome inversion.",
+    "customizationHooks": [
+      "Replace bg-primary fill with bg-brand for accent-colored active rows",
+      "Swap AnimatePresence for native CSS grid-rows animation to drop framer-motion",
+      "Add subtle index numbers alongside each question"
+    ]
+  }
+}

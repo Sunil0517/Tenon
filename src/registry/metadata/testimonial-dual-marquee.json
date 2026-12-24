@@ -1,0 +1,102 @@
+{
+  "slug": "testimonial-dual-marquee",
+  "title": "Dual Row Marquee Testimonials",
+  "exportName": "TestimonialDualMarquee",
+  "description": "Two opposing horizontal infinite-scrolling testimonial marquee rows with soft side mask fades, hover-to-pause control, star ratings, and reduced-motion support.",
+  "category": "testimonials",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "testimonials",
+    "marquee",
+    "horizontal-scroll",
+    "dual-row",
+    "animated",
+    "social-proof",
+    "dark-mode"
+  ],
+  "featured": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/avatars/avatar-01.webp",
+    "/media/avatars/avatar-03.webp",
+    "/media/avatars/avatar-06.webp",
+    "/media/avatars/avatar-09.webp",
+    "/media/avatars/avatar-12.webp",
+    "/media/avatars/avatar-13.webp",
+    "/media/avatars/avatar-15.webp",
+    "/media/avatars/avatar-16.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Wall of proof\"",
+      "description": "Short uppercase kicker label above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Hear from teams shipping faster every week\"",
+      "description": "Primary section heading."
+    },
+    {
+      "name": "topRow",
+      "type": "DualMarqueeQuote[]",
+      "defaultValue": "4 customer quotes",
+      "description": "Reviews displayed in the upper leftward-scrolling marquee row."
+    },
+    {
+      "name": "bottomRow",
+      "type": "DualMarqueeQuote[]",
+      "defaultValue": "4 customer quotes",
+      "description": "Reviews displayed in the lower rightward-scrolling marquee row."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional Tailwind classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { TestimonialDualMarquee } from \"@/components/testimonial-dual-marquee\";\n\nexport function ReviewsBand() {\n  return <TestimonialDualMarquee eyebrow=\"Customer stories\" heading=\"Loved across engineering and design\" />;\n}",
+  "seo": {
+    "title": "Dual Row Marquee Testimonials – React & Tailwind | Tenon UI",
+    "description": "Two opposing horizontal testimonial marquee rows with soft edge fades, hover-to-pause control, star ratings, and dark mode built for React and Tailwind CSS.",
+    "keywords": [
+      "dual row testimonial marquee",
+      "opposing horizontal marquee react",
+      "tailwind infinite reviews",
+      "hover pause testimonial strip",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "testimonial-3d-marquee-wall",
+    "testimonial-review-marquee",
+    "testimonial-grid"
+  ],
+  "promptSpec": {
+    "purpose": "Showcase a steady stream of short customer endorsements in a compact horizontal band that feels lively without stealing attention from primary CTAs.",
+    "visualMood": "Sleek, rhythmic, and composed—opposing gentle drift creates subtle energy while soft gradient masks blend edges seamlessly into the canvas.",
+    "layoutStructure": "Centered header block above a masked container holding two horizontal flex tracks of fixed-width review cards (320px mobile, 370px sm+).",
+    "typographyAndColor": "Built strictly on bg-background, bg-card, border-border, text-foreground, text-muted-foreground, and text-brand for 5-star indicators.",
+    "motionSpec": "CSS translate3d infinite keyframes move the top row left (42s) and bottom row right (46s). Hovering either row pauses its animation. When prefers-reduced-motion is active, tracks switch to a wrapped static grid.",
+    "responsiveBehavior": "Cards narrow slightly on small screens while horizontal mask edges keep overflow clean. Reduced-motion fallback wraps cards into balanced centered rows.",
+    "adaptationNotes": "Provide at least 4 cards per row so seamless duplication fills wide monitors without visible gaps. Match card padding and quote length for even row heights.",
+    "customizationHooks": [
+      "Adjust 42s and 46s keyframe durations to control reading pace.",
+      "Increase mask fade width from 10% to 16% for softer wide-screen blending.",
+      "Swap topRow and bottomRow with distinct personas (e.g., founders vs. developers)."
+    ]
+  }
+}

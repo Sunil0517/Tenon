@@ -1,0 +1,75 @@
+{
+  "slug": "team-round-grid",
+  "title": "Centered Round Avatar Team Grid",
+  "exportName": "TeamRoundGrid",
+  "description": "Approachable centered circular avatar grid showcasing advisors, maintainers, or contributors as a zero-JavaScript Server Component.",
+  "category": "team-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["team", "avatars", "circular", "grid", "contributors", "server-component"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/avatars/avatar-09.webp",
+    "/media/avatars/avatar-10.webp",
+    "/media/avatars/avatar-11.webp",
+    "/media/avatars/avatar-12.webp",
+    "/media/avatars/avatar-13.webp",
+    "/media/avatars/avatar-14.webp",
+    "/media/avatars/avatar-15.webp",
+    "/media/avatars/avatar-16.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Contributors\"",
+      "description": "Small uppercase label above the title."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Advisors & core maintainers\"",
+      "description": "Centered section heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Built and reviewed in the open...\"",
+      "description": "Brief summary beneath the heading."
+    },
+    {
+      "name": "members",
+      "type": "TeamRoundMember[]",
+      "defaultValue": "DEFAULT_MEMBERS",
+      "description": "Array of contributor profiles with avatar path, role, and optional link."
+    }
+  ],
+  "usageSnippet": "import { TeamRoundGrid } from \"@/registry/components/team-round-grid\";\n\nexport default function Demo() {\n  return <TeamRoundGrid />;\n}",
+  "seo": {
+    "title": "Centered Round Avatar Team Grid — Tenon UI",
+    "description": "Clean static React and Tailwind v4 circular avatar grid for advisors, contributors, and community maintainers with subtle hover rings and dark mode support.",
+    "keywords": ["round avatar team", "contributors grid", "tailwind team section", "advisors grid", "server component team"]
+  },
+  "relatedSlugs": ["team-grid-default", "team-agent-cards", "team-full-width-vertical", "team-portrait-marquee"],
+  "promptSpec": {
+    "purpose": "Present a warm, uncluttered roster of advisors, open-source maintainers, or community members without heavy card chrome.",
+    "visualMood": "Open, approachable, zero-clutter portrait grid with framed double-ring circular avatars.",
+    "layoutStructure": "Max-w-5xl centered header above a responsive 2/3/4-column semantic <ul> grid of centered circular avatars, names, and short roles.",
+    "typographyAndColor": "Semantic tokens with brand-accent hover border ring and quiet ArrowUpRight hover reveal on linked names.",
+    "motionSpec": "Static Server Component with lightweight CSS border-color and subtle image scale hover transitions.",
+    "responsiveBehavior": "Flows from 2 columns on mobile to 3 on tablet (sm) and 4 on desktop (lg) with comfortable gap spacing.",
+    "adaptationNotes": "Great companion below a larger executive grid to celebrate contributors without inflating page height.",
+    "customizationHooks": [
+      "Add subtle company affiliation pills below each role",
+      "Filter members dynamically by role group or chapter",
+      "Increase avatar size to h-32 w-32 for smaller 4-person teams"
+    ]
+  }
+}

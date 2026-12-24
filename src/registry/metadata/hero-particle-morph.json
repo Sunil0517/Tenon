@@ -1,0 +1,52 @@
+{
+  "slug": "hero-particle-morph",
+  "title": "Particle Morph Field Hero",
+  "exportName": "HeroParticleMorph",
+  "description": "Interactive Canvas2D particle drift hero whose subtle filaments and brand-tinted nodes smoothly coalesce around cursor movement behind centered headline copy.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["particles", "canvas", "cursor", "interactive", "ai", "ambient"],
+  "featured": true,
+  "trending": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    { "name": "badge", "type": "string", "defaultValue": "\"Lathe Compute\"", "description": "Icon pill displayed above the hero headline." },
+    { "name": "headline", "type": "string", "defaultValue": "\"Models that coalesce around real signal.\"", "description": "Centered display heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"Run low-latency spatial inference...\"", "description": "Supporting paragraph beneath the display heading." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Start a cluster\"", "description": "Primary action button label." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#cluster\"", "description": "Primary button link destination." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"Read architecture\"", "description": "Secondary action button label." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#architecture\"", "description": "Secondary button link destination." },
+    { "name": "particleCount", "type": "number", "defaultValue": "110", "description": "Total number of orbiting particles clamped between 40 and 200." }
+  ],
+  "usageSnippet": "import HeroParticleMorph from \"@/registry/components/hero-particle-morph\";\n\nexport default function Page() {\n  return <HeroParticleMorph particleCount={90} badge=\"Inference Lab\" />;\n}",
+  "seo": {
+    "title": "Particle Morph Field Hero — Tenon UI",
+    "description": "Interactive React and Tailwind v4 hero backed by a lightweight Canvas2D particle drift field that coalesces smoothly around cursor movement with dark mode.",
+    "keywords": ["particle hero section", "canvas particle morph", "cursor reactive hero", "ai landing page hero", "interactive canvas react"]
+  },
+  "relatedSlugs": ["hero-kinetic-matrix", "sparkles-background", "hero-wave-field"],
+  "promptSpec": {
+    "purpose": "Evoke intelligence, spatial networks, or real-time computation without heavy WebGL bundles or distracting neon clutter.",
+    "visualMood": "Atmospheric, intelligent, calm, and responsive with fine hairlines linking drifting nodes.",
+    "layoutStructure": "Centered max-w-4xl typographic stack over a full-bleed Canvas2D particle field softened by a radial background readability mask.",
+    "typographyAndColor": "High-weight negative-tracked display heading with muted supporting copy; Canvas2D observes dark mode toggles via MutationObserver and tints every third node with --brand.",
+    "motionSpec": "Golden-angle seeded particles gently circle home coordinates with damped spring velocity toward pointer proximity; freezes cleanly at rest under prefers-reduced-motion.",
+    "responsiveBehavior": "ResizeObserver recalculates canvas DPR scaling and re-seeds particle distribution smoothly across mobile and widescreen viewports.",
+    "adaptationNotes": "Keep particleCount under 140 on dense pages to guarantee low CPU usage during rapid pointer movement.",
+    "customizationHooks": [
+      "Adjust particleCount (40–200) for sparser or denser constellation webs",
+      "Increase filament distance threshold (86px) for richer mesh geometry",
+      "Replace the swirl equation with a tight magnetic ring or repulsion field",
+      "Customize the bottom monospace hint or remove it for an ultra-minimal layout"
+    ]
+  }
+}

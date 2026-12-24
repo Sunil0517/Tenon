@@ -1,0 +1,42 @@
+{
+  "slug": "feature-simple",
+  "title": "Minimal Four-Column Feature Row",
+  "exportName": "FeatureSimple",
+  "description": "Ultra-clean static four-column feature row pairing icon chips, concise titles, and tight descriptions with zero client JavaScript.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["features", "minimal", "four-column", "static", "server-component"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Essentials\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Everything needed, nothing extra\"", "description": "Section title." },
+    { "name": "description", "type": "string", "defaultValue": "\"A calm four-column feature row...\"", "description": "Short lead sentence." },
+    { "name": "features", "type": "SimpleFeatureItem[]", "defaultValue": "DEFAULT_FEATURES", "description": "Array of four unboxed icon features." }
+  ],
+  "usageSnippet": "import { FeatureSimple } from \"@/registry/components/feature-simple\";\n\nexport default function Demo() {\n  return <FeatureSimple />;\n}",
+  "seo": {
+    "title": "Minimal Four-Column Feature Row — Tenon UI",
+    "description": "Zero-JavaScript React and Tailwind v4 four-column feature strip with crisp Lucide icon chips, hairline top border, and semantic dark mode support.",
+    "keywords": ["simple feature row", "4 column features", "minimal tailwind features", "server component ui", "clean feature grid"]
+  },
+  "relatedSlugs": ["feature-centered-grid", "feature-offset-checklist", "stats-simple-grid", "process-steps"],
+  "promptSpec": {
+    "purpose": "Summarize four core product benefits cleanly right below a hero without heavy card boxes or animation overhead.",
+    "visualMood": "Quiet editorial simplicity separated by one top hairline rule and generous column spacing.",
+    "layoutStructure": "Max-w-6xl left header above a responsive 1/2/4-column unboxed row of icon chip + h3 + short description blocks.",
+    "typographyAndColor": "Semantic tokens with brand icon color, bordered square card chip, and muted body copy.",
+    "motionSpec": "Static Server Component with zero JavaScript or hydration cost.",
+    "responsiveBehavior": "Flows 1 → 2 → 4 columns cleanly across mobile, sm, and lg breakpoints.",
+    "adaptationNotes": "Ideal companion immediately under clean SaaS or open-source project heroes.",
+    "customizationHooks": ["Center header for symmetric marketing pages", "Add short anchor link below each description", "Switch to 3 columns for trio highlights"]
+  }
+}

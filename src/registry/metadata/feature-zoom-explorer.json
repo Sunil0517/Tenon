@@ -1,0 +1,42 @@
+{
+  "slug": "feature-zoom-explorer",
+  "title": "Interactive UI Zoom Explorer",
+  "exportName": "FeatureZoomExplorer",
+  "description": "Click-to-zoom product inspection viewport smoothly panning and magnifying focused regions of an interface illustration with spring physics.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["features", "zoom", "inspector", "interactive", "product-tour", "framer-motion"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": ["/media/features/analytics-dashboard.svg"],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Interactive Inspection\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Inspect every pixel up close\"", "description": "Main section heading." },
+    { "name": "imageSrc", "type": "string", "defaultValue": "\"/media/features/analytics-dashboard.svg\"", "description": "High-resolution SVG or image plate to zoom into." },
+    { "name": "regions", "type": "ZoomRegion[]", "defaultValue": "DEFAULT_REGIONS", "description": "Focusable regions defined by CSS transformOrigin and scale." }
+  ],
+  "usageSnippet": "import { FeatureZoomExplorer } from \"@/registry/components/feature-zoom-explorer\";\n\nexport default function Demo() {\n  return <FeatureZoomExplorer />;\n}",
+  "seo": {
+    "title": "Interactive UI Zoom Explorer — Tenon UI",
+    "description": "Interactive React and Tailwind v4 zoom inspection viewer smoothly panning into product UI regions with Framer Motion springs and contextual notes.",
+    "keywords": ["zoom explorer ui", "product tour zoom", "interactive screenshot zoom", "framer motion scale", "tailwind inspector"]
+  },
+  "relatedSlugs": ["feature-hotspot-explorer", "feature-capability-rail", "portfolio-before-after", "feature-premium-saas-showcase"],
+  "promptSpec": {
+    "purpose": "Walk buyers through fine details inside a complex dashboard or editor screenshot without leaving one clean frame.",
+    "visualMood": "Precision camera inspection lens combining crisp pill controls, smooth zoom motion, and concise caption bar.",
+    "layoutStructure": "Max-w-6xl header with region pills above a rounded 3:2 viewport frame and contextual caption/reset footer.",
+    "typographyAndColor": "Semantic tokens with brand active pill and monospace zoom-factor indicator.",
+    "motionSpec": "Spring scale transform (stiffness 180, damping 26) pivoting around per-region transformOrigin; snaps cleanly under useReducedMotion.",
+    "responsiveBehavior": "Maintains crisp 3:2 aspect crop across mobile and desktop while wrapping pills cleanly.",
+    "adaptationNotes": "Vector SVG illustrations stay razor sharp at 2× zoom; for raster screenshots use 2× source resolution.",
+    "customizationHooks": ["Allow direct click on the image canvas to zoom to cursor", "Add keyboard Left/Right region stepping", "Show subtle bounding box around active region"]
+  }
+}

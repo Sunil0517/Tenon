@@ -1,0 +1,131 @@
+{
+  "slug": "hero-tablet-scroll",
+  "title": "Tablet Scroll Tilt Hero",
+  "exportName": "HeroTabletScroll",
+  "description": "Centered analytics hero framing a sleek tablet hardware bezel that smoothly tilts flat and scales into view on scroll using Framer Motion useScroll.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "tablet",
+    "scroll",
+    "device",
+    "analytics",
+    "3d",
+    "animated"
+  ],
+  "featured": false,
+  "trending": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/analytics-dashboard.svg"
+  ],
+  "props": [
+    {
+      "name": "badge",
+      "type": "string",
+      "defaultValue": "\"Trellis Analytics\"",
+      "description": "Icon pill displayed above the hero headline."
+    },
+    {
+      "name": "headline",
+      "type": "string",
+      "defaultValue": "\"Executive notebooks built to travel smoothly...\"",
+      "description": "Centered display heading above the tablet stage."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Query live warehouse tables...\"",
+      "description": "Supporting paragraph beneath the heading."
+    },
+    {
+      "name": "primaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Open workspace\"",
+      "description": "Primary solid button label."
+    },
+    {
+      "name": "primaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#workspace\"",
+      "description": "Primary button URL."
+    },
+    {
+      "name": "secondaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Explore demo\"",
+      "description": "Secondary outlined button label."
+    },
+    {
+      "name": "secondaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#demo\"",
+      "description": "Secondary button URL."
+    },
+    {
+      "name": "screenSrc",
+      "type": "string",
+      "defaultValue": "\"/media/features/analytics-dashboard.svg\"",
+      "description": "Dashboard image or SVG rendered inside the tablet screen."
+    },
+    {
+      "name": "screenAlt",
+      "type": "string",
+      "defaultValue": "\"Trellis Analytics dashboard inside a sleek tablet frame...\"",
+      "description": "Accessible alternative text for the screen image."
+    },
+    {
+      "name": "deviceLabel",
+      "type": "string",
+      "defaultValue": "\"trellis.app/workspace/q4-review\"",
+      "description": "Subtle route caption shown in the inner browser bar."
+    }
+  ],
+  "usageSnippet": "import HeroTabletScroll from \"@/registry/components/hero-tablet-scroll\";\n\nexport default function Page() {\n  return <HeroTabletScroll deviceLabel=\"app.example.com/overview\" />;\n}",
+  "seo": {
+    "title": "Tablet Scroll Tilt Hero — Tenon UI",
+    "description": "Centered React and Tailwind v4 hero showcasing a sleek tablet bezel frame that flattens smoothly on scroll with Framer Motion 3D transforms and dark mode.",
+    "keywords": [
+      "tablet scroll hero",
+      "device bezel hero",
+      "3d tilt scroll react",
+      "analytics dashboard hero",
+      "framer motion tablet"
+    ]
+  },
+  "relatedSlugs": [
+    "hero-scroll-perspective",
+    "hero-video-scroll-scale",
+    "hero-image-bottom"
+  ],
+  "promptSpec": {
+    "purpose": "Present BI dashboards, mobile-first SaaS workspaces, or collaborative notebooks inside a recognizable tactile hardware silhouette.",
+    "visualMood": "Sleek, executive, luminous hardware-product presentation with balanced bezels and deep grounded shadows.",
+    "layoutStructure": "Centered header stack above a 1350px perspective stage holding a max-w-4xl rounded tablet frame with top camera bezel, inner URL bar, screen asset, and bottom home indicator.",
+    "typographyAndColor": "Clean negative-tracked sans heading, monospace URL bar caption, subtle radial brand glow, and semantic surface tokens across both themes.",
+    "motionSpec": "useScroll + useTransform smoothly drives rotateX (22deg -> 0deg), scale (0.92 -> 1), and y (30 -> 0) from start start to center center; flat immediately when prefers-reduced-motion is active.",
+    "responsiveBehavior": "Tablet bezel corner radii and padding scale down smoothly from sm+ to mobile without horizontal overflow.",
+    "adaptationNotes": "Swap screenSrc for any 16:10 or 4:3 product screenshot, SVG mockup, or interactive component preview.",
+    "customizationHooks": [
+      "Dial starting rotateX angle between 12deg and 26deg for desired drama",
+      "Replace the camera dot with a status badge for kiosk or POS demos",
+      "Remove the inner browser bar for native iPad app showcases",
+      "Tint the top brand radial wash via the --brand token"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useRef } from \"react\";\nimport { motion, useReducedMotion, useScroll, useTransform } from \"framer-motion\";\nimport { ArrowRight, BarChart3 } from \"lucide-react\";\n\nexport interface HeroTabletScrollProps {\n  badge?: string;\n  headline?: string;\n  description?: string;\n  primaryCtaLabel?: string;\n  primaryCtaHref?: string;\n  secondaryCtaLabel?: string;\n  secondaryCtaHref?: string;\n  screenSrc?: string;\n  screenAlt?: string;\n  deviceLabel?: string;\n}\n\nexport function HeroTabletScroll({\n  badge = \"Trellis Analytics\",\n  headline = \"Executive notebooks built to travel smoothly from SQL to boardroom.\",\n  description = \"Query live warehouse tables, pin verified cohort views, and present crisp interactive dashboards that level out cleanly on any screen.\",\n  primaryCtaLabel = \"Open workspace\",\n  primaryCtaHref = \"#workspace\",\n  secondaryCtaLabel = \"Explore demo\",\n  secondaryCtaHref = \"#demo\",\n  screenSrc = \"/media/features/analytics-dashboard.svg\",\n  screenAlt = \"Trellis Analytics dashboard inside a sleek tablet frame displaying revenue cohorts and KPI charts\",\n  deviceLabel = \"trellis.app/workspace/q4-review\",\n}: HeroTabletScrollProps) {\n  const sectionRef = useRef<HTMLElement>(null);\n  const prefersReducedMotion = useReducedMotion();\n\n  const { scrollYProgress } = useScroll({\n    target: sectionRef,\n    offset: [\"start start\", \"center center\"],\n  });\n\n  const rotateX = useTransform(scrollYProgress, [0, 1], [22, 0]);\n  const scale = useTransform(scrollYProgress, [0, 1], [0.92, 1]);\n  const y = useTransform(scrollYProgress, [0, 1], [30, 0]);\n\n  return (\n    <section\n      ref={sectionRef}\n      className=\"relative w-full overflow-hidden bg-background text-foreground\"\n    >\n      <div\n        className=\"pointer-events-none absolute inset-x-0 top-0 h-[400px] bg-[radial-gradient(ellipse_62%_50%_at_50%_0%,color-mix(in_srgb,var(--brand)_12%,transparent),transparent_72%)]\"\n        aria-hidden=\"true\"\n      />\n\n      <div className=\"relative mx-auto max-w-6xl px-6 pb-20 pt-16 sm:px-10 sm:pb-28 sm:pt-24 lg:px-12\">\n        {/* Centered Header */}\n        <div className=\"mx-auto max-w-3xl text-center\">\n          <div className=\"inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground\">\n            <BarChart3 className=\"h-3.5 w-3.5 text-brand\" aria-hidden=\"true\" />\n            <span>{badge}</span>\n          </div>\n\n          <h1 className=\"mt-6 text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-foreground sm:text-5xl lg:text-[3.75rem]\">\n            {headline}\n          </h1>\n\n          <p className=\"mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg\">\n            {description}\n          </p>\n\n          <div className=\"mt-8 flex flex-wrap items-center justify-center gap-3.5\">\n            <a\n              href={primaryCtaHref}\n              className=\"group inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90\"\n            >\n              {primaryCtaLabel}\n              <ArrowRight\n                className=\"h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5\"\n                aria-hidden=\"true\"\n              />\n            </a>\n            <a\n              href={secondaryCtaHref}\n              className=\"inline-flex items-center rounded-lg border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted\"\n            >\n              {secondaryCtaLabel}\n            </a>\n          </div>\n        </div>\n\n        {/* Tablet Device Scroll Frame */}\n        <div className=\"mt-14 sm:mt-16\" style={{ perspective: \"1350px\" }}>\n          <motion.div\n            style={\n              prefersReducedMotion\n                ? undefined\n                : {\n                    rotateX,\n                    scale,\n                    y,\n                    transformOrigin: \"center top\",\n                  }\n            }\n            className=\"mx-auto max-w-4xl rounded-[2.25rem] border border-border bg-card p-3 shadow-[0_38px_90px_-34px_rgba(15,17,21,0.34)] ring-1 ring-border/70 dark:shadow-[0_38px_90px_-34px_rgba(0,0,0,0.88)] sm:rounded-[2.75rem] sm:p-4\"\n          >\n            {/* Tablet Top Camera Bezel */}\n            <div className=\"flex items-center justify-center pb-2.5 sm:pb-3\" aria-hidden=\"true\">\n              <span className=\"flex h-3 w-3 items-center justify-center rounded-full bg-muted ring-1 ring-border\">\n                <span className=\"h-1 w-1 rounded-full bg-foreground/40\" />\n              </span>\n            </div>\n\n            {/* Inner Viewport */}\n            <div className=\"overflow-hidden rounded-[1.5rem] border border-border bg-background sm:rounded-[1.85rem]\">\n              <div className=\"flex items-center justify-between border-b border-border bg-muted/60 px-4 py-2\">\n                <div className=\"flex items-center gap-1.5\" aria-hidden=\"true\">\n                  <span className=\"h-2 w-2 rounded-full bg-border\" />\n                  <span className=\"h-2 w-2 rounded-full bg-border\" />\n                </div>\n                <span className=\"truncate font-mono text-[11px] text-muted-foreground\">\n                  {deviceLabel}\n                </span>\n                <span className=\"h-2 w-2 rounded-full bg-brand\" aria-hidden=\"true\" />\n              </div>\n\n              <div className=\"bg-muted/20\">\n                <img\n                  src={screenSrc}\n                  alt={screenAlt}\n                  className=\"block h-auto w-full object-cover\"\n                />\n              </div>\n            </div>\n\n            {/* Subtle Home Indicator Bar */}\n            <div className=\"flex justify-center pt-2.5 sm:pt-3\" aria-hidden=\"true\">\n              <span className=\"h-1 w-24 rounded-full bg-border\" />\n            </div>\n          </motion.div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default HeroTabletScroll;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

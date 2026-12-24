@@ -1,0 +1,103 @@
+{
+  "slug": "process-accordion-showcase",
+  "title": "Process Accordion Visual Showcase",
+  "exportName": "ProcessAccordionShowcase",
+  "description": "Interactive numbered workflow accordion on the left driving a smooth animated visual stage and metric footer on the right.",
+  "category": "process-timelines",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "process",
+    "accordion",
+    "timeline",
+    "interactive",
+    "workflow",
+    "framer-motion"
+  ],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/workflow-canvas.svg",
+    "/media/features/design-tokens.svg",
+    "/media/features/api-metrics.svg",
+    "/media/features/analytics-dashboard.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"How we work\"",
+      "description": "Uppercase label above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Four deliberate stages...\"",
+      "description": "Primary section heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Inspect each phase...\"",
+      "description": "Short lead sentence below the heading."
+    },
+    {
+      "name": "steps",
+      "type": "ProcessAccordionStep[]",
+      "defaultValue": "DEFAULT_STEPS",
+      "description": "Array of numbered workflow steps with deliverables, metrics, and preview images."
+    },
+    {
+      "name": "defaultActiveId",
+      "type": "string",
+      "defaultValue": "first step id",
+      "description": "Initial expanded step ID."
+    }
+  ],
+  "usageSnippet": "import { ProcessAccordionShowcase } from \"@/registry/components/process-accordion-showcase\";\n\nexport default function Demo() {\n  return <ProcessAccordionShowcase />;\n}",
+  "seo": {
+    "title": "Process Accordion Visual Showcase — Tenon UI",
+    "description": "Interactive React and Tailwind v4 workflow accordion syncing numbered process stages with an animated Framer Motion preview frame and deliverable badges.",
+    "keywords": [
+      "process accordion",
+      "workflow showcase",
+      "interactive timeline",
+      "framer motion process",
+      "tailwind process"
+    ]
+  },
+  "relatedSlugs": [
+    "process-journey-rail",
+    "process-photo-step-loop",
+    "faq-problem-solution-image-accordion",
+    "feature-capability-rail"
+  ],
+  "promptSpec": {
+    "purpose": "Walk buyers through a multi-stage methodology with tangible deliverables and synced product previews.",
+    "visualMood": "Structured studio precision with hairline cards, active vertical accent bar, and framed 16:10 visual stage.",
+    "layoutStructure": "Max-w-6xl 12-column grid: 5 cols numbered accordion stack left with layoutId accent line, 7 cols chrome-framed preview card right with header bar, media stage, and metric footer.",
+    "typographyAndColor": "Semantic tokens with brand-tinted active indicator bar, monospace tabular numerals, and secondary pill duration tags.",
+    "motionSpec": "layoutId spring accent bar, AnimatePresence accordion height collapse (0.32s), and mode=wait image stage transition (0.36s); honors useReducedMotion.",
+    "responsiveBehavior": "Stacks vertically below lg with accordion above preview stage.",
+    "adaptationNotes": "Great for agencies, consultancies, and B2B onboarding walkthroughs.",
+    "customizationHooks": [
+      "Swap SVG plates for real screenshots",
+      "Add prev/next footer buttons for guided tours",
+      "Enable keyboard Up/Down arrow stepping"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { ArrowUpRight, CheckCircle2, ChevronDown } from \"lucide-react\";\n\nconst EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;\n\nexport interface ProcessAccordionStep {\n  id: string;\n  number: string;\n  label: string;\n  title: string;\n  summary: string;\n  duration: string;\n  deliverables: string[];\n  metricLabel: string;\n  metricValue: string;\n  imageSrc: string;\n  imageAlt: string;\n}\n\nexport interface ProcessAccordionShowcaseProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  steps?: ProcessAccordionStep[];\n  defaultActiveId?: string;\n  className?: string;\n}\n\nconst DEFAULT_STEPS: ProcessAccordionStep[] = [\n  {\n    id: \"discovery\",\n    number: \"01\",\n    label: \"Map & align\",\n    title: \"Workflow discovery\",\n    summary:\n      \"We shadow real operator sessions, trace handoffs across tools, and document where cycle time leaks before sketching a single interface.\",\n    duration: \"Week 1\",\n    deliverables: [\"Service blueprint\", \"Bottleneck audit\", \"Success rubric\"],\n    metricLabel: \"Typical time saved\",\n    metricValue: \"38% faster intake\",\n    imageSrc: \"/media/features/workflow-canvas.svg\",\n    imageAlt: \"Node-based workflow canvas illustrating automated handoffs and routing steps\",\n  },\n  {\n    id: \"systems\",\n    number: \"02\",\n    label: \"Architect\",\n    title: \"Design token foundation\",\n    summary:\n      \"Typography, surface elevation, spacing ramps, and accessible color pairings are encoded into reusable tokens shared directly by engineering.\",\n    duration: \"Week 2\",\n    deliverables: [\"Token schema\", \"Component states\", \"Dark mode matrix\"],\n    metricLabel: \"UI consistency\",\n    metricValue: \"96% token coverage\",\n    imageSrc: \"/media/features/design-tokens.svg\",\n    imageAlt: \"Design system token board displaying color ramps, spacing scale, and typography rules\",\n  },\n  {\n    id: \"integration\",\n    number: \"03\",\n    label: \"Instrument\",\n    title: \"API & telemetry wiring\",\n    summary:\n      \"Production endpoints are wrapped with typed contracts, latency budgets, and structured event logging so every screen ships observable on day one.\",\n    duration: \"Weeks 3–4\",\n    deliverables: [\"Typed API layer\", \"Error budgets\", \"Alert runbooks\"],\n    metricLabel: \"Median response\",\n    metricValue: \"42 ms p50 latency\",\n    imageSrc: \"/media/features/api-metrics.svg\",\n    imageAlt: \"API telemetry dashboard showing endpoint latency percentiles and request volume\",\n  },\n  {\n    id: \"launch\",\n    number: \"04\",\n    label: \"Verify\",\n    title: \"Rollout & outcome tracking\",\n    summary:\n      \"Coordinated staged releases pair feature flags with live adoption cohorts so teams confirm business impact and tune quickly post-launch.\",\n    duration: \"Week 5\",\n    deliverables: [\"Cohort dashboard\", \"QA sign-off\", \"Handoff handbook\"],\n    metricLabel: \"Activation lift\",\n    metricValue: \"+24% week-one retention\",\n    imageSrc: \"/media/features/analytics-dashboard.svg\",\n    imageAlt: \"Analytics dashboard tracking post-launch activation cohorts and conversion trends\",\n  },\n];\n\nexport function ProcessAccordionShowcase({\n  eyebrow = \"How we work\",\n  heading = \"Four deliberate stages from discovery to measurable launch\",\n  description = \"Inspect each phase to see the artifacts produced, realistic pacing, and the operating view your team unlocks along the way.\",\n  steps = DEFAULT_STEPS,\n  defaultActiveId,\n  className = \"\",\n}: ProcessAccordionShowcaseProps) {\n  const prefersReducedMotion = useReducedMotion();\n  const initialId =\n    defaultActiveId && steps.some((step) => step.id === defaultActiveId)\n      ? defaultActiveId\n      : steps[0]?.id ?? \"\";\n  const [activeId, setActiveId] = useState<string>(initialId);\n\n  const activeStep = steps.find((step) => step.id === activeId) ?? steps[0];\n\n  if (!activeStep) {\n    return null;\n  }\n\n  return (\n    <section\n      className={`w-full bg-background py-16 sm:py-24 text-foreground ${className}`}\n      aria-labelledby=\"process-accordion-heading\"\n    >\n      <div className=\"mx-auto max-w-6xl px-4 sm:px-6 lg:px-8\">\n        <div className=\"max-w-2xl\">\n          <p className=\"text-xs font-semibold uppercase tracking-[0.18em] text-brand\">\n            {eyebrow}\n          </p>\n          <h2\n            id=\"process-accordion-heading\"\n            className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\"\n          >\n            {heading}\n          </h2>\n          <p className=\"mt-4 text-base leading-relaxed text-muted-foreground\">\n            {description}\n          </p>\n        </div>\n\n        <div className=\"mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10\">\n          <div className=\"divide-y divide-border rounded-2xl border border-border bg-card lg:col-span-5\">\n            {steps.map((step) => {\n              const isActive = step.id === activeStep.id;\n              const panelId = `process-panel-${step.id}`;\n              const triggerId = `process-trigger-${step.id}`;\n\n              return (\n                <div key={step.id} className=\"relative\">\n                  {isActive && (\n                    <motion.span\n                      layoutId=\"process-accordion-accent\"\n                      aria-hidden=\"true\"\n                      className=\"absolute bottom-3 left-0 top-3 w-0.5 rounded-full bg-brand\"\n                      transition={\n                        prefersReducedMotion\n                          ? { duration: 0 }\n                          : { type: \"spring\", stiffness: 380, damping: 32 }\n                      }\n                    />\n                  )}\n                  <button\n                    id={triggerId}\n                    type=\"button\"\n                    aria-expanded={isActive}\n                    aria-controls={panelId}\n                    onClick={() => setActiveId(step.id)}\n                    className=\"flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:px-6\"\n                  >\n                    <div className=\"flex min-w-0 items-baseline gap-4\">\n                      <span\n                        className={`font-mono text-xs font-semibold tabular-nums transition-colors ${\n                          isActive ? \"text-brand\" : \"text-muted-foreground\"\n                        }`}\n                      >\n                        {step.number}\n                      </span>\n                      <div className=\"min-w-0\">\n                        <span className=\"block text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground\">\n                          {step.label}\n                        </span>\n                        <span className=\"mt-0.5 block truncate text-base font-semibold text-card-foreground sm:text-lg\">\n                          {step.title}\n                        </span>\n                      </div>\n                    </div>\n                    <div className=\"flex shrink-0 items-center gap-3\">\n                      <span className=\"hidden rounded-full bg-secondary px-2.5 py-0.5 font-mono text-[11px] text-secondary-foreground sm:inline-block\">\n                        {step.duration}\n                      </span>\n                      <ChevronDown\n                        aria-hidden=\"true\"\n                        className={`h-4 w-4 text-muted-foreground transition-transform duration-300 ${\n                          isActive ? \"rotate-180 text-brand\" : \"\"\n                        }`}\n                      />\n                    </div>\n                  </button>\n\n                  <AnimatePresence initial={false}>\n                    {isActive && (\n                      <motion.div\n                        id={panelId}\n                        role=\"region\"\n                        aria-labelledby={triggerId}\n                        initial={\n                          prefersReducedMotion ? false : { height: 0, opacity: 0 }\n                        }\n                        animate={{ height: \"auto\", opacity: 1 }}\n                        exit={\n                          prefersReducedMotion\n                            ? { opacity: 0 }\n                            : { height: 0, opacity: 0 }\n                        }\n                        transition={{\n                          duration: prefersReducedMotion ? 0 : 0.32,\n                          ease: EASE_OUT_EXPO,\n                        }}\n                        className=\"overflow-hidden\"\n                      >\n                        <div className=\"px-5 pb-6 pl-14 pr-6 sm:px-6 sm:pl-14\">\n                          <p className=\"text-sm leading-relaxed text-muted-foreground\">\n                            {step.summary}\n                          </p>\n                          <ul className=\"mt-4 flex flex-wrap gap-2\">\n                            {step.deliverables.map((item) => (\n                              <li\n                                key={item}\n                                className=\"inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/60 px-2.5 py-1 text-xs font-medium text-foreground\"\n                              >\n                                <CheckCircle2\n                                  aria-hidden=\"true\"\n                                  className=\"h-3.5 w-3.5 text-brand\"\n                                />\n                                {item}\n                              </li>\n                            ))}\n                          </ul>\n                        </div>\n                      </motion.div>\n                    )}\n                  </AnimatePresence>\n                </div>\n              );\n            })}\n          </div>\n\n          <div className=\"lg:col-span-7\">\n            <div className=\"overflow-hidden rounded-2xl border border-border bg-card shadow-sm\">\n              <div className=\"flex items-center justify-between border-b border-border bg-muted/40 px-5 py-3.5\">\n                <div className=\"flex items-center gap-2.5\">\n                  <span className=\"inline-flex h-6 w-6 items-center justify-center rounded-md bg-brand/10 font-mono text-xs font-semibold tabular-nums text-brand\">\n                    {activeStep.number}\n                  </span>\n                  <span className=\"text-sm font-medium text-card-foreground\">\n                    {activeStep.title}\n                  </span>\n                </div>\n                <span className=\"inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-0.5 font-mono text-[11px] font-medium text-muted-foreground\">\n                  {activeStep.duration}\n                  <ArrowUpRight aria-hidden=\"true\" className=\"h-3 w-3\" />\n                </span>\n              </div>\n\n              <div className=\"relative aspect-[16/10] w-full overflow-hidden bg-muted/30 p-4 sm:p-6\">\n                <AnimatePresence mode=\"wait\">\n                  <motion.div\n                    key={activeStep.id}\n                    initial={\n                      prefersReducedMotion\n                        ? { opacity: 0 }\n                        : { opacity: 0, y: 14, scale: 0.985 }\n                    }\n                    animate={{ opacity: 1, y: 0, scale: 1 }}\n                    exit={\n                      prefersReducedMotion\n                        ? { opacity: 0 }\n                        : { opacity: 0, y: -10, scale: 0.99 }\n                    }\n                    transition={{\n                      duration: prefersReducedMotion ? 0 : 0.36,\n                      ease: EASE_OUT_EXPO,\n                    }}\n                    className=\"h-full w-full overflow-hidden rounded-xl border border-border bg-background\"\n                  >\n                    <img\n                      src={activeStep.imageSrc}\n                      alt={activeStep.imageAlt}\n                      className=\"h-full w-full object-cover\"\n                    />\n                  </motion.div>\n                </AnimatePresence>\n              </div>\n\n              <div className=\"flex flex-col gap-2 border-t border-border bg-card px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6\">\n                <div>\n                  <p className=\"text-xs font-medium text-muted-foreground\">\n                    {activeStep.metricLabel}\n                  </p>\n                  <p className=\"mt-0.5 text-base font-semibold tabular-nums text-card-foreground\">\n                    {activeStep.metricValue}\n                  </p>\n                </div>\n                <div className=\"flex items-center gap-1.5\" aria-hidden=\"true\">\n                  {steps.map((step) => (\n                    <span\n                      key={step.id}\n                      className={`h-1.5 rounded-full transition-all duration-300 ${\n                        step.id === activeStep.id\n                          ? \"w-6 bg-brand\"\n                          : \"w-1.5 bg-border\"\n                      }`}\n                    />\n                  ))}\n                </div>\n              </div>\n            </div>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default ProcessAccordionShowcase;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

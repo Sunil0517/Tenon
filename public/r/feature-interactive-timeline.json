@@ -1,0 +1,103 @@
+{
+  "slug": "feature-interactive-timeline",
+  "title": "Interactive Milestone Timeline",
+  "exportName": "FeatureInteractiveTimeline",
+  "description": "Clickable milestone timeline with an animated progress rail switching feature summary cards, metrics, and local illustrations smoothly.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "timeline",
+    "milestones",
+    "roadmap",
+    "animate-presence",
+    "interactive",
+    "progress"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/design-tokens.svg",
+    "/media/features/workflow-canvas.svg",
+    "/media/features/feature-06.webp",
+    "/media/features/global-latency.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Roadmap & Rollout\"",
+      "description": "Uppercase eyebrow label rendered above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Track how capabilities unfold over time\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Click any milestone along the timeline...\"",
+      "description": "Short supporting paragraph below the heading."
+    },
+    {
+      "name": "milestones",
+      "type": "TimelineMilestone[]",
+      "defaultValue": "DEFAULT_MILESTONES",
+      "description": "Ordered milestones containing phase, dateLabel, title, summary, deliverables, metric, and local media path."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional CSS classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { FeatureInteractiveTimeline } from \"@/registry/components/feature-interactive-timeline\";\n\nexport default function RoadmapSection() {\n  return (\n    <FeatureInteractiveTimeline\n      eyebrow=\"Rollout Plan\"\n      heading=\"From foundation to global edge\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Interactive Feature Milestone Timeline Section",
+    "description": "Switch through product roadmap milestones on an animated timeline bar paired with rich summary cards, key metrics, and local illustrations.",
+    "keywords": [
+      "interactive timeline react",
+      "feature roadmap component",
+      "animate presence milestone switcher",
+      "tailwind v4 timeline section",
+      "product launch timeline ui"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-horizontal-chapters",
+    "feature-dot-navigation-scroll",
+    "feature-card-carousel"
+  ],
+  "promptSpec": {
+    "purpose": "Present a four-phase product journey or rollout sequence on an interactive timeline where clicking nodes swaps detailed summary cards and visuals.",
+    "visualMood": "Structured, forward-looking editorial aesthetic with numbered node pills, a crisp indigo progress connector, and clean 3:2 media frames.",
+    "layoutStructure": "Header sits above a horizontal 4-column milestone bar with an animated connecting line. Below, a 12-column card places the illustration on the left (6 columns) and deliverables, badge, and impact metric on the right (6 columns).",
+    "typographyAndColor": "Semantic Tailwind v4 tokens (`bg-background`, `bg-card`, `bg-accent`, `bg-brand`, `border-border`, `text-foreground`) provide clean hierarchy and seamless `.dark` mode parity.",
+    "motionSpec": "The timeline progress bar smoothly expands toward the active node while `AnimatePresence` fades and lifts the summary panel between milestones. Respects `useReducedMotion()` throughout.",
+    "responsiveBehavior": "On mobile and tablet, the horizontal connecting line hides and milestones transform into crisp selectable bordered cards in a 1- or 2-column grid above the stacked summary card.",
+    "adaptationNotes": "Use 3 to 5 milestones to preserve comfortable horizontal spacing on desktop. Replace `image` paths with 3:2 screenshots or photos under `public/media/`.",
+    "customizationHooks": [
+      "Customize milestones, dates, and deliverables via the `milestones` prop",
+      "Swap node numbers for Lucide icons or checkmarks on completed phases",
+      "Change the card split order by flipping the image column classes",
+      "Wire `activeIndex` to a URL hash or parent controller"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport * as React from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { ArrowRight, Check } from \"lucide-react\";\n\nexport interface TimelineMilestone {\n  id: string;\n  phase: string;\n  dateLabel: string;\n  title: string;\n  summary: string;\n  deliverables: string[];\n  metric: string;\n  metricLabel: string;\n  image: string;\n  imageAlt: string;\n}\n\nexport interface FeatureInteractiveTimelineProps {\n  eyebrow?: string;\n  heading?: string;\n  subheading?: string;\n  milestones?: TimelineMilestone[];\n  className?: string;\n}\n\nconst DEFAULT_MILESTONES: TimelineMilestone[] = [\n  {\n    id: \"foundation\",\n    phase: \"Phase 01\",\n    dateLabel: \"Q1 · Foundation\",\n    title: \"Design token contract & component primitives\",\n    summary:\n      \"Establish a single semantic styling foundation so light and dark themes, spacing rhythm, and accessibility states stay aligned from day one.\",\n    deliverables: [\n      \"Semantic CSS variables for surface, border, and accent roles\",\n      \"WCAG AA contrast baselines verified across themes\",\n      \"Reusable primitive specs for forms, cards, and overlays\",\n    ],\n    metric: \"4pt\",\n    metricLabel: \"Shared base spacing grid\",\n    image: \"/media/features/design-tokens.svg\",\n    imageAlt: \"Design token specification displaying typography scale and color palettes\",\n  },\n  {\n    id: \"automation\",\n    phase: \"Phase 02\",\n    dateLabel: \"Q2 · Automation\",\n    title: \"Visual workflows & approval routing\",\n    summary:\n      \"Connect event triggers directly to branching policies and human sign-off steps without maintaining fragile background glue scripts.\",\n    deliverables: [\n      \"Conditional routing nodes with dry-run test traces\",\n      \"Configurable timeout escalations and retry policies\",\n      \"Signed audit snapshots for every workflow revision\",\n    ],\n    metric: \"3.4×\",\n    metricLabel: \"Faster release handoffs\",\n    image: \"/media/features/workflow-canvas.svg\",\n    imageAlt: \"Workflow canvas illustrating connected triggers and approval branches\",\n  },\n  {\n    id: \"collaboration\",\n    phase: \"Phase 03\",\n    dateLabel: \"Q3 · Governance\",\n    title: \"Cross-team review rooms & permissions\",\n    summary:\n      \"Bring engineering, design, and operations into one governed workspace with scoped roles, inline feedback, and immutable history logs.\",\n    deliverables: [\n      \"Fine-grained environment roles and SSO mapping\",\n      \"Threaded visual review comments tied to commits\",\n      \"Automated weekly digest exports for stakeholders\",\n    ],\n    metric: \"100%\",\n    metricLabel: \"Traceable change approvals\",\n    image: \"/media/features/feature-06.webp\",\n    imageAlt: \"Product team collaborating across a modern workspace desk\",\n  },\n  {\n    id: \"edge\",\n    phase: \"Phase 04\",\n    dateLabel: \"Q4 · Global Edge\",\n    title: \"Anycast distribution & live latency SLOs\",\n    summary:\n      \"Replicate read paths and compiled bundles across seven global regions with instant failover and continuous median latency monitoring.\",\n    deliverables: [\n      \"Automated edge routing with zero cold-start penalties\",\n      \"Regional data residency policies per customer\",\n      \"Real-time p95 alerting integrated with team channels\",\n    ],\n    metric: \"24 ms\",\n    metricLabel: \"Global median response\",\n    image: \"/media/features/global-latency.svg\",\n    imageAlt: \"Isometric global edge network lattice showing low-latency routing arcs\",\n  },\n];\n\nconst EASE_OUT = [0.22, 1, 0.36, 1] as const;\n\nexport function FeatureInteractiveTimeline({\n  eyebrow = \"Roadmap & Rollout\",\n  heading = \"Track how capabilities unfold over time\",\n  subheading = \"Click any milestone along the timeline to inspect key deliverables, impact metrics, and architecture previews.\",\n  milestones = DEFAULT_MILESTONES,\n  className = \"\",\n}: FeatureInteractiveTimelineProps) {\n  const prefersReducedMotion = useReducedMotion();\n  const safeMilestones = milestones.length > 0 ? milestones : DEFAULT_MILESTONES;\n  const [activeIndex, setActiveIndex] = React.useState(0);\n\n  const clampedIndex = Math.min(activeIndex, safeMilestones.length - 1);\n  const current = safeMilestones[clampedIndex] ?? DEFAULT_MILESTONES[0];\n  const progressPct =\n    safeMilestones.length <= 1\n      ? 100\n      : (clampedIndex / (safeMilestones.length - 1)) * 100;\n\n  return (\n    <section\n      className={`w-full bg-background py-20 text-foreground md:py-28 ${className}`.trim()}\n      aria-label={heading}\n    >\n      <div className=\"mx-auto max-w-6xl px-6\">\n        {/* Header */}\n        <div className=\"mb-12 max-w-2xl\">\n          <p className=\"mb-3 font-mono text-xs font-medium tracking-wider text-brand uppercase\">\n            {eyebrow}\n          </p>\n          <h2 className=\"text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\">\n            {heading}\n          </h2>\n          <p className=\"mt-4 text-base leading-relaxed text-muted-foreground\">\n            {subheading}\n          </p>\n        </div>\n\n        {/* Clickable Milestone Timeline Bar */}\n        <div className=\"relative mb-10\">\n          {/* Connecting Baseline (Desktop) */}\n          <div\n            className=\"pointer-events-none absolute top-[19px] right-4 left-4 hidden h-0.5 bg-border md:block\"\n            aria-hidden=\"true\"\n          >\n            <motion.div\n              className=\"h-full origin-left rounded-full bg-brand\"\n              initial={false}\n              animate={{ width: `${progressPct}%` }}\n              transition={\n                prefersReducedMotion\n                  ? { duration: 0 }\n                  : { duration: 0.35, ease: EASE_OUT }\n              }\n            />\n          </div>\n\n          <div\n            role=\"tablist\"\n            aria-label=\"Timeline milestones\"\n            className=\"grid gap-3 sm:grid-cols-2 md:grid-cols-4 md:gap-4\"\n          >\n            {safeMilestones.map((milestone, idx) => {\n              const isActive = idx === clampedIndex;\n              const isPast = idx < clampedIndex;\n              return (\n                <button\n                  key={milestone.id}\n                  type=\"button\"\n                  role=\"tab\"\n                  aria-selected={isActive}\n                  onClick={() => setActiveIndex(idx)}\n                  className={`group relative flex flex-col items-start rounded-xl border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:border-transparent md:bg-transparent md:p-0 ${\n                    isActive\n                      ? \"border-brand bg-card\"\n                      : \"border-border bg-card/60 hover:bg-card\"\n                  }`}\n                >\n                  {/* Node Dot */}\n                  <div className=\"mb-3 flex items-center gap-2.5 md:mb-4\">\n                    <span\n                      className={`relative z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 font-mono text-xs font-semibold tabular-nums transition-colors ${\n                        isActive\n                          ? \"border-brand bg-brand text-brand-foreground shadow-sm\"\n                          : isPast\n                            ? \"border-brand bg-accent text-brand\"\n                            : \"border-border bg-card text-muted-foreground group-hover:border-foreground/30 group-hover:text-foreground\"\n                      }`}\n                    >\n                      {String(idx + 1).padStart(2, \"0\")}\n                    </span>\n                    <span className=\"font-mono text-[11px] font-medium text-muted-foreground md:hidden\">\n                      {milestone.phase}\n                    </span>\n                  </div>\n\n                  <span\n                    className={`font-mono text-[11px] font-semibold tracking-wide uppercase ${\n                      isActive ? \"text-brand\" : \"text-muted-foreground\"\n                    }`}\n                  >\n                    {milestone.dateLabel}\n                  </span>\n                  <span className=\"mt-1 line-clamp-2 text-sm font-semibold text-foreground\">\n                    {milestone.title}\n                  </span>\n                </button>\n              );\n            })}\n          </div>\n        </div>\n\n        {/* Rich Summary Card */}\n        <div className=\"overflow-hidden rounded-2xl border border-border bg-card shadow-sm\">\n          <AnimatePresence mode=\"wait\">\n            <motion.div\n              key={current.id}\n              role=\"tabpanel\"\n              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}\n              animate={{ opacity: 1, y: 0 }}\n              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}\n              transition={\n                prefersReducedMotion\n                  ? { duration: 0 }\n                  : { duration: 0.25, ease: EASE_OUT }\n              }\n              className=\"grid items-stretch lg:grid-cols-12\"\n            >\n              {/* Visual Preview */}\n              <div className=\"border-b border-border bg-muted/40 p-4 sm:p-6 lg:col-span-6 lg:border-r lg:border-b-0\">\n                <div className=\"h-full overflow-hidden rounded-xl border border-border bg-background\">\n                  <img\n                    src={current.image}\n                    alt={current.imageAlt}\n                    className=\"aspect-[3/2] h-full w-full object-cover\"\n                  />\n                </div>\n              </div>\n\n              {/* Narrative + Metric */}\n              <div className=\"flex flex-col justify-between p-7 sm:p-9 lg:col-span-6\">\n                <div>\n                  <div className=\"flex items-center justify-between gap-4\">\n                    <span className=\"rounded-full bg-accent px-3 py-1 font-mono text-[11px] font-semibold text-brand\">\n                      {current.phase} · {current.dateLabel}\n                    </span>\n                    <button\n                      type=\"button\"\n                      onClick={() =>\n                        setActiveIndex((prev) => (prev + 1) % safeMilestones.length)\n                      }\n                      className=\"inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n                    >\n                      <span>Next</span>\n                      <ArrowRight className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                    </button>\n                  </div>\n\n                  <h3 className=\"mt-5 text-2xl font-semibold tracking-tight text-foreground\">\n                    {current.title}\n                  </h3>\n                  <p className=\"mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base\">\n                    {current.summary}\n                  </p>\n\n                  <ul className=\"mt-6 space-y-3\">\n                    {current.deliverables.map((item) => (\n                      <li\n                        key={item}\n                        className=\"flex items-start gap-2.5 text-sm text-foreground\"\n                      >\n                        <Check\n                          className=\"mt-0.5 h-4 w-4 shrink-0 text-brand\"\n                          aria-hidden=\"true\"\n                        />\n                        <span>{item}</span>\n                      </li>\n                    ))}\n                  </ul>\n                </div>\n\n                <div className=\"mt-8 flex items-baseline gap-3 border-t border-border pt-5\">\n                  <span className=\"font-mono text-3xl font-semibold tracking-tight text-foreground tabular-nums\">\n                    {current.metric}\n                  </span>\n                  <span className=\"text-sm text-muted-foreground\">\n                    {current.metricLabel}\n                  </span>\n                </div>\n              </div>\n            </motion.div>\n          </AnimatePresence>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default FeatureInteractiveTimeline;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

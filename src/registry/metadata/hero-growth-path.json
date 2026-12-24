@@ -1,0 +1,52 @@
+{
+  "slug": "hero-growth-path",
+  "title": "Growth Trajectory Hero",
+  "exportName": "HeroGrowthPath",
+  "description": "Metric-driven SaaS hero showcasing an animated SVG upward trajectory curve with interactive quarterly milestone dots and live KPI readout card.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["metrics", "growth", "svg", "chart", "fintech", "interactive"],
+  "featured": false,
+  "trending": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    { "name": "badge", "type": "string", "defaultValue": "\"Harborline Forecasting\"", "description": "Icon pill displayed above the hero headline." },
+    { "name": "headline", "type": "string", "defaultValue": "\"See every compounding inflection before the quarter closes.\"", "description": "Primary hero heading in the left column." },
+    { "name": "description", "type": "string", "defaultValue": "\"Unify billing cohorts, pipeline velocity...\"", "description": "Supporting summary text." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Build your forecast\"", "description": "Primary button label." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#forecast\"", "description": "Primary button link destination." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"Explore sample model\"", "description": "Secondary button label." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#model\"", "description": "Secondary button link destination." },
+    { "name": "milestones", "type": "GrowthMilestone[]", "defaultValue": "[4 quarterly milestones]", "description": "Interactive data nodes rendered along the SVG trajectory curve." }
+  ],
+  "usageSnippet": "import HeroGrowthPath from \"@/registry/components/hero-growth-path\";\n\nexport default function Page() {\n  return <HeroGrowthPath badge=\"Revenue Telemetry\" />;\n}",
+  "seo": {
+    "title": "Growth Trajectory Hero — Tenon UI",
+    "description": "Metric-driven React and Tailwind v4 hero section with an animated SVG upward growth curve, interactive milestone dots, and live KPI readout card.",
+    "keywords": ["growth chart hero", "svg trajectory hero", "saas metrics hero", "animated curve hero", "fintech landing page"]
+  },
+  "relatedSlugs": ["hero-automation-showcase", "hero-scroll-perspective", "hero-kinetic-type"],
+  "promptSpec": {
+    "purpose": "Anchor a finance, analytics, or B2B growth product hero around a tangible compounding trajectory visitors can explore right above the fold.",
+    "visualMood": "Confident, data-literate, calm SaaS polish with crisp card framing and restrained brand gradients.",
+    "layoutStructure": "12-column split placing headline, copy, and CTAs on the left (5 cols) beside a rounded-3xl chart card (7 cols) housing the KPI readout, quarter toggle pills, SVG curve, and annotation bar.",
+    "typographyAndColor": "Tabular monospace KPI figures paired with tight display sans copy; SVG strokes and gradient fills reference CSS custom properties (--brand, --border, --card) directly for instant dark-mode adaptation.",
+    "motionSpec": "Framer Motion animates pathLength 0 -> 1 over 1.1s on mount with fade-in area fill and AnimatePresence crossfade on the active metric readout; renders fully drawn immediately under prefers-reduced-motion.",
+    "responsiveBehavior": "Stacks cleanly below lg while the responsive viewBox SVG scales fluidly across mobile through widescreen.",
+    "adaptationNotes": "Adjust each milestone's x/y coordinates to match your curve path control points if you pass a custom dataset.",
+    "customizationHooks": [
+      "Replace ARR dollar milestones with MAU, throughput, or conversion rates",
+      "Swap quarter pills for yearly horizons or scenario toggles (Base / Upside)",
+      "Add secondary dashed target line inside the SVG for forecast-vs-actual views",
+      "Adjust curve stroke color via the --brand design token"
+    ]
+  }
+}

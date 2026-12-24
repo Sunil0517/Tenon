@@ -1,0 +1,93 @@
+{
+  "slug": "portfolio-cylinder-gallery",
+  "title": "3D Cylinder Project Gallery",
+  "exportName": "PortfolioCylinderGallery",
+  "description": "CSS 3D cylindrical rotating project gallery with pointer dragging, prev/next buttons, and synchronized active project metadata.",
+  "category": "portfolios-galleries",
+  "family": "Dynamic & Media",
+  "tags": [
+    "portfolio",
+    "3d",
+    "cylinder",
+    "carousel",
+    "interactive",
+    "framer-motion"
+  ],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/portfolios/portfolio-01.webp",
+    "/media/portfolios/portfolio-02.webp",
+    "/media/portfolios/portfolio-03.webp",
+    "/media/portfolios/portfolio-04.webp",
+    "/media/portfolios/portfolio-05.webp",
+    "/media/portfolios/portfolio-06.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Spatial Archive\"",
+      "description": "Uppercase eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Selected works in rotation.\"",
+      "description": "Main section heading."
+    },
+    {
+      "name": "items",
+      "type": "CylinderProjectItem[]",
+      "defaultValue": "DEFAULT_ITEMS",
+      "description": "Ordered project plates arranged evenly around a 3D ring."
+    }
+  ],
+  "usageSnippet": "import { PortfolioCylinderGallery } from \"@/registry/components/portfolio-cylinder-gallery\";\n\nexport default function Demo() {\n  return <PortfolioCylinderGallery />;\n}",
+  "seo": {
+    "title": "3D Cylinder Project Gallery — Tenon UI",
+    "description": "Interactive CSS 3D cylindrical portfolio carousel built with React, Tailwind v4, and Framer Motion featuring drag rotation, buttons, and active captions.",
+    "keywords": [
+      "3d cylinder gallery",
+      "rotating portfolio",
+      "css 3d carousel",
+      "framer motion 3d",
+      "tailwind gallery"
+    ]
+  },
+  "relatedSlugs": [
+    "hero-3d-carousel",
+    "portfolio-focus-reel",
+    "portfolio-drag-canvas",
+    "portfolio-item-shelf"
+  ],
+  "promptSpec": {
+    "purpose": "Showcase six curated visual works in a memorable 3D spatial ring without loading WebGL or Three.js.",
+    "visualMood": "Minimalist exhibition turntable with clean floating rounded plates and calm typographic readout underneath.",
+    "layoutStructure": "Max-w-6xl header, centered 3D perspective stage positioning cards radially by rotateY + translateZ, and active project bar with prev/next buttons.",
+    "typographyAndColor": "Semantic tokens keeping card frames crisp across light and dark mode with tabular index indicators.",
+    "motionSpec": "Pointer-drag rotation + spring transition snapping cleanly to shortest modular angle path; simplifies gracefully under useReducedMotion.",
+    "responsiveBehavior": "Adapts cylinder radius and card sizing neatly on tablet/mobile so plates stay framed without overflow clipping.",
+    "adaptationNotes": "Click any visible plate directly to bring it smoothly to the front.",
+    "customizationHooks": [
+      "Adjust cylinder translateZ radius for wider card spacing",
+      "Add gentle idle auto-rotation paused on hover",
+      "Wire active card click to modal lightbox"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport {\n  useState,\n  useRef,\n  useCallback,\n  type KeyboardEvent,\n  type PointerEvent,\n} from \"react\";\nimport { motion, useReducedMotion, AnimatePresence } from \"framer-motion\";\nimport { ChevronLeft, ChevronRight, Rotate3D } from \"lucide-react\";\n\nexport interface CylinderProjectItem {\n  id: string;\n  title: string;\n  discipline: string;\n  year: string;\n  description: string;\n  image: string;\n  alt: string;\n}\n\nexport interface PortfolioCylinderGalleryProps {\n  eyebrow?: string;\n  heading?: string;\n  items?: CylinderProjectItem[];\n  className?: string;\n}\n\nconst DEFAULT_ITEMS: CylinderProjectItem[] = [\n  {\n    id: \"vespera-chrono\",\n    title: \"Vespera Field Chrono\",\n    discipline: \"Industrial Design\",\n    year: \"2026\",\n    description:\n      \"Machined titanium bezel study pairing matte dial geometry with high-legibility exhibition framing.\",\n    image: \"/media/portfolios/portfolio-01.webp\",\n    alt: \"Vespera Field Chrono industrial design plate\",\n  },\n  {\n    id: \"ochre-acoustics\",\n    title: \"Ochre Sound Room\",\n    discipline: \"Spatial Systems\",\n    year: \"2026\",\n    description:\n      \"Acoustic slat paneling engineered for balanced low-frequency decay inside a compact listening gallery.\",\n    image: \"/media/portfolios/portfolio-02.webp\",\n    alt: \"Ochre Sound Room architectural plate\",\n  },\n  {\n    id: \"calder-vessels\",\n    title: \"Calder Kiln Series\",\n    discipline: \"Art Direction\",\n    year: \"2025\",\n    description:\n      \"Tactile still-life sequence cataloging hand-blown smoked glass forms under directional studio light.\",\n    image: \"/media/portfolios/portfolio-03.webp\",\n    alt: \"Calder Kiln Series glass art direction plate\",\n  },\n  {\n    id: \"harborline-audio\",\n    title: \"Harborline Reference 04\",\n    discipline: \"Product Identity\",\n    year: \"2025\",\n    description:\n      \"Monolithic brushed aluminum enclosure paired with warm tactile rotary controls and restrained typography.\",\n    image: \"/media/portfolios/portfolio-04.webp\",\n    alt: \"Harborline Reference 04 product photography\",\n  },\n  {\n    id: \"solis-apothecary\",\n    title: \"Solis Botanicals\",\n    discipline: \"Packaging\",\n    year: \"2025\",\n    description:\n      \"Refillable amber glass vessels and uncoated cotton labels designed for calm shelf presence.\",\n    image: \"/media/portfolios/portfolio-05.webp\",\n    alt: \"Solis Botanicals packaging study\",\n  },\n  {\n    id: \"cinder-mobility\",\n    title: \"Cinder Transit Shell\",\n    discipline: \"Concept Form\",\n    year: \"2024\",\n    description:\n      \"Aerodynamic commuter fairing study balancing raw composite surfaces with soft interior illumination.\",\n    image: \"/media/portfolios/portfolio-06.webp\",\n    alt: \"Cinder Transit Shell concept vehicle study\",\n  },\n];\n\nconst EASE_OUT = [0.22, 1, 0.36, 1] as const;\n\nexport function PortfolioCylinderGallery({\n  eyebrow = \"Spatial Archive\",\n  heading = \"Selected works in rotation.\",\n  items = DEFAULT_ITEMS,\n  className = \"\",\n}: PortfolioCylinderGalleryProps) {\n  const shouldReduceMotion = useReducedMotion() ?? false;\n  const count = Math.max(items.length, 1);\n  const angleStep = 360 / count;\n\n  const [activeIndex, setActiveIndex] = useState(0);\n  const [rotationDeg, setRotationDeg] = useState(0);\n  const [dragOffset, setDragOffset] = useState(0);\n  const [isDragging, setIsDragging] = useState(false);\n  const dragStartX = useRef(0);\n\n  const rotateBy = useCallback(\n    (steps: number) => {\n      setRotationDeg((prev) => prev - steps * angleStep);\n      setActiveIndex((prev) => ((prev + steps) % count + count) % count);\n    },\n    [angleStep, count]\n  );\n\n  const jumpToIndex = useCallback(\n    (targetIdx: number) => {\n      const current = ((activeIndex % count) + count) % count;\n      let delta = targetIdx - current;\n      if (delta > count / 2) delta -= count;\n      if (delta < -count / 2) delta += count;\n      rotateBy(delta);\n    },\n    [activeIndex, count, rotateBy]\n  );\n\n  const handlePointerDown = useCallback((event: PointerEvent<HTMLDivElement>) => {\n    event.currentTarget.setPointerCapture(event.pointerId);\n    setIsDragging(true);\n    dragStartX.current = event.clientX;\n    setDragOffset(0);\n  }, []);\n\n  const handlePointerMove = useCallback(\n    (event: PointerEvent<HTMLDivElement>) => {\n      if (!isDragging) return;\n      const dx = event.clientX - dragStartX.current;\n      setDragOffset(dx * 0.28);\n    },\n    [isDragging]\n  );\n\n  const handlePointerUp = useCallback(\n    (event: PointerEvent<HTMLDivElement>) => {\n      if (event.currentTarget.hasPointerCapture(event.pointerId)) {\n        event.currentTarget.releasePointerCapture(event.pointerId);\n      }\n      if (!isDragging) return;\n      const dx = event.clientX - dragStartX.current;\n      setIsDragging(false);\n      setDragOffset(0);\n      if (Math.abs(dx) > 40) {\n        rotateBy(dx < 0 ? 1 : -1);\n      }\n    },\n    [isDragging, rotateBy]\n  );\n\n  const handleKeyDown = useCallback(\n    (event: KeyboardEvent<HTMLElement>) => {\n      if (event.key === \"ArrowLeft\") {\n        event.preventDefault();\n        rotateBy(-1);\n      } else if (event.key === \"ArrowRight\") {\n        event.preventDefault();\n        rotateBy(1);\n      }\n    },\n    [rotateBy]\n  );\n\n  const activeItem = items[activeIndex];\n  if (!activeItem) return null;\n\n  const formattedIndex = String(activeIndex + 1).padStart(2, \"0\");\n  const formattedTotal = String(count).padStart(2, \"0\");\n\n  return (\n    <section\n      onKeyDown={handleKeyDown}\n      tabIndex={0}\n      aria-label=\"Cylindrical portfolio gallery\"\n      className={`w-full overflow-hidden bg-background text-foreground py-16 md:py-24 px-5 sm:px-8 lg:px-12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${className}`}\n    >\n      <div className=\"mx-auto max-w-6xl\">\n        <div className=\"flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between border-b border-border pb-6\">\n          <div>\n            <p className=\"inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground\">\n              <Rotate3D className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n              {eyebrow}\n            </p>\n            <h2 className=\"mt-2.5 text-3xl sm:text-4xl font-semibold tracking-tight text-foreground\">\n              {heading}\n            </h2>\n          </div>\n\n          <div className=\"flex items-center gap-2\">\n            <span className=\"mr-2 text-xs font-medium text-muted-foreground tabular-nums\">\n              {formattedIndex} / {formattedTotal}\n            </span>\n            <button\n              type=\"button\"\n              onClick={() => rotateBy(-1)}\n              aria-label=\"Previous project\"\n              className=\"inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:bg-accent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n            >\n              <ChevronLeft className=\"h-4 w-4\" aria-hidden=\"true\" />\n            </button>\n            <button\n              type=\"button\"\n              onClick={() => rotateBy(1)}\n              aria-label=\"Next project\"\n              className=\"inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:bg-accent cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n            >\n              <ChevronRight className=\"h-4 w-4\" aria-hidden=\"true\" />\n            </button>\n          </div>\n        </div>\n\n        {/* 3D Cylindrical stage (desktop/motion enabled) */}\n        {!shouldReduceMotion ? (\n          <div\n            onPointerDown={handlePointerDown}\n            onPointerMove={handlePointerMove}\n            onPointerUp={handlePointerUp}\n            onPointerCancel={handlePointerUp}\n            className=\"relative mt-10 flex h-[320px] sm:h-[380px] md:h-[420px] w-full items-center justify-center overflow-hidden rounded-2xl border border-border bg-muted/40 select-none touch-none cursor-grab active:cursor-grabbing\"\n            style={{ perspective: \"1300px\" }}\n          >\n            {/* Soft radial floor vignette */}\n            <div\n              aria-hidden=\"true\"\n              className=\"pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,var(--background)_98%)] opacity-60\"\n            />\n\n            <motion.div\n              animate={{ rotateY: rotationDeg + dragOffset }}\n              transition={\n                isDragging\n                  ? { duration: 0 }\n                  : { type: \"spring\", stiffness: 95, damping: 20, mass: 0.9 }\n              }\n              className=\"relative h-[210px] w-[280px] sm:h-[245px] sm:w-[320px] md:h-[270px] md:w-[360px]\"\n              style={{ transformStyle: \"preserve-3d\" }}\n            >\n              {items.map((item, idx) => {\n                const faceAngle = idx * angleStep;\n                const isActive = idx === activeIndex;\n                return (\n                  <button\n                    key={item.id}\n                    type=\"button\"\n                    onClick={() => jumpToIndex(idx)}\n                    aria-label={`Focus project: ${item.title}`}\n                    style={{\n                      transform: `rotateY(${faceAngle}deg) translateZ(clamp(220px, 34vw, 390px))`,\n                      backfaceVisibility: \"hidden\",\n                    }}\n                    className={`absolute inset-0 overflow-hidden rounded-xl border bg-card shadow-xl transition-[border-color,opacity] duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${\n                      isActive\n                        ? \"border-foreground/50 opacity-100\"\n                        : \"border-border opacity-75 hover:opacity-95\"\n                    }`}\n                  >\n                    <img\n                      src={item.image}\n                      alt={item.alt}\n                      draggable={false}\n                      className=\"h-full w-full object-cover\"\n                    />\n                    <div className=\"pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent p-4 text-left\">\n                      <p className=\"text-[11px] font-medium uppercase tracking-[0.14em] text-white/80 tabular-nums\">\n                        {item.discipline} · {item.year}\n                      </p>\n                      <p className=\"mt-0.5 text-sm font-medium text-white truncate\">\n                        {item.title}\n                      </p>\n                    </div>\n                  </button>\n                );\n              })}\n            </motion.div>\n          </div>\n        ) : (\n          /* Reduced motion flat spotlight fallback */\n          <div className=\"mt-10 overflow-hidden rounded-2xl border border-border bg-card\">\n            <div className=\"aspect-[16/9] w-full overflow-hidden bg-muted\">\n              <img\n                src={activeItem.image}\n                alt={activeItem.alt}\n                className=\"h-full w-full object-cover\"\n              />\n            </div>\n          </div>\n        )}\n\n        {/* Active project readout & quick selector pills */}\n        <div className=\"mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between\">\n          <div className=\"min-h-[84px] max-w-xl\">\n            <AnimatePresence mode=\"wait\">\n              <motion.div\n                key={activeItem.id}\n                initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}\n                animate={{ opacity: 1, y: 0 }}\n                exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6 }}\n                transition={{ duration: 0.28, ease: EASE_OUT }}\n              >\n                <p className=\"text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground tabular-nums\">\n                  {activeItem.discipline} — {activeItem.year}\n                </p>\n                <h3 className=\"mt-1.5 text-2xl font-semibold tracking-tight text-foreground\">\n                  {activeItem.title}\n                </h3>\n                <p className=\"mt-2 text-sm leading-relaxed text-muted-foreground\">\n                  {activeItem.description}\n                </p>\n              </motion.div>\n            </AnimatePresence>\n          </div>\n\n          <div\n            className=\"flex items-center gap-2\"\n            role=\"tablist\"\n            aria-label=\"Jump to project\"\n          >\n            {items.map((item, idx) => {\n              const isActive = idx === activeIndex;\n              return (\n                <button\n                  key={item.id}\n                  type=\"button\"\n                  role=\"tab\"\n                  aria-selected={isActive}\n                  aria-label={`Select ${item.title}`}\n                  onClick={() => jumpToIndex(idx)}\n                  className={`h-2 rounded-full transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${\n                    isActive\n                      ? \"w-8 bg-foreground\"\n                      : \"w-2 bg-border hover:bg-muted-foreground\"\n                  }`}\n                />\n              );\n            })}\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default PortfolioCylinderGallery;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

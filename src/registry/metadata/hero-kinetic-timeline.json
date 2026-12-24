@@ -1,0 +1,53 @@
+{
+  "slug": "hero-kinetic-timeline",
+  "title": "Kinetic Release Timeline Hero",
+  "exportName": "HeroKineticTimeline",
+  "description": "Product release hero combining clean launch copy with a progressing horizontal timeline rail, clickable version chips, and animated release summary panel.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["timeline", "changelog", "releases", "roadmap", "tabs", "animated"],
+  "featured": false,
+  "trending": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    { "name": "badge", "type": "string", "defaultValue": "\"Fieldnote Releases\"", "description": "Icon pill displayed above the hero headline." },
+    { "name": "headline", "type": "string", "defaultValue": "\"Ship every release as a clear, living timeline.\"", "description": "Primary hero heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"Coordinate engineering milestones...\"", "description": "Supporting paragraph beneath the heading." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Start publishing\"", "description": "Primary action button text." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#publish\"", "description": "Primary button URL." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"Browse changelog\"", "description": "Secondary action button text." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#changelog\"", "description": "Secondary button URL." },
+    { "name": "milestones", "type": "ReleaseMilestoneChip[]", "defaultValue": "[4 version milestones]", "description": "Ordered array of release chips advancing along the horizontal progress bar." },
+    { "name": "intervalMs", "type": "number", "defaultValue": "3200", "description": "Auto-advance interval in milliseconds between milestone chips." }
+  ],
+  "usageSnippet": "import HeroKineticTimeline from \"@/registry/components/hero-kinetic-timeline\";\n\nexport default function Page() {\n  return <HeroKineticTimeline badge=\"Product Roadmap\" intervalMs={4000} />;\n}",
+  "seo": {
+    "title": "Kinetic Release Timeline Hero — Tenon UI",
+    "description": "Product launch hero built with React, Tailwind v4, and Framer Motion featuring an animated horizontal timeline rail, clickable version chips, and impact panel.",
+    "keywords": ["release timeline hero", "changelog hero section", "roadmap hero", "animated milestone chips", "saas launch hero"]
+  },
+  "relatedSlugs": ["feature-story-timeline", "hero-kinetic-type", "hero-automation-showcase"],
+  "promptSpec": {
+    "purpose": "Highlight rapid product velocity, quarterly launches, or roadmap evolution right inside the opening viewport without overwhelming the reader.",
+    "visualMood": "Focused, structured, modern product operations aesthetic with crisp card edges and clear active-version signifiers.",
+    "layoutStructure": "Left-aligned intro header above a full-width hairline progress rail, 4-column chip grid, and horizontal release readout card containing version details and impact stat.",
+    "typographyAndColor": "Display sans headline paired with monospace version pills, dates, and impact values; full semantic Tailwind v4 tokens for light and dark surfaces.",
+    "motionSpec": "Spring-animated progress bar width tracks activeIndex alongside AnimatePresence horizontal slide/fade transitions; auto-cycles on intervalMs and freezes under prefers-reduced-motion.",
+    "responsiveBehavior": "Milestone chips flow as 2 columns on compact mobile screens and 4 equal columns from sm+; detail readout stacks cleanly on narrow viewports.",
+    "adaptationNotes": "Use 3–5 chronological milestones with concise 2–4 word titles so chip heights align uniformly.",
+    "customizationHooks": [
+      "Replace version tags with quarter labels or sprint numbers",
+      "Disable auto-advance by passing a high intervalMs or removing the effect",
+      "Add deep-link anchors from each readout panel to full changelog posts",
+      "Extend the progress rail with subtle tick marks at each milestone step"
+    ]
+  }
+}

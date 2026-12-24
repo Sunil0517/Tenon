@@ -1,0 +1,89 @@
+{
+  "slug": "feature-marketplace-basic",
+  "title": "App Marketplace Grid",
+  "exportName": "FeatureMarketplaceBasic",
+  "description": "Filterable app and plugin card grid with category pills, crisp Lucide icons, install status badges, live search, and empty-state reset.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["marketplace", "integrations", "filter", "search", "grid", "badges"],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Integrations Directory\"",
+      "description": "Uppercase eyebrow label rendered above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Connect your stack in minutes\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Filter curated plugins by category...\"",
+      "description": "Short introductory copy describing the plugin catalog."
+    },
+    {
+      "name": "apps",
+      "type": "MarketplaceAppItem[]",
+      "defaultValue": "DEFAULT_APPS",
+      "description": "List of integration cards with name, category, description, status badge, setupTime, and Lucide icon."
+    },
+    {
+      "name": "categories",
+      "type": "string[]",
+      "defaultValue": "DEFAULT_CATEGORIES",
+      "description": "Category filter pills displayed above the card grid."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional CSS classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { FeatureMarketplaceBasic } from \"@/registry/components/feature-marketplace-basic\";\n\nexport default function PluginsSection() {\n  return (\n    <FeatureMarketplaceBasic\n      eyebrow=\"Extensions\"\n      heading=\"Works with your favorite tools\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Filterable App Marketplace Grid Feature Section",
+    "description": "Build an interactive plugin directory with category filter pills, live search, install status badges, and crisp Lucide icons in Tailwind v4.",
+    "keywords": [
+      "app marketplace grid react",
+      "filterable plugin directory",
+      "tailwind v4 integration cards",
+      "searchable feature grid",
+      "nextjs marketplace component"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-curved-integration",
+    "feature-integration-stack",
+    "feature-card-carousel"
+  ],
+  "promptSpec": {
+    "purpose": "Present a searchable, category-filterable integration directory so prospective buyers can quickly confirm compatibility with their existing stack.",
+    "visualMood": "Crisp SaaS catalog aesthetic with uniform icon tiles, semantic status pills, clean hairline footers, and instant client-side filtering.",
+    "layoutStructure": "Intro header sits above a split filter bar (category pills left, search input right), a tabular result counter, and a responsive 1/2/3-column card grid with a graceful empty-state panel.",
+    "typographyAndColor": "Semantic Tailwind v4 tokens (`bg-background`, `bg-card`, `bg-secondary`, `bg-accent`, `border-border`, `text-brand`, `bg-primary`) ensure consistent contrast across light and dark modes.",
+    "motionSpec": "Zero external animation dependency; relies on subtle border and color transitions for responsive hover and focus feedback.",
+    "responsiveBehavior": "Filter bar stacks cleanly on narrow viewports with wrapping category pills and a full-width search field. Cards arrange 1-up on mobile, 2-up on `sm`, and 3-up on `lg`.",
+    "adaptationNotes": "Supply static Lucide icons in the `apps` prop or adapt the icon tile to render local monochrome SVG marks. Keep descriptions to two concise lines for uniform card heights.",
+    "customizationHooks": [
+      "Provide custom plugins and categories via `apps` and `categories` props",
+      "Turn cards into links or modal triggers to launch install flows",
+      "Extend `STATUS_STYLES` for additional badges such as Beta or Enterprise",
+      "Swap client-side filtering for server-side query parameters on large catalogs"
+    ]
+  }
+}

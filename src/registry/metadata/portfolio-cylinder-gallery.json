@@ -1,0 +1,48 @@
+{
+  "slug": "portfolio-cylinder-gallery",
+  "title": "3D Cylinder Project Gallery",
+  "exportName": "PortfolioCylinderGallery",
+  "description": "CSS 3D cylindrical rotating project gallery with pointer dragging, prev/next buttons, and synchronized active project metadata.",
+  "category": "portfolios-galleries",
+  "family": "Dynamic & Media",
+  "tags": ["portfolio", "3d", "cylinder", "carousel", "interactive", "framer-motion"],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/portfolios/portfolio-01.webp",
+    "/media/portfolios/portfolio-02.webp",
+    "/media/portfolios/portfolio-03.webp",
+    "/media/portfolios/portfolio-04.webp",
+    "/media/portfolios/portfolio-05.webp",
+    "/media/portfolios/portfolio-06.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Spatial Archive\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Selected works in rotation.\"", "description": "Main section heading." },
+    { "name": "items", "type": "CylinderProjectItem[]", "defaultValue": "DEFAULT_ITEMS", "description": "Ordered project plates arranged evenly around a 3D ring." }
+  ],
+  "usageSnippet": "import { PortfolioCylinderGallery } from \"@/registry/components/portfolio-cylinder-gallery\";\n\nexport default function Demo() {\n  return <PortfolioCylinderGallery />;\n}",
+  "seo": {
+    "title": "3D Cylinder Project Gallery — Tenon UI",
+    "description": "Interactive CSS 3D cylindrical portfolio carousel built with React, Tailwind v4, and Framer Motion featuring drag rotation, buttons, and active captions.",
+    "keywords": ["3d cylinder gallery", "rotating portfolio", "css 3d carousel", "framer motion 3d", "tailwind gallery"]
+  },
+  "relatedSlugs": ["hero-3d-carousel", "portfolio-focus-reel", "portfolio-drag-canvas", "portfolio-item-shelf"],
+  "promptSpec": {
+    "purpose": "Showcase six curated visual works in a memorable 3D spatial ring without loading WebGL or Three.js.",
+    "visualMood": "Minimalist exhibition turntable with clean floating rounded plates and calm typographic readout underneath.",
+    "layoutStructure": "Max-w-6xl header, centered 3D perspective stage positioning cards radially by rotateY + translateZ, and active project bar with prev/next buttons.",
+    "typographyAndColor": "Semantic tokens keeping card frames crisp across light and dark mode with tabular index indicators.",
+    "motionSpec": "Pointer-drag rotation + spring transition snapping cleanly to shortest modular angle path; simplifies gracefully under useReducedMotion.",
+    "responsiveBehavior": "Adapts cylinder radius and card sizing neatly on tablet/mobile so plates stay framed without overflow clipping.",
+    "adaptationNotes": "Click any visible plate directly to bring it smoothly to the front.",
+    "customizationHooks": ["Adjust cylinder translateZ radius for wider card spacing", "Add gentle idle auto-rotation paused on hover", "Wire active card click to modal lightbox"]
+  }
+}

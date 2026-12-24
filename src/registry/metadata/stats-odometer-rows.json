@@ -1,0 +1,93 @@
+{
+  "slug": "stats-odometer-rows",
+  "title": "Odometer KPI Rows",
+  "exportName": "StatsOdometerRows",
+  "description": "Clean hairline-separated horizontal KPI rows featuring genuine per-digit vertical odometer rolling animations, tabular numerals, and compact growth delta pills.",
+  "category": "stats-metrics",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "odometer",
+    "counter",
+    "kpi-rows",
+    "tabular-nums",
+    "animated",
+    "framer-motion",
+    "dark-mode"
+  ],
+  "featured": true,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Operating Ledger\"",
+      "description": "Short uppercase label rendered above the heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Live figures, aligned to the pixel\"",
+      "description": "Section title positioned on the left of the split header."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "Default description",
+      "description": "Concise right-aligned subtitle explaining the metric rows."
+    },
+    {
+      "name": "rows",
+      "type": "OdometerRowItem[]",
+      "defaultValue": "5 sample KPI rows",
+      "description": "Horizontal rows with index number, label, caption, formatted metric value, and optional delta badge."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { StatsOdometerRows } from \"@/components/stats-odometer-rows\";\n\nexport function MetricsLedger() {\n  return <StatsOdometerRows eyebrow=\"Annual Report\" />;\n}",
+  "seo": {
+    "title": "Animated Odometer KPI Rows | Tenon UI",
+    "description": "Animated React odometer KPI rows with per-digit rolling reels, hairline borders, delta badges, reduced-motion support, and full dark theme.",
+    "keywords": [
+      "react odometer counter",
+      "animated kpi rows",
+      "rolling number animation tailwind",
+      "tabular metrics list",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "stats-interactive-chart",
+    "stats-progress-rings",
+    "stats-simple-grid"
+  ],
+  "promptSpec": {
+    "purpose": "Present key company, financial, or engineering figures in a scannable ledger where each digit mechanically rolls into place on viewport entry.",
+    "visualMood": "Tactile, disciplined, and Swiss-modern—crisp horizontal hairlines, quiet hover shifts, and precise mechanical digit reels.",
+    "layoutStructure": "Max-w-6xl section with a split header above a divide-y border-y list. Each row aligns index, title, and subtitle on the left with a delta pill and oversized odometer numeral on the right.",
+    "typographyAndColor": "Uses tabular-nums across every digit strip, muted index labels that shift to text-brand on row hover, and semantic bg-card/border-border pills that adapt cleanly to dark mode.",
+    "motionSpec": "Each numeric character renders inside a clipped 1.15em viewport containing stacked digits 0–9 that translate vertically via staggered cubic-out easing when useInView fires once. Instant resting values when prefers-reduced-motion is active.",
+    "responsiveBehavior": "Stacks description above delta pill and odometer numeral on mobile while keeping right-aligned horizontal balance from md upward.",
+    "adaptationNotes": "Supports arbitrary prefixes, suffixes, commas, decimals, and symbols (such as $, %, +, M, ms) because non-digit characters render inline without breaking alignment.",
+    "customizationHooks": [
+      "Adjust row stagger delay and cubic-bezier easing for snappier or heavier mechanical rolls.",
+      "Replace rows with live business KPIs, SLA metrics, or release counts.",
+      "Omit the delta field on rows that represent absolute milestones rather than growth rates."
+    ]
+  }
+}

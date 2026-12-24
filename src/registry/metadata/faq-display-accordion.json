@@ -1,0 +1,66 @@
+{
+  "slug": "faq-display-accordion",
+  "title": "Numbered Display FAQ Accordion",
+  "exportName": "FaqDisplayAccordion",
+  "description": "Bold oversized typographic FAQ accordion with zero-padded monospace indices, optional category tags, and crisp hairline dividers.",
+  "category": "faq-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["faq", "accordion", "editorial", "numbered", "typography", "framer-motion"],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Index\"",
+      "description": "Small uppercase index label above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Frequently asked\"",
+      "description": "Large display heading across the top header rail."
+    },
+    {
+      "name": "items",
+      "type": "DisplayFaqItem[]",
+      "defaultValue": "DEFAULT_ITEMS",
+      "description": "List of numbered questions with optional category tags and answers."
+    },
+    {
+      "name": "defaultOpenId",
+      "type": "string | null",
+      "defaultValue": "\"timeline\"",
+      "description": "Initial expanded row identifier."
+    }
+  ],
+  "usageSnippet": "import { FaqDisplayAccordion } from \"@/registry/components/faq-display-accordion\";\n\nexport default function Demo() {\n  return <FaqDisplayAccordion />;\n}",
+  "seo": {
+    "title": "Numbered Display FAQ Accordion — Tenon UI",
+    "description": "Editorial React and Tailwind v4 FAQ accordion featuring oversized display typography, zero-padded monospace row indices, category tags, and animated arrow icons.",
+    "keywords": ["editorial faq", "numbered accordion", "display typography faq", "tailwind accordion", "nextjs faq"]
+  },
+  "relatedSlugs": ["faq-ink-fill", "faq-accordion-centered", "faq-side-by-side", "content-legal-toc"],
+  "promptSpec": {
+    "purpose": "Present high-impact agency, SaaS, or editorial FAQs with unmistakable visual rhythm and oversized scannable typography.",
+    "visualMood": "Bold Swiss editorial precision pairing wide horizontal hairlines, tabular numerals, and generous vertical row padding.",
+    "layoutStructure": "Max-w-6xl container with split header row (title left, entry count right) over full-width 3-column grid rows (index / tag+question / rotating arrow circle).",
+    "typographyAndColor": "Semantic tokens with brand-filled active indicator circle (bg-brand text-brand-foreground). Display scale text-xl to text-2xl questions paired with font-mono indices.",
+    "motionSpec": "AnimatePresence smooth vertical expand/collapse plus -90 degree rotation on ArrowDownRight, collapsing to instant state swaps under prefers-reduced-motion.",
+    "responsiveBehavior": "Index gutter tightens from 4.5rem to 2.75rem on mobile while keeping comfortable tap targets and readable indented answer copy.",
+    "adaptationNotes": "Great fit for studios, product launches, and developer documentation hubs where FAQs double as a focal design band.",
+    "customizationHooks": [
+      "Adjust row vertical padding for denser documentation pages",
+      "Hide optional tag captions for a purer two-part index",
+      "Connect openId to URL hash fragments for shareable deep links"
+    ]
+  }
+}

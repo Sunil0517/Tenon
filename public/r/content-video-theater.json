@@ -1,0 +1,109 @@
+{
+  "slug": "content-video-theater",
+  "title": "Chaptered Cinema Video Theater",
+  "exportName": "ContentVideoTheater",
+  "description": "Cinema-framed showcase player using local poster photography, optional videoSrc prop, chapter selector strip, and Escape-dismissible modal.",
+  "category": "content-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "video",
+    "theater",
+    "modal",
+    "chapters",
+    "cinema",
+    "framer-motion"
+  ],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/heroes/hero-dark-03.webp",
+    "/media/heroes/hero-05.webp",
+    "/media/heroes/hero-07.webp",
+    "/media/heroes/hero-08.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Film Showcase\"",
+      "description": "Uppercase eyebrow label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Watch the craft behind the interface\"",
+      "description": "Primary theater section heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Browse chapters below...\"",
+      "description": "Supporting guidance copy."
+    },
+    {
+      "name": "posterSrc",
+      "type": "string",
+      "defaultValue": "\"/media/heroes/hero-dark-03.webp\"",
+      "description": "Fallback local 16:9 poster image."
+    },
+    {
+      "name": "videoSrc",
+      "type": "string",
+      "defaultValue": "undefined",
+      "description": "Optional user-supplied MP4 or WebM URL played inside the expanded modal."
+    },
+    {
+      "name": "chapters",
+      "type": "VideoChapter[]",
+      "defaultValue": "DEFAULT_CHAPTERS",
+      "description": "Selectable reel chapters with timestamps, summaries, posters, and optional video URLs."
+    }
+  ],
+  "usageSnippet": "import { ContentVideoTheater } from \"@/registry/components/content-video-theater\";\n\nexport default function Demo() {\n  return <ContentVideoTheater videoSrc=\"/videos/demo.mp4\" />;\n}",
+  "seo": {
+    "title": "Chaptered Cinema Video Theater — Tenon UI",
+    "description": "Cinema-framed React and Tailwind v4 video showcase with local poster frames, chapter selector strip, optional videoSrc support, and accessible modal player.",
+    "keywords": [
+      "video theater component",
+      "chaptered video player",
+      "lightbox video modal",
+      "tailwind video section",
+      "framer motion modal"
+    ]
+  },
+  "relatedSlugs": [
+    "hero-video-bg-cinematic",
+    "hero-video-scroll-scale",
+    "testimonial-video-grid",
+    "portfolio-featured-project"
+  ],
+  "promptSpec": {
+    "purpose": "Present product walkthroughs, launch films, or demo reels with crisp poster imagery and zero bloated upfront video downloads.",
+    "visualMood": "Deep obsidian cinema frame (bg-zinc-950) with soft vignette scrim, luminous controls, and structured chapter strip.",
+    "layoutStructure": "Max-w-7xl header above a rounded-[2rem] 16:9 stage card, clickable chapter rail below, and full-screen Escape-dismissible theater dialog.",
+    "typographyAndColor": "Always-dark cinema stage paired with semantic outer section tokens so both light and dark pages frame the reel cleanly.",
+    "motionSpec": "AnimatePresence mode=wait poster crossfade (0.45s) and smooth modal fade/scale; locks body scroll and honors Escape key + useReducedMotion.",
+    "responsiveBehavior": "Maintains strict 16:9 stage proportions on all screens with responsive stacked chapter cards on mobile.",
+    "adaptationNotes": "Ships zero large MP4 blobs—renders crisp local posters until consumers supply their own videoSrc prop.",
+    "customizationHooks": [
+      "Pass Mux/Cloudflare Stream HLS or MP4 URLs per chapter",
+      "Add keyboard Left/Right chapter shortcuts inside modal",
+      "Wire chapter clicks to analytics"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { Clock, Maximize2, Play, Volume2, X } from \"lucide-react\";\n\nexport interface VideoChapter {\n  id: string;\n  code: string;\n  title: string;\n  timestamp: string;\n  duration: string;\n  summary: string;\n  poster: string;\n  posterAlt: string;\n  videoSrc?: string;\n}\n\nexport interface ContentVideoTheaterProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  posterSrc?: string;\n  posterAlt?: string;\n  videoSrc?: string;\n  chapters?: VideoChapter[];\n  className?: string;\n}\n\nconst EASE_OUT = [0.22, 1, 0.36, 1] as const;\n\nconst DEFAULT_CHAPTERS: VideoChapter[] = [\n  {\n    id: \"reel-opening\",\n    code: \"01\",\n    title: \"System Overview\",\n    timestamp: \"00:00\",\n    duration: \"01:24\",\n    summary:\n      \"Inside the core layout grid, surface token architecture, and typographic calibration behind every release.\",\n    poster: \"/media/heroes/hero-dark-03.webp\",\n    posterAlt: \"Cinema-framed twilight architectural still for system overview reel\",\n  },\n  {\n    id: \"reel-motion\",\n    code: \"02\",\n    title: \"Motion Choreography\",\n    timestamp: \"01:24\",\n    duration: \"01:58\",\n    summary:\n      \"How damped spring transitions and scroll-linked parallax preserve spatial continuity without overwhelming attention.\",\n    poster: \"/media/heroes/hero-05.webp\",\n    posterAlt: \"Atmospheric architectural horizon highlighting lighting rhythm\",\n  },\n  {\n    id: \"reel-materials\",\n    code: \"03\",\n    title: \"Light & Dark Parity\",\n    timestamp: \"03:22\",\n    duration: \"01:36\",\n    summary:\n      \"Side-by-side audits showing how semantic borders, elevated cards, and ink hierarchy shift cleanly across themes.\",\n    poster: \"/media/heroes/hero-07.webp\",\n    posterAlt: \"Sunlit interior demonstrating tonal contrast and calm sightlines\",\n  },\n  {\n    id: \"reel-handoff\",\n    code: \"04\",\n    title: \"Production Handoff\",\n    timestamp: \"04:58\",\n    duration: \"01:12\",\n    summary:\n      \"Packaging typed single-file components with clear prop contracts and accessibility guardrails for rapid shipping.\",\n    poster: \"/media/heroes/hero-08.webp\",\n    posterAlt: \"Contemporary facade reflecting crisp architectural symmetry\",\n  },\n];\n\nexport function ContentVideoTheater({\n  eyebrow = \"Film Showcase\",\n  heading = \"Watch the craft behind the interface\",\n  description = \"Browse chapters below or expand the full theater view. Supply an optional videoSrc prop to wire your own MP4 or WebM stream.\",\n  posterSrc = \"/media/heroes/hero-dark-03.webp\",\n  posterAlt = \"Primary cinema showcase poster frame\",\n  videoSrc,\n  chapters = DEFAULT_CHAPTERS,\n  className = \"\",\n}: ContentVideoTheaterProps) {\n  const prefersReducedMotion = useReducedMotion() === true;\n  const [activeIndex, setActiveIndex] = useState(0);\n  const [isTheaterOpen, setIsTheaterOpen] = useState(false);\n\n  const activeChapter = chapters[activeIndex] ?? chapters[0];\n  const resolvedPoster = activeChapter?.poster || posterSrc;\n  const resolvedAlt = activeChapter?.posterAlt || posterAlt;\n  const resolvedVideo = activeChapter?.videoSrc || videoSrc;\n\n  useEffect(() => {\n    if (!isTheaterOpen) return;\n\n    const previousOverflow = document.body.style.overflow;\n    document.body.style.overflow = \"hidden\";\n\n    const handleKeyDown = (event: KeyboardEvent) => {\n      if (event.key === \"Escape\") {\n        setIsTheaterOpen(false);\n      }\n    };\n\n    window.addEventListener(\"keydown\", handleKeyDown);\n    return () => {\n      document.body.style.overflow = previousOverflow;\n      window.removeEventListener(\"keydown\", handleKeyDown);\n    };\n  }, [isTheaterOpen]);\n\n  return (\n    <section\n      className={`relative w-full overflow-x-clip bg-background py-20 text-foreground md:py-28 ${className}`}\n      aria-labelledby=\"video-theater-heading\"\n    >\n      <div className=\"mx-auto max-w-7xl px-6 md:px-10\">\n        <header className=\"mb-10 flex flex-col gap-5 md:mb-12 md:flex-row md:items-end md:justify-between\">\n          <div className=\"max-w-2xl\">\n            <p className=\"mb-3 font-mono text-xs font-medium tracking-[0.18em] text-muted-foreground uppercase\">\n              {eyebrow}\n            </p>\n            <h2\n              id=\"video-theater-heading\"\n              className=\"text-3xl font-medium tracking-[-0.03em] text-balance sm:text-4xl md:text-5xl\"\n            >\n              {heading}\n            </h2>\n          </div>\n          <p className=\"max-w-md text-sm leading-relaxed text-muted-foreground md:text-base\">\n            {description}\n          </p>\n        </header>\n\n        {/* Cinema stage frame */}\n        <div className=\"overflow-hidden rounded-[2rem] border border-border bg-zinc-950 text-zinc-50 shadow-[0_30px_80px_-34px_rgba(0,0,0,0.55)]\">\n          <div className=\"relative aspect-[16/9] w-full overflow-hidden\">\n            <AnimatePresence mode=\"wait\">\n              <motion.img\n                key={resolvedPoster}\n                src={resolvedPoster}\n                alt={resolvedAlt}\n                initial={\n                  prefersReducedMotion ? { opacity: 1 } : { opacity: 0.4, scale: 1.03 }\n                }\n                animate={{ opacity: 1, scale: 1 }}\n                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0.4 }}\n                transition={{ duration: prefersReducedMotion ? 0.1 : 0.45, ease: EASE_OUT }}\n                className=\"h-full w-full object-cover\"\n              />\n            </AnimatePresence>\n\n            {/* Cinema vignette scrim */}\n            <div\n              aria-hidden=\"true\"\n              className=\"pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-black/35\"\n            />\n\n            {/* Top cinema metadata */}\n            <div className=\"absolute inset-x-0 top-0 flex items-center justify-between gap-4 p-5 sm:p-7\">\n              <div className=\"flex items-center gap-2.5 rounded-full border border-white/15 bg-black/45 px-3.5 py-1.5 backdrop-blur-md\">\n                <span className=\"h-2 w-2 rounded-full bg-emerald-400\" aria-hidden=\"true\" />\n                <span className=\"font-mono text-[11px] tracking-[0.14em] text-zinc-100 uppercase\">\n                  Ch. {activeChapter.code} · {activeChapter.title}\n                </span>\n              </div>\n\n              <button\n                type=\"button\"\n                onClick={() => setIsTheaterOpen(true)}\n                aria-label=\"Open theater modal\"\n                className=\"inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/45 text-white backdrop-blur-md transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white\"\n              >\n                <Maximize2 className=\"h-4 w-4\" />\n              </button>\n            </div>\n\n            {/* Center play trigger */}\n            <div className=\"absolute inset-0 flex items-center justify-center\">\n              <motion.button\n                type=\"button\"\n                onClick={() => setIsTheaterOpen(true)}\n                whileHover={prefersReducedMotion ? undefined : { scale: 1.06 }}\n                whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}\n                transition={{ duration: 0.2 }}\n                aria-label={`Play ${activeChapter.title} in theater mode`}\n                className=\"group inline-flex h-20 w-20 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white shadow-2xl backdrop-blur-md transition-colors hover:bg-white hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-zinc-950 sm:h-24 sm:w-24\"\n              >\n                <Play className=\"ml-1 h-7 w-7 fill-current sm:h-8 sm:w-8\" />\n              </motion.button>\n            </div>\n\n            {/* Bottom caption & timeline chrome */}\n            <div className=\"absolute inset-x-0 bottom-0 p-5 sm:p-7\">\n              <div className=\"flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between\">\n                <div className=\"max-w-xl\">\n                  <p className=\"text-lg font-medium tracking-[-0.02em] sm:text-2xl\">\n                    {activeChapter.title}\n                  </p>\n                  <p className=\"mt-1.5 text-sm leading-relaxed text-zinc-300\">\n                    {activeChapter.summary}\n                  </p>\n                </div>\n\n                <div className=\"flex shrink-0 items-center gap-4 font-mono text-xs text-zinc-300\">\n                  <span className=\"inline-flex items-center gap-1.5\">\n                    <Clock className=\"h-3.5 w-3.5\" />\n                    {activeChapter.timestamp} / {activeChapter.duration}\n                  </span>\n                  <span className=\"inline-flex items-center gap-1.5\">\n                    <Volume2 className=\"h-3.5 w-3.5\" />\n                    {resolvedVideo ? \"HD Stream\" : \"Preview Still\"}\n                  </span>\n                </div>\n              </div>\n\n              <div className=\"mt-4 h-1 w-full overflow-hidden rounded-full bg-white/15\">\n                <div\n                  className=\"h-full rounded-full bg-white transition-all duration-500\"\n                  style={{ width: `${((activeIndex + 1) / Math.max(chapters.length, 1)) * 100}%` }}\n                />\n              </div>\n            </div>\n          </div>\n\n          {/* Chapter selector strip */}\n          <div\n            className=\"grid grid-cols-1 divide-y divide-white/10 border-t border-white/10 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x\"\n            role=\"tablist\"\n            aria-label=\"Video chapters\"\n          >\n            {chapters.map((chapter, idx) => {\n              const isActive = idx === activeIndex;\n              return (\n                <button\n                  key={chapter.id}\n                  type=\"button\"\n                  role=\"tab\"\n                  aria-selected={isActive}\n                  onClick={() => setActiveIndex(idx)}\n                  className={`flex flex-col items-start gap-2 p-5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white ${\n                    isActive\n                      ? \"bg-white/10 text-white\"\n                      : \"bg-transparent text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100\"\n                  }`}\n                >\n                  <div className=\"flex w-full items-center justify-between font-mono text-[11px] tracking-[0.14em] uppercase\">\n                    <span>{chapter.code}</span>\n                    <span>{chapter.duration}</span>\n                  </div>\n                  <span className=\"text-sm font-medium tracking-[-0.01em] text-zinc-100\">\n                    {chapter.title}\n                  </span>\n                  <span className=\"line-clamp-2 text-xs leading-relaxed text-zinc-400\">\n                    {chapter.summary}\n                  </span>\n                </button>\n              );\n            })}\n          </div>\n        </div>\n      </div>\n\n      {/* Escape-dismissible Theater Modal */}\n      <AnimatePresence>\n        {isTheaterOpen ? (\n          <motion.div\n            key=\"theater-backdrop\"\n            role=\"dialog\"\n            aria-modal=\"true\"\n            aria-label={`${activeChapter.title} theater player`}\n            initial={{ opacity: 0 }}\n            animate={{ opacity: 1 }}\n            exit={{ opacity: 0 }}\n            transition={{ duration: prefersReducedMotion ? 0.08 : 0.22 }}\n            onClick={() => setIsTheaterOpen(false)}\n            className=\"fixed inset-0 z-50 flex items-center justify-center bg-black/88 p-4 backdrop-blur-md sm:p-8\"\n          >\n            <motion.div\n              key=\"theater-panel\"\n              initial={\n                prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96, y: 12 }\n              }\n              animate={{ opacity: 1, scale: 1, y: 0 }}\n              exit={\n                prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 8 }\n              }\n              transition={{ duration: prefersReducedMotion ? 0.08 : 0.28, ease: EASE_OUT }}\n              onClick={(event) => event.stopPropagation()}\n              className=\"relative w-full max-w-5xl overflow-hidden rounded-3xl border border-white/15 bg-zinc-950 text-zinc-50 shadow-2xl\"\n            >\n              <div className=\"flex items-center justify-between border-b border-white/10 px-5 py-3.5 sm:px-6\">\n                <div className=\"flex items-center gap-3\">\n                  <span className=\"font-mono text-xs tracking-[0.14em] text-zinc-400 uppercase\">\n                    Chapter {activeChapter.code}\n                  </span>\n                  <span className=\"text-sm font-medium\">{activeChapter.title}</span>\n                </div>\n                <button\n                  type=\"button\"\n                  onClick={() => setIsTheaterOpen(false)}\n                  aria-label=\"Close theater modal\"\n                  autoFocus\n                  className=\"inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-zinc-200 transition-colors hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white\"\n                >\n                  <X className=\"h-4 w-4\" />\n                </button>\n              </div>\n\n              <div className=\"relative aspect-[16/9] w-full bg-black\">\n                {resolvedVideo ? (\n                  <video\n                    controls\n                    autoPlay\n                    playsInline\n                    poster={resolvedPoster}\n                    src={resolvedVideo}\n                    className=\"h-full w-full object-contain\"\n                  />\n                ) : (\n                  <>\n                    <img\n                      src={resolvedPoster}\n                      alt={resolvedAlt}\n                      className=\"h-full w-full object-cover\"\n                    />\n                    <div\n                      aria-hidden=\"true\"\n                      className=\"absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent\"\n                    />\n                    <div className=\"absolute inset-x-0 bottom-0 p-6 sm:p-8\">\n                      <p className=\"inline-flex rounded-full border border-white/20 bg-black/50 px-3 py-1 font-mono text-[10px] tracking-[0.16em] text-zinc-200 uppercase backdrop-blur-sm\">\n                        Storyboard preview — pass videoSrc to enable playback\n                      </p>\n                      <p className=\"mt-3 max-w-2xl text-sm leading-relaxed text-zinc-200 sm:text-base\">\n                        {activeChapter.summary}\n                      </p>\n                    </div>\n                  </>\n                )}\n              </div>\n\n              <div className=\"flex items-center justify-between border-t border-white/10 px-5 py-3 text-xs text-zinc-400 sm:px-6\">\n                <span>Press Escape or click outside to close</span>\n                <span className=\"font-mono\">{activeChapter.duration}</span>\n              </div>\n            </motion.div>\n          </motion.div>\n        ) : null}\n      </AnimatePresence>\n    </section>\n  );\n}\n\nexport default ContentVideoTheater;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "listing-amenity-grid",
+  "title": "Property & Space Amenity Grid",
+  "exportName": "ListingAmenityGrid",
+  "description": "Four-column listing amenity checklist pairing crisp Lucide icon tiles, concise descriptions, and Included vs. Add-on status pills.",
+  "category": "articles-case-studies",
+  "family": "Dynamic & Media",
+  "tags": ["listing", "amenities", "property", "coworking", "icons", "grid"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    { "name": "heading", "type": "string", "defaultValue": "\"Workspace amenities\"", "description": "Section title." },
+    { "name": "subheading", "type": "string", "defaultValue": "\"Everything required for...\"", "description": "Short supporting copy." },
+    { "name": "amenities", "type": "AmenityItem[]", "defaultValue": "DEFAULT_AMENITIES", "description": "List of amenity entries with included status." }
+  ],
+  "usageSnippet": "import { ListingAmenityGrid } from \"@/registry/components/listing-amenity-grid\";\n\nexport default function Demo() {\n  return <ListingAmenityGrid />;\n}",
+  "seo": {
+    "title": "Property & Space Amenity Grid — Tenon UI",
+    "description": "Four-column React amenity grid for real estate, coworking, and hospitality listings with status badges and dark mode in Tailwind CSS v4.",
+    "keywords": ["amenity grid ui", "property listing amenities", "tailwind icon checklist", "coworking features react", "nextjs listing"]
+  },
+  "relatedSlugs": ["listing-detail", "listing-grid", "services-module-grid", "feature-centered-grid"],
+  "promptSpec": {
+    "purpose": "Summarize physical space or rental perks clearly with immediate visual distinction between standard and optional add-ons.",
+    "visualMood": "Clean hospitality and workspace specification grid using soft card borders and subtle emerald availability badges.",
+    "layoutStructure": "Intro header above a 4-column responsive grid of rounded-2xl cards with icon chip, status badge, label, and short detail line.",
+    "typographyAndColor": "Semantic tokens, static Lucide icons colored with brand token, emerald/muted status pills with dark-mode overrides.",
+    "motionSpec": "Static Server Component with crisp border hover state.",
+    "responsiveBehavior": "Flows 1 column (mobile) → 2 columns (sm) → 4 columns (lg).",
+    "adaptationNotes": "Maintain explicit icon union switching so bundlers tree-shake unused icons cleanly.",
+    "customizationHooks": ["Filter between Included and Add-on items", "Add tooltip details for capacity or pricing", "Pair directly below ListingDetail"]
+  }
+}

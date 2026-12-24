@@ -1,0 +1,107 @@
+{
+  "slug": "testimonial-spotlight-reel",
+  "title": "Spotlight Reel Testimonials",
+  "exportName": "TestimonialSpotlightReel",
+  "description": "Featured customer spotlight card that cycles through stories with an interactive play/pause button, animated progress indicator bar, and thumbnail jump rail.",
+  "category": "testimonials",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "testimonials",
+    "spotlight",
+    "reel",
+    "autoplay",
+    "progress-bar",
+    "framer-motion",
+    "interactive"
+  ],
+  "featured": false,
+  "wave": 2,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/avatars/avatar-03.webp",
+    "/media/avatars/avatar-08.webp",
+    "/media/avatars/avatar-12.webp",
+    "/media/avatars/avatar-15.webp",
+    "/media/logos/halcyon.svg",
+    "/media/logos/fieldnote.svg",
+    "/media/logos/gridline.svg",
+    "/media/logos/cairn.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Customer spotlight\"",
+      "description": "Short uppercase kicker label above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Measured outcomes across real launches\"",
+      "description": "Primary section heading."
+    },
+    {
+      "name": "stories",
+      "type": "SpotlightStory[]",
+      "defaultValue": "4 spotlight stories",
+      "description": "Array of stories cycled in the spotlight card and indexed in the bottom thumbnail rail."
+    },
+    {
+      "name": "intervalMs",
+      "type": "number",
+      "defaultValue": "6000",
+      "description": "Milliseconds each story displays before auto-advancing while playing."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional Tailwind classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { TestimonialSpotlightReel } from \"@/components/testimonial-spotlight-reel\";\n\nexport function OutcomeReel() {\n  return <TestimonialSpotlightReel intervalMs={7000} />;\n}",
+  "seo": {
+    "title": "Spotlight Reel Testimonials – React & Motion | Tenon UI",
+    "description": "Auto-advancing customer spotlight reel with play/pause toggle, live progress bar, thumbnail jump rail, impact stats, and accessible keyboard navigation.",
+    "keywords": [
+      "testimonial spotlight reel",
+      "auto advancing quote slider",
+      "progress bar testimonial react",
+      "framer motion story reel",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "testimonial-image-slider",
+    "testimonial-portrait-slider",
+    "testimonial-video-grid"
+  ],
+  "promptSpec": {
+    "purpose": "Present four distinct customer proof points in an interactive, self-paced reel where buyers can jump directly to relevant industries or pause to read closely.",
+    "visualMood": "Focused, calm, and product-led—linear progress bars and muted thumbnail chips lend subtle momentum reminiscent of modern product release tours.",
+    "layoutStructure": "Header row with Play/Pause pill toggle above a spacious rounded spotlight card (category chip, logo, quote, attribution, hairline-divided stat). Beneath sits a 4-column thumbnail jump rail (2x2 on mobile) with embedded progress bars.",
+    "typographyAndColor": "Uses bg-card, bg-muted/30, border-border, border-foreground/30, text-foreground, text-muted-foreground, and bg-brand/text-brand accents.",
+    "motionSpec": "AnimatePresence mode='wait' transitions active quotes vertically while Framer Motion linearly scales the active tab progress bar over intervalMs. Respects useReducedMotion by disabling autoplay automatically.",
+    "responsiveBehavior": "Reflows the spotlight stat cleanly beneath the quote on mobile and collapses the 4-up jump rail to a comfortable 2x2 grid.",
+    "adaptationNotes": "Pause-on-click is accessible via the header button. Adjust intervalMs to 7000–9000 for longer quotes so readers finish comfortably.",
+    "customizationHooks": [
+      "Pass intervalMs to tune cycling speed across stories.",
+      "Swap the category tag chip for industry verticals such as Fintech, Healthcare, or DevTools.",
+      "Style the progress bar fill with bg-foreground for an ultra-monochrome look."
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { Pause, Play } from \"lucide-react\";\nimport { useEffect, useState } from \"react\";\n\nexport interface SpotlightStory {\n  id: string;\n  tag: string;\n  quote: string;\n  author: string;\n  role: string;\n  company: string;\n  statValue: string;\n  statLabel: string;\n  avatar: string;\n  logo: string;\n}\n\nexport interface TestimonialSpotlightReelProps {\n  eyebrow?: string;\n  heading?: string;\n  stories?: SpotlightStory[];\n  intervalMs?: number;\n  className?: string;\n}\n\nconst DEFAULT_STORIES: SpotlightStory[] = [\n  {\n    id: \"sp1\",\n    tag: \"Design Systems\",\n    quote:\n      \"We shipped our entire dark-mode relaunch in ten days without rewriting a single layout grid. Every semantic token clicked into place on the very first build.\",\n    author: \"Evelyn Cho\",\n    role: \"VP of Design\",\n    company: \"Halcyon\",\n    statValue: \"10 days\",\n    statLabel: \"Full dark-mode migration\",\n    avatar: \"/media/avatars/avatar-03.webp\",\n    logo: \"/media/logos/halcyon.svg\",\n  },\n  {\n    id: \"sp2\",\n    tag: \"Platform Speed\",\n    quote:\n      \"Replacing runtime-heavy widget packs with clean Server Components shaved 380 ms off our median Time to Interactive across global regions.\",\n    author: \"Sami Haddad\",\n    role: \"Principal Performance Engineer\",\n    company: \"fieldnote\",\n    statValue: \"-380 ms\",\n    statLabel: \"Median TTI improvement\",\n    avatar: \"/media/avatars/avatar-08.webp\",\n    logo: \"/media/logos/fieldnote.svg\",\n  },\n  {\n    id: \"sp3\",\n    tag: \"Conversion\",\n    quote:\n      \"Our landing narrative stopped competing with loud decorations. Customers immediately gravitated toward the product walkthrough and pricing clarity.\",\n    author: \"Katarina Novak\",\n    role: \"Head of Growth\",\n    company: \"Gridline\",\n    statValue: \"+31%\",\n    statLabel: \"Trial-to-paid activation\",\n    avatar: \"/media/avatars/avatar-12.webp\",\n    logo: \"/media/logos/gridline.svg\",\n  },\n  {\n    id: \"sp4\",\n    tag: \"Reliability\",\n    quote:\n      \"Accessibility compliance used to hold back quarterly launches for weeks. Focus rings, keyboard traps, and reduced-motion fallbacks are just solved now.\",\n    author: \"Nolan Reid\",\n    role: \"Staff UI Engineer\",\n    company: \"Cairn\",\n    statValue: \"Zero\",\n    statLabel: \"WCAG AA blockers at audit\",\n    avatar: \"/media/avatars/avatar-15.webp\",\n    logo: \"/media/logos/cairn.svg\",\n  },\n];\n\nexport function TestimonialSpotlightReel({\n  eyebrow = \"Customer spotlight\",\n  heading = \"Measured outcomes across real launches\",\n  stories = DEFAULT_STORIES,\n  intervalMs = 6000,\n  className = \"\",\n}: TestimonialSpotlightReelProps) {\n  const prefersReducedMotion = useReducedMotion();\n  const [activeIndex, setActiveIndex] = useState(0);\n  const [userPaused, setUserPaused] = useState(false);\n\n  const isPlaying = !userPaused && !prefersReducedMotion;\n  const total = stories.length;\n  const active = stories[activeIndex] ?? stories[0];\n\n  useEffect(() => {\n    if (!isPlaying || total <= 1) return;\n    const timer = window.setInterval(() => {\n      setActiveIndex((prev) => (prev + 1) % total);\n    }, intervalMs);\n    return () => window.clearInterval(timer);\n  }, [isPlaying, intervalMs, total]);\n\n  if (!active) return null;\n\n  return (\n    <section\n      className={`bg-background py-20 sm:py-24 ${className}`}\n      aria-labelledby=\"spotlight-reel-heading\"\n    >\n      <div className=\"mx-auto max-w-5xl px-6\">\n        <div className=\"flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between\">\n          <div>\n            <p className=\"text-xs font-medium uppercase tracking-[0.18em] text-brand\">\n              {eyebrow}\n            </p>\n            <h2\n              id=\"spotlight-reel-heading\"\n              className=\"mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\"\n            >\n              {heading}\n            </h2>\n          </div>\n\n          <button\n            type=\"button\"\n            onClick={() => setUserPaused((prev) => !prev)}\n            disabled={Boolean(prefersReducedMotion)}\n            aria-label={isPlaying ? \"Pause spotlight reel\" : \"Play spotlight reel\"}\n            className=\"inline-flex w-fit cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n          >\n            {isPlaying ? (\n              <>\n                <Pause className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                <span>Pause</span>\n              </>\n            ) : (\n              <>\n                <Play className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                <span>{prefersReducedMotion ? \"Autoplay off\" : \"Play\"}</span>\n              </>\n            )}\n          </button>\n        </div>\n\n        {/* Main Spotlight Card */}\n        <div className=\"mt-10 overflow-hidden rounded-3xl border border-border bg-card p-8 sm:p-12\">\n          <AnimatePresence mode=\"wait\">\n            <motion.div\n              key={active.id}\n              initial={\n                prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }\n              }\n              animate={{ opacity: 1, y: 0 }}\n              exit={\n                prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -14 }\n              }\n              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}\n            >\n              <div className=\"flex flex-wrap items-center justify-between gap-4\">\n                <span className=\"inline-flex items-center rounded-full border border-border bg-muted/60 px-3 py-1 text-xs font-medium text-foreground\">\n                  {active.tag}\n                </span>\n                <img\n                  src={active.logo}\n                  alt={active.company}\n                  className=\"h-5 w-auto opacity-85 dark:invert\"\n                />\n              </div>\n\n              <div className=\"mt-8 grid grid-cols-1 gap-8 md:grid-cols-12 md:items-end\">\n                <div className=\"md:col-span-8\">\n                  <blockquote className=\"text-xl font-medium leading-[1.5] tracking-tight text-card-foreground sm:text-2xl\">\n                    &ldquo;{active.quote}&rdquo;\n                  </blockquote>\n                  <div className=\"mt-8 flex items-center gap-3.5\">\n                    <img\n                      src={active.avatar}\n                      alt={active.author}\n                      className=\"h-11 w-11 rounded-full object-cover ring-1 ring-border\"\n                    />\n                    <div>\n                      <div className=\"text-sm font-semibold text-foreground\">\n                        {active.author}\n                      </div>\n                      <div className=\"text-xs text-muted-foreground\">\n                        {active.role}, {active.company}\n                      </div>\n                    </div>\n                  </div>\n                </div>\n\n                <div className=\"border-t border-border pt-6 md:col-span-4 md:border-l md:border-t-0 md:pl-8 md:pt-0\">\n                  <div className=\"text-4xl font-semibold tracking-tight text-foreground tabular-nums\">\n                    {active.statValue}\n                  </div>\n                  <p className=\"mt-1.5 text-sm text-muted-foreground\">\n                    {active.statLabel}\n                  </p>\n                </div>\n              </div>\n            </motion.div>\n          </AnimatePresence>\n        </div>\n\n        {/* Thumbnail Jump Rail with Live Progress Bar */}\n        <div\n          role=\"tablist\"\n          aria-label=\"Customer story reel navigation\"\n          className=\"mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4\"\n        >\n          {stories.map((story, idx) => {\n            const isActive = idx === activeIndex;\n            return (\n              <button\n                key={story.id}\n                type=\"button\"\n                role=\"tab\"\n                aria-selected={isActive}\n                onClick={() => setActiveIndex(idx)}\n                className={`group relative cursor-pointer overflow-hidden rounded-2xl border p-3.5 text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${\n                  isActive\n                    ? \"border-foreground/30 bg-card\"\n                    : \"border-border bg-muted/30 hover:bg-muted/60\"\n                }`}\n              >\n                <div className=\"flex items-center gap-3\">\n                  <img\n                    src={story.avatar}\n                    alt={story.author}\n                    className={`h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-border transition-opacity ${\n                      isActive ? \"opacity-100\" : \"opacity-65 group-hover:opacity-90\"\n                    }`}\n                  />\n                  <div className=\"min-w-0\">\n                    <div\n                      className={`truncate text-xs font-semibold ${\n                        isActive ? \"text-foreground\" : \"text-muted-foreground\"\n                      }`}\n                    >\n                      {story.author}\n                    </div>\n                    <div className=\"truncate text-[11px] text-muted-foreground\">\n                      {story.company}\n                    </div>\n                  </div>\n                </div>\n\n                {/* Progress Track */}\n                <div className=\"mt-3 h-0.5 w-full overflow-hidden rounded-full bg-border\">\n                  {isActive && isPlaying ? (\n                    <motion.div\n                      key={`${story.id}-play`}\n                      initial={{ scaleX: 0 }}\n                      animate={{ scaleX: 1 }}\n                      transition={{\n                        duration: intervalMs / 1000,\n                        ease: \"linear\",\n                      }}\n                      style={{ transformOrigin: \"left\" }}\n                      className=\"h-full w-full bg-brand\"\n                    />\n                  ) : isActive ? (\n                    <div className=\"h-full w-full bg-brand\" />\n                  ) : null}\n                </div>\n              </button>\n            );\n          })}\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default TestimonialSpotlightReel;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

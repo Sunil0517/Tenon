@@ -1,0 +1,42 @@
+{
+  "slug": "menu-split-overlap",
+  "title": "Overlapping Editorial Dining Menu",
+  "exportName": "MenuSplitOverlap",
+  "description": "Hospitality menu layout overlapping a structured tasting-plate card gracefully over a tall 4:5 editorial photograph.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": ["menu", "restaurant", "overlap", "editorial", "dining", "hospitality"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": ["/media/articles/article-03.webp"],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Seasonal Menu\"", "description": "Small uppercase eyebrow." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Evening tasting plates\"", "description": "Menu card headline." },
+    { "name": "intro", "type": "string", "defaultValue": "\"Small plates designed...\"", "description": "Short culinary note." },
+    { "name": "items", "type": "MenuEntry[]", "defaultValue": "DEFAULT_ITEMS", "description": "Array of dishes with dietary tag and price." }
+  ],
+  "usageSnippet": "import { MenuSplitOverlap } from \"@/registry/components/menu-split-overlap\";\n\nexport default function Demo() {\n  return <MenuSplitOverlap />;\n}",
+  "seo": {
+    "title": "Overlapping Editorial Dining Menu — Tenon UI",
+    "description": "Zero-dependency React restaurant menu card overlapping a 4:5 editorial photograph with dietary badges and tabular prices in Tailwind CSS v4.",
+    "keywords": ["restaurant menu ui", "overlapping card menu", "tailwind dining menu", "editorial cafe menu", "nextjs hospitality"]
+  },
+  "relatedSlugs": ["menu-two-column-bistro", "article-cover-story", "listing-detail", "content-weekly-timetable"],
+  "promptSpec": {
+    "purpose": "Present a seasonal restaurant, bakery, or cafe menu with refined editorial framing and crisp scannability.",
+    "visualMood": "Boutique hospitality print piece featuring overlapping layered cards, hairline dividers, and tabular prices.",
+    "layoutStructure": "12-column grid where the 7-column menu card overlaps the left 6-column portrait photo using negative margin at lg+.",
+    "typographyAndColor": "Semantic tokens, mono dietary pills (V/GF), tabular mono pricing aligned flush right.",
+    "motionSpec": "Static Server Component with zero client JS.",
+    "responsiveBehavior": "Menu card overlaps slightly upward (-mt-10) below the photo on mobile.",
+    "adaptationNotes": "Maintain high border contrast on the overlapping card so light/dark modes stay clearly separated.",
+    "customizationHooks": ["Add Lunch / Dinner / Wine tab switcher", "Add PDF print menu button", "Pair dietary legend below list"]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "portfolio-drag-canvas",
+  "title": "Draggable Moodboard Canvas",
+  "exportName": "PortfolioDragCanvas",
+  "description": "Interactive free-drag portfolio moodboard canvas arranging scattered project plates inside a bounded table with z-stacking and reset.",
+  "category": "portfolios-galleries",
+  "family": "Dynamic & Media",
+  "tags": ["portfolio", "drag", "moodboard", "canvas", "interactive", "framer-motion"],
+  "featured": true,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/portfolios/portfolio-07.webp",
+    "/media/portfolios/portfolio-08.webp",
+    "/media/portfolios/portfolio-09.webp",
+    "/media/portfolios/portfolio-10.webp",
+    "/media/portfolios/portfolio-11.webp",
+    "/media/portfolios/portfolio-12.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Working Moodboard\"", "description": "Uppercase eyebrow label." },
+    { "name": "heading", "type": "string", "defaultValue": "\"Arrange the visual archive.\"", "description": "Section display heading." },
+    { "name": "subheading", "type": "string", "defaultValue": "\"Drag plates freely...\"", "description": "Short interaction hint." },
+    { "name": "items", "type": "CanvasPlateItem[]", "defaultValue": "DEFAULT_PLATES", "description": "Plates with initial percentage offsets, rotation angle, tag, and photo path." }
+  ],
+  "usageSnippet": "import { PortfolioDragCanvas } from \"@/registry/components/portfolio-drag-canvas\";\n\nexport default function Demo() {\n  return <PortfolioDragCanvas />;\n}",
+  "seo": {
+    "title": "Draggable Moodboard Canvas — Tenon UI",
+    "description": "Interactive React and Tailwind v4 draggable moodboard canvas with bounded Framer Motion plates, automatic bring-to-front z-stacking, and one-click reset.",
+    "keywords": ["draggable moodboard", "interactive canvas ui", "framer motion drag", "portfolio table", "scattered cards"]
+  },
+  "relatedSlugs": ["portfolio-cylinder-gallery", "portfolio-masonry-lightbox", "bento-photo-wheel", "hero-editorial-collage"],
+  "promptSpec": {
+    "purpose": "Give creative studios a playful, tactile moodboard surface where visitors compare material, print, and hardware plates freely.",
+    "visualMood": "Architect's studio table mixing subtle rotated specimen cards, crisp metadata chips, and a clean one-click reset control.",
+    "layoutStructure": "Header with reset button above a bounded drag container (desktop) holding absolutely positioned draggable cards; clean grid fallback on small screens.",
+    "typographyAndColor": "Semantic tokens with elevated card frames, subtle borders, and monospace year/tag labels.",
+    "motionSpec": "Framer Motion drag with dragConstraints ref, pure state-object zIndex bring-to-front stacking, and epoch reset key; respects useReducedMotion.",
+    "responsiveBehavior": "Switches cleanly from free-drag table on md+ to a structured 2-column grid on mobile.",
+    "adaptationNotes": "Increments z-index via immutable state object { topZ, zMap } to satisfy React 19 strict purity rules.",
+    "customizationHooks": ["Add double-click to inspect a plate fullscreen", "Persist plate positions to localStorage", "Toggle subtle grid snap guides"]
+  }
+}

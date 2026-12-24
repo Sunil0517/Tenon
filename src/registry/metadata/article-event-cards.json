@@ -1,0 +1,45 @@
+{
+  "slug": "article-event-cards",
+  "title": "Filterable Event & Workshop Cards",
+  "exportName": "ArticleEventCards",
+  "description": "Upcoming events grid with client-side format tabs, floating date badges, location metadata, and crisp RSVP links.",
+  "category": "articles-case-studies",
+  "family": "Dynamic & Media",
+  "tags": ["events", "workshops", "calendar", "filterable", "cards", "meetups"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/articles/article-05.webp",
+    "/media/articles/article-06.webp",
+    "/media/articles/article-07.webp"
+  ],
+  "props": [
+    { "name": "heading", "type": "string", "defaultValue": "\"Upcoming events & workshops\"", "description": "Section title." },
+    { "name": "subheading", "type": "string", "defaultValue": "\"Join engineering sessions...\"", "description": "Intro description under heading." },
+    { "name": "events", "type": "EventCardItem[]", "defaultValue": "DEFAULT_EVENTS", "description": "Array of event records with date, format, and location." }
+  ],
+  "usageSnippet": "import { ArticleEventCards } from \"@/registry/components/article-event-cards\";\n\nexport default function Demo() {\n  return <ArticleEventCards />;\n}",
+  "seo": {
+    "title": "Filterable Event & Workshop Cards — Tenon UI",
+    "description": "Responsive React and Tailwind CSS v4 event card grid with format filter tabs, floating month/day badges, and accessible RSVP actions.",
+    "keywords": ["event cards ui", "workshop grid tailwind", "filterable calendar cards", "meetup section react", "nextjs events"]
+  },
+  "relatedSlugs": ["content-weekly-timetable", "content-agenda-tabs", "article-featured-grid", "listing-careers-board"],
+  "promptSpec": {
+    "purpose": "Promote upcoming webinars, workshops, and regional meetups with instant format filtering.",
+    "visualMood": "Clean editorial event directory with high-contrast calendar date chips and soft card surfaces.",
+    "layoutStructure": "Header row with accessible tab filter pills above a 3-column grid of cards with 16:10 photo, date badge, and footer details.",
+    "typographyAndColor": "Tabular numerals on day stamps, brand accent eyebrow and RSVP link, semantic dark-mode card tokens.",
+    "motionSpec": "CSS scale hover on imagery and smooth border/tab color transitions.",
+    "responsiveBehavior": "Filters wrap cleanly on narrow screens; grid switches from 1 column to 3 at md+.",
+    "adaptationNotes": "All filter tabs carry role='tab' and aria-selected for keyboard and screen reader clarity.",
+    "customizationHooks": ["Add empty-state card when a filter has zero events", "Connect RSVP links to Luma or ICS download", "Include speaker avatar stack"]
+  }
+}

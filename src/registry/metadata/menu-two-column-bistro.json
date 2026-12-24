@@ -1,0 +1,42 @@
+{
+  "slug": "menu-two-column-bistro",
+  "title": "Two-Column Dotted Leader Bistro Menu",
+  "exportName": "MenuTwoColumnBistro",
+  "description": "Classic print-inspired bistro menu card featuring dotted price leaders, dual columns, section hours, and allergen footer.",
+  "category": "utility-pages",
+  "family": "Navigation",
+  "tags": ["menu", "bistro", "cafe", "two-column", "print", "hospitality"],
+  "featured": false,
+  "wave": 4,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    { "name": "brandName", "type": "string", "defaultValue": "\"Bramble Kitchen\"", "description": "Centered menu title." },
+    { "name": "subtitle", "type": "string", "defaultValue": "\"All-Day Bistro & Roastery...\"", "description": "Uppercase subtitle above title." },
+    { "name": "leftColumn", "type": "BistroSection[]", "defaultValue": "DEFAULT_LEFT", "description": "Menu sections rendered in left column." },
+    { "name": "rightColumn", "type": "BistroSection[]", "defaultValue": "DEFAULT_RIGHT", "description": "Menu sections rendered in right column." }
+  ],
+  "usageSnippet": "import { MenuTwoColumnBistro } from \"@/registry/components/menu-two-column-bistro\";\n\nexport default function Demo() {\n  return <MenuTwoColumnBistro />;\n}",
+  "seo": {
+    "title": "Two-Column Dotted Leader Bistro Menu — Tenon UI",
+    "description": "Zero-dependency print-style React bistro and cafe menu with CSS dotted price leaders and dark mode built in Tailwind CSS v4.",
+    "keywords": ["bistro menu component", "dotted leader menu css", "tailwind cafe menu", "two column restaurant menu", "nextjs hospitality"]
+  },
+  "relatedSlugs": ["menu-split-overlap", "content-weekly-timetable", "pricing-comparison-table", "content-legal-toc"],
+  "promptSpec": {
+    "purpose": "Recreate the elegance of a printed neighborhood bistro or coffee roastery menu cleanly on the web.",
+    "visualMood": "Timeless typographic print card with subtle dotted horizontal leaders linking dish names to right-aligned prices.",
+    "layoutStructure": "Centered rounded-3xl card with centered header, 2-column grid of titled menu sections, and subtle allergen footnote.",
+    "typographyAndColor": "Semantic tokens, monospace tabular pricing, dotted flex-1 separator border.",
+    "motionSpec": "Static Server Component with zero JS overhead.",
+    "responsiveBehavior": "Stacks right column smoothly beneath left column below md breakpoint.",
+    "adaptationNotes": "Print-friendly contrast works cleanly on both light paper and dark evening palettes.",
+    "customizationHooks": ["Swap title to display serif font", "Add print stylesheet button for table copies", "Add dietary icon legend in footer"]
+  }
+}

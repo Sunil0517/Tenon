@@ -1,0 +1,45 @@
+{
+  "slug": "content-marquee-ticker",
+  "title": "Dual-Row Editorial Marquee Ticker",
+  "exportName": "ContentMarqueeTicker",
+  "description": "Continuous infinite horizontal editorial ticker pairing high-impact statements, monospace indices, and geometric Lucide icon separators.",
+  "category": "content-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["marquee", "ticker", "editorial", "animated", "framer-motion", "typography"],
+  "featured": false,
+  "wave": 3,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "undefined", "description": "Optional uppercase caption above the ticker band." },
+    { "name": "items", "type": "MarqueeTickerItem[]", "defaultValue": "DEFAULT_PRIMARY_ITEMS", "description": "Primary marquee phrases with optional index metadata and icon separator." },
+    { "name": "secondaryItems", "type": "MarqueeTickerItem[]", "defaultValue": "DEFAULT_SECONDARY_ITEMS", "description": "Second opposing-direction row statements." },
+    { "name": "showSecondaryRow", "type": "boolean", "defaultValue": "true", "description": "Toggles the counter-scrolling second row." },
+    { "name": "speedPxPerSecond", "type": "number", "defaultValue": "56", "description": "Scroll velocity for the primary row in pixels per second." },
+    { "name": "pauseOnHover", "type": "boolean", "defaultValue": "true", "description": "Pauses smoothly on pointer hover or keyboard focus." },
+    { "name": "variant", "type": "\"default\" | \"surface\" | \"contrast\"", "defaultValue": "\"default\"", "description": "Visual surface tone for light, card, or inverted bands." }
+  ],
+  "usageSnippet": "import { ContentMarqueeTicker } from \"@/registry/components/content-marquee-ticker\";\n\nexport default function Demo() {\n  return <ContentMarqueeTicker variant=\"contrast\" />;\n}",
+  "seo": {
+    "title": "Dual-Row Editorial Marquee Ticker — Tenon UI",
+    "description": "Smooth React and Tailwind v4 infinite marquee ticker powered by Framer Motion useAnimationFrame with hover pause, geometric separators, and reduced-motion support.",
+    "keywords": ["editorial marquee", "infinite ticker react", "tailwind marquee", "framer motion ticker", "scrolling text band"]
+  },
+  "relatedSlugs": ["logos-crossing-ribbons", "testimonial-review-marquee", "content-photo-marquee", "content-focus-statement"],
+  "promptSpec": {
+    "purpose": "Add kinetic editorial rhythm between major landing page sections with crisp scrolling value propositions.",
+    "visualMood": "Graphic typographic ribbon mixing oversized sans statements, tiny monospace indices, and circular icon separators.",
+    "layoutStructure": "Full-width overflow-hidden horizontal band with one or two counter-scrolling duplicated flex tracks.",
+    "typographyAndColor": "Semantic tokens supporting default, elevated surface, and inverted contrast variants across light and dark mode.",
+    "motionSpec": "useAnimationFrame + useMotionValue driving seamless pixel-accurate wrap-around loop that pauses smoothly without jumps on hover/focus; freezes cleanly under useReducedMotion.",
+    "responsiveBehavior": "Scales display text smoothly from text-2xl mobile to lg:text-[2.6rem] desktop.",
+    "adaptationNotes": "Duplicate items carry aria-hidden so screen readers announce statements once.",
+    "customizationHooks": ["Toggle showSecondaryRow for a single compact band", "Swap variant to contrast for dramatic section breaks", "Adjust speedPxPerSecond for calmer editorial pace"]
+  }
+}
