@@ -1,0 +1,104 @@
+{
+  "slug": "ripple-background",
+  "title": "Ripple Background",
+  "exportName": "RippleBackground",
+  "description": "Ultra-lightweight pure CSS concentric geometric ring pulse background featuring alternating solid and dashed circles, a radial edge mask, and a soft central cobalt glow.",
+  "category": "background-effects",
+  "family": "Effects & Primitives",
+  "tags": [
+    "css",
+    "ripple",
+    "rings",
+    "zero-dependency",
+    "lightweight",
+    "animated",
+    "geometric"
+  ],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "defaultValue": "Default overlay label",
+      "description": "Optional content centered inside the innermost geometric ring."
+    },
+    {
+      "name": "ringCount",
+      "type": "number",
+      "defaultValue": "7",
+      "description": "Total number of concentric rings rendered (3 to 12)."
+    },
+    {
+      "name": "ringSize",
+      "type": "number",
+      "defaultValue": "180",
+      "description": "Diameter in pixels of the innermost circle."
+    },
+    {
+      "name": "ringSpacing",
+      "type": "number",
+      "defaultValue": "74",
+      "description": "Diameter increment in pixels between adjacent rings."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "defaultValue": "4.2",
+      "description": "Keyframe breathing animation duration in seconds."
+    },
+    {
+      "name": "accentCenter",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Toggle the soft blurred cobalt radial halo behind the center."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer container."
+    }
+  ],
+  "usageSnippet": "import { RippleBackground } from \"@/components/ripple-background\";\n\nexport function BroadcastCTA() {\n  return (\n    <RippleBackground ringCount={8} ringSpacing={70} duration={4.5}>\n      <h2 className=\"text-3xl font-semibold text-foreground\">\n        Broadcast to every region\n      </h2>\n    </RippleBackground>\n  );\n}",
+  "seo": {
+    "title": "Ripple Background – CSS Concentric Rings | Tenon UI",
+    "description": "Lightweight zero-dependency concentric ring pulse background using pure CSS keyframes, dashed accents, radial masking, and reduced-motion support.",
+    "keywords": [
+      "css ripple background",
+      "concentric rings tailwind",
+      "geometric pulse effect",
+      "zero dependency react",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "hover-ripple-field",
+    "sparkles-background",
+    "curved-integration-flow"
+  ],
+  "promptSpec": {
+    "purpose": "Frame centered announcements, live status callouts, icons, or avatars with rhythmic concentric sonar geometry at near-zero CPU and bundle cost.",
+    "visualMood": "Minimalist, architectural, and calm—technical blueprint rings fading gently into the background edge.",
+    "layoutStructure": "Relative min-h-[420px] container with a scoped style tag, blurred central accent orb, radially masked ring stack, and centered z-10 content area.",
+    "typographyAndColor": "Uses semantic foreground opacity borders and color-mix(--brand) inner shadows so light and dark themes remain harmonious with zero runtime JS observers.",
+    "motionSpec": "CSS keyframe pulse gently scales rings between 1 and 0.935 with staggered 0.16s delays and opacity breathing. Disables animation entirely under prefers-reduced-motion: reduce.",
+    "responsiveBehavior": "Centered transform positioning and radial mask keep the focal area balanced from mobile phones to ultrawide monitors while overflowing outer rings clip cleanly.",
+    "adaptationNotes": "Great for SSR-first sections and performance-critical pages where WebGL or Canvas overhead is unnecessary. Pair with a centered logo mark or pricing headline.",
+    "customizationHooks": [
+      "Tune ringCount and ringSpacing to match the footprint of centered content.",
+      "Adjust duration for slower meditative or brisk radar-like pulsing.",
+      "Disable accentCenter for purely monochrome blueprint styling."
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport React from \"react\";\n\nexport interface RippleBackgroundProps {\n  /** Optional foreground content rendered centered over the concentric rings. */\n  children?: React.ReactNode;\n  /** Additional class names applied to the outer container. */\n  className?: string;\n  /** Number of concentric geometric rings to display. */\n  ringCount?: number;\n  /** Diameter in pixels of the innermost ring. */\n  ringSize?: number;\n  /** Radial gap in pixels between successive rings. */\n  ringSpacing?: number;\n  /** Pulse animation duration in seconds. */\n  duration?: number;\n  /** Show a subtle cobalt radial glow at the center origin. */\n  accentCenter?: boolean;\n}\n\nexport function RippleBackground({\n  children,\n  className = \"\",\n  ringCount = 7,\n  ringSize = 180,\n  ringSpacing = 74,\n  duration = 4.2,\n  accentCenter = true,\n}: RippleBackgroundProps) {\n  const safeCount = Math.max(3, Math.min(12, Math.round(ringCount)));\n  const rings = Array.from({ length: safeCount }, (_, index) => index);\n\n  return (\n    <div\n      className={`relative isolate flex min-h-[420px] w-full items-center justify-center overflow-hidden rounded-xl border border-border bg-background ${className}`}\n    >\n      <style>{`\n        @keyframes tenon-ripple-pulse {\n          0%, 100% {\n            transform: translate(-50%, -50%) scale(1);\n            opacity: var(--tenon-ring-opacity, 0.25);\n          }\n          50% {\n            transform: translate(-50%, -50%) scale(0.935);\n            opacity: calc(var(--tenon-ring-opacity, 0.25) * 1.45);\n          }\n        }\n        .tenon-ripple-ring {\n          animation: tenon-ripple-pulse var(--tenon-ripple-duration, 4.2s) ease-in-out infinite;\n        }\n        @media (prefers-reduced-motion: reduce) {\n          .tenon-ripple-ring {\n            animation: none !important;\n          }\n        }\n      `}</style>\n\n      {accentCenter && (\n        <div\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute left-1/2 top-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60 blur-3xl\"\n          style={{\n            background:\n              \"radial-gradient(circle, color-mix(in srgb, var(--brand) 24%, transparent) 0%, transparent 68%)\",\n          }}\n        />\n      )}\n\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0\"\n        style={{\n          maskImage: \"radial-gradient(circle at center, black 35%, transparent 82%)\",\n          WebkitMaskImage: \"radial-gradient(circle at center, black 35%, transparent 82%)\",\n        }}\n      >\n        {rings.map((index) => {\n          const size = ringSize + index * ringSpacing;\n          const opacity = Math.max(0.06, 0.34 - index * 0.036);\n          const delay = index * 0.16;\n          return (\n            <span\n              key={index}\n              className=\"tenon-ripple-ring absolute left-1/2 top-1/2 rounded-full border border-foreground/20 bg-foreground/[0.015] shadow-[inset_0_0_24px_color-mix(in_srgb,var(--brand)_6%,transparent)]\"\n              style={\n                {\n                  width: `${size}px`,\n                  height: `${size}px`,\n                  opacity,\n                  animationDelay: `${delay}s`,\n                  \"--tenon-ring-opacity\": opacity.toFixed(3),\n                  \"--tenon-ripple-duration\": `${Math.max(1.5, duration)}s`,\n                  borderStyle: index % 2 === 1 ? \"dashed\" : \"solid\",\n                } as React.CSSProperties\n              }\n            />\n          );\n        })}\n      </div>\n\n      <div className=\"relative z-10 flex w-full max-w-2xl flex-col items-center justify-center px-6 py-12 text-center\">\n        {children ?? (\n          <div className=\"space-y-3\">\n            <span className=\"inline-flex items-center rounded-full border border-border bg-card/85 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground backdrop-blur-sm\">\n              Pure CSS Geometric Ripple\n            </span>\n            <h3 className=\"text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl\">\n              Zero-dependency concentric pulse rings\n            </h3>\n            <p className=\"mx-auto max-w-md text-sm text-muted-foreground\">\n              Alternating solid and dashed rings with a soft radial mask that respects reduced motion.\n            </p>\n          </div>\n        )}\n      </div>\n    </div>\n  );\n}\n\nexport default RippleBackground;\n",
+  "installDependencies": []
+}

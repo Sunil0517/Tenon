@@ -1,0 +1,110 @@
+{
+  "slug": "footer-spotlight-grid",
+  "title": "Spotlight Bento Footer",
+  "exportName": "FooterSpotlightGrid",
+  "description": "Structured bento-style interactive footer organizing brand statement, sitemap, live status card, social links, and newsletter input into crisp bordered cells with pointer-tracking radial hover highlights.",
+  "category": "footers",
+  "family": "Navigation",
+  "tags": [
+    "footer",
+    "bento-grid",
+    "spotlight",
+    "interactive",
+    "status-card",
+    "newsletter"
+  ],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Quarry\"",
+      "description": "Brand title rendered in the top-left bento cell."
+    },
+    {
+      "name": "statement",
+      "type": "string",
+      "defaultValue": "\"Predictable developer infrastructure built for low-latency APIs...\"",
+      "description": "Concise positioning statement under the brand logo."
+    },
+    {
+      "name": "statusTitle",
+      "type": "string",
+      "defaultValue": "\"All regions healthy\"",
+      "description": "Status headline inside the uptime telemetry cell."
+    },
+    {
+      "name": "statusMetric",
+      "type": "string",
+      "defaultValue": "\"99.98% / 30d\"",
+      "description": "Monospace availability metric rendered in the status cell."
+    },
+    {
+      "name": "groups",
+      "type": "FooterSpotlightGroup[]",
+      "defaultValue": "2 columns (Product, Resources)",
+      "description": "Sitemap link groups housed inside the center bento cell."
+    },
+    {
+      "name": "copyrightText",
+      "type": "string",
+      "defaultValue": "\"© 2026 Quarry Cloud Inc.\"",
+      "description": "Legal copyright line at the bottom of the brand cell."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the root footer."
+    }
+  ],
+  "usageSnippet": "import { FooterSpotlightGrid } from \"@/components/footer-spotlight-grid\";\n\nexport default function CloudFooter() {\n  return (\n    <FooterSpotlightGrid\n      brandName=\"Quarry\"\n      statusTitle=\"All regions healthy\"\n      statusMetric=\"99.98% / 30d\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Bento Spotlight Grid Footer | Tenon UI",
+    "description": "Structured bento-style footer organizing brand statement, sitemap, live status card, social links, and newsletter input into hover-lit grid cells.",
+    "keywords": [
+      "bento grid footer react",
+      "spotlight hover footer",
+      "developer infrastructure footer",
+      "tailwind bordered grid footer",
+      "framer motion bento footer"
+    ]
+  },
+  "relatedSlugs": [
+    "header-spotlight-mega",
+    "footer-wordmark-newsletter",
+    "footer-columns"
+  ],
+  "promptSpec": {
+    "purpose": "Present infrastructure, developer-tool, and API-platform footers as a scannable modular bento dashboard containing uptime status, links, socials, and dispatch signup.",
+    "visualMood": "Precision-engineered modular grid aesthetic with crisp rounded-2xl hairline tiles and soft pointer-following brand illumination.",
+    "layoutStructure": "12-column CSS grid with uniform gap-3: brand statement cell (5 cols), dual sitemap cell (4 cols), stacked status + 4-icon social cells (3 cols), and a full-width newsletter strip cell (12 cols).",
+    "typographyAndColor": "Cells sit on bg-card with border-border against a bg-background frame. Pointer spotlight uses a 280px radial-gradient blending color-mix(var(--brand) 12%, transparent). Status metric uses font-mono.",
+    "motionSpec": "Each SpotlightCell uses Framer Motion whileInView subtle fade-rise (amount: 'some') plus smooth mouse-tracking radial gradient reveal on hover and crisp border-brand/30 highlighting.",
+    "responsiveBehavior": "Stacks cleanly into single-column cards on narrow mobile viewports while preserving consistent gap-3 rhythm; newsletter form expands inline on sm+.",
+    "adaptationNotes": "Wire the newsletter form submit handler to your email endpoint and pass live status metrics from your observability provider.",
+    "customizationHooks": [
+      "Add a third sitemap group by expanding the center cell to md:col-span-5.",
+      "Replace the 280px brand spotlight tint with foreground tint for monochrome styling.",
+      "Turn the status cell into a live polling widget showing region count or latency.",
+      "Pair with HeaderSpotlightMega for a cohesive developer-platform layout."
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { motion } from \"framer-motion\";\nimport {\n  Activity,\n  ArrowRight,\n  ArrowUpRight,\n  Check,\n  Github,\n  Globe,\n  Linkedin,\n  Twitter,\n} from \"lucide-react\";\n\nexport interface FooterSpotlightGroup {\n  title: string;\n  links: { label: string; href: string }[];\n}\n\nexport interface FooterSpotlightGridProps {\n  brandName?: string;\n  statement?: string;\n  statusTitle?: string;\n  statusMetric?: string;\n  groups?: FooterSpotlightGroup[];\n  copyrightText?: string;\n  className?: string;\n}\n\nconst DEFAULT_GROUPS: FooterSpotlightGroup[] = [\n  {\n    title: \"Product\",\n    links: [\n      { label: \"Compute\", href: \"#compute\" },\n      { label: \"Storage\", href: \"#storage\" },\n      { label: \"Edge Queues\", href: \"#queues\" },\n      { label: \"Pricing\", href: \"#pricing\" },\n    ],\n  },\n  {\n    title: \"Resources\",\n    links: [\n      { label: \"Docs\", href: \"#docs\" },\n      { label: \"Benchmarks\", href: \"#benchmarks\" },\n      { label: \"Changelog\", href: \"#changelog\" },\n      { label: \"Security\", href: \"#security\" },\n    ],\n  },\n];\n\nconst SOCIALS = [\n  { label: \"GitHub\", href: \"#github\", icon: Github },\n  { label: \"X / Twitter\", href: \"#twitter\", icon: Twitter },\n  { label: \"LinkedIn\", href: \"#linkedin\", icon: Linkedin },\n  { label: \"Website\", href: \"#site\", icon: Globe },\n];\n\nfunction SpotlightCell({\n  children,\n  className = \"\",\n}: {\n  children: React.ReactNode;\n  className?: string;\n}) {\n  const [spot, setSpot] = useState<{ x: number; y: number; active: boolean }>({\n    x: 0,\n    y: 0,\n    active: false,\n  });\n\n  function handleMove(event: React.MouseEvent<HTMLDivElement>) {\n    const rect = event.currentTarget.getBoundingClientRect();\n    setSpot({\n      x: event.clientX - rect.left,\n      y: event.clientY - rect.top,\n      active: true,\n    });\n  }\n\n  return (\n    <motion.div\n      onMouseMove={handleMove}\n      onMouseLeave={() => setSpot((prev) => ({ ...prev, active: false }))}\n      initial={{ opacity: 0, y: 12 }}\n      whileInView={{ opacity: 1, y: 0 }}\n      viewport={{ once: true, amount: \"some\" }}\n      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] as const }}\n      className={[\n        \"relative overflow-hidden rounded-2xl border border-border bg-card p-6 transition-colors hover:border-brand/30\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute -inset-px transition-opacity duration-300\"\n        style={{\n          opacity: spot.active ? 1 : 0,\n          background: `radial-gradient(280px circle at ${spot.x}px ${spot.y}px, color-mix(in srgb, var(--brand) 12%, transparent), transparent 70%)`,\n        }}\n      />\n      <div className=\"relative z-10 h-full\">{children}</div>\n    </motion.div>\n  );\n}\n\nfunction BrandMark() {\n  return (\n    <svg\n      width=\"20\"\n      height=\"20\"\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      aria-hidden=\"true\"\n      className=\"shrink-0\"\n    >\n      <path\n        d=\"M5 12L12 5l7 7-7 7-7-7Z\"\n        className=\"stroke-foreground\"\n        strokeWidth=\"2\"\n        strokeLinejoin=\"round\"\n      />\n      <circle cx=\"12\" cy=\"12\" r=\"2.2\" className=\"fill-brand\" />\n    </svg>\n  );\n}\n\nexport function FooterSpotlightGrid({\n  brandName = \"Quarry\",\n  statement = \"Predictable developer infrastructure built for low-latency APIs, resilient queues, and transparent pricing.\",\n  statusTitle = \"All regions healthy\",\n  statusMetric = \"99.98% / 30d\",\n  groups = DEFAULT_GROUPS,\n  copyrightText = \"© 2026 Quarry Cloud Inc.\",\n  className = \"\",\n}: FooterSpotlightGridProps) {\n  const [email, setEmail] = useState(\"\");\n  const [done, setDone] = useState(false);\n\n  function handleSubscribe(event: React.FormEvent<HTMLFormElement>) {\n    event.preventDefault();\n    if (!email.trim() || !email.includes(\"@\")) return;\n    setDone(true);\n  }\n\n  return (\n    <footer\n      className={[\n        \"w-full border-t border-border bg-background py-10 sm:py-12\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n    >\n      <div className=\"mx-auto max-w-6xl px-4 sm:px-6 lg:px-8\">\n        <div className=\"grid grid-cols-1 gap-3 md:grid-cols-12\">\n          {/* Brand Statement Cell */}\n          <SpotlightCell className=\"flex flex-col justify-between gap-6 md:col-span-5\">\n            <div>\n              <a\n                href=\"#home\"\n                className=\"inline-flex items-center gap-2 text-base font-semibold tracking-tight text-foreground\"\n              >\n                <BrandMark />\n                <span>{brandName}</span>\n              </a>\n              <p className=\"mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground\">\n                {statement}\n              </p>\n            </div>\n            <p className=\"text-xs text-muted-foreground\">{copyrightText}</p>\n          </SpotlightCell>\n\n          {/* Sitemap Cell */}\n          <SpotlightCell className=\"md:col-span-4\">\n            <div className=\"grid grid-cols-2 gap-6\">\n              {groups.map((group) => (\n                <div key={group.title}>\n                  <h3 className=\"text-xs font-semibold uppercase tracking-wider text-foreground\">\n                    {group.title}\n                  </h3>\n                  <ul className=\"mt-3.5 space-y-2.5\">\n                    {group.links.map((link) => (\n                      <li key={link.label}>\n                        <a\n                          href={link.href}\n                          className=\"text-sm text-muted-foreground transition-colors hover:text-foreground\"\n                        >\n                          {link.label}\n                        </a>\n                      </li>\n                    ))}\n                  </ul>\n                </div>\n              ))}\n            </div>\n          </SpotlightCell>\n\n          {/* Status & Social Stack */}\n          <div className=\"grid grid-cols-1 gap-3 md:col-span-3\">\n            <SpotlightCell className=\"p-5\">\n              <div className=\"flex items-center justify-between gap-2\">\n                <span className=\"inline-flex items-center gap-2 text-xs font-medium text-foreground\">\n                  <span className=\"h-2 w-2 rounded-full bg-emerald-500\" aria-hidden=\"true\" />\n                  {statusTitle}\n                </span>\n                <Activity className=\"h-4 w-4 text-muted-foreground\" aria-hidden=\"true\" />\n              </div>\n              <p className=\"mt-3 font-mono text-lg font-semibold tracking-tight text-foreground\">\n                {statusMetric}\n              </p>\n              <a\n                href=\"#status\"\n                className=\"mt-2 inline-flex items-center gap-1 text-xs font-medium text-brand hover:underline\"\n              >\n                <span>View live status</span>\n                <ArrowUpRight className=\"h-3 w-3\" aria-hidden=\"true\" />\n              </a>\n            </SpotlightCell>\n\n            <SpotlightCell className=\"p-4\">\n              <div className=\"grid grid-cols-4 gap-2\">\n                {SOCIALS.map((item) => {\n                  const Icon = item.icon;\n                  return (\n                    <a\n                      key={item.label}\n                      href={item.href}\n                      aria-label={item.label}\n                      className=\"flex h-10 items-center justify-center rounded-xl border border-border bg-background text-muted-foreground transition-colors hover:border-brand/40 hover:text-foreground\"\n                    >\n                      <Icon className=\"h-4 w-4\" aria-hidden=\"true\" />\n                    </a>\n                  );\n                })}\n              </div>\n            </SpotlightCell>\n          </div>\n\n          {/* Wide Newsletter Cell */}\n          <SpotlightCell className=\"md:col-span-12\">\n            <div className=\"flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center\">\n              <div>\n                <h3 className=\"text-sm font-semibold text-foreground\">\n                  Engineering dispatch\n                </h3>\n                <p className=\"mt-0.5 text-xs text-muted-foreground\">\n                  Release notes and latency deep-dives once a month.\n                </p>\n              </div>\n\n              {done ? (\n                <div\n                  role=\"status\"\n                  className=\"inline-flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs font-medium text-foreground\"\n                >\n                  <Check className=\"h-3.5 w-3.5 text-emerald-500\" aria-hidden=\"true\" />\n                  <span>Subscribed — thanks for joining!</span>\n                </div>\n              ) : (\n                <form\n                  onSubmit={handleSubscribe}\n                  className=\"flex w-full max-w-md items-center gap-2\"\n                >\n                  <label htmlFor=\"spotlight-grid-email\" className=\"sr-only\">\n                    Email address\n                  </label>\n                  <input\n                    id=\"spotlight-grid-email\"\n                    type=\"email\"\n                    required\n                    value={email}\n                    onChange={(event) => setEmail(event.target.value)}\n                    placeholder=\"dev@company.com\"\n                    className=\"h-9 flex-1 rounded-lg border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n                  />\n                  <button\n                    type=\"submit\"\n                    className=\"inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90\"\n                  >\n                    <span>Join</span>\n                    <ArrowRight className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                  </button>\n                </form>\n              )}\n            </div>\n          </SpotlightCell>\n        </div>\n      </div>\n    </footer>\n  );\n}\n\nexport default FooterSpotlightGrid;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "slug": "bento-two-row-three-column",
+  "title": "Hairline 3×2 Capability Bento",
+  "exportName": "BentoTwoRowThreeColumn",
+  "description": "Structured 3-column by 2-row capability grid separated by single-pixel hairline borders, monospace numbered labels, and compact inline JSX UI diagrams.",
+  "category": "bento-grids",
+  "family": "Marketing & Narrative",
+  "tags": ["bento", "hairline-grid", "capabilities", "monospace", "diagrams", "static", "server-component"],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Core Primitives\"",
+      "description": "Small uppercase monospace kicker above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Six engineered capabilities on a hairline grid.\"",
+      "description": "Main section title."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Built with disciplined spacing, monospace metadata, and compact UI schematics...\"",
+      "description": "Short lead copy introducing the six capability cells."
+    },
+    {
+      "name": "items",
+      "type": "BentoCapabilityMeta[]",
+      "defaultValue": "DEFAULT_ITEMS",
+      "description": "Array of six capability entries containing index, label, title, and description."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional className appended to the outer section element."
+    }
+  ],
+  "usageSnippet": "import { BentoTwoRowThreeColumn } from \"@/components/bento-two-row-three-column\";\n\nexport default function CapabilitiesSection() {\n  return <BentoTwoRowThreeColumn eyebrow=\"Platform Specs\" />;\n}",
+  "seo": {
+    "title": "Hairline 3x2 Capability Bento Grid | Tenon UI",
+    "description": "Clean 3-column by 2-row Tailwind v4 capability bento grid with 1px hairline dividers, monospace labels, and built-in inline JSX mini UI diagrams.",
+    "keywords": ["3x2 bento grid", "hairline grid tailwind", "feature matrix component", "react capability grid"]
+  },
+  "relatedSlugs": ["bento-grid-default", "bento-two-row", "bento-motion-lab"],
+  "promptSpec": {
+    "purpose": "Present six discrete technical or product capabilities with equal visual weight inside a compact, image-free architectural matrix.",
+    "visualMood": "Swiss developer documentation aesthetic — crisp 1px borders, abundant inner cell padding, muted schematic illustrations, and zero visual clutter.",
+    "layoutStructure": "Single outer rounded-2xl frame using bg-border and gap-px to render razor-sharp internal hairline dividers across a grid-cols-1 / sm:grid-cols-2 / lg:grid-cols-3 matrix of six bg-card cells.",
+    "typographyAndColor": "Monospace 01–06 prefixes paired with compact semibold titles and restrained muted descriptions. Pure CSS mini diagrams reuse semantic bg-background, bg-muted, bg-accent, bg-brand, and bg-primary swatches.",
+    "motionSpec": "Static Server Component with gentle hover surface tint (hover:bg-accent/40) on each cell for quiet tactile scanning.",
+    "responsiveBehavior": "Reflows seamlessly from 1 column on phones to 2 columns on tablets and 3×2 on desktop while keeping uniform 1px grid hairlines on every edge.",
+    "adaptationNotes": "Customize the six text entries via items prop; if swapping diagrams, keep each schematic inside a uniform rounded-xl bg-muted/45 p-3.5 container so row baselines align cleanly.",
+    "customizationHooks": [
+      "Replace the six capability titles and descriptions for devtools, fintech, or SaaS",
+      "Swap inline MiniDiagram cases to depict domain-specific widgets or status bars",
+      "Update section background or rounded-2xl radius to match neighboring bands",
+      "Extend slice(0, 6) if scaling the matrix to a 3x3 grid"
+    ]
+  }
+}

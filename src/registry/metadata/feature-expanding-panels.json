@@ -1,0 +1,106 @@
+{
+  "slug": "feature-expanding-panels",
+  "title": "Expanding Accordion Photo Panels",
+  "exportName": "FeatureExpandingPanels",
+  "description": "Horizontal expanding photo accordion panels on desktop and vertical stack on mobile with smooth flex transitions and high-contrast overlays.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "accordion",
+    "panels",
+    "interactive",
+    "photography",
+    "framer-motion",
+    "expanding",
+    "editorial"
+  ],
+  "featured": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/feature-05.webp",
+    "/media/features/feature-06.webp",
+    "/media/features/feature-08.webp",
+    "/media/heroes/hero-03.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Operating Rhythm\"",
+      "description": "Tracked uppercase label shown above the heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Explore how calm teams structure every phase\"",
+      "description": "Main section heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Hover or select any panel to expand its workflow details...\"",
+      "description": "Supporting paragraph positioned opposite the heading on desktop."
+    },
+    {
+      "name": "panels",
+      "type": "ExpandingPanelItem[]",
+      "defaultValue": "4 workspace and workflow panels",
+      "description": "Panel items including indexLabel, eyebrow, title, description, metric, imageSrc, and imageAlt."
+    },
+    {
+      "name": "defaultActiveId",
+      "type": "string",
+      "defaultValue": "panels[0].id",
+      "description": "Optional ID of the panel expanded on initial render."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the section."
+    }
+  ],
+  "usageSnippet": "import { FeatureExpandingPanels } from \"@/components/feature-expanding-panels\";\n\nexport default function SpacesShowcase() {\n  return (\n    <FeatureExpandingPanels\n      eyebrow=\"Capabilities\"\n      title=\"Built for calm collaboration\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Expanding Photo Accordion Panels | Tenon UI",
+    "description": "Interactive horizontal expanding photo accordion panels in React, Tailwind v4, and Framer Motion with mobile vertical stack and high-contrast gradient overlays.",
+    "keywords": [
+      "expanding accordion panels",
+      "horizontal photo accordion react",
+      "interactive image panels tailwind",
+      "framer motion accordion cards",
+      "editorial feature panels"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-capability-rail",
+    "feature-pinned-chapters",
+    "feature-hover-reveal-bento",
+    "feature-story-timeline"
+  ],
+  "promptSpec": {
+    "purpose": "Present four visual product pillars or studio environments inside a compact interactive stage that rewards hovering, clicking, or keyboard navigation.",
+    "visualMood": "Editorial magazine spread—calm architectural photography behind dark scrim gradients, razor-sharp white typography, and tactile flex expansion.",
+    "layoutStructure": "Asymmetric header above a flex container (lg:h-[500px] lg:flex-row). The active panel expands to flex-[3.4] while collapsed peers rest at flex-[1] showing rotated vertical eyebrow labels.",
+    "typographyAndColor": "Always uses a dark gradient scrim over images (zinc-950/92 to zinc-950/20) to guarantee crisp WCAG contrast for white overlay typography regardless of light or dark theme.",
+    "motionSpec": "CSS cubic-bezier flex-grow transition (500ms) paired with Framer Motion AnimatePresence for active copy reveal and image subtle zoom. Honors useReducedMotion.",
+    "responsiveBehavior": "Converts smoothly from horizontal expanding strips on lg+ to a vertical accordion stack on mobile/tablet with explicit min-heights.",
+    "adaptationNotes": "Use 3 to 5 panels max so collapsed strips remain comfortably clickable on 1024px–1280px screens. Prefer moody or softly lit photography without busy foreground text.",
+    "customizationHooks": [
+      "Replace panels array with 3–5 domain images under public/media/.",
+      "Tune flex-[3.4] to control the active-to-inactive width ratio.",
+      "Remove onMouseEnter if you prefer click-only activation.",
+      "Adjust lg:h-[500px] to match your desired viewport rhythm."
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "slug": "header-aurora-glass",
+  "title": "Aurora Glass Header",
+  "exportName": "HeaderAuroraGlass",
+  "description": "Frosted glass navigation header featuring an ultra-subtle animated top-edge brand shimmer gradient, two-column icon dropdown preview panel, and polished mobile menu.",
+  "category": "navigation-headers",
+  "family": "Navigation",
+  "tags": ["glassmorphism", "aurora", "dropdown", "shimmer", "framer-motion", "header"],
+  "featured": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Cairn\"",
+      "description": "Product name displayed next to the geometric prism emblem."
+    },
+    {
+      "name": "brandHref",
+      "type": "string",
+      "defaultValue": "\"#home\"",
+      "description": "Target URL for the brand link."
+    },
+    {
+      "name": "dropdownLabel",
+      "type": "string",
+      "defaultValue": "\"Platform\"",
+      "description": "Label for the expandable dropdown trigger button."
+    },
+    {
+      "name": "dropdownItems",
+      "type": "AuroraDropdownItem[]",
+      "defaultValue": "4 platform feature items with icons and descriptions",
+      "description": "Two-column grid of feature links rendered inside the animated dropdown panel."
+    },
+    {
+      "name": "links",
+      "type": "HeaderAuroraGlassLink[]",
+      "defaultValue": "3 links (Enterprise, Pricing, Docs)",
+      "description": "Direct navigation links rendered beside the dropdown trigger."
+    },
+    {
+      "name": "loginLabel",
+      "type": "string",
+      "defaultValue": "\"Log in\"",
+      "description": "Label for the secondary authentication link."
+    },
+    {
+      "name": "loginHref",
+      "type": "string",
+      "defaultValue": "\"#login\"",
+      "description": "Href for the secondary authentication link."
+    },
+    {
+      "name": "ctaLabel",
+      "type": "string",
+      "defaultValue": "\"Book demo\"",
+      "description": "Label for the primary action button."
+    },
+    {
+      "name": "ctaHref",
+      "type": "string",
+      "defaultValue": "\"#demo\"",
+      "description": "Href for the primary action button."
+    },
+    {
+      "name": "sticky",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Pins the glass header to the top edge on scroll."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the root header."
+    }
+  ],
+  "usageSnippet": "import { HeaderAuroraGlass } from \"@/components/header-aurora-glass\";\n\nexport default function TopNav() {\n  return (\n    <HeaderAuroraGlass\n      brandName=\"Cairn\"\n      dropdownLabel=\"Platform\"\n      ctaLabel=\"Book demo\"\n      ctaHref=\"/demo\"\n      sticky\n    />\n  );\n}",
+  "seo": {
+    "title": "Aurora Glass Header with Dropdown Menu | Tenon UI",
+    "description": "Frosted glass header featuring an animated top-edge brand shimmer gradient, two-column dropdown preview panel, and smooth mobile navigation menu.",
+    "keywords": [
+      "aurora glass header",
+      "frosted glass navbar react",
+      "animated dropdown header",
+      "tailwind v4 shimmer navbar",
+      "framer motion header dropdown"
+    ]
+  },
+  "relatedSlugs": ["header-spotlight-mega", "header-capsule", "footer-display-cta"],
+  "promptSpec": {
+    "purpose": "Present modern cloud, observability, or AI platforms with an atmospheric yet restrained frosted header and a scannable product dropdown menu.",
+    "visualMood": "Refined nocturnal-friendly frosted glass with a whisper-thin animated brand light beam along the top edge.",
+    "layoutStructure": "Full-width 64px bar with brand and left-aligned nav cluster (dropdown button + direct links) separated from right-aligned Log in and Book demo CTAs. Dropdown opens a 30rem rounded-2xl two-column popover card.",
+    "typographyAndColor": "Surface uses bg-card/70 with backdrop-blur-xl and border-b border-border/80. Icons inside the dropdown sit in crisp bordered squares accented with text-brand.",
+    "motionSpec": "Continuous 10-second gentle horizontal sweep on the 1px top-edge brand gradient shimmer, paired with 180ms AnimatePresence popover scaling and smooth mobile height collapse.",
+    "responsiveBehavior": "Desktop shows inline dropdown popover; mobile collapses the dropdown items under an uppercase section label above direct links and a two-column CTA button grid.",
+    "adaptationNotes": "Closes automatically on outside click and Escape key. Use previewHeight md or taller when embedding in isolated component galleries so the open dropdown has breathing room.",
+    "customizationHooks": [
+      "Adjust the shimmer speed or swap via-brand/70 for a multi-stop gradient.",
+      "Extend DropdownIcon switch to support additional lucide-react icons.",
+      "Convert dropdown open state to hover+click if desktop users prefer hover menus.",
+      "Add a subtle bottom divider inside the popover for a quick footer link row."
+    ]
+  }
+}

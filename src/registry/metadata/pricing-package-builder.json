@@ -1,0 +1,113 @@
+{
+  "slug": "pricing-package-builder",
+  "title": "Interactive Pricing Package Builder",
+  "exportName": "PricingPackageBuilder",
+  "description": "Interactive usage and add-on pricing calculator with a team seat slider, preset chips, toggleable governance add-ons, automatic volume discounts, and live tabular-nums estimate breakdown.",
+  "category": "pricing-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["pricing", "calculator", "estimator", "slider", "add-ons", "framer-motion", "interactive"],
+  "featured": true,
+  "trending": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Interactive Estimator\"",
+      "description": "Uppercase eyebrow label with a sliders icon."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Build a plan around your exact footprint\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Slide to match your team size...\"",
+      "description": "Supporting explanation of the calculator controls."
+    },
+    {
+      "name": "baseSeatMonthlyRate",
+      "type": "number",
+      "defaultValue": "28",
+      "description": "Monthly list price per seat before volume or annual discounts."
+    },
+    {
+      "name": "minSeats",
+      "type": "number",
+      "defaultValue": "5",
+      "description": "Minimum selectable seat count on the slider."
+    },
+    {
+      "name": "maxSeats",
+      "type": "number",
+      "defaultValue": "200",
+      "description": "Maximum selectable seat count on the slider."
+    },
+    {
+      "name": "seatStep",
+      "type": "number",
+      "defaultValue": "5",
+      "description": "Increment step used by both the slider and plus/minus stepper buttons."
+    },
+    {
+      "name": "defaultSeats",
+      "type": "number",
+      "defaultValue": "25",
+      "description": "Initial team seat count rendered on load."
+    },
+    {
+      "name": "annualDiscountRate",
+      "type": "number",
+      "defaultValue": "0.2",
+      "description": "Fractional discount applied when Annual billing is selected (0.2 = 20%)."
+    },
+    {
+      "name": "addons",
+      "type": "BuilderAddon[]",
+      "defaultValue": "DEFAULT_ADDONS",
+      "description": "List of toggleable add-on modules supporting flat monthly or per-seat pricing."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the section element."
+    }
+  ],
+  "usageSnippet": "import { PricingPackageBuilder } from \"@/registry/components/pricing-package-builder\";\n\nexport default function CustomPricing() {\n  return <PricingPackageBuilder baseSeatMonthlyRate={28} defaultSeats={25} />;\n}",
+  "seo": {
+    "title": "Interactive Pricing Calculator & Builder | Tenon UI",
+    "description": "Interactive React pricing calculator with a seat slider, toggleable SSO and region add-ons, volume discounts, annual toggle, and live summary breakdown.",
+    "keywords": ["pricing calculator", "package builder", "seat slider pricing", "interactive estimator", "tailwind v4"]
+  },
+  "relatedSlugs": [
+    "pricing-billing-toggle",
+    "pricing-deck",
+    "pricing-premium-overlay"
+  ],
+  "promptSpec": {
+    "purpose": "Let mid-market and enterprise prospects self-scope their exact seat count and governance add-ons while seeing immediate, trustworthy math before talking to sales.",
+    "visualMood": "Precision financial tool aesthetic: tactile interactive surfaces, crystal-clear numeric hierarchy, and instant visual feedback as sliders and switches move.",
+    "layoutStructure": "Header row pairing headline copy with a Monthly/Annual pill switch, above a 12-column grid (7-column control stack containing seat slider + presets + add-on switch cards; 5-column sticky live estimate summary panel).",
+    "typographyAndColor": "Uses semantic background, card, muted, border, and brand tokens with dynamic linear-gradient track fill on the range input. Every dollar figure and seat count uses tabular-nums so totals never jitter horizontally.",
+    "motionSpec": "Spring layoutId pill switch on billing cadence and smooth AnimatePresence vertical numeral transitions whenever the estimated monthly total updates. Honors useReducedMotion.",
+    "responsiveBehavior": "Stacks the summary panel directly below the configuration cards on mobile and tablet; becomes sticky at lg+ so the live estimate stays visible while toggling add-ons.",
+    "adaptationNotes": "Extend the estimate memo to include additional usage dimensions (events, GB storage, workspaces) or serialize the chosen configuration directly into a checkout query string.",
+    "customizationHooks": [
+      "Adjust volume discount breakpoints (currently 10% at 50+ seats, 15% at 100+ seats)",
+      "Add or remove flat-rate and per-seat add-ons inside DEFAULT_ADDONS",
+      "Pass the active estimate object into a quote request form or Stripe checkout API"
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "slug": "feature-glow-card-grid",
+  "title": "Spotlight Glow Card Grid",
+  "exportName": "FeatureGlowCardGrid",
+  "description": "Cursor-tracking radial spotlight border glow card grid using local CSS variables, Lucide icons, and staggered entrance motion.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "features",
+    "spotlight",
+    "glow",
+    "interactive",
+    "framer-motion",
+    "cursor-tracking",
+    "cards"
+  ],
+  "featured": true,
+  "trending": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Infrastructure Primitives\"",
+      "description": "Tracked uppercase label shown above the heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Tactile precision under every production workload\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Move across the grid to inspect each core module...\"",
+      "description": "Supporting paragraph aligned beside the heading on desktop."
+    },
+    {
+      "name": "items",
+      "type": "GlowFeatureCardItem[]",
+      "defaultValue": "6 infrastructure feature cards",
+      "description": "Array of cards with id, title, description, category tag, and Lucide icon key."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the section."
+    }
+  ],
+  "usageSnippet": "import { FeatureGlowCardGrid } from \"@/components/feature-glow-card-grid\";\n\nexport default function InfrastructureSection() {\n  return (\n    <FeatureGlowCardGrid\n      eyebrow=\"Core Platform\"\n      title=\"Engineered for predictable velocity\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Spotlight Glow Card Grid | Tenon UI",
+    "description": "Interactive React and Tailwind v4 feature grid with cursor-tracking radial border glow, local CSS variables, Lucide icons, and Framer Motion reveals.",
+    "keywords": [
+      "spotlight card grid",
+      "radial border glow react",
+      "cursor tracking glow cards",
+      "tailwind v4 interactive cards",
+      "framer motion feature grid"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-centered-grid",
+    "feature-hover-reveal-bento",
+    "feature-trust-cards",
+    "feature-terminal-matrix"
+  ],
+  "promptSpec": {
+    "purpose": "Highlight technical platform capabilities with refined interactive polish that responds directly to pointer position without overwhelming content legibility.",
+    "visualMood": "Precision instrument panel—crisp 1px card edges that come alive with a restrained brand-tinted spotlight halo on hover.",
+    "layoutStructure": "Asymmetric header bar (title left, supporting copy right) above a responsive 1/2/3-column grid of rounded-2xl double-layered cards (p-px outer border track + inner rounded-[15px] surface).",
+    "typographyAndColor": "Uses color-mix() with --brand for the radial border and subtle 9% inner wash, preserving high contrast in both light and dark modes automatically.",
+    "motionSpec": "Cards stagger in once on scroll (opacity + 18px y lift) while honoring useReducedMotion. Pointer coordinates update --glow-x and --glow-y inline for smooth 60fps border tracking.",
+    "responsiveBehavior": "Stacks header copy cleanly on mobile, transitioning to a 1-column, 2-column (sm), and 3-column (lg) grid. Gracefully degrades to crisp static hairline cards on touch devices.",
+    "adaptationNotes": "Great for developer tools, AI platforms, and cloud infrastructure marketing pages. Avoid placing too much copy per card so heights align evenly across rows.",
+    "customizationHooks": [
+      "Adjust radial-gradient radius (280px border, 240px fill) to broaden or tighten the spotlight.",
+      "Swap --brand or replace var(--brand) with any custom highlight token.",
+      "Replace the footer status text with links or live metric pills.",
+      "Pass 4 items and switch to lg:grid-cols-2 for a compact 2×2 showcase."
+    ]
+  }
+}

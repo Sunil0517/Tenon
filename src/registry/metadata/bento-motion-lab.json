@@ -1,0 +1,80 @@
+{
+  "slug": "bento-motion-lab",
+  "title": "Interactive Motion Lab Bento",
+  "exportName": "BentoMotionLab",
+  "description": "Animated 3-column interactive bento where every tile offers a live micro-interaction: hover spring card stack, layout toggle switches, pulsing status radar, animated metric sweep, and tactile keycaps.",
+  "category": "bento-grids",
+  "family": "Marketing & Narrative",
+  "tags": ["bento", "interactive", "framer-motion", "spring", "toggles", "radar", "micro-interactions"],
+  "featured": true,
+  "trending": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Interactive Bento\"",
+      "description": "Uppercase monospace kicker above the main heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Micro-interactions tuned for real utility.\"",
+      "description": "Section display title."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Explore each tile directly: fan the release stack, toggle policy flags...\"",
+      "description": "Lead sentence inviting visitors to interact with the tiles."
+    },
+    {
+      "name": "stackCards",
+      "type": "{ tag: string; title: string; meta: string }[]",
+      "defaultValue": "DEFAULT_STACK",
+      "description": "Release cards rendered inside the hoverable, cycleable spring stack."
+    },
+    {
+      "name": "toggleItems",
+      "type": "{ id: string; label: string; description: string; defaultOn: boolean }[]",
+      "defaultValue": "DEFAULT_TOGGLES",
+      "description": "Runtime policy switches managed locally with live active count badge."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional className applied to the root section."
+    }
+  ],
+  "usageSnippet": "import { BentoMotionLab } from \"@/components/bento-motion-lab\";\n\nexport default function InteractiveShowcase() {\n  return <BentoMotionLab heading=\"Controls that respond with weight and clarity.\" />;\n}",
+  "seo": {
+    "title": "Interactive Motion Lab Bento Grid | Tenon UI",
+    "description": "Framer Motion interactive bento grid with a spring card stack, live toggle switches, pulsing status radar, animated metric sweep, and tactile keycaps.",
+    "keywords": ["interactive bento grid", "framer motion bento", "micro-interaction ui", "animated react grid"]
+  },
+  "relatedSlugs": ["bento-grid-default", "bento-photo-wheel", "cta-builder-stage"],
+  "promptSpec": {
+    "purpose": "Demonstrate product responsiveness and tactile craft by letting visitors directly manipulate five distinct live UI primitives inside one cohesive bento layout.",
+    "visualMood": "Focused product lab aesthetic with crisp card elevation, subtle muted wells framing each live control, and disciplined brand-indigo state highlights.",
+    "layoutStructure": "3-column grid (gap-5). Row 1 combines a 2-column spring card stack with a 1-column policy toggle panel. Row 2 displays three equal interactive tiles: pulsing status radar, segmented metric sweep bar chart (7D/30D/90D), and tactile keyboard shortcut selector.",
+    "typographyAndColor": "Clean semibold titles, tabular-nums counters, monospace badges, and semantic surfaces (bg-card, bg-muted, border-border, bg-brand, text-brand-foreground) ensuring crisp contrast in light and dark themes.",
+    "motionSpec": "Wrapped in MotionConfig reducedMotion=\"user\". Uses Framer Motion spring physics for card stack fanning and layout toggle thumbs, infinite ease-out concentric rings on the radar (pausable by button), staggered bar height springs on period switch, and whileTap depression on keycaps.",
+    "responsiveBehavior": "Collapses to a single column below md while maintaining generous touch targets, accessible role=\"switch\" / role=\"tablist\" semantics, and visible focus rings on every interactive trigger.",
+    "adaptationNotes": "Connect toggleItems or period tabs to real state callbacks if promoting from a marketing demo into an actual settings dashboard.",
+    "customizationHooks": [
+      "Supply domain-specific stackCards to highlight changelog entries or customer quotes",
+      "Replace METRIC_SERIES values to match real KPI ranges across 7D, 30D, and 90D",
+      "Customize radar pause/resume behavior or tie status dot color to live uptime health",
+      "Remap keycap labels and target descriptions to your app keyboard shortcuts"
+    ]
+  }
+}

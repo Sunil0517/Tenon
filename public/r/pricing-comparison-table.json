@@ -1,0 +1,101 @@
+{
+  "slug": "pricing-comparison-table",
+  "title": "Feature Comparison Pricing Matrix",
+  "exportName": "PricingComparisonTable",
+  "description": "Structured pricing comparison matrix grouped into Core Platform, Collaboration, and Security & Compliance with crisp check/dash states, sticky plan headers, and mobile horizontal scroll.",
+  "category": "pricing-sections",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "pricing",
+    "comparison-table",
+    "matrix",
+    "sticky-header",
+    "server-component",
+    "enterprise"
+  ],
+  "featured": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Compare Plans\"",
+      "description": "Uppercase label above the comparison table heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Every capability side by side\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Review infrastructure limits, collaboration workflows...\"",
+      "description": "Introductory sentence framing the comparison matrix."
+    },
+    {
+      "name": "plans",
+      "type": "ComparisonPlan[]",
+      "defaultValue": "DEFAULT_PLANS",
+      "description": "Column definitions containing plan id, name, price, cadence, CTA, and highlight flag."
+    },
+    {
+      "name": "groups",
+      "type": "ComparisonCategoryGroup[]",
+      "defaultValue": "DEFAULT_GROUPS",
+      "description": "Categorized feature rows mapping each plan id to a boolean check/dash or string limit value."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { PricingComparisonTable } from \"@/registry/components/pricing-comparison-table\";\n\nexport default function ComparePage() {\n  return <PricingComparisonTable />;\n}",
+  "seo": {
+    "title": "Pricing Feature Comparison Table | Tenon UI",
+    "description": "Accessible React and Tailwind v4 pricing comparison matrix with grouped categories, sticky plan headers, check/dash states, and clean mobile scroll.",
+    "keywords": [
+      "pricing comparison table",
+      "feature matrix",
+      "saas comparison",
+      "sticky header table",
+      "tailwind v4"
+    ]
+  },
+  "relatedSlugs": [
+    "pricing-classic",
+    "pricing-two-tone",
+    "pricing-premium-overlay"
+  ],
+  "promptSpec": {
+    "purpose": "Help analytical buyers and procurement teams compare exact quotas, collaboration tools, and security controls across plans without leaving the page.",
+    "visualMood": "Precision data-table clarity inspired by technical documentation: calm hairline rules, subtle highlighted column tint, and unmistakable binary check/dash states.",
+    "layoutStructure": "Left-aligned editorial section header above a bordered rounded table container featuring a sticky translucent header row, grouped tbody category banners, and alternating hover-tinted rows.",
+    "typographyAndColor": "Semantic tokens (bg-card, bg-muted/60, border-border, bg-brand/[0.06], text-brand) ensure sharp readability in both light and dark modes. Tabular numerals align prices and numeric quotas.",
+    "motionSpec": "Static Server Component with crisp row hover color transitions only; zero client-side JavaScript overhead.",
+    "responsiveBehavior": "On viewports below md, the table scrolls smoothly inside an overflow-x-auto wrapper with a min-w-[680px] floor so columns never crush. From md upward, overflow becomes visible so sticky plan headers pin to the top of the viewport.",
+    "adaptationNotes": "Use concise row labels and optional single-line hint text. Screen-reader-only labels are generated automatically for every boolean check and dash icon.",
+    "customizationHooks": [
+      "Add or remove category groups and rows dynamically from CMS or feature-flag metadata",
+      "Highlight a different plan column by toggling plan.highlighted",
+      "Link header CTA buttons directly to checkout or contact modals"
+    ]
+  },
+  "sourceCode": "import React from \"react\";\nimport { Check, Minus } from \"lucide-react\";\n\nexport type ComparisonCellValue = boolean | string;\n\nexport interface ComparisonPlan {\n  id: string;\n  name: string;\n  price: string;\n  cadence: string;\n  ctaLabel: string;\n  ctaHref: string;\n  highlighted?: boolean;\n}\n\nexport interface ComparisonFeatureRow {\n  label: string;\n  hint?: string;\n  values: Record<string, ComparisonCellValue>;\n}\n\nexport interface ComparisonCategoryGroup {\n  name: string;\n  rows: ComparisonFeatureRow[];\n}\n\nexport interface PricingComparisonTableProps {\n  eyebrow?: string;\n  heading?: string;\n  subheading?: string;\n  plans?: ComparisonPlan[];\n  groups?: ComparisonCategoryGroup[];\n  className?: string;\n}\n\nconst DEFAULT_PLANS: ComparisonPlan[] = [\n  {\n    id: \"starter\",\n    name: \"Starter\",\n    price: \"$0\",\n    cadence: \"forever\",\n    ctaLabel: \"Get started\",\n    ctaHref: \"#starter\",\n  },\n  {\n    id: \"pro\",\n    name: \"Pro\",\n    price: \"$29\",\n    cadence: \"/ seat / mo\",\n    ctaLabel: \"Start trial\",\n    ctaHref: \"#pro\",\n    highlighted: true,\n  },\n  {\n    id: \"enterprise\",\n    name: \"Enterprise\",\n    price: \"Custom\",\n    cadence: \"annual billing\",\n    ctaLabel: \"Contact sales\",\n    ctaHref: \"#enterprise\",\n  },\n];\n\nconst DEFAULT_GROUPS: ComparisonCategoryGroup[] = [\n  {\n    name: \"Core Platform\",\n    rows: [\n      {\n        label: \"Active workspaces\",\n        values: { starter: \"Up to 3\", pro: \"Unlimited\", enterprise: \"Unlimited\" },\n      },\n      {\n        label: \"Global edge bandwidth\",\n        values: { starter: \"100 GB\", pro: \"2 TB\", enterprise: \"Custom quota\" },\n      },\n      {\n        label: \"Instant rollbacks\",\n        hint: \"Restore any prior deployment in under two seconds.\",\n        values: { starter: \"7 days\", pro: \"30 days\", enterprise: \"365 days\" },\n      },\n      {\n        label: \"Custom domains & TLS\",\n        values: { starter: true, pro: true, enterprise: true },\n      },\n      {\n        label: \"Dedicated compute regions\",\n        values: { starter: false, pro: false, enterprise: true },\n      },\n    ],\n  },\n  {\n    name: \"Collaboration\",\n    rows: [\n      {\n        label: \"Preview branch deployments\",\n        values: { starter: true, pro: true, enterprise: true },\n      },\n      {\n        label: \"Team roles & approvals\",\n        values: { starter: false, pro: true, enterprise: true },\n      },\n      {\n        label: \"Comment threads on releases\",\n        values: { starter: false, pro: true, enterprise: true },\n      },\n      {\n        label: \"Guest read-only seats\",\n        values: { starter: \"5 seats\", pro: \"Unlimited\", enterprise: \"Unlimited\" },\n      },\n      {\n        label: \"Dedicated solutions engineer\",\n        values: { starter: false, pro: false, enterprise: true },\n      },\n    ],\n  },\n  {\n    name: \"Security & Compliance\",\n    rows: [\n      {\n        label: \"Encrypted secrets vault\",\n        values: { starter: true, pro: true, enterprise: true },\n      },\n      {\n        label: \"SAML SSO & SCIM provisioning\",\n        values: { starter: false, pro: false, enterprise: true },\n      },\n      {\n        label: \"Immutable audit trail\",\n        values: { starter: false, pro: \"30 days\", enterprise: \"7 years\" },\n      },\n      {\n        label: \"SOC 2 Type II & HIPAA BAA\",\n        values: { starter: false, pro: false, enterprise: true },\n      },\n      {\n        label: \"Uptime SLA guarantee\",\n        values: { starter: \"Best effort\", pro: \"99.9%\", enterprise: \"99.99%\" },\n      },\n    ],\n  },\n];\n\nfunction renderCellValue(value: ComparisonCellValue, planName: string, rowLabel: string) {\n  if (typeof value === \"boolean\") {\n    return value ? (\n      <span className=\"inline-flex items-center justify-center\">\n        <span className=\"sr-only\">\n          {planName} includes {rowLabel}\n        </span>\n        <span className=\"inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand/15 text-brand\">\n          <Check className=\"h-3.5 w-3.5\" strokeWidth={2.5} aria-hidden=\"true\" />\n        </span>\n      </span>\n    ) : (\n      <span className=\"inline-flex items-center justify-center\">\n        <span className=\"sr-only\">\n          {planName} does not include {rowLabel}\n        </span>\n        <Minus className=\"h-4 w-4 text-muted-foreground/50\" aria-hidden=\"true\" />\n      </span>\n    );\n  }\n\n  return (\n    <span className=\"text-sm font-medium text-foreground tabular-nums\">{value}</span>\n  );\n}\n\nexport function PricingComparisonTable({\n  eyebrow = \"Compare Plans\",\n  heading = \"Every capability side by side\",\n  subheading = \"Review infrastructure limits, collaboration workflows, and compliance guarantees across all tiers before you commit.\",\n  plans = DEFAULT_PLANS,\n  groups = DEFAULT_GROUPS,\n  className = \"\",\n}: PricingComparisonTableProps) {\n  return (\n    <section\n      aria-labelledby=\"pricing-comparison-heading\"\n      className={`w-full bg-background py-20 text-foreground sm:py-28 ${className}`}\n    >\n      <div className=\"mx-auto max-w-6xl px-4 sm:px-6 lg:px-8\">\n        <div className=\"max-w-2xl\">\n          {eyebrow ? (\n            <p className=\"text-xs font-semibold tracking-widest text-brand uppercase\">\n              {eyebrow}\n            </p>\n          ) : null}\n          <h2\n            id=\"pricing-comparison-heading\"\n            className=\"mt-3 text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl\"\n          >\n            {heading}\n          </h2>\n          {subheading ? (\n            <p className=\"mt-4 text-pretty text-base leading-relaxed text-muted-foreground\">\n              {subheading}\n            </p>\n          ) : null}\n        </div>\n\n        <div className=\"mt-12 rounded-2xl border border-border bg-card shadow-sm\">\n          <div className=\"overflow-x-auto md:overflow-visible\">\n            <table className=\"w-full min-w-[680px] border-collapse text-left\">\n              <caption className=\"sr-only\">\n                Detailed plan comparison matrix across Core Platform, Collaboration, and Security & Compliance.\n              </caption>\n              <thead>\n                <tr className=\"border-b border-border\">\n                  <th\n                    scope=\"col\"\n                    className=\"sticky top-0 z-10 w-[34%] rounded-tl-2xl bg-card/95 px-6 py-6 align-bottom backdrop-blur-sm\"\n                  >\n                    <span className=\"text-xs font-semibold tracking-wider text-muted-foreground uppercase\">\n                      Features &amp; Limits\n                    </span>\n                  </th>\n                  {plans.map((plan, idx) => {\n                    const isLast = idx === plans.length - 1;\n                    return (\n                      <th\n                        key={plan.id}\n                        scope=\"col\"\n                        className={`sticky top-0 z-10 w-[22%] px-5 py-6 align-top backdrop-blur-sm ${\n                          plan.highlighted\n                            ? \"bg-brand/[0.06] ring-inset\"\n                            : \"bg-card/95\"\n                        } ${isLast ? \"rounded-tr-2xl\" : \"\"}`}\n                      >\n                        <div className=\"flex flex-col items-start gap-1\">\n                          <div className=\"flex items-center gap-2\">\n                            <span className=\"text-base font-semibold text-foreground\">\n                              {plan.name}\n                            </span>\n                            {plan.highlighted ? (\n                              <span className=\"rounded-full bg-brand px-2 py-0.5 text-[10px] font-semibold tracking-wide text-brand-foreground uppercase\">\n                                Popular\n                              </span>\n                            ) : null}\n                          </div>\n                          <div className=\"mt-1 flex items-baseline gap-1.5\">\n                            <span className=\"text-2xl font-semibold tracking-tight text-foreground tabular-nums\">\n                              {plan.price}\n                            </span>\n                            <span className=\"text-xs font-normal text-muted-foreground\">\n                              {plan.cadence}\n                            </span>\n                          </div>\n                          <a\n                            href={plan.ctaHref}\n                            className={`mt-4 inline-flex w-full items-center justify-center rounded-lg px-3.5 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${\n                              plan.highlighted\n                                ? \"bg-primary text-primary-foreground hover:opacity-90\"\n                                : \"border border-border bg-background text-foreground hover:bg-accent\"\n                            }`}\n                          >\n                            {plan.ctaLabel}\n                          </a>\n                        </div>\n                      </th>\n                    );\n                  })}\n                </tr>\n              </thead>\n              <tbody className=\"divide-y divide-border\">\n                {groups.map((group) => (\n                  <React.Fragment key={group.name}>\n                    <tr className=\"bg-muted/60\">\n                      <th\n                        scope=\"colgroup\"\n                        colSpan={plans.length + 1}\n                        className=\"px-6 py-3 text-xs font-semibold tracking-wider text-foreground uppercase\"\n                      >\n                        {group.name}\n                      </th>\n                    </tr>\n                    {group.rows.map((row) => (\n                      <tr\n                        key={`${group.name}-${row.label}`}\n                        className=\"transition-colors hover:bg-muted/30\"\n                      >\n                        <th\n                          scope=\"row\"\n                          className=\"px-6 py-4 text-sm font-medium text-foreground\"\n                        >\n                          <div>{row.label}</div>\n                          {row.hint ? (\n                            <p className=\"mt-0.5 text-xs font-normal text-muted-foreground\">\n                              {row.hint}\n                            </p>\n                          ) : null}\n                        </th>\n                        {plans.map((plan) => (\n                          <td\n                            key={plan.id}\n                            className={`px-5 py-4 text-center ${\n                              plan.highlighted ? \"bg-brand/[0.035]\" : \"\"\n                            }`}\n                          >\n                            {renderCellValue(\n                              row.values[plan.id] ?? false,\n                              plan.name,\n                              row.label\n                            )}\n                          </td>\n                        ))}\n                      </tr>\n                    ))}\n                  </React.Fragment>\n                ))}\n              </tbody>\n            </table>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default PricingComparisonTable;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

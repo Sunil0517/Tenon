@@ -1,0 +1,112 @@
+{
+  "slug": "pricing-premium-overlay",
+  "title": "Architectural Dark Pricing Centerpiece",
+  "exportName": "PricingPremiumOverlay",
+  "description": "Calm dark-surface enterprise pricing centerpiece backed by a local sculptural ribbon image scrim, transparent seat-based pricing, and included security guarantees.",
+  "category": "pricing-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["pricing", "enterprise", "dark-surface", "image-overlay", "glass", "subtle-motion"],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "subtle",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": ["/media/heroes/hero-dark-02.webp"],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Enterprise Edition\"",
+      "description": "Subtle translucent badge rendered above the main headline."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Calm, predictable pricing for mission-critical teams\"",
+      "description": "Primary white display headline."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"One transparent seat-based license...\"",
+      "description": "Supporting narrative paragraph."
+    },
+    {
+      "name": "planName",
+      "type": "string",
+      "defaultValue": "\"Unified Enterprise Seat\"",
+      "description": "Header label inside the frosted pricing panel."
+    },
+    {
+      "name": "price",
+      "type": "string",
+      "defaultValue": "\"$64\"",
+      "description": "Primary seat price displayed prominently."
+    },
+    {
+      "name": "cadence",
+      "type": "string",
+      "defaultValue": "\"/ seat / month\"",
+      "description": "Unit suffix placed beside the price numeral."
+    },
+    {
+      "name": "billingNote",
+      "type": "string",
+      "defaultValue": "\"Billed annually · Minimum 15 seats...\"",
+      "description": "Fine print explaining minimums and volume bands."
+    },
+    {
+      "name": "includedItems",
+      "type": "string[]",
+      "defaultValue": "DEFAULT_INCLUDED",
+      "description": "Checklist of enterprise capabilities included in the license."
+    },
+    {
+      "name": "guarantees",
+      "type": "PricingOverlayGuarantee[]",
+      "defaultValue": "DEFAULT_GUARANTEES",
+      "description": "Three concise guarantee pillars beneath the narrative copy."
+    },
+    {
+      "name": "backgroundImage",
+      "type": "string",
+      "defaultValue": "\"/media/heroes/hero-dark-02.webp\"",
+      "description": "Local background image path rendered behind the layered dark scrim."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional extra Tailwind classes on the outer section."
+    }
+  ],
+  "usageSnippet": "import { PricingPremiumOverlay } from \"@/registry/components/pricing-premium-overlay\";\n\nexport default function EnterprisePricing() {\n  return <PricingPremiumOverlay price=\"$64\" />;\n}",
+  "seo": {
+    "title": "Dark Architectural Enterprise Pricing | Tenon UI",
+    "description": "Dark-surface React enterprise pricing centerpiece layered over a sculptural ribbon image scrim with frosted panel, seat pricing, and clear guarantees.",
+    "keywords": ["enterprise pricing", "dark pricing card", "image overlay pricing", "seat based pricing", "tailwind v4"]
+  },
+  "relatedSlugs": [
+    "pricing-two-tone",
+    "pricing-comparison-table",
+    "pricing-package-builder"
+  ],
+  "promptSpec": {
+    "purpose": "Anchor an enterprise or flagship product page with a single unmistakable dark architectural pricing block emphasizing predictability, uptime, and governance.",
+    "visualMood": "Quiet luxury and architectural restraint—matte obsidian ribbon photography softened beneath directional dark scrims and a crisp frosted glass pricing panel.",
+    "layoutStructure": "Contained rounded-3xl dark surface inside the page shell: 7-column left narrative with three horizontal guarantee pillars separated by a subtle top rule, paired with a 5-column frosted pricing panel on the right.",
+    "typographyAndColor": "Intentional high-contrast dark surface (#090a0c) framed inside the adaptive bg-background section so it looks refined in both light and dark host themes. Crisp white headlines, zinc-300/400 copy, and restrained #8ea8ff accent icons ensure high readability.",
+    "motionSpec": "Subtle viewport-triggered opacity and vertical fade-in via Framer Motion (viewport={{ once: true, amount: \"some\" }}) with full useReducedMotion fallback.",
+    "responsiveBehavior": "Stacks cleanly into a single vertical column below lg with generous inner padding and a 1-to-3 column guarantee row at sm+.",
+    "adaptationNotes": "Swap backgroundImage with /media/heroes/hero-dark-03.webp or any local dark architectural photograph to match your product tone. Maintain layered gradient scrims so text contrast stays well above AA.",
+    "customizationHooks": [
+      "Replace /media/heroes/hero-dark-02.webp with another local dark architectural asset",
+      "Customize the three guarantee icons and titles for compliance or billing promises",
+      "Connect primary CTA to a sales scheduling modal or quote request workflow"
+    ]
+  }
+}

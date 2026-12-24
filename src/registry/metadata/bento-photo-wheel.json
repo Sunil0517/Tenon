@@ -1,0 +1,85 @@
+{
+  "slug": "bento-photo-wheel",
+  "title": "Editorial Photo Wheel Bento",
+  "exportName": "BentoPhotoWheel",
+  "description": "Visual storytelling bento pairing editorial copy and studio notes with an interactive AnimatePresence photo deck, prev/next controls, keyboard navigation, and clickable thumbnail rail.",
+  "category": "bento-grids",
+  "family": "Marketing & Narrative",
+  "tags": ["bento", "gallery", "photo-deck", "animate-presence", "framer-motion", "editorial", "interactive"],
+  "featured": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/heroes/hero-studio-monolith.jpg",
+    "/media/portfolios/portfolio-01.webp",
+    "/media/portfolios/portfolio-04.webp",
+    "/media/portfolios/portfolio-05.webp",
+    "/media/portfolios/portfolio-06.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Visual Archive\"",
+      "description": "Monospace kicker displayed above the section heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Objects shaped by light, weight, and restraint.\"",
+      "description": "Editorial section headline."
+    },
+    {
+      "name": "editorialTitle",
+      "type": "string",
+      "defaultValue": "\"Editorial Sequencing\"",
+      "description": "Label displayed above the live caption inside the right-hand card."
+    },
+    {
+      "name": "editorialBody",
+      "type": "string",
+      "defaultValue": "\"Step through five studio plates paired with tactile notes...\"",
+      "description": "Persistent explanatory note below the animated slide caption."
+    },
+    {
+      "name": "studioNotes",
+      "type": "{ label: string; value: string }[]",
+      "defaultValue": "DEFAULT_NOTES",
+      "description": "Key-value specification list anchored in the lower right muted tile."
+    },
+    {
+      "name": "slides",
+      "type": "PhotoWheelSlide[]",
+      "defaultValue": "DEFAULT_SLIDES",
+      "description": "Ordered deck of local studio images with titles, categories, and captions."
+    }
+  ],
+  "usageSnippet": "import { BentoPhotoWheel } from \"@/components/bento-photo-wheel\";\n\nexport default function StudioArchive() {\n  return <BentoPhotoWheel eyebrow=\"Selected Works\" />;\n}",
+  "seo": {
+    "title": "Interactive Photo Wheel Bento Grid | Tenon UI",
+    "description": "Editorial React bento grid with an interactive Framer Motion photo deck, smooth AnimatePresence transitions, keyboard controls, and thumbnail rail.",
+    "keywords": ["photo wheel bento", "editorial image deck", "framer motion gallery", "interactive portfolio bento"]
+  },
+  "relatedSlugs": ["bento-motion-lab", "bento-grid-default", "cta-image-tiles"],
+  "promptSpec": {
+    "purpose": "Showcase curated photography, architecture, or industrial design studies inside an interactive editorial deck paired with contextual captions and project metadata.",
+    "visualMood": "Warm gallery monograph restraint — generous whitespace, clean photographic framing, subtle dark bottom gradient for legible overlay titles, and crisp hairline thumbnail selection.",
+    "layoutStructure": "12-column grid beneath a split heading + prev/next control bar. Primary AnimatePresence photo stage spans 8 columns on desktop beside a 4-column stack containing the animated caption tile and studio spec sheet. A 5-column thumbnail selector rail runs full width underneath.",
+    "typographyAndColor": "Balanced display headline with monospace plate counters (01 / 05) and tabular indices. Surfaces rely on bg-background, bg-card, bg-muted, border-border, and brand ring highlights for active thumbnail state.",
+    "motionSpec": "Directional AnimatePresence mode=\"wait\" slide-and-fade transitions (0.42s custom cubic bezier) synchronized across both the main photograph and the adjacent caption card. Respects reducedMotion=\"user\".",
+    "responsiveBehavior": "Stacks photo stage, caption/metadata cards, and compact 5-across thumbnail strip cleanly on mobile while preserving keyboard ArrowLeft/ArrowRight navigation when the deck container has focus.",
+    "adaptationNotes": "Use consistently cropped landscape studio imagery (4:3 or 16:11) so object-cover preserves subjects across slide changes.",
+    "customizationHooks": [
+      "Pass custom slides array with case study imagery and metadata",
+      "Replace studioNotes with client, year, deliverables, or location attributes",
+      "Adjust transition easing or switch AnimatePresence to crossfade-only",
+      "Wire external URL hash state to deep-link individual plates"
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "slug": "footer-simple",
+  "title": "Simple Horizontal Footer",
+  "exportName": "FooterSimple",
+  "description": "Clean horizontal single-band Server Component footer with geometric brand mark, inline navigation links, social icons, and MIT/copyright metadata.",
+  "category": "footers",
+  "family": "Navigation",
+  "tags": [
+    "footer",
+    "minimal",
+    "single-band",
+    "server-component",
+    "static",
+    "social-links"
+  ],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Kestrel\"",
+      "description": "Brand wordmark shown beside the geometric icon."
+    },
+    {
+      "name": "brandHref",
+      "type": "string",
+      "defaultValue": "\"#home\"",
+      "description": "Destination URL for the brand link."
+    },
+    {
+      "name": "links",
+      "type": "FooterSimpleLink[]",
+      "defaultValue": "5 links (Product, Docs, Changelog, Privacy, Terms)",
+      "description": "Inline navigation links centered across the footer band."
+    },
+    {
+      "name": "socials",
+      "type": "FooterSimpleSocial[]",
+      "defaultValue": "4 social icons (GitHub, X / Twitter, Website, Email)",
+      "description": "Compact icon-only social links aligned on the right."
+    },
+    {
+      "name": "copyrightText",
+      "type": "string",
+      "defaultValue": "\"© 2026 Kestrel Systems\"",
+      "description": "Copyright line displayed next to the brand mark."
+    },
+    {
+      "name": "licenseText",
+      "type": "string",
+      "defaultValue": "\"MIT Licensed\"",
+      "description": "Short license or edition note separated by a dot."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the footer element."
+    }
+  ],
+  "usageSnippet": "import { FooterSimple } from \"@/components/footer-simple\";\n\nexport default function SiteFooter() {\n  return (\n    <FooterSimple\n      brandName=\"Kestrel\"\n      copyrightText=\"© 2026 Kestrel Systems\"\n      licenseText=\"MIT Licensed\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Simple Single-Band React Footer | Tenon UI",
+    "description": "Clean horizontal single-band footer with geometric brand mark, inline navigation links, social icons, and MIT copyright line for Tailwind CSS v4.",
+    "keywords": [
+      "simple react footer",
+      "minimal tailwind footer",
+      "single row footer component",
+      "next.js server component footer",
+      "open source footer"
+    ]
+  },
+  "relatedSlugs": [
+    "header-simple",
+    "footer-columns",
+    "footer-display-cta"
+  ],
+  "promptSpec": {
+    "purpose": "Close documentation sites, micro-products, open-source landing pages, and web apps with a calm, compact single-band footer that adds zero client JavaScript.",
+    "visualMood": "Quiet, balanced, crisp Swiss-inspired minimalism matching light and dark surfaces effortlessly.",
+    "layoutStructure": "Single horizontal row inside a max-w-6xl container: brand + copyright left, wrapping inline nav links center, and four square icon-button social links right.",
+    "typographyAndColor": "Rendered on bg-background with border-t border-border. Secondary text uses text-muted-foreground at text-xs/text-sm, shifting smoothly to text-foreground on hover.",
+    "motionSpec": "Static Server Component with no runtime animation libraries; relies on subtle CSS border and color hover transitions.",
+    "responsiveBehavior": "Stacks neatly into centered vertical bands on mobile below md, separating copyright and brand cleanly on sm+.",
+    "adaptationNotes": "Safe to render inside React Server Components with zero 'use client' overhead. Pair directly with HeaderSimple for a matched minimal shell.",
+    "customizationHooks": [
+      "Swap BrandMark SVG to match your product logo.",
+      "Update socials array with your repository, X, website, or support mailto URLs.",
+      "Remove licenseText if not publishing an open-source project.",
+      "Widen max-w-6xl to max-w-7xl for dashboard shells."
+    ]
+  },
+  "sourceCode": "import React from \"react\";\nimport { Github, Globe, Mail, Twitter } from \"lucide-react\";\n\nexport interface FooterSimpleLink {\n  label: string;\n  href: string;\n}\n\nexport interface FooterSimpleSocial {\n  label: string;\n  href: string;\n  iconKey: \"github\" | \"twitter\" | \"globe\" | \"mail\";\n}\n\nexport interface FooterSimpleProps {\n  brandName?: string;\n  brandHref?: string;\n  links?: FooterSimpleLink[];\n  socials?: FooterSimpleSocial[];\n  copyrightText?: string;\n  licenseText?: string;\n  className?: string;\n}\n\nconst DEFAULT_LINKS: FooterSimpleLink[] = [\n  { label: \"Product\", href: \"#product\" },\n  { label: \"Docs\", href: \"#docs\" },\n  { label: \"Changelog\", href: \"#changelog\" },\n  { label: \"Privacy\", href: \"#privacy\" },\n  { label: \"Terms\", href: \"#terms\" },\n];\n\nconst DEFAULT_SOCIALS: FooterSimpleSocial[] = [\n  { label: \"GitHub\", href: \"#github\", iconKey: \"github\" },\n  { label: \"X / Twitter\", href: \"#twitter\", iconKey: \"twitter\" },\n  { label: \"Website\", href: \"#website\", iconKey: \"globe\" },\n  { label: \"Email\", href: \"mailto:hello@kestrel.example\", iconKey: \"mail\" },\n];\n\nfunction BrandMark() {\n  return (\n    <svg\n      width=\"18\"\n      height=\"18\"\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      aria-hidden=\"true\"\n      className=\"shrink-0\"\n    >\n      <rect x=\"3\" y=\"3\" width=\"8\" height=\"8\" rx=\"2\" className=\"fill-foreground\" />\n      <rect x=\"13\" y=\"3\" width=\"8\" height=\"8\" rx=\"2\" className=\"fill-brand\" />\n      <rect x=\"3\" y=\"13\" width=\"8\" height=\"8\" rx=\"2\" className=\"fill-foreground/30\" />\n      <rect x=\"13\" y=\"13\" width=\"8\" height=\"8\" rx=\"4\" className=\"fill-foreground\" />\n    </svg>\n  );\n}\n\nfunction SocialIcon({ kind }: { kind: FooterSimpleSocial[\"iconKey\"] }) {\n  const cls = \"h-4 w-4\";\n  switch (kind) {\n    case \"twitter\":\n      return <Twitter className={cls} aria-hidden=\"true\" />;\n    case \"globe\":\n      return <Globe className={cls} aria-hidden=\"true\" />;\n    case \"mail\":\n      return <Mail className={cls} aria-hidden=\"true\" />;\n    case \"github\":\n    default:\n      return <Github className={cls} aria-hidden=\"true\" />;\n  }\n}\n\nexport function FooterSimple({\n  brandName = \"Kestrel\",\n  brandHref = \"#home\",\n  links = DEFAULT_LINKS,\n  socials = DEFAULT_SOCIALS,\n  copyrightText = \"© 2026 Kestrel Systems\",\n  licenseText = \"MIT Licensed\",\n  className = \"\",\n}: FooterSimpleProps) {\n  return (\n    <footer\n      className={[\n        \"w-full border-t border-border bg-background\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n    >\n      <div className=\"mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 py-8 sm:px-6 md:flex-row lg:px-8\">\n        <div className=\"flex flex-col items-center gap-2 sm:flex-row sm:gap-3\">\n          <a\n            href={brandHref}\n            className=\"inline-flex items-center gap-2 rounded-md text-sm font-semibold tracking-tight text-foreground transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n          >\n            <BrandMark />\n            <span>{brandName}</span>\n          </a>\n          <span className=\"hidden h-3.5 w-px bg-border sm:inline-block\" aria-hidden=\"true\" />\n          <p className=\"text-xs text-muted-foreground\">\n            {copyrightText} · {licenseText}\n          </p>\n        </div>\n\n        <nav\n          aria-label=\"Footer navigation\"\n          className=\"flex flex-wrap items-center justify-center gap-x-5 gap-y-2\"\n        >\n          {links.map((link) => (\n            <a\n              key={link.label}\n              href={link.href}\n              className=\"text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n            >\n              {link.label}\n            </a>\n          ))}\n        </nav>\n\n        <div className=\"flex items-center gap-1.5\">\n          {socials.map((item) => (\n            <a\n              key={item.label}\n              href={item.href}\n              aria-label={item.label}\n              className=\"inline-flex h-8 w-8 items-center justify-center rounded-lg border border-transparent text-muted-foreground transition-colors hover:border-border hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n            >\n              <SocialIcon kind={item.iconKey} />\n            </a>\n          ))}\n        </div>\n      </div>\n    </footer>\n  );\n}\n\nexport default FooterSimple;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

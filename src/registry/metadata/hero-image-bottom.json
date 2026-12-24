@@ -1,0 +1,55 @@
+{
+  "slug": "hero-image-bottom",
+  "title": "Scroll-Lift Showcase Hero",
+  "exportName": "HeroImageBottom",
+  "description": "Centered editorial SaaS hero over a rounded product showcase plate with scroll-linked lift, trust checklist, and bottom metric strip.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["showcase", "scroll", "metrics", "fintech", "dashboard", "animated"],
+  "featured": true,
+  "trending": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": ["/media/features/analytics-dashboard.svg"],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Ledgerly Treasury\"", "description": "Uppercase brand label rendered above the headline." },
+    { "name": "headline", "type": "string", "defaultValue": "\"Cash visibility built for finance teams that move weekly.\"", "description": "Primary centered display heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"Unify bank feeds, rolling revenue cohorts...\"", "description": "Supporting value proposition copy." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Get started\"", "description": "Solid primary button label." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#start\"", "description": "Primary button URL." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"Talk to finance ops\"", "description": "Secondary outlined button label." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#contact\"", "description": "Secondary button URL." },
+    { "name": "highlights", "type": "string[]", "defaultValue": "[\"SOC 2 Type II\", \"Direct ERP sync\", \"No spreadsheet imports\"]", "description": "Inline trust items displayed with check icons beneath the CTAs." },
+    { "name": "imageSrc", "type": "string", "defaultValue": "\"/media/features/analytics-dashboard.svg\"", "description": "Product interface plate displayed beneath the copy block." },
+    { "name": "imageAlt", "type": "string", "defaultValue": "\"Ledgerly treasury analytics dashboard...\"", "description": "Accessible image description." },
+    { "name": "metrics", "type": "HeroMetric[]", "defaultValue": "[3 treasury KPIs]", "description": "Three-column hairline proof bar anchored below the product plate." }
+  ],
+  "usageSnippet": "import HeroImageBottom from \"@/registry/components/hero-image-bottom\";\n\nexport default function Page() {\n  return <HeroImageBottom eyebrow=\"Ledgerly\" primaryCtaLabel=\"Start trial\" />;\n}",
+  "seo": {
+    "title": "Scroll-Lift Showcase Hero — Tenon UI",
+    "description": "Centered React and Tailwind v4 hero with trust checklist, scroll-linked Framer Motion dashboard lift, and three-column metric proof strip.",
+    "keywords": ["image bottom hero", "scroll lift hero", "fintech hero", "product showcase hero", "metrics hero section"]
+  },
+  "relatedSlugs": ["hero-gradient-default", "hero-scroll-perspective", "hero-product-carousel"],
+  "promptSpec": {
+    "purpose": "Anchor B2B SaaS or fintech landing pages with high-clarity copy, quick security reassurance, a commanding UI showcase, and quantified proof metrics.",
+    "visualMood": "Composed, institutional, sharp, and confident with generous breathing room and subtle elevation shadows.",
+    "layoutStructure": "Centered max-w-3xl header stack (eyebrow, h1, body, CTAs, checklisted highlights), followed by a padded rounded-3xl showcase plate and a 3-column divided metric strip.",
+    "typographyAndColor": "Brand-colored uppercase tracking eyebrow, neutral semantic surfaces for card and hairline dividers, and large tabular numerals for the metric strip.",
+    "motionSpec": "Entrance stagger across copy elements plus useScroll + useTransform vertical lift (0 -> -36px) and subtle scale (1 -> 1.03) on the showcase plate; gracefully bypassed when prefers-reduced-motion is enabled.",
+    "responsiveBehavior": "Highlight chips wrap cleanly; the 3-column metric card transitions from horizontal hairline dividers on mobile to vertical dividers at sm+.",
+    "adaptationNotes": "Swap the analytics SVG for a live product screenshot and update the three metrics to match sales, engineering, or operations outcomes.",
+    "customizationHooks": [
+      "Adjust plateY transform range for stronger or subtler scroll parallax",
+      "Add or remove highlights entries without breaking row wrapping",
+      "Replace the metric strip with a monochrome customer logo row",
+      "Swap card padding around the showcase image for edge-to-edge bleed"
+    ]
+  }
+}

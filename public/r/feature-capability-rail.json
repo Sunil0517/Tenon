@@ -1,0 +1,111 @@
+{
+  "slug": "feature-capability-rail",
+  "title": "Interactive Capability Rail",
+  "exportName": "FeatureCapabilityRail",
+  "description": "Vertical interactive tab rail with layoutId indicator and progress bar driving an AnimatePresence visual plate switcher on the right.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "tabs",
+    "rail",
+    "interactive",
+    "switcher",
+    "progress-bar",
+    "framer-motion",
+    "product-tour"
+  ],
+  "featured": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/analytics-dashboard.svg",
+    "/media/features/api-metrics.svg",
+    "/media/features/global-latency.svg",
+    "/media/features/mobile-app-shell.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Interactive Tour\"",
+      "description": "Tracked uppercase label displayed above the heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"One connected system viewed from every angle\"",
+      "description": "Main section heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Select any capability on the rail to preview its live visual surface...\"",
+      "description": "Short introductory copy under the heading."
+    },
+    {
+      "name": "items",
+      "type": "CapabilityRailItem[]",
+      "defaultValue": "4 interactive capability tabs",
+      "description": "Tab entries containing label, title, description, stat, icon key, and visual asset path."
+    },
+    {
+      "name": "autoAdvanceMs",
+      "type": "number",
+      "defaultValue": "6000",
+      "description": "Interval in milliseconds for auto-advancing tabs; set to 0 to disable auto-play."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the section."
+    }
+  ],
+  "usageSnippet": "import { FeatureCapabilityRail } from \"@/components/feature-capability-rail\";\n\nexport default function PlatformTour() {\n  return (\n    <FeatureCapabilityRail\n      eyebrow=\"Product Tour\"\n      title=\"Explore every workflow surface\"\n      autoAdvanceMs={5000}\n    />\n  );\n}",
+  "seo": {
+    "title": "Interactive Capability Tab Rail | Tenon UI",
+    "description": "Vertical React and Tailwind v4 capability tab rail with layoutId indicator, auto-advance progress bar, pause toggle, and animated visual switcher.",
+    "keywords": [
+      "vertical tab feature switcher",
+      "interactive product tour react",
+      "framer motion capability rail",
+      "auto advance tabs tailwind",
+      "saas screenshot switcher"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-expanding-panels",
+    "feature-pinned-chapters",
+    "feature-split-default",
+    "feature-terminal-matrix"
+  ],
+  "promptSpec": {
+    "purpose": "Walk visitors through 3 to 5 product surfaces inside a single compact viewport band with automatic progress cycling and manual tab selection.",
+    "visualMood": "Structured SaaS showroom—crisp window-chrome preview plate on the right anchored by a tactile vertical rail on the left.",
+    "layoutStructure": "Header with auto-play toggle button above a 12-column grid (5-column vertical tab rail on left, 7-column double-framed preview window on right).",
+    "typographyAndColor": "Uses semantic surface layering (bg-background, bg-muted/40 frame, bg-card window) with a brand-colored active rail edge, progress bar, and stat pill.",
+    "motionSpec": "Shared layoutId left border indicator, linear scaleX progress bar synced to autoAdvanceMs, and AnimatePresence mode='wait' crossfade/scale transition between visuals. Auto-pauses on hover and honors useReducedMotion.",
+    "responsiveBehavior": "Stacks vertical tab buttons directly above the visual plate on viewports below 1024px so every preview remains visible without horizontal scrolling.",
+    "adaptationNotes": "Ideal for hero follow-ups or dedicated platform overview pages. Pass autoAdvanceMs={0} for strictly user-driven exploration in dense documentation sites.",
+    "customizationHooks": [
+      "Change autoAdvanceMs to tune cycle duration or pass 0 to disable.",
+      "Replace default SVGs with 16:10 product captures in public/media/.",
+      "Flip rail to the right by swapping lg:order-2 / lg:order-1.",
+      "Extend ICON_MAP with domain-specific Lucide icons."
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useEffect, useState, type ReactNode } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport {\n  BarChart3,\n  Globe,\n  Pause,\n  Play,\n  Smartphone,\n  TerminalSquare,\n} from \"lucide-react\";\n\nexport interface CapabilityRailItem {\n  id: string;\n  label: string;\n  title: string;\n  description: string;\n  stat: string;\n  statLabel: string;\n  icon: \"chart\" | \"api\" | \"globe\" | \"mobile\";\n  imageSrc: string;\n  imageAlt: string;\n}\n\nexport interface FeatureCapabilityRailProps {\n  eyebrow?: string;\n  title?: string;\n  description?: string;\n  items?: CapabilityRailItem[];\n  autoAdvanceMs?: number;\n  className?: string;\n}\n\nconst ICON_MAP: Record<CapabilityRailItem[\"icon\"], ReactNode> = {\n  chart: <BarChart3 className=\"h-4 w-4\" aria-hidden=\"true\" />,\n  api: <TerminalSquare className=\"h-4 w-4\" aria-hidden=\"true\" />,\n  globe: <Globe className=\"h-4 w-4\" aria-hidden=\"true\" />,\n  mobile: <Smartphone className=\"h-4 w-4\" aria-hidden=\"true\" />,\n};\n\nconst DEFAULT_ITEMS: CapabilityRailItem[] = [\n  {\n    id: \"analytics\",\n    label: \"Live Revenue Telemetry\",\n    title: \"Track growth signals without waiting on nightly warehouse jobs\",\n    description:\n      \"Stream expansion events, plan upgrades, and trial conversions directly into crisp executive views that refresh as transactions settle.\",\n    stat: \"1.2s\",\n    statLabel: \"Median ingest lag\",\n    icon: \"chart\",\n    imageSrc: \"/media/features/analytics-dashboard.svg\",\n    imageAlt:\n      \"Analytics dashboard UI showing revenue KPIs, expansion chart, and segment breakdown\",\n  },\n  {\n    id: \"api-health\",\n    label: \"Endpoint Observability\",\n    title: \"Spot tail-latency regressions across every critical API route\",\n    description:\n      \"Compare p50, p95, and p99 response histograms side by side and trace slow payloads straight down to offending database spans.\",\n    stat: \"99.98%\",\n    statLabel: \"Healthy request ratio\",\n    icon: \"api\",\n    imageSrc: \"/media/features/api-metrics.svg\",\n    imageAlt:\n      \"API observability console displaying latency percentile sparklines and endpoint health table\",\n  },\n  {\n    id: \"edge-mesh\",\n    label: \"Global Edge Routing\",\n    title: \"Serve regional customers from the closest healthy node\",\n    description:\n      \"Intelligent anycast routing shifts traffic automatically around regional congestion while preserving strict data-residency boundaries.\",\n    stat: \"32 PoPs\",\n    statLabel: \"Active edge regions\",\n    icon: \"globe\",\n    imageSrc: \"/media/features/global-latency.svg\",\n    imageAlt:\n      \"Isometric global edge network lattice showing routing arcs between regions\",\n  },\n  {\n    id: \"mobile-shell\",\n    label: \"Native Mobile Approvals\",\n    title: \"Review deploys and triage incidents comfortably on the move\",\n    description:\n      \"Purpose-built mobile views put deployment approvals, live sprint health, and on-call escalations inside a clean thumb-friendly shell.\",\n    stat: \"<14s\",\n    statLabel: \"Median alert triage\",\n    icon: \"mobile\",\n    imageSrc: \"/media/features/mobile-app-shell.svg\",\n    imageAlt:\n      \"Dual mobile screen composition showing daily overview and sprint deployment metrics\",\n  },\n];\n\nexport function FeatureCapabilityRail({\n  eyebrow = \"Interactive Tour\",\n  title = \"One connected system viewed from every angle\",\n  description = \"Select any capability on the rail to preview its live visual surface, or let the tour advance automatically.\",\n  items = DEFAULT_ITEMS,\n  autoAdvanceMs = 6000,\n  className = \"\",\n}: FeatureCapabilityRailProps) {\n  const shouldReduceMotion = useReducedMotion();\n  const [activeIndex, setActiveIndex] = useState(0);\n  const [isPlaying, setIsPlaying] = useState(true);\n  const [isHovered, setIsHovered] = useState(false);\n\n  const shouldCycle = isPlaying && !isHovered && !shouldReduceMotion && autoAdvanceMs > 0;\n  const activeItem = items[activeIndex] ?? items[0];\n\n  useEffect(() => {\n    if (!shouldCycle || items.length <= 1) return;\n    const timer = window.setInterval(() => {\n      setActiveIndex((prev) => (prev + 1) % items.length);\n    }, autoAdvanceMs);\n    return () => window.clearInterval(timer);\n  }, [shouldCycle, autoAdvanceMs, items.length]);\n\n  if (!activeItem) return null;\n\n  return (\n    <section\n      className={`bg-background text-foreground w-full py-20 sm:py-28 ${className}`}\n      aria-labelledby=\"feature-capability-rail-heading\"\n    >\n      <div className=\"mx-auto max-w-6xl px-6 sm:px-8\">\n        <div className=\"flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between\">\n          <div className=\"max-w-2xl\">\n            <p className=\"text-brand mb-3 text-xs font-semibold tracking-[0.14em] uppercase\">\n              {eyebrow}\n            </p>\n            <h2\n              id=\"feature-capability-rail-heading\"\n              className=\"text-foreground text-3xl font-semibold tracking-tight text-balance sm:text-4xl\"\n            >\n              {title}\n            </h2>\n            <p className=\"text-muted-foreground mt-3 text-base leading-relaxed text-pretty\">\n              {description}\n            </p>\n          </div>\n\n          {!shouldReduceMotion ? (\n            <button\n              type=\"button\"\n              onClick={() => setIsPlaying((prev) => !prev)}\n              className=\"border-border bg-card text-foreground hover:bg-accent inline-flex cursor-pointer items-center gap-2 self-start rounded-full border px-3.5 py-2 text-xs font-medium transition-colors sm:self-end\"\n              aria-label={\n                isPlaying ? \"Pause automatic tour\" : \"Resume automatic tour\"\n              }\n            >\n              {isPlaying ? (\n                <>\n                  <Pause className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                  <span>Auto-play on</span>\n                </>\n              ) : (\n                <>\n                  <Play className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                  <span>Paused</span>\n                </>\n              )}\n            </button>\n          ) : null}\n        </div>\n\n        <div\n          className=\"mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10\"\n          onMouseEnter={() => setIsHovered(true)}\n          onMouseLeave={() => setIsHovered(false)}\n        >\n          {/* Vertical tab rail */}\n          <div\n            className=\"flex flex-col gap-2 lg:col-span-5\"\n            role=\"tablist\"\n            aria-orientation=\"vertical\"\n            aria-label={title}\n          >\n            {items.map((item, index) => {\n              const isActive = index === activeIndex;\n              return (\n                <button\n                  key={item.id}\n                  type=\"button\"\n                  role=\"tab\"\n                  aria-selected={isActive}\n                  onClick={() => setActiveIndex(index)}\n                  className={`relative cursor-pointer overflow-hidden rounded-xl border p-5 text-left transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none ${\n                    isActive\n                      ? \"border-brand/40 bg-card shadow-sm\"\n                      : \"border-border bg-background hover:bg-muted/50\"\n                  }`}\n                >\n                  {/* Active left indicator */}\n                  {isActive ? (\n                    <motion.span\n                      layoutId=\"capability-rail-indicator\"\n                      aria-hidden=\"true\"\n                      className=\"bg-brand absolute inset-y-0 left-0 w-0.5\"\n                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}\n                    />\n                  ) : null}\n\n                  <div className=\"flex items-center gap-3\">\n                    <span\n                      className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors ${\n                        isActive\n                          ? \"border-brand/30 bg-brand/10 text-brand\"\n                          : \"border-border bg-muted text-muted-foreground\"\n                      }`}\n                    >\n                      {ICON_MAP[item.icon]}\n                    </span>\n                    <span\n                      className={`text-sm font-semibold tracking-tight ${\n                        isActive ? \"text-foreground\" : \"text-foreground/80\"\n                      }`}\n                    >\n                      {item.label}\n                    </span>\n                    <span className=\"text-muted-foreground ml-auto font-mono text-[11px] tabular-nums\">\n                      0{index + 1}\n                    </span>\n                  </div>\n\n                  {isActive ? (\n                    <motion.div\n                      initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}\n                      animate={{ opacity: 1, y: 0 }}\n                      transition={{ duration: 0.24 }}\n                      className=\"mt-3 pl-11\"\n                    >\n                      <p className=\"text-muted-foreground text-sm leading-relaxed\">\n                        {item.description}\n                      </p>\n                      <div className=\"mt-3 flex items-baseline gap-2\">\n                        <span className=\"text-foreground text-lg font-semibold tabular-nums\">\n                          {item.stat}\n                        </span>\n                        <span className=\"text-muted-foreground text-xs\">\n                          {item.statLabel}\n                        </span>\n                      </div>\n                    </motion.div>\n                  ) : null}\n\n                  {/* Progress bar for active tab */}\n                  {isActive && shouldCycle ? (\n                    <motion.span\n                      key={`progress-${activeItem.id}-${autoAdvanceMs}`}\n                      aria-hidden=\"true\"\n                      initial={{ scaleX: 0 }}\n                      animate={{ scaleX: 1 }}\n                      transition={{\n                        duration: autoAdvanceMs / 1000,\n                        ease: \"linear\",\n                      }}\n                      style={{ transformOrigin: \"0% 50%\" }}\n                      className=\"bg-brand/70 absolute inset-x-0 bottom-0 h-0.5\"\n                    />\n                  ) : null}\n                </button>\n              );\n            })}\n          </div>\n\n          {/* Animated visual plate switcher */}\n          <div className=\"lg:col-span-7\">\n            <div className=\"border-border bg-muted/40 overflow-hidden rounded-2xl border p-3 sm:p-4\">\n              <div className=\"border-border bg-card overflow-hidden rounded-xl border\">\n                <div className=\"border-border bg-muted/40 flex items-center justify-between border-b px-4 py-2.5\">\n                  <div className=\"flex items-center gap-1.5\" aria-hidden=\"true\">\n                    <span className=\"bg-border h-2.5 w-2.5 rounded-full\" />\n                    <span className=\"bg-border h-2.5 w-2.5 rounded-full\" />\n                    <span className=\"bg-border h-2.5 w-2.5 rounded-full\" />\n                  </div>\n                  <span className=\"text-muted-foreground font-mono text-[11px] tracking-wide\">\n                    {activeItem.label}\n                  </span>\n                  <span className=\"text-muted-foreground font-mono text-[11px] tabular-nums\">\n                    {activeIndex + 1}/{items.length}\n                  </span>\n                </div>\n\n                <div className=\"relative aspect-[16/10] w-full overflow-hidden bg-muted/20\">\n                  <AnimatePresence mode=\"wait\">\n                    <motion.img\n                      key={activeItem.id}\n                      src={activeItem.imageSrc}\n                      alt={activeItem.imageAlt}\n                      initial={\n                        shouldReduceMotion\n                          ? false\n                          : { opacity: 0, scale: 0.985, y: 8 }\n                      }\n                      animate={{ opacity: 1, scale: 1, y: 0 }}\n                      exit={\n                        shouldReduceMotion\n                          ? { opacity: 0 }\n                          : { opacity: 0, scale: 0.99, y: -8 }\n                      }\n                      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}\n                      className=\"h-full w-full object-cover\"\n                    />\n                  </AnimatePresence>\n                </div>\n\n                <div className=\"border-border flex flex-wrap items-center justify-between gap-3 border-t px-5 py-4\">\n                  <p className=\"text-foreground text-sm font-medium\">\n                    {activeItem.title}\n                  </p>\n                  <span className=\"bg-brand/10 text-brand rounded-full px-2.5 py-1 font-mono text-xs font-medium tabular-nums\">\n                    {activeItem.stat}\n                  </span>\n                </div>\n              </div>\n            </div>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default FeatureCapabilityRail;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

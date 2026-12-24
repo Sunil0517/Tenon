@@ -1,0 +1,103 @@
+{
+  "slug": "feature-story-timeline",
+  "title": "Editorial Story Timeline",
+  "exportName": "FeatureStoryTimeline",
+  "description": "Vertical editorial product story timeline with scroll-linked animated progress rail, milestone dates, and alternating visual plates.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "timeline",
+    "story",
+    "scroll-linked",
+    "editorial",
+    "milestones",
+    "framer-motion",
+    "alternating"
+  ],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "full",
+  "assets": [
+    "/media/features/feature-01.webp",
+    "/media/features/feature-04.webp",
+    "/media/features/feature-09.webp",
+    "/media/heroes/hero-04.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Product Story\"",
+      "description": "Tracked uppercase label shown above the centered heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Built methodically, one dependable milestone at a time\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Follow the evolution of the platform from early studio sketches...\"",
+      "description": "Introductory paragraph below the headline."
+    },
+    {
+      "name": "milestones",
+      "type": "StoryTimelineMilestone[]",
+      "defaultValue": "4 chronological product milestones",
+      "description": "Ordered timeline entries with date, phase pill, title, copy, optional metric, and photo path."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the section."
+    }
+  ],
+  "usageSnippet": "import { FeatureStoryTimeline } from \"@/components/feature-story-timeline\";\n\nexport default function HistorySection() {\n  return (\n    <FeatureStoryTimeline\n      eyebrow=\"Journey\"\n      title=\"How our platform evolved\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Editorial Story Timeline | Tenon UI",
+    "description": "Vertical editorial product timeline in React, Tailwind v4, and Framer Motion featuring a scroll-linked progress line, milestone markers, and alternating photos.",
+    "keywords": [
+      "editorial story timeline react",
+      "scroll linked timeline tailwind",
+      "product milestone timeline",
+      "framer motion usescroll timeline",
+      "alternating timeline section"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-pinned-chapters",
+    "feature-split-default",
+    "feature-expanding-panels",
+    "feature-before-after-split-cards"
+  ],
+  "promptSpec": {
+    "purpose": "Tell a company or product evolution narrative across chronological milestones with visual warmth and steady vertical reading rhythm.",
+    "visualMood": "Architectural monograph—minimal central spine, calm studio photography in muted frames, and crisp right/left alternating typography.",
+    "layoutStructure": "Centered header above a relative timeline wrapper containing a vertical hairline track and alternating 2-column milestone rows around a centered node marker on md+ viewports.",
+    "typographyAndColor": "Brand-colored scroll line and node rings draw focus down the spine; monospace dates and milestone metrics add editorial precision.",
+    "motionSpec": "useScroll + useSpring animate scaleY on the brand-colored spine line as the user scrolls; milestone rows reveal upward once on entry. Respects useReducedMotion.",
+    "responsiveBehavior": "Aligns the spine rail along the left edge (15px) on mobile screens with copy stacked neatly above each 16:10 visual plate.",
+    "adaptationNotes": "Works equally well for product changelogs, company about pages, or project process breakdowns. Swap milestone dates for step labels if used as a non-chronological guide.",
+    "customizationHooks": [
+      "Adjust useScroll offset tuple to control when the progress line completes.",
+      "Provide any number of milestones in chronological order.",
+      "Replace photography under public/media/ with matching 16:10 images.",
+      "Customize phase pill labels for sprints, quarters, or release versions."
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useRef } from \"react\";\nimport { motion, useReducedMotion, useScroll, useSpring } from \"framer-motion\";\n\nexport interface StoryTimelineMilestone {\n  id: string;\n  date: string;\n  phase: string;\n  title: string;\n  description: string;\n  metric?: string;\n  imageSrc: string;\n  imageAlt: string;\n}\n\nexport interface FeatureStoryTimelineProps {\n  eyebrow?: string;\n  title?: string;\n  description?: string;\n  milestones?: StoryTimelineMilestone[];\n  className?: string;\n}\n\nconst DEFAULT_MILESTONES: StoryTimelineMilestone[] = [\n  {\n    id: \"m1\",\n    date: \"Q1 · 2024\",\n    phase: \"Discovery\",\n    title: \"Started with a quiet studio workspace problem\",\n    description:\n      \"Product teams were juggling fragmented status decks, slow staging links, and brittle hand-offs. We prototyped a single readable workspace focused strictly on signal over noise.\",\n    metric: \"14 design partners\",\n    imageSrc: \"/media/features/feature-01.webp\",\n    imageAlt: \"Minimal wooden chair and table in a sunlit architectural room\",\n  },\n  {\n    id: \"m2\",\n    date: \"Q3 · 2024\",\n    phase: \"Foundation\",\n    title: \"Shipped deterministic preview infrastructure\",\n    description:\n      \"Every pull request began spinning up an isolated, shareable environment in seconds—cutting cross-functional QA loops from days down to minutes.\",\n    metric: \"12k previews / wk\",\n    imageSrc: \"/media/features/feature-04.webp\",\n    imageAlt: \"Minimal desk setup with a flat display screen against a neutral wall\",\n  },\n  {\n    id: \"m3\",\n    date: \"Q2 · 2025\",\n    phase: \"Scale\",\n    title: \"Expanded across global edge clusters and SOC 2\",\n    description:\n      \"Enterprise engineering teams adopted our audit trails, customer-managed encryption keys, and regional routing policies across North America, Europe, and APAC.\",\n    metric: \"32 active regions\",\n    imageSrc: \"/media/features/feature-09.webp\",\n    imageAlt: \"Dark laptop resting cleanly on a crisp white studio desk\",\n  },\n  {\n    id: \"m4\",\n    date: \"Q4 · 2026\",\n    phase: \"Next Chapter\",\n    title: \"Autonomous release guardrails built for calm teams\",\n    description:\n      \"Today the platform watches error budgets continuously, rolls back unhealthy canaries automatically, and hands engineers back quiet hours for deep craft.\",\n    metric: \"99.99% SLA\",\n    imageSrc: \"/media/heroes/hero-04.webp\",\n    imageAlt: \"Minimal white and black wooden cabinet in an airy modern interior\",\n  },\n];\n\nexport function FeatureStoryTimeline({\n  eyebrow = \"Product Story\",\n  title = \"Built methodically, one dependable milestone at a time\",\n  description = \"Follow the evolution of the platform from early studio sketches to globally distributed release infrastructure.\",\n  milestones = DEFAULT_MILESTONES,\n  className = \"\",\n}: FeatureStoryTimelineProps) {\n  const shouldReduceMotion = useReducedMotion();\n  const containerRef = useRef<HTMLDivElement>(null);\n\n  const { scrollYProgress } = useScroll({\n    target: containerRef,\n    offset: [\"start 75%\", \"end 65%\"],\n  });\n\n  const smoothProgress = useSpring(scrollYProgress, {\n    stiffness: 180,\n    damping: 30,\n    restDelta: 0.001,\n  });\n\n  return (\n    <section\n      className={`bg-background text-foreground w-full py-20 sm:py-28 ${className}`}\n      aria-labelledby=\"feature-story-timeline-heading\"\n    >\n      <div className=\"mx-auto max-w-6xl px-6 sm:px-8\">\n        <div className=\"mx-auto max-w-2xl text-center\">\n          <p className=\"text-brand mb-3 text-xs font-semibold tracking-[0.14em] uppercase\">\n            {eyebrow}\n          </p>\n          <h2\n            id=\"feature-story-timeline-heading\"\n            className=\"text-foreground text-3xl font-semibold tracking-tight text-balance sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]\"\n          >\n            {title}\n          </h2>\n          <p className=\"text-muted-foreground mt-4 text-base leading-relaxed text-pretty sm:text-lg\">\n            {description}\n          </p>\n        </div>\n\n        <div ref={containerRef} className=\"relative mt-16 sm:mt-20\">\n          {/* Base vertical rail */}\n          <div\n            aria-hidden=\"true\"\n            className=\"bg-border absolute top-0 bottom-0 left-[15px] w-px md:left-1/2 md:-translate-x-1/2\"\n          />\n\n          {/* Scroll-linked animated fill line */}\n          {!shouldReduceMotion ? (\n            <motion.div\n              aria-hidden=\"true\"\n              style={{ scaleY: smoothProgress, transformOrigin: \"50% 0%\" }}\n              className=\"bg-brand absolute top-0 bottom-0 left-[15px] w-px md:left-1/2 md:-translate-x-1/2\"\n            />\n          ) : null}\n\n          <ol className=\"space-y-14 sm:space-y-20\">\n            {milestones.map((milestone, index) => {\n              const imageRight = index % 2 === 0;\n              return (\n                <motion.li\n                  key={milestone.id}\n                  initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}\n                  whileInView={{ opacity: 1, y: 0 }}\n                  viewport={{ once: true, amount: 0.15 }}\n                  transition={{\n                    duration: 0.48,\n                    ease: [0.22, 1, 0.36, 1],\n                  }}\n                  className=\"relative grid grid-cols-1 gap-6 pl-10 md:grid-cols-2 md:items-center md:gap-14 md:pl-0\"\n                >\n                  {/* Node marker */}\n                  <span\n                    aria-hidden=\"true\"\n                    className=\"border-brand bg-background absolute top-1 left-[9px] z-10 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2\"\n                  >\n                    <span className=\"bg-brand h-1 w-1 rounded-full\" />\n                  </span>\n\n                  {/* Copy block */}\n                  <div\n                    className={`${\n                      imageRight\n                        ? \"md:order-1 md:pr-4 md:text-right\"\n                        : \"md:order-2 md:pl-4 md:text-left\"\n                    }`}\n                  >\n                    <div\n                      className={`flex flex-wrap items-center gap-2.5 ${\n                        imageRight ? \"md:justify-end\" : \"md:justify-start\"\n                      }`}\n                    >\n                      <span className=\"text-brand font-mono text-xs font-semibold tracking-wider uppercase tabular-nums\">\n                        {milestone.date}\n                      </span>\n                      <span className=\"border-border bg-muted text-muted-foreground rounded-full border px-2.5 py-0.5 text-[11px] font-medium\">\n                        {milestone.phase}\n                      </span>\n                    </div>\n\n                    <h3 className=\"text-foreground mt-3.5 text-xl font-semibold tracking-tight text-balance sm:text-2xl\">\n                      {milestone.title}\n                    </h3>\n                    <p className=\"text-muted-foreground mt-3 text-sm leading-relaxed sm:text-base\">\n                      {milestone.description}\n                    </p>\n\n                    {milestone.metric ? (\n                      <p className=\"text-foreground mt-4 font-mono text-xs font-semibold tracking-wide uppercase tabular-nums\">\n                        Milestone: {milestone.metric}\n                      </p>\n                    ) : null}\n                  </div>\n\n                  {/* Visual plate */}\n                  <div\n                    className={`${\n                      imageRight\n                        ? \"md:order-2 md:pl-4\"\n                        : \"md:order-1 md:pr-4\"\n                    }`}\n                  >\n                    <div className=\"border-border bg-muted/40 overflow-hidden rounded-2xl border p-2.5\">\n                      <img\n                        src={milestone.imageSrc}\n                        alt={milestone.imageAlt}\n                        className=\"aspect-[16/10] w-full rounded-xl object-cover\"\n                        loading=\"lazy\"\n                      />\n                    </div>\n                  </div>\n                </motion.li>\n              );\n            })}\n          </ol>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default FeatureStoryTimeline;\n",
+  "installDependencies": [
+    "framer-motion"
+  ]
+}

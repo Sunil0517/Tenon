@@ -1,0 +1,92 @@
+{
+  "slug": "cta-aurora-beam",
+  "title": "Aurora Beam Dark CTA",
+  "exportName": "CtaAuroraBeam",
+  "description": "Atmospheric dark-capable centered CTA panel featuring slow-drifting indigo aurora light beams, faint architectural grid lines, crisp display copy, and dual action buttons.",
+  "category": "cta-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["cta", "aurora", "dark-mode", "framer-motion", "centered", "indigo", "conversion"],
+  "featured": true,
+  "trending": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "badge",
+      "type": "string",
+      "defaultValue": "\"Ready to ship faster\"",
+      "description": "Compact pill label centered above the headline."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Turn complex product workflows into calm, measurable software.\"",
+      "description": "High-impact centered display headline."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Launch with zero lock-in, full source ownership, and semantic tokens...\"",
+      "description": "Concise conversion pitch beneath the headline."
+    },
+    {
+      "name": "primaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Start free workspace\"",
+      "description": "Label for the brand-indigo primary button."
+    },
+    {
+      "name": "primaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#start\"",
+      "description": "Destination URL for the primary action."
+    },
+    {
+      "name": "secondaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Book architecture review\"",
+      "description": "Label for the outlined secondary button."
+    },
+    {
+      "name": "secondaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#demo\"",
+      "description": "Destination URL for the secondary action."
+    },
+    {
+      "name": "footnote",
+      "type": "string",
+      "defaultValue": "\"No credit card required · Deploy in under five minutes\"",
+      "description": "Micro reassurance copy below the CTA buttons."
+    }
+  ],
+  "usageSnippet": "import { CtaAuroraBeam } from \"@/components/cta-aurora-beam\";\n\nexport default function FinalCta() {\n  return (\n    <CtaAuroraBeam\n      primaryCtaLabel=\"Get started free\"\n      primaryCtaHref=\"/signup\"\n      secondaryCtaLabel=\"Talk to engineering\"\n      secondaryCtaHref=\"/contact\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Aurora Beam Dark CTA Section | Tenon UI",
+    "description": "Atmospheric centered CTA banner for React and Tailwind v4 with drifting Framer Motion indigo light beams, hairline grid texture, and dual action buttons.",
+    "keywords": ["aurora cta section", "dark mode cta banner", "animated tailwind cta", "framer motion call to action"]
+  },
+  "relatedSlugs": ["cta-builder-stage", "cta-split-image", "cta-countdown"],
+  "promptSpec": {
+    "purpose": "Close a marketing or product landing page with an unmistakable, calm high-contrast conversion focal point that feels premium in both light and dark modes.",
+    "visualMood": "Atmospheric obsidian studio stage illuminated by restrained signal-indigo ambient light behind crisp editorial typography and a whisper-quiet architectural grid.",
+    "layoutStructure": "Single rounded-3xl framed container inside max-w-6xl. Centered vertical stack containing pill badge, display headline (max-w-2xl), supporting copy, side-by-side button row, and monospace footnote.",
+    "typographyAndColor": "Uses bg-foreground text-background in light mode and bg-card text-card-foreground in dark mode so the panel always anchors cleanly as a dark stage while staying semantic. Primary action pops with bg-brand text-brand-foreground.",
+    "motionSpec": "Two heavily blurred radial beams drift lazily on independent 18s and 22s easeInOut loops behind a vignette scrim. Wrapped in MotionConfig reducedMotion=\"user\" to halt drift when requested.",
+    "responsiveBehavior": "Buttons stack full-width on narrow viewports and align inline at sm+; headline scales smoothly from text-3xl to text-5xl with balanced wrapping.",
+    "adaptationNotes": "Avoid loud rainbow gradients; keep aurora opacity low so text contrast stays comfortably above WCAG AA across all animation frames.",
+    "customizationHooks": [
+      "Adjust beam colors from bg-brand/35 to match a custom accent hue",
+      "Swap the hairline grid opacity or remove the overlay for a purer glow",
+      "Replace footnote with SOC 2, trial length, or onboarding timing proof",
+      "Link primary CTA to signup modal or pricing anchor"
+    ]
+  }
+}

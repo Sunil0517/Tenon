@@ -1,0 +1,101 @@
+{
+  "slug": "feature-trust-cards",
+  "title": "Enterprise Trust & Security Cards",
+  "exportName": "FeatureTrustCards",
+  "description": "Four-column enterprise security and compliance strip featuring SOC 2, encryption, audit log, and uptime SLA cards with metric badges.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "trust",
+    "security",
+    "compliance",
+    "soc2",
+    "enterprise",
+    "framer-motion",
+    "sla"
+  ],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Security & Reliability\"",
+      "description": "Tracked uppercase label positioned above the heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Built to clear enterprise security reviews on day one\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Verifiable compliance posture, cryptographic isolation...\"",
+      "description": "Supporting paragraph explaining the trust architecture."
+    },
+    {
+      "name": "cards",
+      "type": "TrustCardItem[]",
+      "defaultValue": "4 security and SLA cards",
+      "description": "List of trust cards with icon key, badge label, copy, primary metric, and metric caption."
+    },
+    {
+      "name": "complianceStandards",
+      "type": "string[]",
+      "defaultValue": "[\"SOC 2 Type II\", \"ISO 27001\", ...]",
+      "description": "List of verified compliance frameworks displayed along the footer bar."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the section."
+    }
+  ],
+  "usageSnippet": "import { FeatureTrustCards } from \"@/components/feature-trust-cards\";\n\nexport default function SecuritySection() {\n  return (\n    <FeatureTrustCards\n      eyebrow=\"Trust Center\"\n      title=\"Security engineered into every layer\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Enterprise Trust & Security Cards | Tenon UI",
+    "description": "Enterprise React and Tailwind v4 trust section highlighting SOC 2 Type II, AES-256 encryption, audit logs, and uptime SLA metrics with staggered reveal.",
+    "keywords": [
+      "enterprise security section",
+      "soc2 trust cards react",
+      "tailwind v4 compliance strip",
+      "uptime sla feature cards",
+      "saas trust center ui"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-centered-grid",
+    "feature-capability-matrix",
+    "feature-glow-card-grid",
+    "feature-terminal-matrix"
+  ],
+  "promptSpec": {
+    "purpose": "Reassure procurement, legal, and security stakeholders about compliance posture, encryption standards, auditability, and availability without cluttering pricing pages.",
+    "visualMood": "Composed, authoritative, and verifiable—pairing restrained hairline cards with live operational status feedback and monospace certification pills.",
+    "layoutStructure": "Header row pairing section copy with a live status pill, followed by a 4-column responsive card strip (each with footer KPI anchor) and a subtle horizontal compliance standards footer bar.",
+    "typographyAndColor": "Neutral card surfaces with high-contrast tabular-nums KPIs, subtle emerald ping dot for status indicator, and brand-accent checkmarks in the compliance bar.",
+    "motionSpec": "Cards stagger upward on viewport entry (70ms cadence, once: true) using framer-motion and respect useReducedMotion. Live dot uses Tailwind animate-ping for understated presence.",
+    "responsiveBehavior": "Adapts from 1 column on mobile to 2×2 on tablet (sm) and 4 across on desktop (lg). Compliance bar wraps cleanly across viewports.",
+    "adaptationNotes": "Only display certifications and SLA figures that your organization actively maintains. Link the status pill directly to your live status page when deploying to production.",
+    "customizationHooks": [
+      "Pass actual certification lists via complianceStandards prop.",
+      "Replace the static status pill text with live health endpoint data.",
+      "Customize card metrics for retention windows, regions, or uptime figures.",
+      "Adjust lg:grid-cols-4 to lg:grid-cols-2 when presenting detailed narrative cards."
+    ]
+  }
+}

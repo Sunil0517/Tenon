@@ -1,0 +1,91 @@
+{
+  "slug": "cta-split-image",
+  "title": "Split Studio Image CTA",
+  "exportName": "CtaSplitImage",
+  "description": "Balanced two-column conversion card pairing concise editorial copy, proof checkmarks, and dual action buttons on the left with a crisp rounded studio image on the right.",
+  "category": "cta-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["cta", "split", "image", "studio", "static", "server-component", "conversion"],
+  "featured": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": ["/media/features/feature-05.webp"],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Schedule a Walkthrough\"",
+      "description": "Monospace uppercase kicker positioned above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Bring your design and engineering teams onto the same grid.\"",
+      "description": "Main conversion headline inside the left column."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"See how modern product groups structure shared systems...\"",
+      "description": "Supporting paragraph explaining what the session or offer includes."
+    },
+    {
+      "name": "highlights",
+      "type": "string[]",
+      "defaultValue": "DEFAULT_HIGHLIGHTS",
+      "description": "Short checkmark bullet points reinforcing trust before clicking."
+    },
+    {
+      "name": "primaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Book a live session\"",
+      "description": "Primary solid button text."
+    },
+    {
+      "name": "secondaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"View pricing\"",
+      "description": "Secondary outlined button text."
+    },
+    {
+      "name": "imageSrc",
+      "type": "string",
+      "defaultValue": "\"/media/features/feature-05.webp\"",
+      "description": "Local studio photograph displayed inside the right column frame."
+    },
+    {
+      "name": "imageCaption",
+      "type": "string",
+      "defaultValue": "\"Studio operations · Direct team onboarding\"",
+      "description": "Frosted monospace caption pinned along the bottom edge of the photo."
+    }
+  ],
+  "usageSnippet": "import { CtaSplitImage } from \"@/components/cta-split-image\";\n\nexport default function DemoBanner() {\n  return (\n    <CtaSplitImage\n      primaryCtaLabel=\"Schedule demo\"\n      primaryCtaHref=\"/demo\"\n      secondaryCtaLabel=\"Compare plans\"\n      secondaryCtaHref=\"/pricing\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Split Image CTA Card Component | Tenon UI",
+    "description": "Static 2-column React and Tailwind v4 CTA card pairing concise pitch copy, checkmarks, and dual buttons with a framed rounded studio photograph.",
+    "keywords": ["split image cta", "tailwind cta card", "two column conversion section", "server component cta"]
+  },
+  "relatedSlugs": ["cta-image-tiles", "cta-aurora-beam", "cta-lead-magnet"],
+  "promptSpec": {
+    "purpose": "Drive demo bookings or consultation signups with a calm, human, photographic split layout that feels grounded and trustworthy rather than loud.",
+    "visualMood": "Editorial SaaS hospitality — generous whitespace, warm architectural photography inside crisp rounded corners, and minimal checkmark reassurance.",
+    "layoutStructure": "Single rounded-3xl card divided across a 12-column grid at lg: 7 columns of centered left-aligned copy/buttons beside 5 columns housing a full-height rounded-2xl figure with frosted caption bar.",
+    "typographyAndColor": "Balanced semibold headline, muted body copy, brand-colored checkmark icons, and semantic bg-card, bg-primary, text-primary-foreground, border-border tokens for automatic dark-mode fidelity.",
+    "motionSpec": "Static Server Component with crisp hover opacity/accent transitions and zero runtime JavaScript.",
+    "responsiveBehavior": "Stacks copy above the photo on mobile and tablet with min-h-[280px] framing; aligns side-by-side at lg with matched vertical edges.",
+    "adaptationNotes": "Swap imageSrc to reflect real workspace photography, product hardware, or studio architecture that complements the conversion offer.",
+    "customizationHooks": [
+      "Change imageSrc and imageCaption to match your team or product environment",
+      "Replace highlights list with SLA, onboarding speed, or guarantee bullets",
+      "Flip column order on alternating bands by adding lg:order-last to copy column",
+      "Clear imageCaption string to hide the frosted overlay pill"
+    ]
+  }
+}

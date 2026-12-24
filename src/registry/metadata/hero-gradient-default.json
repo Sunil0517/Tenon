@@ -1,0 +1,55 @@
+{
+  "slug": "hero-gradient-default",
+  "title": "Gradient SaaS Hero",
+  "exportName": "HeroGradientDefault",
+  "description": "Calm centered SaaS hero featuring an announcement pill, subtle brand radial glow, architectural grid fade, dual CTAs, and framed dashboard preview.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["saas", "centered", "gradient", "dashboard", "badge", "server-component"],
+  "featured": false,
+  "trending": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": ["/media/features/analytics-dashboard.svg"],
+  "props": [
+    { "name": "badgeText", "type": "string", "defaultValue": "\"New\"", "description": "Compact pill label inside the announcement badge." },
+    { "name": "badgeLabel", "type": "string", "defaultValue": "\"Fieldnote 2.4 introduces cited synthesis boards\"", "description": "Release headline shown beside the pill badge." },
+    { "name": "headline", "type": "string", "defaultValue": "\"Turn scattered research into decisions your team trusts.\"", "description": "Centered display heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"Aggregate customer interviews, support threads...\"", "description": "Supporting subheadline below the display heading." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Start free trial\"", "description": "Primary action button text." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#signup\"", "description": "Primary action destination URL." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"Watch 2-min demo\"", "description": "Secondary action button text." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#demo\"", "description": "Secondary action destination URL." },
+    { "name": "previewImageSrc", "type": "string", "defaultValue": "\"/media/features/analytics-dashboard.svg\"", "description": "Dashboard preview graphic rendered inside the browser frame." },
+    { "name": "previewImageAlt", "type": "string", "defaultValue": "\"Fieldnote analytics dashboard displaying KPIs...\"", "description": "Accessible description for the dashboard graphic." },
+    { "name": "frameTitle", "type": "string", "defaultValue": "\"app.fieldnote.studio / overview\"", "description": "Simulated browser address label centered in the preview header." }
+  ],
+  "usageSnippet": "import HeroGradientDefault from \"@/registry/components/hero-gradient-default\";\n\nexport default function Page() {\n  return <HeroGradientDefault frameTitle=\"app.yourproduct.io\" />;\n}",
+  "seo": {
+    "title": "Gradient SaaS Hero — Tenon UI",
+    "description": "Zero-client-JS React and Tailwind v4 centered SaaS hero with announcement badge, soft brand radial glow, dual CTAs, and dashboard preview.",
+    "keywords": ["saas hero", "gradient hero", "centered hero section", "server component hero", "tailwind v4 dashboard hero"]
+  },
+  "relatedSlugs": ["hero-image-bottom", "hero-scroll-perspective", "hero-kinetic-type"],
+  "promptSpec": {
+    "purpose": "Present a modern software product clearly above the fold with zero client JavaScript bundle cost, ideal for fast-loading SaaS marketing homepages.",
+    "visualMood": "Clean, crisp, calm, and high-trust with restrained indigo ambient lighting over a subtle architectural hairline grid.",
+    "layoutStructure": "Centered vertical stack with announcement link badge, max-w-4xl display headline, max-w-2xl description, dual action buttons, and a max-w-5xl browser-framed product preview.",
+    "typographyAndColor": "Uses semantic Tailwind v4 tokens throughout, color-mix radial tint from --brand, and hairline CSS grid masked cleanly toward the edges for effortless light and dark parity.",
+    "motionSpec": "Pure CSS hover transitions on the announcement pill border, button backgrounds, and right-arrow nudge with zero runtime animation library required.",
+    "responsiveBehavior": "Typography scales from 4xl to 6xl while preserving comfortable side padding; action buttons wrap cleanly on narrow mobile viewports.",
+    "adaptationNotes": "Swap the preview SVG for any product screenshot or interactive embed while keeping the browser top bar for crisp visual containment.",
+    "customizationHooks": [
+      "Adjust the radial gradient stop opacity to dial ambient brand warmth",
+      "Replace the 48px CSS grid mask with a dot-matrix pattern or remove it entirely",
+      "Customize frameTitle and badgeText to announce new product releases",
+      "Drop in a light/dark theme-aware screenshot picture element inside the browser frame"
+    ]
+  }
+}

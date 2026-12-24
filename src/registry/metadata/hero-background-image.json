@@ -1,0 +1,56 @@
+{
+  "slug": "hero-background-image",
+  "title": "Background Image Hero",
+  "exportName": "HeroBackgroundImage",
+  "description": "Full-bleed dark architectural photography hero with multi-stop scrim gradient, high-contrast centered headline, dual CTAs, and hairline footer rail.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["background-image", "full-bleed", "dark", "scrim", "architecture", "server-component"],
+  "featured": false,
+  "trending": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": ["/media/heroes/hero-glass-prism.jpg"],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Northwind Acoustic Optics\"", "description": "Translucent uppercase badge centered above the headline." },
+    { "name": "headline", "type": "string", "defaultValue": "\"Clarity engineered across light, glass, and silence.\"", "description": "High-contrast centered hero heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"We fabricate laminated optical baffles...\"", "description": "Concise supporting paragraph in light zinc ink." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Request specification\"", "description": "Solid white primary pill button label." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#spec\"", "description": "Primary action URL." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"Explore installations\"", "description": "Frosted translucent secondary button label." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#installations\"", "description": "Secondary action URL." },
+    { "name": "backgroundSrc", "type": "string", "defaultValue": "\"/media/heroes/hero-glass-prism.jpg\"", "description": "Full-bleed background photography path." },
+    { "name": "backgroundAlt", "type": "string", "defaultValue": "\"Dark translucent smoked glass wave sculpture...\"", "description": "Alternative text describing the backdrop photo." },
+    { "name": "metaLeft", "type": "string", "defaultValue": "\"ISO 3382 Certified\"", "description": "Left-aligned credential string in the bottom strip." },
+    { "name": "metaCenter", "type": "string", "defaultValue": "\"Zurich · Montreal\"", "description": "Centered studio locations hidden on narrow mobile." },
+    { "name": "metaRight", "type": "string", "defaultValue": "\"Lead Time: 8 Weeks\"", "description": "Right-aligned monospace operational metric." }
+  ],
+  "usageSnippet": "import HeroBackgroundImage from \"@/registry/components/hero-background-image\";\n\nexport default function Page() {\n  return <HeroBackgroundImage eyebrow=\"Northwind Studio\" ctaHref=\"/spec\" />;\n}",
+  "seo": {
+    "title": "Background Image Hero — Tenon UI",
+    "description": "Full-bleed React and Tailwind v4 background image hero with multi-stop readability scrim, centered headline, frosted CTAs, and zero client JS.",
+    "keywords": ["background image hero", "full bleed hero", "dark scrim hero", "server component hero", "architectural landing page"]
+  },
+  "relatedSlugs": ["hero-thumbnail-slideshow", "hero-wordmark-stage", "hero-glass-cube"],
+  "promptSpec": {
+    "purpose": "Deliver atmospheric, cinema-scale first impressions for architecture firms, optics manufacturers, hospitality venues, or flagship product reveals.",
+    "visualMood": "Moody, sculptural, luminous, and high-contrast with smoked-glass atmosphere and restrained frosted chrome.",
+    "layoutStructure": "Full-bleed flex-column hero (min-h 640px/700px) with an absolute object-cover backdrop, layered vertical and radial contrast scrims, centered copy stack, and a hairline bottom metadata rail.",
+    "typographyAndColor": "Crisp white and zinc-200 ink locked above multi-stop black gradients so WCAG contrast holds regardless of surrounding light or dark theme preference.",
+    "motionSpec": "Subtle CSS hover color transitions and micro arrow translation without client hydration or animation library overhead.",
+    "responsiveBehavior": "Centered metadata item collapses on narrow screens while left and right operational tags wrap gracefully; headline scales from 4xl to 4.25rem.",
+    "adaptationNotes": "Replace the backgroundSrc with any moody landscape image or looping video element; adjust scrim opacity upward if using brighter photography.",
+    "customizationHooks": [
+      "Tune vertical gradient stop opacities for brighter or darker backdrops",
+      "Swap top spacer slot for a transparent overlay navigation header",
+      "Edit the three bottom metadata strings for certifications, cities, or availability",
+      "Switch primary pill button to a brand color fill for sharper CTA emphasis"
+    ]
+  }
+}

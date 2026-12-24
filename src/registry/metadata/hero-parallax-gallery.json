@@ -1,0 +1,62 @@
+{
+  "slug": "hero-parallax-gallery",
+  "title": "Parallax Gallery Hero",
+  "exportName": "HeroParallaxGallery",
+  "description": "Centered value proposition hero over a dual-row horizontal scroll-linked parallax gallery displaying studio and architectural plates.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["parallax", "gallery", "scroll", "portfolio", "archive", "animated"],
+  "featured": false,
+  "trending": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/heroes/hero-01.webp",
+    "/media/heroes/hero-02.webp",
+    "/media/heroes/hero-04.webp",
+    "/media/heroes/hero-08.webp",
+    "/media/portfolios/portfolio-03.webp",
+    "/media/portfolios/portfolio-06.webp",
+    "/media/features/feature-01.webp",
+    "/media/heroes/hero-07.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Bramble Architecture Index\"", "description": "Category badge centered above the headline." },
+    { "name": "headline", "type": "string", "defaultValue": "\"A living archive of calm residential spaces.\"", "description": "Primary centered display heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"Explore 1,200+ documented homes...\"", "description": "Supporting introduction sentence." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Explore archive\"", "description": "Primary solid pill button label." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#archive\"", "description": "Primary action URL." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"Submit a project\"", "description": "Secondary outlined pill button label." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#submit\"", "description": "Secondary action URL." },
+    { "name": "topRow", "type": "GalleryPlate[]", "defaultValue": "[4 architectural plates]", "description": "Plates rendered in the upper left-drifting parallax track." },
+    { "name": "bottomRow", "type": "GalleryPlate[]", "defaultValue": "[4 architectural plates]", "description": "Plates rendered in the lower right-drifting parallax track." }
+  ],
+  "usageSnippet": "import HeroParallaxGallery from \"@/registry/components/hero-parallax-gallery\";\n\nexport default function Page() {\n  return <HeroParallaxGallery eyebrow=\"Studio Archive\" />;\n}",
+  "seo": {
+    "title": "Parallax Gallery Hero — Tenon UI",
+    "description": "Dual-row React and Tailwind v4 scroll-linked parallax gallery hero with centered headline, side edge fades, and crisp architectural plates.",
+    "keywords": ["parallax gallery hero", "scroll gallery", "dual row marquee", "portfolio hero", "framer motion parallax"]
+  },
+  "relatedSlugs": ["hero-editorial-collage", "hero-thumbnail-slideshow", "hero-wordmark-stage"],
+  "promptSpec": {
+    "purpose": "Display breadth of work—such as architecture archives, visual directories, design portfolios, or template marketplaces—immediately beneath a focused pitch.",
+    "visualMood": "Expansive, curated, serene, and tactile with softly masked left and right viewport edges.",
+    "layoutStructure": "Centered max-w-4xl hero header above two horizontal flex rows of 16:10 framed figure cards flanked by background-color edge fade gradients.",
+    "typographyAndColor": "Clean semantic neutral borders and card backgrounds isolate photography uniformly across light and dark modes with minimal caption typography.",
+    "motionSpec": "Linked to scrollYProgress via useScroll + useTransform: topRow translates 0% -> -10% while bottomRow counter-drifts -6% -> 4%; disabled under prefers-reduced-motion.",
+    "responsiveBehavior": "Card widths adapt cleanly via viewport units (72vw mobile, 44vw tablet, 29vw desktop) keeping multiple plates legible at every breakpoint.",
+    "adaptationNotes": "Duplicate the plate arrays for ultra-wide 4K monitors so neither row reveals empty space at extreme horizontal scroll offsets.",
+    "customizationHooks": [
+      "Adjust topX and bottomX percentage endpoints to change scroll drift speed",
+      "Swap 16:10 cards for 4:5 vertical lookbooks or software screenshots",
+      "Wrap figure plates in anchor links for direct gallery item routing",
+      "Remove side fade gradients for an edge-to-edge brutalist strip"
+    ]
+  }
+}

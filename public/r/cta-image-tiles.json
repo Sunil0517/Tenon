@@ -1,0 +1,103 @@
+{
+  "slug": "cta-image-tiles",
+  "title": "Staggered Image Tiles CTA",
+  "exportName": "CtaImageTiles",
+  "description": "High-impact conversion CTA pairing concise copy, dual action buttons, and proof metrics with a staggered 2×2 mosaic of rounded studio plates with subtle hover lift.",
+  "category": "cta-sections",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "cta",
+    "image-tiles",
+    "mosaic",
+    "framer-motion",
+    "portfolio",
+    "staggered",
+    "conversion"
+  ],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/features/feature-06.webp",
+    "/media/features/feature-08.webp",
+    "/media/portfolios/portfolio-02.webp",
+    "/media/heroes/hero-05.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Partner With Our Studio\"",
+      "description": "Uppercase monospace kicker above the CTA headline."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Crafted interfaces for brands that care about every detail.\"",
+      "description": "Left-column display heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Move from fragmented prototypes to a disciplined, production-ready system...\"",
+      "description": "Concise conversion pitch."
+    },
+    {
+      "name": "metrics",
+      "type": "{ value: string; label: string }[]",
+      "defaultValue": "DEFAULT_METRICS",
+      "description": "Two compact KPI proof points placed beneath a subtle top hairline."
+    },
+    {
+      "name": "tiles",
+      "type": "[CtaTileImage, CtaTileImage, CtaTileImage, CtaTileImage]",
+      "defaultValue": "DEFAULT_TILES",
+      "description": "Exactly four local studio/portfolio plates arranged in a staggered 2×2 mosaic."
+    }
+  ],
+  "usageSnippet": "import { CtaImageTiles } from \"@/components/cta-image-tiles\";\n\nexport default function StudioCta() {\n  return (\n    <CtaImageTiles\n      primaryCtaLabel=\"Start a project\"\n      primaryCtaHref=\"/contact\"\n      secondaryCtaLabel=\"View archive\"\n      secondaryCtaHref=\"/work\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Staggered Image Tiles CTA | Tenon UI",
+    "description": "Animated React and Tailwind v4 CTA section pairing conversion copy and proof metrics with a staggered 2x2 studio image mosaic and smooth hover lift.",
+    "keywords": [
+      "image tiles cta",
+      "staggered photo mosaic",
+      "agency cta component",
+      "framer motion portfolio cta"
+    ]
+  },
+  "relatedSlugs": [
+    "cta-split-image",
+    "bento-photo-wheel",
+    "cta-aurora-beam"
+  ],
+  "promptSpec": {
+    "purpose": "Convert design-conscious visitors for agencies, studios, or visual SaaS platforms by pairing a crisp offer beside tactile proof of visual craft.",
+    "visualMood": "Curated monograph warmth with balanced negative space, crisp aspect-ratio plates, subtle dark label pills, and disciplined horizontal offset between columns.",
+    "layoutStructure": "12-column rounded-3xl card. Left 5 columns house kicker, heading, copy, button pair, and 2-up metric strip. Right 7 columns render two vertically staggered columns (pt-10 vs pb-10) forming an architectural 2×2 photo mosaic.",
+    "typographyAndColor": "High-contrast card typography with tabular-nums proof figures and frosted dark monospace caption chips positioned bottom-left on each photo tile. Full semantic dark-mode support.",
+    "motionSpec": "Viewport-triggered entrance fade/slide (once: true, staggered 0.08–0.1s) plus gentle Framer Motion whileHover={{ y: -4 }} lift and CSS image scale zoom. Wrapped in MotionConfig reducedMotion=\"user\".",
+    "responsiveBehavior": "Stacks left copy cleanly above the 2-column staggered mosaic on smaller screens with reduced vertical offset (pt-6 / pb-6).",
+    "adaptationNotes": "Pick four photographs sharing similar tonal temperature so the mosaic reads as a cohesive visual family rather than four disconnected stock frames.",
+    "customizationHooks": [
+      "Supply four custom project thumbnails and category captions via tiles prop",
+      "Swap metrics to reflect shipped sites, response time, or customer count",
+      "Remove figcaption pills for pure borderless gallery plates",
+      "Tighten vertical stagger padding for a more geometric alignment"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { motion, MotionConfig } from \"framer-motion\";\nimport { ArrowRight } from \"lucide-react\";\n\nexport interface CtaTileImage {\n  src: string;\n  alt: string;\n  label: string;\n}\n\nexport interface CtaImageTilesProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  primaryCtaLabel?: string;\n  primaryCtaHref?: string;\n  secondaryCtaLabel?: string;\n  secondaryCtaHref?: string;\n  metrics?: Array<{ value: string; label: string }>;\n  tiles?: [CtaTileImage, CtaTileImage, CtaTileImage, CtaTileImage];\n  className?: string;\n}\n\nconst DEFAULT_TILES: [CtaTileImage, CtaTileImage, CtaTileImage, CtaTileImage] = [\n  {\n    src: \"/media/features/feature-06.webp\",\n    alt: \"Modern office with wooden accents and dual monitors\",\n    label: \"Workspace Systems\",\n  },\n  {\n    src: \"/media/portfolios/portfolio-02.webp\",\n    alt: \"Three sculptural pendant lights hanging in darkness\",\n    label: \"Lighting Studies\",\n  },\n  {\n    src: \"/media/heroes/hero-05.webp\",\n    alt: \"Minimalist black wooden table paired with a warm brown wooden chair\",\n    label: \"Furniture Editions\",\n  },\n  {\n    src: \"/media/features/feature-08.webp\",\n    alt: \"Laptop computer positioned on a clean white studio desk\",\n    label: \"Digital Surfaces\",\n  },\n];\n\nconst DEFAULT_METRICS = [\n  { value: \"420+\", label: \"Teams shipping weekly\" },\n  { value: \"14 days\", label: \"Average migration window\" },\n];\n\nexport function CtaImageTiles({\n  eyebrow = \"Partner With Our Studio\",\n  heading = \"Crafted interfaces for brands that care about every detail.\",\n  description = \"Move from fragmented prototypes to a disciplined, production-ready system built around real photography, crisp type, and enduring tokens.\",\n  primaryCtaLabel = \"Start a project\",\n  primaryCtaHref = \"#contact\",\n  secondaryCtaLabel = \"Browse case studies\",\n  secondaryCtaHref = \"#work\",\n  metrics = DEFAULT_METRICS,\n  tiles = DEFAULT_TILES,\n  className = \"\",\n}: CtaImageTilesProps) {\n  return (\n    <MotionConfig reducedMotion=\"user\">\n      <section\n        aria-labelledby=\"cta-image-tiles-heading\"\n        className={`w-full bg-background py-16 text-foreground md:py-24 ${className}`}\n      >\n        <div className=\"mx-auto max-w-6xl px-6\">\n          <div className=\"grid grid-cols-1 items-center gap-12 rounded-3xl border border-border bg-card p-8 sm:p-10 lg:grid-cols-12 lg:gap-10 lg:p-14\">\n            {/* Left Conversion Copy */}\n            <div className=\"lg:col-span-5\">\n              <p className=\"mb-3 font-mono text-xs font-medium uppercase tracking-[0.16em] text-brand\">\n                {eyebrow}\n              </p>\n              <h2\n                id=\"cta-image-tiles-heading\"\n                className=\"text-balance text-3xl font-semibold tracking-tight text-card-foreground sm:text-4xl\"\n              >\n                {heading}\n              </h2>\n              <p className=\"mt-4 text-pretty text-base leading-relaxed text-muted-foreground\">\n                {description}\n              </p>\n\n              <div className=\"mt-8 flex flex-col gap-3 sm:flex-row\">\n                <a\n                  href={primaryCtaHref}\n                  className=\"inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card\"\n                >\n                  {primaryCtaLabel}\n                  <ArrowRight className=\"h-4 w-4\" aria-hidden=\"true\" />\n                </a>\n                <a\n                  href={secondaryCtaHref}\n                  className=\"inline-flex h-11 items-center justify-center rounded-full border border-border bg-background px-6 text-sm font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n                >\n                  {secondaryCtaLabel}\n                </a>\n              </div>\n\n              <dl className=\"mt-10 grid grid-cols-2 gap-6 border-t border-border pt-6\">\n                {metrics.map((metric) => (\n                  <div key={metric.label}>\n                    <dt className=\"text-xs text-muted-foreground\">{metric.label}</dt>\n                    <dd className=\"mt-1 text-2xl font-semibold tracking-tight tabular-nums text-card-foreground\">\n                      {metric.value}\n                    </dd>\n                  </div>\n                ))}\n              </dl>\n            </div>\n\n            {/* Right Staggered 2×2 Mosaic */}\n            <div className=\"grid grid-cols-2 gap-4 lg:col-span-7\">\n              <div className=\"flex flex-col gap-4 pt-6 sm:pt-10\">\n                {[tiles[0], tiles[2]].map((tile, idx) => (\n                  <motion.figure\n                    key={tile.src}\n                    initial={{ opacity: 0, y: 18 }}\n                    whileInView={{ opacity: 1, y: 0 }}\n                    viewport={{ once: true, amount: 0.3 }}\n                    whileHover={{ y: -4 }}\n                    transition={{\n                      duration: 0.45,\n                      delay: idx * 0.1,\n                      ease: [0.22, 1, 0.36, 1],\n                    }}\n                    className=\"group relative overflow-hidden rounded-2xl border border-border bg-muted\"\n                  >\n                    <img\n                      src={tile.src}\n                      alt={tile.alt}\n                      className=\"aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105\"\n                    />\n                    <figcaption className=\"absolute bottom-2.5 left-2.5 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[10px] font-medium text-white backdrop-blur-sm\">\n                      {tile.label}\n                    </figcaption>\n                  </motion.figure>\n                ))}\n              </div>\n\n              <div className=\"flex flex-col gap-4 pb-6 sm:pb-10\">\n                {[tiles[1], tiles[3]].map((tile, idx) => (\n                  <motion.figure\n                    key={tile.src}\n                    initial={{ opacity: 0, y: 18 }}\n                    whileInView={{ opacity: 1, y: 0 }}\n                    viewport={{ once: true, amount: 0.3 }}\n                    whileHover={{ y: -4 }}\n                    transition={{\n                      duration: 0.45,\n                      delay: 0.08 + idx * 0.1,\n                      ease: [0.22, 1, 0.36, 1],\n                    }}\n                    className=\"group relative overflow-hidden rounded-2xl border border-border bg-muted\"\n                  >\n                    <img\n                      src={tile.src}\n                      alt={tile.alt}\n                      className=\"aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105\"\n                    />\n                    <figcaption className=\"absolute bottom-2.5 left-2.5 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[10px] font-medium text-white backdrop-blur-sm\">\n                      {tile.label}\n                    </figcaption>\n                  </motion.figure>\n                ))}\n              </div>\n            </div>\n          </div>\n        </div>\n      </section>\n    </MotionConfig>\n  );\n}\n\nexport default CtaImageTiles;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

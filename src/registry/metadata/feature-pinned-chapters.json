@@ -1,0 +1,100 @@
+{
+  "slug": "feature-pinned-chapters",
+  "title": "Pinned Scroll Chapters",
+  "exportName": "FeaturePinnedChapters",
+  "description": "Scroll-linked chapter storytelling layout with a sticky right-side preview frame that swaps visuals as numbered chapters enter view.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "sticky",
+    "scroll",
+    "chapters",
+    "storytelling",
+    "framer-motion",
+    "editorial",
+    "product-tour"
+  ],
+  "featured": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "full",
+  "assets": [
+    "/media/features/design-tokens.svg",
+    "/media/features/workflow-canvas.svg",
+    "/media/features/analytics-dashboard.svg",
+    "/media/features/feature-02.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Editorial Walkthrough\"",
+      "description": "Tracked uppercase label shown above the heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Four chapters from blueprint to shipped craft\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Scroll through each chapter on the left while the pinned frame updates...\"",
+      "description": "Supporting paragraph explaining the scroll interaction."
+    },
+    {
+      "name": "chapters",
+      "type": "PinnedChapterItem[]",
+      "defaultValue": "4 numbered storytelling chapters",
+      "description": "Ordered chapters with label, eyebrow, title, description, highlight, image asset, and caption."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the section."
+    }
+  ],
+  "usageSnippet": "import { FeaturePinnedChapters } from \"@/components/feature-pinned-chapters\";\n\nexport default function StorySection() {\n  return (\n    <FeaturePinnedChapters\n      eyebrow=\"How It Works\"\n      title=\"From concept to production in four steps\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Pinned Scroll Chapters Feature | Tenon UI",
+    "description": "Sticky scroll-linked storytelling feature section in React, Tailwind v4, and Framer Motion where numbered chapters drive a live AnimatePresence preview frame.",
+    "keywords": [
+      "sticky scroll feature section",
+      "pinned chapters react",
+      "scrollytelling tailwind v4",
+      "intersection observer showcase",
+      "framer motion sticky preview"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-story-timeline",
+    "feature-capability-rail",
+    "feature-expanding-panels",
+    "feature-split-default"
+  ],
+  "promptSpec": {
+    "purpose": "Guide readers through a sequential multi-stage workflow with calm editorial pacing while keeping one crisp visual anchor pinned beside the copy.",
+    "visualMood": "High-craft narrative essay—generous breathing room, dimmed inactive chapters, and a softly framed sticky showcase window with chapter pill indicators.",
+    "layoutStructure": "12-column grid with scrolling numbered cards on the left (lg:col-span-5) and a sticky lg:top-24 double-framed visual plate on the right (lg:col-span-7). Inline media renders inside each card on mobile.",
+    "typographyAndColor": "Brand-colored active chapter indices and borders contrast against muted inactive cards. Caption bar and dot indicators sit cleanly inside the sticky frame header.",
+    "motionSpec": "IntersectionObserver with centered viewport rootMargin tracks the active chapter; AnimatePresence mode='wait' crossfades and subtly translates swapped visuals. Honors useReducedMotion.",
+    "responsiveBehavior": "Disables sticky layout below 1024px and renders each chapter's 16:10 image inline beneath its copy so mobile scrolling feels natural and never hides context.",
+    "adaptationNotes": "Make sure ancestor wrappers do not set overflow: hidden (which disables CSS position: sticky). Keep 3 to 5 chapters so total scroll depth remains balanced.",
+    "customizationHooks": [
+      "Adjust lg:top-24 to clear your site header height.",
+      "Tune IntersectionObserver rootMargin to change switch timing.",
+      "Replace chapter min-height (lg:min-h-[260px]) for slower or faster scroll cadence.",
+      "Swap SVG illustrations with real 16:11 screenshots or studio photos."
+    ]
+  }
+}

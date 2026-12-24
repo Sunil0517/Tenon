@@ -1,0 +1,58 @@
+{
+  "slug": "hero-editorial-collage",
+  "title": "Editorial Collage Hero",
+  "exportName": "HeroEditorialCollage",
+  "description": "Airy studio collage hero balancing a serif editorial headline and underlined secondary action with four staggered scroll-drifting photo plates.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["editorial", "collage", "serif", "gallery", "scroll", "animated"],
+  "featured": false,
+  "trending": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/portfolios/portfolio-04.webp",
+    "/media/portfolios/portfolio-05.webp",
+    "/media/portfolios/portfolio-01.webp",
+    "/media/heroes/hero-05.webp"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Halcyon Objects · Issue 09\"", "description": "Monospace uppercase issue label above the headline." },
+    { "name": "headline", "type": "string", "defaultValue": "\"Quiet objects made for light-filled rooms.\"", "description": "Serif editorial display heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"An independent catalog of small-batch stoneware...\"", "description": "Short studio narrative paragraph." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Browse catalog\"", "description": "Primary pill action button text." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#catalog\"", "description": "Primary action URL." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"Read journal\"", "description": "Underlined secondary editorial link text." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#journal\"", "description": "Secondary link destination." },
+    { "name": "footnote", "type": "string", "defaultValue": "\"Numbered editions crafted in Lisbon...\"", "description": "Quiet bottom hairline origin caption." },
+    { "name": "plates", "type": "CollagePlate[]", "defaultValue": "[4 studio plates]", "description": "Array of four editorial photography plates with alt text and monospace captions." }
+  ],
+  "usageSnippet": "import HeroEditorialCollage from \"@/registry/components/hero-editorial-collage\";\n\nexport default function Page() {\n  return <HeroEditorialCollage eyebrow=\"Atelier Issue 12\" />;\n}",
+  "seo": {
+    "title": "Editorial Collage Hero — Tenon UI",
+    "description": "Airy React and Tailwind v4 editorial collage hero with serif display typography and four staggered Framer Motion scroll-drifting photo plates.",
+    "keywords": ["editorial collage hero", "serif hero section", "photo collage hero", "studio landing page", "scroll parallax collage"]
+  },
+  "relatedSlugs": ["hero-wordmark-stage", "hero-parallax-gallery", "hero-split-inset-review"],
+  "promptSpec": {
+    "purpose": "Present craft brands, homeware catalogs, editorial publications, or creative studios with poetic warmth and curated visual variety right at the top of the page.",
+    "visualMood": "Print-magazine serene, sunlit, tactile, and unhurried with delicate framed polaroid-style plate margins.",
+    "layoutStructure": "12-column grid pairing a 5-column left editorial stack with a 7-column staggered two-column collage of alternating 4:5 and 4:3 photography plates.",
+    "typographyAndColor": "Contrasts font-serif regular-weight heading against crisp sans body copy and monospace captions using restrained semantic neutral borders and surfaces.",
+    "motionSpec": "Entrance fade-ups cascade sequentially across all four plates while opposing useScroll + useTransform vertical drift (-28px and +26px) creates subtle depth on scroll; respects prefers-reduced-motion.",
+    "responsiveBehavior": "Collapses to a single column below lg while preserving the two-column offset collage rhythm beneath the copy.",
+    "adaptationNotes": "Pair with a loaded Google serif display font (such as Instrument Serif or Newsreader) in globals.css to elevate the print aesthetic further.",
+    "customizationHooks": [
+      "Tune colAY and colBY transform distances for stronger parallax contrast",
+      "Swap aspect ratios to match square lookbook or vertical poster photography",
+      "Link each figure plate to its corresponding product or case study route",
+      "Adjust mt-14 stagger offset on the right column to rebalance density"
+    ]
+  }
+}

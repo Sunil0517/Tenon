@@ -1,0 +1,104 @@
+{
+  "slug": "bento-grid-default",
+  "title": "Asymmetric Bento Grid",
+  "exportName": "BentoGridDefault",
+  "description": "Balanced 3-column asymmetric bento layout combining a wide analytics plate, compact uptime metric sparkline, release feed, integration tiles, and a high-contrast statement card.",
+  "category": "bento-grids",
+  "family": "Marketing & Narrative",
+  "tags": ["bento", "grid", "analytics", "feed", "integrations", "saas", "server-component"],
+  "featured": true,
+  "trending": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": ["/media/features/analytics-dashboard.svg"],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Platform Architecture\"",
+      "description": "Monospace uppercase kicker rendered above the section heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Everything your release team reads, wired into one surface.\"",
+      "description": "Main display headline for the bento section."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Combine live revenue telemetry, deployment health, and ecosystem connectors...\"",
+      "description": "Supporting lead paragraph beneath the heading."
+    },
+    {
+      "name": "analyticsImage",
+      "type": "string",
+      "defaultValue": "\"/media/features/analytics-dashboard.svg\"",
+      "description": "Local image path displayed inside the wide 2-column analytics plate."
+    },
+    {
+      "name": "metricValue",
+      "type": "string",
+      "defaultValue": "\"99.98%\"",
+      "description": "Tabular headline KPI value shown inside the compact metric tile."
+    },
+    {
+      "name": "sparkline",
+      "type": "number[]",
+      "defaultValue": "[42, 58, 51, 66, ...]",
+      "description": "Series of numeric values normalized to render the vertical bar sparkline."
+    },
+    {
+      "name": "feedItems",
+      "type": "BentoFeedItem[]",
+      "defaultValue": "DEFAULT_FEED",
+      "description": "List of recent operational or release events shown in the activity tile."
+    },
+    {
+      "name": "integrations",
+      "type": "BentoIntegrationItem[]",
+      "defaultValue": "DEFAULT_INTEGRATIONS",
+      "description": "Six integration badges rendered as a 2-column grid with Lucide icons."
+    },
+    {
+      "name": "statement",
+      "type": "string",
+      "defaultValue": "\"Built for teams that measure clarity in milliseconds.\"",
+      "description": "Editorial manifesto line anchored inside the dark primary accent card."
+    },
+    {
+      "name": "statementCtaHref",
+      "type": "string",
+      "defaultValue": "\"#specifications\"",
+      "description": "Destination URL for the link at the bottom of the statement card."
+    }
+  ],
+  "usageSnippet": "import { BentoGridDefault } from \"@/components/bento-grid-default\";\n\nexport default function FeaturesPage() {\n  return (\n    <BentoGridDefault\n      metricValue=\"99.99%\"\n      metricDelta=\"+0.02%\"\n      statement=\"Built for teams that measure clarity in milliseconds.\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Asymmetric Bento Grid Component | Tenon UI",
+    "description": "Copy-paste 3-column asymmetric bento grid for React and Tailwind v4 featuring an analytics plate, KPI sparkline, activity stream, and dark mode.",
+    "keywords": ["react bento grid", "tailwind v4 bento layout", "saas feature grid", "asymmetric grid component"]
+  },
+  "relatedSlugs": ["bento-two-row", "bento-two-row-three-column", "bento-motion-lab"],
+  "promptSpec": {
+    "purpose": "Present a multi-faceted SaaS platform overview in a single scannable marketing band by pairing a flagship product screenshot with compact telemetry, activity, integrations, and brand voice.",
+    "visualMood": "Quiet architectural precision with crisp card borders, subtle surface contrast, muted monospace metadata, and one deliberate high-contrast primary statement tile.",
+    "layoutStructure": "Max-w-6xl section containing a left-aligned header stack over a 3-column grid (gap-4/5). Row 1 spans 2 columns for the analytics plate and 1 column for the uptime sparkline KPI. Row 2 splits into three equal tiles: activity stream, 2x3 integration grid, and inverted primary manifesto card.",
+    "typographyAndColor": "Geist-style sans headings with tight tracking and balanced wrapping, JetBrains Mono uppercase kickers and tabular-nums KPI values. Uses semantic bg-background, bg-card, bg-muted, bg-primary, text-primary-foreground, border-border, and bg-brand/text-brand tokens for clean light/dark parity.",
+    "motionSpec": "CSS-only subtle interactions: gentle border darkening on tile hover, slight 1.02 scale zoom on the analytics plate image, and diagonal nudge on the statement link arrow. Zero client JavaScript required.",
+    "responsiveBehavior": "Stacks cleanly into a single column below md with generous vertical gap. From md upward, snaps to the 3-column asymmetric mosaic while preserving natural aspect ratios on the analytics image.",
+    "adaptationNotes": "Swap analyticsImage for any product screenshot or diagram SVG, adjust feedItems status dots to match domain semantics, and keep the manifesto statement under 10 words so it balances the bottom-right card height.",
+    "customizationHooks": [
+      "Replace analyticsImage and analyticsAlt with a domain-specific product frame",
+      "Pass custom sparkline array to visualize signup, latency, or revenue trends",
+      "Override integrations icons and labels for your ecosystem adapters",
+      "Retune statement card contrast from bg-primary to bg-brand for a louder anchor"
+    ]
+  }
+}

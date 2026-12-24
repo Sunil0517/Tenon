@@ -1,0 +1,110 @@
+{
+  "slug": "hover-ripple-field",
+  "title": "Hover Ripple Field",
+  "exportName": "HoverRippleField",
+  "description": "Interactive Canvas2D architectural dot grid where pointer glides and clicks launch smooth damped radial ripple waves displacing dot size, position, and cobalt tint.",
+  "category": "background-effects",
+  "family": "Effects & Primitives",
+  "tags": [
+    "canvas",
+    "dot-grid",
+    "ripple",
+    "interactive",
+    "zero-dependency",
+    "cursor-effect"
+  ],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "defaultValue": "Default overlay card",
+      "description": "Optional content centered above the interactive dot matrix."
+    },
+    {
+      "name": "dotSpacing",
+      "type": "number",
+      "defaultValue": "26",
+      "description": "Pixel spacing between adjacent grid dots horizontally and vertically."
+    },
+    {
+      "name": "dotRadius",
+      "type": "number",
+      "defaultValue": "1.6",
+      "description": "Resting radius in pixels for undisturbed grid dots."
+    },
+    {
+      "name": "rippleStrength",
+      "type": "number",
+      "defaultValue": "10",
+      "description": "Peak radial displacement in pixels along expanding wave crests."
+    },
+    {
+      "name": "rippleRadius",
+      "type": "number",
+      "defaultValue": "56",
+      "description": "Band width in pixels of each traveling ripple ring."
+    },
+    {
+      "name": "accentColor",
+      "type": "string",
+      "defaultValue": "Theme-adaptive hex",
+      "description": "Hex color tint interpolated onto energized wave crests."
+    },
+    {
+      "name": "ambientPulses",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Emit subtle autonomous ripples every few seconds when idle."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer container."
+    }
+  ],
+  "usageSnippet": "import { HoverRippleField } from \"@/components/hover-ripple-field\";\n\nexport function InteractiveCallout() {\n  return (\n    <HoverRippleField dotSpacing={24} rippleStrength={12}>\n      <p className=\"text-lg font-medium text-foreground\">\n        Move or click anywhere on the surface\n      </p>\n    </HoverRippleField>\n  );\n}",
+  "seo": {
+    "title": "Hover Ripple Field – Interactive Dot Grid | Tenon UI",
+    "description": "Zero-dependency Canvas2D interactive dot grid background that radiates smooth indigo ripple waves from cursor movement and clicks with dark mode support.",
+    "keywords": [
+      "interactive dot grid react",
+      "hover ripple canvas",
+      "tailwind dot field effect",
+      "zero dependency background",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "ripple-background",
+    "sparkles-background",
+    "flowing-lines-background"
+  ],
+  "promptSpec": {
+    "purpose": "Turn empty architectural grid backgrounds into tactile interactive surfaces for CTAs, empty states, feature headers, and playful portfolio sections without adding bundle weight.",
+    "visualMood": "Crisp, Swiss-grid inspired, and responsive—muted slate dots resting symmetrically until brushed by luminous cobalt ripples.",
+    "layoutStructure": "Full-width min-h-[420px] bordered container with a crosshair cursor cue, an edge-to-edge Canvas2D layer, and a pointer-events-none centered content wrapper.",
+    "typographyAndColor": "Adapts neutral slate resting dots and cobalt accent highlights automatically when document.documentElement toggles the .dark class.",
+    "motionSpec": "Throttled pointermove spawns and click impulses propagate outward as cosine-squared ring envelopes up to 1600ms, smoothly decaying displacement and opacity. Renders a calm radial static pattern when prefers-reduced-motion is active.",
+    "responsiveBehavior": "Recalculates centered dot rows and columns on every ResizeObserver tick and clamps devicePixelRatio to 2 so grids remain crisp on Retina displays.",
+    "adaptationNotes": "Use pointer-events-auto on any interactive buttons placed inside children so clicks pass through only on open grid space.",
+    "customizationHooks": [
+      "Adjust dotSpacing and dotRadius for finer micro-grids or bolder Swiss polka patterns.",
+      "Override accentColor with any brand hex value.",
+      "Set ambientPulses={false} for purely cursor-triggered feedback.",
+      "Increase rippleStrength for dramatic click bursts in interactive demos."
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport React, { useEffect, useRef } from \"react\";\n\nexport interface HoverRippleFieldProps {\n  /** Optional foreground content rendered centered over the interactive dot grid. */\n  children?: React.ReactNode;\n  /** Additional class names applied to the outer container. */\n  className?: string;\n  /** Spacing in pixels between adjacent grid dots. */\n  dotSpacing?: number;\n  /** Resting radius of each dot in pixels. */\n  dotRadius?: number;\n  /** Maximum radial displacement strength in pixels at wave crests. */\n  rippleStrength?: number;\n  /** Width of each propagating ring wave in pixels. */\n  rippleRadius?: number;\n  /** Hex color tint applied to active wave crests. Defaults to theme brand color. */\n  accentColor?: string;\n  /** Emit gentle ambient pulses while the pointer is idle. */\n  ambientPulses?: boolean;\n}\n\ninterface RippleWave {\n  x: number;\n  y: number;\n  born: number;\n  strength: number;\n}\n\nfunction hexToRgb(hex: string, fallback: [number, number, number]): [number, number, number] {\n  const clean = hex.trim().replace(\"#\", \"\");\n  if (!/^[0-9a-fA-F]{6}$/.test(clean) && !/^[0-9a-fA-F]{3}$/.test(clean)) {\n    return fallback;\n  }\n  const expanded =\n    clean.length === 3\n      ? clean\n          .split(\"\")\n          .map((c) => c + c)\n          .join(\"\")\n      : clean;\n  const num = parseInt(expanded, 16);\n  return [(num >> 16) & 255, (num >> 8) & 255, num & 255];\n}\n\nexport function HoverRippleField({\n  children,\n  className = \"\",\n  dotSpacing = 26,\n  dotRadius = 1.6,\n  rippleStrength = 10,\n  rippleRadius = 56,\n  accentColor,\n  ambientPulses = true,\n}: HoverRippleFieldProps) {\n  const containerRef = useRef<HTMLDivElement>(null);\n  const canvasRef = useRef<HTMLCanvasElement>(null);\n\n  useEffect(() => {\n    const container = containerRef.current;\n    const canvas = canvasRef.current;\n    if (!container || !canvas) return;\n\n    const ctx = canvas.getContext(\"2d\");\n    if (!ctx) return;\n\n    const prefersReduced =\n      typeof window !== \"undefined\" &&\n      window.matchMedia?.(\"(prefers-reduced-motion: reduce)\").matches;\n\n    let width = 1;\n    let height = 1;\n    let dpr = 1;\n    let isDark = document.documentElement.classList.contains(\"dark\");\n    let pointerX = -9999;\n    let pointerY = -9999;\n    let lastSpawn = 0;\n    let lastAmbient = 0;\n    let rafId = 0;\n\n    const ripples: RippleWave[] = [];\n    const maxRippleAge = 1600;\n    const waveSpeed = 0.24; // px per ms\n\n    const getPalette = () => {\n      const baseRgb: [number, number, number] = isDark ? [148, 163, 184] : [100, 116, 139];\n      const accentRgb: [number, number, number] = accentColor\n        ? hexToRgb(accentColor, isDark ? [108, 140, 255] : [59, 91, 219])\n        : isDark\n          ? [108, 140, 255]\n          : [59, 91, 219];\n      return { baseRgb, accentRgb };\n    };\n\n    const spawnRipple = (x: number, y: number, strength = 1) => {\n      const now = performance.now();\n      ripples.push({ x, y, born: now, strength });\n      if (ripples.length > 14) {\n        ripples.shift();\n      }\n    };\n\n    const drawStatic = () => {\n      const { baseRgb, accentRgb } = getPalette();\n      ctx.clearRect(0, 0, width, height);\n      const spacing = Math.max(14, dotSpacing);\n      const cols = Math.ceil(width / spacing);\n      const rows = Math.ceil(height / spacing);\n      const offsetX = (width - (cols - 1) * spacing) / 2;\n      const offsetY = (height - (rows - 1) * spacing) / 2;\n\n      for (let r = 0; r < rows; r++) {\n        for (let c = 0; c < cols; c++) {\n          const x = offsetX + c * spacing;\n          const y = offsetY + r * spacing;\n          const dx = x - width * 0.5;\n          const dy = y - height * 0.5;\n          const centerNorm = Math.min(Math.hypot(dx, dy) / (Math.max(width, height) * 0.45), 1);\n          const mix = Math.max(0, 1 - centerNorm * 1.4) * 0.35;\n          const cr = Math.round(baseRgb[0] + (accentRgb[0] - baseRgb[0]) * mix);\n          const cg = Math.round(baseRgb[1] + (accentRgb[1] - baseRgb[1]) * mix);\n          const cb = Math.round(baseRgb[2] + (accentRgb[2] - baseRgb[2]) * mix);\n          ctx.fillStyle = `rgba(${cr},${cg},${cb},${isDark ? 0.32 + mix * 0.4 : 0.28 + mix * 0.35})`;\n          ctx.beginPath();\n          ctx.arc(x, y, dotRadius + mix * 0.8, 0, Math.PI * 2);\n          ctx.fill();\n        }\n      }\n    };\n\n    const resize = () => {\n      width = Math.max(container.clientWidth, 1);\n      height = Math.max(container.clientHeight, 1);\n      dpr = Math.min(window.devicePixelRatio || 1, 2);\n      canvas.width = Math.round(width * dpr);\n      canvas.height = Math.round(height * dpr);\n      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);\n      if (prefersReduced) {\n        drawStatic();\n      }\n    };\n\n    resize();\n    const resizeObserver = new ResizeObserver(resize);\n    resizeObserver.observe(container);\n\n    const themeObserver = new MutationObserver(() => {\n      isDark = document.documentElement.classList.contains(\"dark\");\n      if (prefersReduced) {\n        drawStatic();\n      }\n    });\n    themeObserver.observe(document.documentElement, {\n      attributes: true,\n      attributeFilter: [\"class\"],\n    });\n\n    const handlePointerMove = (event: PointerEvent) => {\n      const rect = container.getBoundingClientRect();\n      const x = event.clientX - rect.left;\n      const y = event.clientY - rect.top;\n      const dist = Math.hypot(x - pointerX, y - pointerY);\n      pointerX = x;\n      pointerY = y;\n\n      const now = performance.now();\n      if (!prefersReduced && dist > 18 && now - lastSpawn > 95) {\n        lastSpawn = now;\n        spawnRipple(x, y, 0.85);\n      }\n    };\n\n    const handlePointerDown = (event: PointerEvent) => {\n      if (prefersReduced) return;\n      const rect = container.getBoundingClientRect();\n      spawnRipple(event.clientX - rect.left, event.clientY - rect.top, 1.35);\n    };\n\n    const handlePointerLeave = () => {\n      pointerX = -9999;\n      pointerY = -9999;\n    };\n\n    container.addEventListener(\"pointermove\", handlePointerMove);\n    container.addEventListener(\"pointerdown\", handlePointerDown);\n    container.addEventListener(\"pointerleave\", handlePointerLeave);\n\n    if (!prefersReduced && ambientPulses) {\n      spawnRipple(width * 0.5, height * 0.5, 0.75);\n      lastAmbient = performance.now();\n    }\n\n    const renderFrame = (now: number) => {\n      if (ambientPulses && now - lastAmbient > 2900) {\n        lastAmbient = now;\n        const ax = width * (0.28 + Math.random() * 0.44);\n        const ay = height * (0.28 + Math.random() * 0.44);\n        spawnRipple(ax, ay, 0.65);\n      }\n\n      for (let i = ripples.length - 1; i >= 0; i--) {\n        if (now - ripples[i].born > maxRippleAge) {\n          ripples.splice(i, 1);\n        }\n      }\n\n      const { baseRgb, accentRgb } = getPalette();\n      ctx.clearRect(0, 0, width, height);\n\n      const spacing = Math.max(14, dotSpacing);\n      const cols = Math.ceil(width / spacing);\n      const rows = Math.ceil(height / spacing);\n      const offsetX = (width - (cols - 1) * spacing) / 2;\n      const offsetY = (height - (rows - 1) * spacing) / 2;\n      const bandWidth = Math.max(24, rippleRadius);\n\n      for (let r = 0; r < rows; r++) {\n        for (let c = 0; c < cols; c++) {\n          const bx = offsetX + c * spacing;\n          const by = offsetY + r * spacing;\n\n          let dispX = 0;\n          let dispY = 0;\n          let energy = 0;\n\n          for (let i = 0; i < ripples.length; i++) {\n            const wave = ripples[i];\n            const age = now - wave.born;\n            if (age < 0 || age > maxRippleAge) continue;\n\n            const dx = bx - wave.x;\n            const dy = by - wave.y;\n            const dist = Math.hypot(dx, dy) || 0.001;\n            const radius = age * waveSpeed;\n            const delta = Math.abs(dist - radius);\n\n            if (delta < bandWidth) {\n              const fade = 1 - age / maxRippleAge;\n              const envelope = Math.cos((delta / bandWidth) * (Math.PI * 0.5));\n              const force = envelope * envelope * fade * wave.strength;\n              dispX += (dx / dist) * force * rippleStrength;\n              dispY += (dy / dist) * force * rippleStrength;\n              energy += force;\n            }\n          }\n\n          if (pointerX > -1000) {\n            const pdx = bx - pointerX;\n            const pdy = by - pointerY;\n            const pDist = Math.hypot(pdx, pdy);\n            if (pDist < 120) {\n              const pull = (1 - pDist / 120) * 0.65;\n              energy += pull;\n            }\n          }\n\n          const clampedEnergy = Math.min(energy, 1.25);\n          const mix = Math.min(clampedEnergy, 1);\n          const cr = Math.round(baseRgb[0] + (accentRgb[0] - baseRgb[0]) * mix);\n          const cg = Math.round(baseRgb[1] + (accentRgb[1] - baseRgb[1]) * mix);\n          const cb = Math.round(baseRgb[2] + (accentRgb[2] - baseRgb[2]) * mix);\n          const alpha = (isDark ? 0.24 : 0.22) + mix * (isDark ? 0.68 : 0.62);\n          const radius = dotRadius + clampedEnergy * 1.9;\n\n          ctx.fillStyle = `rgba(${cr},${cg},${cb},${alpha.toFixed(3)})`;\n          ctx.beginPath();\n          ctx.arc(bx + dispX, by + dispY, radius, 0, Math.PI * 2);\n          ctx.fill();\n        }\n      }\n\n      rafId = window.requestAnimationFrame(renderFrame);\n    };\n\n    if (prefersReduced) {\n      drawStatic();\n    } else {\n      rafId = window.requestAnimationFrame(renderFrame);\n    }\n\n    return () => {\n      if (rafId) window.cancelAnimationFrame(rafId);\n      resizeObserver.disconnect();\n      themeObserver.disconnect();\n      container.removeEventListener(\"pointermove\", handlePointerMove);\n      container.removeEventListener(\"pointerdown\", handlePointerDown);\n      container.removeEventListener(\"pointerleave\", handlePointerLeave);\n    };\n  }, [accentColor, ambientPulses, dotRadius, dotSpacing, rippleRadius, rippleStrength]);\n\n  return (\n    <div\n      ref={containerRef}\n      className={`relative isolate flex min-h-[420px] w-full cursor-crosshair items-center justify-center overflow-hidden rounded-xl border border-border bg-background ${className}`}\n    >\n      <canvas\n        ref={canvasRef}\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 h-full w-full\"\n      />\n\n      <div className=\"pointer-events-none relative z-10 flex w-full max-w-2xl flex-col items-center justify-center px-6 py-12 text-center\">\n        {children ?? (\n          <div className=\"space-y-3 rounded-2xl border border-border/70 bg-background/70 px-7 py-6 backdrop-blur-md\">\n            <span className=\"inline-flex items-center rounded-full border border-border bg-card px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground\">\n              Interactive Ripple Field\n            </span>\n            <h3 className=\"text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl\">\n              Glide or click to send indigo waves\n            </h3>\n            <p className=\"mx-auto max-w-md text-sm text-muted-foreground\">\n              A lightweight Canvas2D dot matrix that ripples radially with zero external dependencies.\n            </p>\n          </div>\n        )}\n      </div>\n    </div>\n  );\n}\n\nexport default HoverRippleField;\n",
+  "installDependencies": []
+}

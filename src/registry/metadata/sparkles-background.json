@@ -1,0 +1,90 @@
+{
+  "slug": "sparkles-background",
+  "title": "Sparkles Background",
+  "exportName": "SparklesBackground",
+  "description": "Lightweight Canvas2D floating micro-starfield and particle drift background with soft depth halos, gentle pointer parallax, and automatic light/dark palette adaptation.",
+  "category": "background-effects",
+  "family": "Effects & Primitives",
+  "tags": ["canvas", "sparkles", "particles", "starfield", "zero-dependency", "animated"],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "defaultValue": "Default overlay label",
+      "description": "Optional foreground content rendered centered over the drifting starfield."
+    },
+    {
+      "name": "density",
+      "type": "number",
+      "defaultValue": "92",
+      "description": "Approximate particle count rendered across the canvas (16 to 240)."
+    },
+    {
+      "name": "minSize",
+      "type": "number",
+      "defaultValue": "0.7",
+      "description": "Minimum particle radius in pixels."
+    },
+    {
+      "name": "maxSize",
+      "type": "number",
+      "defaultValue": "2.1",
+      "description": "Maximum particle radius in pixels."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "defaultValue": "1",
+      "description": "Upward drift velocity multiplier."
+    },
+    {
+      "name": "accentRatio",
+      "type": "number",
+      "defaultValue": "0.34",
+      "description": "Fraction of particles tinted with the cobalt accent color (0 to 1)."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Apply subtle depth-layered pointer parallax to foreground particles."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer container."
+    }
+  ],
+  "usageSnippet": "import { SparklesBackground } from \"@/components/sparkles-background\";\n\nexport function AmbientHero() {\n  return (\n    <SparklesBackground density={100} speed={0.8}>\n      <h2 className=\"text-3xl font-semibold text-foreground\">\n        Quiet depth for modern products\n      </h2>\n    </SparklesBackground>\n  );\n}",
+  "seo": {
+    "title": "Sparkles Background – Canvas Starfield | Tenon UI",
+    "description": "Zero-dependency Canvas2D micro-starfield background with twinkling particle drift, depth parallax, reduced-motion respect, and theme-adaptive colors.",
+    "keywords": ["sparkles background react", "canvas particle starfield", "lightweight animated backdrop", "tailwind sparkles effect", "tenon ui"]
+  },
+  "relatedSlugs": ["soft-aurora-background", "ripple-background", "hover-ripple-field"],
+  "promptSpec": {
+    "purpose": "Add subtle ambient motion and atmospheric depth to headings, testimonial quotes, AI prompt showcases, and footer CTAs without heavy shader dependencies.",
+    "visualMood": "Delicate, luminous, and airy—soft slate dust motes and cobalt specks in light mode, serene crisp starlight over obsidian in dark mode.",
+    "layoutStructure": "Full-width min-h-[420px] bordered container housing an absolute Canvas2D starfield and a centered z-10 slot for headlines or cards.",
+    "typographyAndColor": "Switches particle RGB fills and radial glow tint automatically when document.documentElement toggles the .dark class via MutationObserver.",
+    "motionSpec": "Depth-weighted particles drift gently upward with individual sinusoidal twinkling phases and smoothed pointer parallax. Renders a clean static frame under prefers-reduced-motion.",
+    "responsiveBehavior": "ResizeObserver resizes and regenerates crisp DPR-clamped (max 2) particle distributions across viewport changes without stretched circles.",
+    "adaptationNotes": "Lower density to 45 for subtle editorial quotes or raise to 160 for dark showcase banners. Turn off interactive parallax inside nested scroll containers if desired.",
+    "customizationHooks": [
+      "Adjust density and maxSize for subtle dust vs. vivid twinkling starfields.",
+      "Modify accentRatio to blend more cobalt particles into dark product heroes.",
+      "Toggle interactive to lock particles strictly to ambient vertical drift."
+    ]
+  }
+}

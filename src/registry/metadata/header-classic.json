@@ -1,0 +1,103 @@
+{
+  "slug": "header-classic",
+  "title": "Classic SaaS Header",
+  "exportName": "HeaderClassic",
+  "description": "Balanced three-zone SaaS header with brand mark on the left, centered navigation links with active highlight, dual Sign In / Get Started actions on the right, and a smooth mobile drawer.",
+  "category": "navigation-headers",
+  "family": "Navigation",
+  "tags": ["navbar", "header", "saas", "centered-nav", "dual-cta", "mobile-menu"],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Fieldnote\"",
+      "description": "Brand title rendered beside the rounded square emblem."
+    },
+    {
+      "name": "brandHref",
+      "type": "string",
+      "defaultValue": "\"#home\"",
+      "description": "Destination URL for the brand link."
+    },
+    {
+      "name": "links",
+      "type": "HeaderClassicLink[]",
+      "defaultValue": "5 links (Features [active], Workflows, Customers, Pricing, Docs)",
+      "description": "Centered navigation items supporting an optional active boolean state."
+    },
+    {
+      "name": "secondaryActionLabel",
+      "type": "string",
+      "defaultValue": "\"Sign in\"",
+      "description": "Label for the subtle secondary action button."
+    },
+    {
+      "name": "secondaryActionHref",
+      "type": "string",
+      "defaultValue": "\"#signin\"",
+      "description": "Href for the secondary action link."
+    },
+    {
+      "name": "primaryActionLabel",
+      "type": "string",
+      "defaultValue": "\"Get started\"",
+      "description": "Label for the primary conversion button."
+    },
+    {
+      "name": "primaryActionHref",
+      "type": "string",
+      "defaultValue": "\"#signup\"",
+      "description": "Href for the primary conversion link."
+    },
+    {
+      "name": "sticky",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Enables sticky top positioning when mounted in full-page layouts."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the header element."
+    }
+  ],
+  "usageSnippet": "import { HeaderClassic } from \"@/components/header-classic\";\n\nexport default function SiteHeader() {\n  return (\n    <HeaderClassic\n      brandName=\"Fieldnote\"\n      secondaryActionLabel=\"Log in\"\n      secondaryActionHref=\"/login\"\n      primaryActionLabel=\"Get started\"\n      primaryActionHref=\"/signup\"\n      sticky\n    />\n  );\n}",
+  "seo": {
+    "title": "Classic SaaS Header Navbar for Next.js | Tenon UI",
+    "description": "Balanced SaaS header featuring left brand mark, centered nav links, dual Sign In and Get Started actions, and accessible mobile panel with dark mode.",
+    "keywords": [
+      "classic saas header",
+      "centered navbar react",
+      "tailwind dual cta header",
+      "next.js saas navigation",
+      "responsive header menu"
+    ]
+  },
+  "relatedSlugs": ["header-simple", "header-spotlight-mega", "footer-columns"],
+  "promptSpec": {
+    "purpose": "Serve as the dependable primary navigation bar for B2B SaaS marketing websites needing true visual centering of links between the brand and dual account CTAs.",
+    "visualMood": "Structured, trustworthy, editorial SaaS aesthetic with subtle surface separation and clean symmetry.",
+    "layoutStructure": "Uses a 3-column CSS grid (lg:grid-cols-3) inside a max-w-7xl container so the centered nav group remains mathematically centered regardless of label width differences between left brand and right CTAs.",
+    "typographyAndColor": "Rendered on bg-card/90 with backdrop-blur-md and border-b border-border. Active links get a soft bg-muted pill; primary action uses bg-primary text-primary-foreground.",
+    "motionSpec": "CSS-only 200ms transitions for hover states and mobile panel reveal, with zero runtime animation library dependency.",
+    "responsiveBehavior": "Switches to a 2-column grid with mobile menu button below lg (1024px) to avoid crowding 5 centered links plus dual CTAs on portrait tablets. Mobile panel places action buttons side-by-side at sm+.",
+    "adaptationNotes": "Bind the link active flag to Next.js usePathname() for live route highlighting. Set sticky={true} when pairing with tall landing pages.",
+    "customizationHooks": [
+      "Wire link active flags dynamically to your router pathname.",
+      "Replace Sign in / Get started with Dashboard when a user session exists.",
+      "Adjust max-w-7xl to match the container width of your hero and footer.",
+      "Swap the BrandMark SVG to match your product identity."
+    ]
+  }
+}

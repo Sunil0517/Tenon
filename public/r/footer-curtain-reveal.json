@@ -1,0 +1,122 @@
+{
+  "slug": "footer-curtain-reveal",
+  "title": "Curtain Reveal Footer",
+  "exportName": "FooterCurtainReveal",
+  "description": "Editorial dark-capable reveal footer featuring an oversized interactive CTA link, quiet metadata strip, subtle radial brand aura, and staggered Framer Motion column entrances.",
+  "category": "footers",
+  "family": "Navigation",
+  "tags": [
+    "footer",
+    "editorial",
+    "reveal",
+    "dark",
+    "framer-motion",
+    "oversized-cta"
+  ],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Harbor\"",
+      "description": "Brand title rendered in the lower overview column."
+    },
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Start a conversation\"",
+      "description": "Small uppercase editorial lead-in above the oversized CTA."
+    },
+    {
+      "name": "ctaText",
+      "type": "string",
+      "defaultValue": "\"Let's build something lasting\"",
+      "description": "Monumental headline link spanning the top band of the footer."
+    },
+    {
+      "name": "ctaHref",
+      "type": "string",
+      "defaultValue": "\"#contact\"",
+      "description": "Destination URL for the oversized CTA link."
+    },
+    {
+      "name": "email",
+      "type": "string",
+      "defaultValue": "\"hello@harbor.example\"",
+      "description": "Direct contact email rendered with an editorial underline."
+    },
+    {
+      "name": "columns",
+      "type": "FooterCurtainColumn[]",
+      "defaultValue": "3 columns (Navigation, Channels, Offices)",
+      "description": "Stagger-revealed sitemap columns aligned to the right."
+    },
+    {
+      "name": "copyrightText",
+      "type": "string",
+      "defaultValue": "\"© 2026 Harbor Digital\"",
+      "description": "Bottom-left copyright statement."
+    },
+    {
+      "name": "editionText",
+      "type": "string",
+      "defaultValue": "\"Vol. 04 — Q4 2026\"",
+      "description": "Monospace edition or release tag aligned bottom-right."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the root footer."
+    }
+  ],
+  "usageSnippet": "import { FooterCurtainReveal } from \"@/components/footer-curtain-reveal\";\n\nexport default function StudioFooter() {\n  return (\n    <FooterCurtainReveal\n      brandName=\"Harbor\"\n      ctaText=\"Let's build something lasting\"\n      ctaHref=\"/contact\"\n      email=\"hello@harbor.example\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Editorial Curtain Reveal Footer | Tenon UI",
+    "description": "Editorial dark-capable reveal footer with oversized interactive CTA link, quiet metadata strip, and smooth staggered Framer Motion column entrances.",
+    "keywords": [
+      "curtain reveal footer",
+      "editorial dark footer react",
+      "framer motion staggered footer",
+      "agency portfolio footer tailwind",
+      "oversized cta link footer"
+    ]
+  },
+  "relatedSlugs": [
+    "footer-display-cta",
+    "footer-wordmark-newsletter",
+    "header-floating-trio"
+  ],
+  "promptSpec": {
+    "purpose": "Deliver a memorable, high-contrast closing chapter for design studios, creative agencies, and flagship product launches.",
+    "visualMood": "Dramatic editorial monograph energy with deep ink surface contrast, restrained hairlines, and a subtle top-right radial brand glow.",
+    "layoutStructure": "Upper oversized link headline paired with a circular ArrowUpRight button; middle 12-column row splitting brand/email left (5 cols) and three right-aligned link lists (col-start-7); bottom monospace edition bar.",
+    "typographyAndColor": "Uses bg-primary text-primary-foreground in light mode for an instant dark editorial anchor and switches to bg-card text-foreground in .dark mode with border hairlines.",
+    "motionSpec": "Framer Motion whileInView reveals (viewport once: true, amount: 'some') stagger headline, brand block, sitemap columns (0.07s step), and metadata strip using a custom ease-out cubic bezier.",
+    "responsiveBehavior": "Circular CTA icon scales from h-12 w-12 on mobile to h-16 w-16 on sm+. Columns arrange cleanly in 2-up rows below md before locking into the 12-column editorial grid.",
+    "adaptationNotes": "To achieve a classic sticky curtain reveal beneath your page content, wrap <main> with z-10 bg-background and place this footer behind it with sticky bottom-0 z-0.",
+    "customizationHooks": [
+      "Wrap inside a sticky bottom-0 layer behind <main> for a true parallax curtain unveil.",
+      "Replace editionText with a live local clock or build SHA.",
+      "Tone down or remove the radial brand gradient for a pure monochrome look.",
+      "Swap Offices column with Legal links for SaaS products."
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport React from \"react\";\nimport { motion } from \"framer-motion\";\nimport { ArrowUpRight } from \"lucide-react\";\n\nexport interface FooterCurtainColumn {\n  title: string;\n  links: { label: string; href: string }[];\n}\n\nexport interface FooterCurtainRevealProps {\n  brandName?: string;\n  eyebrow?: string;\n  ctaText?: string;\n  ctaHref?: string;\n  email?: string;\n  columns?: FooterCurtainColumn[];\n  copyrightText?: string;\n  editionText?: string;\n  className?: string;\n}\n\nconst DEFAULT_COLUMNS: FooterCurtainColumn[] = [\n  {\n    title: \"Navigation\",\n    links: [\n      { label: \"Index\", href: \"#index\" },\n      { label: \"Capabilities\", href: \"#capabilities\" },\n      { label: \"Case Studies\", href: \"#work\" },\n      { label: \"Journal\", href: \"#journal\" },\n    ],\n  },\n  {\n    title: \"Channels\",\n    links: [\n      { label: \"GitHub\", href: \"#github\" },\n      { label: \"X / Twitter\", href: \"#twitter\" },\n      { label: \"LinkedIn\", href: \"#linkedin\" },\n      { label: \"Are.na\", href: \"#arena\" },\n    ],\n  },\n  {\n    title: \"Offices\",\n    links: [\n      { label: \"San Francisco\", href: \"#sf\" },\n      { label: \"Copenhagen\", href: \"#cph\" },\n      { label: \"Tokyo\", href: \"#tyo\" },\n    ],\n  },\n];\n\nconst EASE_OUT = [0.22, 1, 0.36, 1] as const;\n\nexport function FooterCurtainReveal({\n  brandName = \"Harbor\",\n  eyebrow = \"Start a conversation\",\n  ctaText = \"Let's build something lasting\",\n  ctaHref = \"#contact\",\n  email = \"hello@harbor.example\",\n  columns = DEFAULT_COLUMNS,\n  copyrightText = \"© 2026 Harbor Digital\",\n  editionText = \"Vol. 04 — Q4 2026\",\n  className = \"\",\n}: FooterCurtainRevealProps) {\n  return (\n    <footer\n      className={[\n        \"relative w-full overflow-hidden border-t border-border bg-primary text-primary-foreground dark:bg-card dark:text-foreground\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n    >\n      {/* Subtle architectural hairlines */}\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,color-mix(in_srgb,var(--brand)_20%,transparent),transparent_60%)] opacity-60\"\n      />\n\n      <div className=\"relative mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24\">\n        <motion.div\n          initial={{ opacity: 0, y: 20 }}\n          whileInView={{ opacity: 1, y: 0 }}\n          viewport={{ once: true, amount: \"some\" }}\n          transition={{ duration: 0.55, ease: EASE_OUT }}\n          className=\"border-b border-primary-foreground/15 pb-12 dark:border-border lg:pb-16\"\n        >\n          <p className=\"text-xs font-medium uppercase tracking-[0.16em] text-primary-foreground/65 dark:text-muted-foreground\">\n            {eyebrow}\n          </p>\n          <a\n            href={ctaHref}\n            className=\"group mt-4 flex items-end justify-between gap-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand\"\n          >\n            <h2 className=\"max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl lg:text-6xl\">\n              {ctaText}\n            </h2>\n            <span className=\"flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-primary-foreground/25 transition-all duration-300 group-hover:scale-105 group-hover:border-primary-foreground group-hover:bg-primary-foreground group-hover:text-primary dark:border-border dark:group-hover:border-foreground dark:group-hover:bg-foreground dark:group-hover:text-background sm:h-16 sm:w-16\">\n              <ArrowUpRight\n                className=\"h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:h-7 sm:w-7\"\n                aria-hidden=\"true\"\n              />\n            </span>\n          </a>\n        </motion.div>\n\n        <div className=\"grid grid-cols-2 gap-10 py-12 md:grid-cols-12\">\n          <motion.div\n            initial={{ opacity: 0, y: 14 }}\n            whileInView={{ opacity: 1, y: 0 }}\n            viewport={{ once: true, amount: \"some\" }}\n            transition={{ duration: 0.45, delay: 0.05, ease: EASE_OUT }}\n            className=\"col-span-2 md:col-span-5\"\n          >\n            <p className=\"text-sm font-semibold tracking-tight\">{brandName}</p>\n            <p className=\"mt-2 max-w-xs text-sm leading-relaxed text-primary-foreground/70 dark:text-muted-foreground\">\n              Data pipelines and editorial interfaces crafted with durable engineering foundations.\n            </p>\n            <a\n              href={`mailto:${email}`}\n              className=\"mt-5 inline-flex items-center gap-1.5 border-b border-primary-foreground/30 pb-0.5 text-sm font-medium transition-colors hover:border-primary-foreground dark:border-border dark:hover:border-foreground\"\n            >\n              {email}\n            </a>\n          </motion.div>\n\n          {columns.map((column, index) => (\n            <motion.div\n              key={column.title}\n              initial={{ opacity: 0, y: 16 }}\n              whileInView={{ opacity: 1, y: 0 }}\n              viewport={{ once: true, amount: \"some\" }}\n              transition={{\n                duration: 0.45,\n                delay: 0.1 + index * 0.07,\n                ease: EASE_OUT,\n              }}\n              className={[\n                \"col-span-1 md:col-span-2\",\n                index === 0 ? \"md:col-start-7\" : \"\",\n              ]\n                .filter(Boolean)\n                .join(\" \")}\n            >\n              <h3 className=\"text-xs font-medium uppercase tracking-wider text-primary-foreground/60 dark:text-muted-foreground\">\n                {column.title}\n              </h3>\n              <ul className=\"mt-4 space-y-2.5\">\n                {column.links.map((link) => (\n                  <li key={link.label}>\n                    <a\n                      href={link.href}\n                      className=\"text-sm text-primary-foreground/85 transition-colors hover:text-primary-foreground dark:text-muted-foreground dark:hover:text-foreground\"\n                    >\n                      {link.label}\n                    </a>\n                  </li>\n                ))}\n              </ul>\n            </motion.div>\n          ))}\n        </div>\n\n        <motion.div\n          initial={{ opacity: 0 }}\n          whileInView={{ opacity: 1 }}\n          viewport={{ once: true, amount: \"some\" }}\n          transition={{ duration: 0.5, delay: 0.25, ease: EASE_OUT }}\n          className=\"flex flex-col items-start justify-between gap-3 border-t border-primary-foreground/15 pt-6 text-xs text-primary-foreground/65 dark:border-border dark:text-muted-foreground sm:flex-row sm:items-center\"\n        >\n          <p>{copyrightText}</p>\n          <p className=\"font-mono tracking-wide\">{editionText}</p>\n        </motion.div>\n      </div>\n    </footer>\n  );\n}\n\nexport default FooterCurtainReveal;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

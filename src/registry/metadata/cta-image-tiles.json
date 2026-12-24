@@ -1,0 +1,78 @@
+{
+  "slug": "cta-image-tiles",
+  "title": "Staggered Image Tiles CTA",
+  "exportName": "CtaImageTiles",
+  "description": "High-impact conversion CTA pairing concise copy, dual action buttons, and proof metrics with a staggered 2×2 mosaic of rounded studio plates with subtle hover lift.",
+  "category": "cta-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["cta", "image-tiles", "mosaic", "framer-motion", "portfolio", "staggered", "conversion"],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/features/feature-06.webp",
+    "/media/features/feature-08.webp",
+    "/media/portfolios/portfolio-02.webp",
+    "/media/heroes/hero-05.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Partner With Our Studio\"",
+      "description": "Uppercase monospace kicker above the CTA headline."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Crafted interfaces for brands that care about every detail.\"",
+      "description": "Left-column display heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Move from fragmented prototypes to a disciplined, production-ready system...\"",
+      "description": "Concise conversion pitch."
+    },
+    {
+      "name": "metrics",
+      "type": "{ value: string; label: string }[]",
+      "defaultValue": "DEFAULT_METRICS",
+      "description": "Two compact KPI proof points placed beneath a subtle top hairline."
+    },
+    {
+      "name": "tiles",
+      "type": "[CtaTileImage, CtaTileImage, CtaTileImage, CtaTileImage]",
+      "defaultValue": "DEFAULT_TILES",
+      "description": "Exactly four local studio/portfolio plates arranged in a staggered 2×2 mosaic."
+    }
+  ],
+  "usageSnippet": "import { CtaImageTiles } from \"@/components/cta-image-tiles\";\n\nexport default function StudioCta() {\n  return (\n    <CtaImageTiles\n      primaryCtaLabel=\"Start a project\"\n      primaryCtaHref=\"/contact\"\n      secondaryCtaLabel=\"View archive\"\n      secondaryCtaHref=\"/work\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Staggered Image Tiles CTA | Tenon UI",
+    "description": "Animated React and Tailwind v4 CTA section pairing conversion copy and proof metrics with a staggered 2x2 studio image mosaic and smooth hover lift.",
+    "keywords": ["image tiles cta", "staggered photo mosaic", "agency cta component", "framer motion portfolio cta"]
+  },
+  "relatedSlugs": ["cta-split-image", "bento-photo-wheel", "cta-aurora-beam"],
+  "promptSpec": {
+    "purpose": "Convert design-conscious visitors for agencies, studios, or visual SaaS platforms by pairing a crisp offer beside tactile proof of visual craft.",
+    "visualMood": "Curated monograph warmth with balanced negative space, crisp aspect-ratio plates, subtle dark label pills, and disciplined horizontal offset between columns.",
+    "layoutStructure": "12-column rounded-3xl card. Left 5 columns house kicker, heading, copy, button pair, and 2-up metric strip. Right 7 columns render two vertically staggered columns (pt-10 vs pb-10) forming an architectural 2×2 photo mosaic.",
+    "typographyAndColor": "High-contrast card typography with tabular-nums proof figures and frosted dark monospace caption chips positioned bottom-left on each photo tile. Full semantic dark-mode support.",
+    "motionSpec": "Viewport-triggered entrance fade/slide (once: true, staggered 0.08–0.1s) plus gentle Framer Motion whileHover={{ y: -4 }} lift and CSS image scale zoom. Wrapped in MotionConfig reducedMotion=\"user\".",
+    "responsiveBehavior": "Stacks left copy cleanly above the 2-column staggered mosaic on smaller screens with reduced vertical offset (pt-6 / pb-6).",
+    "adaptationNotes": "Pick four photographs sharing similar tonal temperature so the mosaic reads as a cohesive visual family rather than four disconnected stock frames.",
+    "customizationHooks": [
+      "Supply four custom project thumbnails and category captions via tiles prop",
+      "Swap metrics to reflect shipped sites, response time, or customer count",
+      "Remove figcaption pills for pure borderless gallery plates",
+      "Tighten vertical stagger padding for a more geometric alignment"
+    ]
+  }
+}

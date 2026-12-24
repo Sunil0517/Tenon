@@ -1,0 +1,85 @@
+{
+  "slug": "curved-integration-flow",
+  "title": "Curved Integration Flow",
+  "exportName": "CurvedIntegrationFlow",
+  "description": "Hub-and-spoke curved SVG beam integration showcase connecting six Lucide tool nodes into a central core node with animated traveling signal pulses and interactive route inspection.",
+  "category": "interactive-ui",
+  "family": "Effects & Primitives",
+  "tags": ["integrations", "svg-beams", "flow-diagram", "framer-motion", "hub-and-spoke", "interactive"],
+  "featured": true,
+  "trending": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Connected Pipeline\"",
+      "description": "Uppercase eyebrow label above the section heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Every signal converges through one core\"",
+      "description": "Primary heading text."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Hover any tool node to isolate its curved data beam...\"",
+      "description": "Supporting subtitle under the heading."
+    },
+    {
+      "name": "coreLabel",
+      "type": "string",
+      "defaultValue": "\"Tenon Core\"",
+      "description": "Primary title inside the central hub node."
+    },
+    {
+      "name": "coreSubtitle",
+      "type": "string",
+      "defaultValue": "\"Sync Engine\"",
+      "description": "Secondary monospace subtitle inside the center hub node."
+    },
+    {
+      "name": "nodes",
+      "type": "IntegrationNodeConfig[]",
+      "defaultValue": "6 integration nodes",
+      "description": "Six spoke nodes (three left, three right) using static iconKey values."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { CurvedIntegrationFlow } from \"@/components/curved-integration-flow\";\n\nexport function IntegrationsSection() {\n  return <CurvedIntegrationFlow coreLabel=\"Acme Core\" coreSubtitle=\"Event Bus\" />;\n}",
+  "seo": {
+    "title": "Curved Integration Flow – SVG Beams | Tenon UI",
+    "description": "Sleek hub-and-spoke curved SVG beam integration diagram connecting six tool nodes to a central core with animated pulses and hover detail readouts.",
+    "keywords": ["curved integration flow react", "animated svg beams", "hub and spoke diagram", "integration showcase tailwind", "tenon ui"]
+  },
+  "relatedSlugs": ["dotted-world-map", "gradient-line-reveal", "interactive-globe"],
+  "promptSpec": {
+    "purpose": "Illustrate how data sources, APIs, databases, and automation tools funnel into a unified platform core on SaaS integration and architecture sections.",
+    "visualMood": "Precision systems diagram—clean bordered node cards connected by luminous cobalt-to-teal Bezier beams against a calm architectural card surface.",
+    "layoutStructure": "Centered header above an 840x350 SVG hub-and-spoke canvas with three left nodes, a pulsing central core card, and three right nodes, followed by a live detail readout bar beneath.",
+    "typographyAndColor": "Uses semantic surface tokens (bg-card, bg-background, border-border, text-brand) so beams, active ring highlights, and icon badges adapt automatically across light and dark modes.",
+    "motionSpec": "SVG animateMotion guides colored pulse dots continuously along symmetric cubic Bezier paths, accelerating and brightening the hovered node's beam. Respects useReducedMotion().",
+    "responsiveBehavior": "Switches smoothly from the full horizontal Bezier diagram on md+ screens to a clean 2-column selectable node grid on mobile viewports while preserving the active readout panel.",
+    "adaptationNotes": "Customize coreLabel, coreSubtitle, and the six node labels/details to describe your product's actual ecosystem without touching SVG geometry.",
+    "customizationHooks": [
+      "Rename left and right integration nodes and update their detail descriptions.",
+      "Swap coreLabel and coreSubtitle to brand the central orchestration hub.",
+      "Map additional static Lucide icons in ICON_MAP to expand supported tool badges."
+    ]
+  }
+}

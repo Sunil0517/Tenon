@@ -1,0 +1,97 @@
+{
+  "slug": "interactive-globe",
+  "title": "Interactive Globe",
+  "exportName": "InteractiveGlobe",
+  "description": "Interactive 3D dotted Canvas2D rotating globe featuring drag-to-spin inertia, recognizable stippled continents, elevated great-circle connection arcs, glowing city hub markers, and latency selector controls.",
+  "category": "interactive-ui",
+  "family": "Effects & Primitives",
+  "tags": ["globe", "3d-canvas", "interactive", "geolocation", "network-map", "edge", "arcs"],
+  "featured": true,
+  "trending": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "hubs",
+      "type": "GlobeHub[]",
+      "defaultValue": "8 global regions",
+      "description": "Array of city markers with id, city, region, lat, lon, and latencyMs."
+    },
+    {
+      "name": "connections",
+      "type": "GlobeConnection[]",
+      "defaultValue": "9 cross-region arcs",
+      "description": "Great-circle routes linking hub ids with elevated animated pulses."
+    },
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Global Edge Fabric\"",
+      "description": "Uppercase eyebrow label beside the globe."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Spin across low-latency compute hubs\"",
+      "description": "Primary section heading in the legend column."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Drag the globe to inspect regional routing arcs...\"",
+      "description": "Supporting narrative paragraph under the heading."
+    },
+    {
+      "name": "autoRotateSpeed",
+      "type": "number",
+      "defaultValue": "0.22",
+      "description": "Idle rotation speed in radians per second."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Enable pointer drag-to-spin with momentum damping."
+    },
+    {
+      "name": "showLegend",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Display the interactive city hub grid and latency telemetry bar beside the globe."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { InteractiveGlobe } from \"@/components/interactive-globe\";\n\nexport function EdgeNetworkSection() {\n  return <InteractiveGlobe autoRotateSpeed={0.2} showLegend interactive />;\n}",
+  "seo": {
+    "title": "Interactive 3D Globe – Dotted Canvas Arcs | Tenon UI",
+    "description": "Draggable 3D dotted Canvas2D globe with momentum inertia, stippled continents, elevated connection arcs, city telemetry, and automatic dark mode.",
+    "keywords": ["interactive 3d globe react", "canvas dotted globe", "network arcs globe tailwind", "edge latency visualizer", "tenon ui"]
+  },
+  "relatedSlugs": ["dotted-world-map", "curved-integration-flow", "beams-background"],
+  "promptSpec": {
+    "purpose": "Showcase global infrastructure, distributed CDN regions, multi-region SaaS availability, or international customer footprints with a tactile, dependency-light 3D globe.",
+    "visualMood": "Precision orbital telemetry—crisp stippled landmasses suspended inside a luminous rim-lit sphere with cobalt-indigo arcs and clean monospace latency chips.",
+    "layoutStructure": "Responsive 2-column card splitting an editorial legend, 2-column city hub selector grid, and live telemetry readout on the left with a tall min-h-[420px] interactive Canvas2D globe on the right.",
+    "typographyAndColor": "Pairs crisp sans headlines with monospace tabular-nums latency badges. MutationObserver updates sphere shading, ocean/continent dots, arc glows, and floating tooltips cleanly between light and dark modes.",
+    "motionSpec": "2,100 Fibonacci sphere points rotate continuously via Euler transforms; clicking a city hub smoothly interpolates shortest-angle rotation to center it. Dragging applies pointer velocity with 0.93 inertia decay. Auto-rotation halts under prefers-reduced-motion.",
+    "responsiveBehavior": "Stacks vertically on mobile/tablet so the legend sits cleanly above the full-width canvas while ResizeObserver preserves circular proportions and DPR sharpness.",
+    "adaptationNotes": "Pass custom hubs and connections arrays to visualize any regional network, office footprint, or logistics corridor. Hide showLegend for standalone hero centerpieces.",
+    "customizationHooks": [
+      "Replace DEFAULT_HUBS and DEFAULT_CONNECTIONS with real edge PoPs or office cities.",
+      "Set showLegend={false} to embed the bare spinning globe inside a bento card.",
+      "Adjust autoRotateSpeed or set interactive={false} for calm ambient playback."
+    ]
+  }
+}

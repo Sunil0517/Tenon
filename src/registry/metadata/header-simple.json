@@ -1,0 +1,91 @@
+{
+  "slug": "header-simple",
+  "title": "Simple Header",
+  "exportName": "HeaderSimple",
+  "description": "Ultra-clean single-row navigation header with geometric brand mark, concise links, single CTA button, and an accessible responsive mobile drawer.",
+  "category": "navigation-headers",
+  "family": "Navigation",
+  "tags": ["navbar", "header", "minimal", "single-row", "mobile-menu", "responsive"],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "subtle",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Kestrel\"",
+      "description": "Displayed brand wordmark next to the geometric icon."
+    },
+    {
+      "name": "brandHref",
+      "type": "string",
+      "defaultValue": "\"#home\"",
+      "description": "Destination URL for the brand link."
+    },
+    {
+      "name": "links",
+      "type": "HeaderSimpleLink[]",
+      "defaultValue": "4 links (Product, Pricing, Changelog, Docs)",
+      "description": "Primary horizontal navigation links shown on desktop and inside the mobile drawer."
+    },
+    {
+      "name": "ctaLabel",
+      "type": "string",
+      "defaultValue": "\"Start free\"",
+      "description": "Text label for the primary right-side action button."
+    },
+    {
+      "name": "ctaHref",
+      "type": "string",
+      "defaultValue": "\"#signup\"",
+      "description": "Destination URL for the primary call-to-action button."
+    },
+    {
+      "name": "sticky",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "When true, switches the header from normal relative flow to sticky top positioning."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional Tailwind classes merged onto the root header element."
+    }
+  ],
+  "usageSnippet": "import { HeaderSimple } from \"@/components/header-simple\";\n\nexport default function Layout() {\n  return (\n    <HeaderSimple\n      brandName=\"Kestrel\"\n      links={[\n        { label: \"Product\", href: \"/product\" },\n        { label: \"Pricing\", href: \"/pricing\" },\n        { label: \"Docs\", href: \"/docs\" },\n      ]}\n      ctaLabel=\"Start free\"\n      ctaHref=\"/signup\"\n      sticky\n    />\n  );\n}",
+  "seo": {
+    "title": "Simple Single-Row React Navbar | Tenon UI",
+    "description": "Minimal single-row navigation header with geometric logo mark, concise links, single CTA button, and responsive mobile drawer for Tailwind CSS v4.",
+    "keywords": [
+      "react simple navbar",
+      "tailwind v4 header",
+      "minimal navigation bar",
+      "responsive mobile menu header",
+      "next.js navbar component"
+    ]
+  },
+  "relatedSlugs": ["header-classic", "header-capsule", "footer-simple"],
+  "promptSpec": {
+    "purpose": "Provide a lightweight, zero-distraction primary site navigation bar for developer tools, documentation sites, and focused SaaS marketing pages.",
+    "visualMood": "Crisp, quiet, utilitarian minimalism inspired by modern documentation sites and engineering tools.",
+    "layoutStructure": "A full-width 64px single-row bar with a max-w-6xl inner container. Left holds the geometric brand mark and wordmark; right groups concise text links followed by a single high-contrast primary CTA button. Below md, links collapse into a vertical expandable drawer.",
+    "typographyAndColor": "Uses bg-background/95 with backdrop-blur-md and a 1px border-border bottom rule. Links use text-sm font-medium text-muted-foreground transitioning to text-foreground on hover. Brand mark pairs foreground squares with a single bg-brand/fill-brand accent tile.",
+    "motionSpec": "Subtle CSS-only transitions for link hover states and a 200ms max-height/opacity slide transition on the mobile drawer without requiring Framer Motion.",
+    "responsiveBehavior": "At 768px and above, displays inline links and button in a single row. Below 768px, swaps to an accessible Menu/X toggle button opening a full-width stacked navigation panel with Escape-key dismissal.",
+    "adaptationNotes": "Pass sticky={true} when mounting inside an app layout so the bar stays pinned during scroll. Replace the inline BrandMark SVG with your company logo component while keeping h-16 alignment intact.",
+    "customizationHooks": [
+      "Swap BrandMark SVG for a custom monochrome logo mark.",
+      "Toggle sticky prop between relative preview flow and sticky site navigation.",
+      "Keep links array to 3–5 concise single-word labels to prevent wrapping on tablets.",
+      "Style the CTA button with bg-brand text-brand-foreground for higher accent emphasis."
+    ]
+  }
+}

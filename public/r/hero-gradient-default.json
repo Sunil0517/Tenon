@@ -1,0 +1,135 @@
+{
+  "slug": "hero-gradient-default",
+  "title": "Gradient SaaS Hero",
+  "exportName": "HeroGradientDefault",
+  "description": "Calm centered SaaS hero featuring an announcement pill, subtle brand radial glow, architectural grid fade, dual CTAs, and framed dashboard preview.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "saas",
+    "centered",
+    "gradient",
+    "dashboard",
+    "badge",
+    "server-component"
+  ],
+  "featured": false,
+  "trending": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "subtle",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/analytics-dashboard.svg"
+  ],
+  "props": [
+    {
+      "name": "badgeText",
+      "type": "string",
+      "defaultValue": "\"New\"",
+      "description": "Compact pill label inside the announcement badge."
+    },
+    {
+      "name": "badgeLabel",
+      "type": "string",
+      "defaultValue": "\"Fieldnote 2.4 introduces cited synthesis boards\"",
+      "description": "Release headline shown beside the pill badge."
+    },
+    {
+      "name": "headline",
+      "type": "string",
+      "defaultValue": "\"Turn scattered research into decisions your team trusts.\"",
+      "description": "Centered display heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Aggregate customer interviews, support threads...\"",
+      "description": "Supporting subheadline below the display heading."
+    },
+    {
+      "name": "primaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Start free trial\"",
+      "description": "Primary action button text."
+    },
+    {
+      "name": "primaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#signup\"",
+      "description": "Primary action destination URL."
+    },
+    {
+      "name": "secondaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Watch 2-min demo\"",
+      "description": "Secondary action button text."
+    },
+    {
+      "name": "secondaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#demo\"",
+      "description": "Secondary action destination URL."
+    },
+    {
+      "name": "previewImageSrc",
+      "type": "string",
+      "defaultValue": "\"/media/features/analytics-dashboard.svg\"",
+      "description": "Dashboard preview graphic rendered inside the browser frame."
+    },
+    {
+      "name": "previewImageAlt",
+      "type": "string",
+      "defaultValue": "\"Fieldnote analytics dashboard displaying KPIs...\"",
+      "description": "Accessible description for the dashboard graphic."
+    },
+    {
+      "name": "frameTitle",
+      "type": "string",
+      "defaultValue": "\"app.fieldnote.studio / overview\"",
+      "description": "Simulated browser address label centered in the preview header."
+    }
+  ],
+  "usageSnippet": "import HeroGradientDefault from \"@/registry/components/hero-gradient-default\";\n\nexport default function Page() {\n  return <HeroGradientDefault frameTitle=\"app.yourproduct.io\" />;\n}",
+  "seo": {
+    "title": "Gradient SaaS Hero — Tenon UI",
+    "description": "Zero-client-JS React and Tailwind v4 centered SaaS hero with announcement badge, soft brand radial glow, dual CTAs, and dashboard preview.",
+    "keywords": [
+      "saas hero",
+      "gradient hero",
+      "centered hero section",
+      "server component hero",
+      "tailwind v4 dashboard hero"
+    ]
+  },
+  "relatedSlugs": [
+    "hero-image-bottom",
+    "hero-scroll-perspective",
+    "hero-kinetic-type"
+  ],
+  "promptSpec": {
+    "purpose": "Present a modern software product clearly above the fold with zero client JavaScript bundle cost, ideal for fast-loading SaaS marketing homepages.",
+    "visualMood": "Clean, crisp, calm, and high-trust with restrained indigo ambient lighting over a subtle architectural hairline grid.",
+    "layoutStructure": "Centered vertical stack with announcement link badge, max-w-4xl display headline, max-w-2xl description, dual action buttons, and a max-w-5xl browser-framed product preview.",
+    "typographyAndColor": "Uses semantic Tailwind v4 tokens throughout, color-mix radial tint from --brand, and hairline CSS grid masked cleanly toward the edges for effortless light and dark parity.",
+    "motionSpec": "Pure CSS hover transitions on the announcement pill border, button backgrounds, and right-arrow nudge with zero runtime animation library required.",
+    "responsiveBehavior": "Typography scales from 4xl to 6xl while preserving comfortable side padding; action buttons wrap cleanly on narrow mobile viewports.",
+    "adaptationNotes": "Swap the preview SVG for any product screenshot or interactive embed while keeping the browser top bar for crisp visual containment.",
+    "customizationHooks": [
+      "Adjust the radial gradient stop opacity to dial ambient brand warmth",
+      "Replace the 48px CSS grid mask with a dot-matrix pattern or remove it entirely",
+      "Customize frameTitle and badgeText to announce new product releases",
+      "Drop in a light/dark theme-aware screenshot picture element inside the browser frame"
+    ]
+  },
+  "sourceCode": "import { ArrowRight, Sparkles } from \"lucide-react\";\n\nexport interface HeroGradientDefaultProps {\n  badgeText?: string;\n  badgeLabel?: string;\n  headline?: string;\n  description?: string;\n  primaryCtaLabel?: string;\n  primaryCtaHref?: string;\n  secondaryCtaLabel?: string;\n  secondaryCtaHref?: string;\n  previewImageSrc?: string;\n  previewImageAlt?: string;\n  frameTitle?: string;\n}\n\nexport function HeroGradientDefault({\n  badgeText = \"New\",\n  badgeLabel = \"Fieldnote 2.4 introduces cited synthesis boards\",\n  headline = \"Turn scattered research into decisions your team trusts.\",\n  description = \"Aggregate customer interviews, support threads, and product telemetry in one structured workspace where every takeaway links back to its source.\",\n  primaryCtaLabel = \"Start free trial\",\n  primaryCtaHref = \"#signup\",\n  secondaryCtaLabel = \"Watch 2-min demo\",\n  secondaryCtaHref = \"#demo\",\n  previewImageSrc = \"/media/features/analytics-dashboard.svg\",\n  previewImageAlt = \"Fieldnote analytics dashboard displaying KPIs, expansion trends, and segment breakdown\",\n  frameTitle = \"app.fieldnote.studio / overview\",\n}: HeroGradientDefaultProps) {\n  return (\n    <section className=\"relative w-full overflow-hidden bg-background text-foreground\">\n      {/* Subtle Brand Radial Backdrop */}\n      <div\n        className=\"pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_75%_55%_at_50%_-5%,color-mix(in_srgb,var(--brand)_18%,transparent),transparent_72%)]\"\n        aria-hidden=\"true\"\n      />\n      <div\n        className=\"pointer-events-none absolute inset-x-0 top-0 h-[420px] [background-image:linear-gradient(to_right,color-mix(in_srgb,var(--border)_45%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--border)_45%,transparent)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_65%_65%_at_50%_20%,black,transparent)]\"\n        aria-hidden=\"true\"\n      />\n\n      <div className=\"relative mx-auto max-w-6xl px-6 pb-16 pt-20 text-center sm:px-10 sm:pb-24 sm:pt-28 lg:px-12\">\n        {/* Announcement Badge */}\n        <a\n          href={secondaryCtaHref}\n          className=\"inline-flex items-center gap-2 rounded-full border border-border bg-card/85 px-1.5 py-1 pr-3.5 text-xs font-medium text-muted-foreground shadow-xs backdrop-blur-sm transition-colors hover:border-brand/40 hover:text-foreground\"\n        >\n          <span className=\"inline-flex items-center gap-1 rounded-full bg-brand px-2 py-0.5 text-[11px] font-semibold text-brand-foreground\">\n            <Sparkles className=\"h-3 w-3\" aria-hidden=\"true\" />\n            {badgeText}\n          </span>\n          <span>{badgeLabel}</span>\n        </a>\n\n        {/* Display Headline */}\n        <h1 className=\"mx-auto mt-7 max-w-4xl text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-foreground sm:text-5xl lg:text-6xl\">\n          {headline}\n        </h1>\n\n        <p className=\"mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg\">\n          {description}\n        </p>\n\n        {/* Action Row */}\n        <div className=\"mt-9 flex flex-wrap items-center justify-center gap-3.5\">\n          <a\n            href={primaryCtaHref}\n            className=\"group inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90\"\n          >\n            {primaryCtaLabel}\n            <ArrowRight\n              className=\"h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5\"\n              aria-hidden=\"true\"\n            />\n          </a>\n          <a\n            href={secondaryCtaHref}\n            className=\"inline-flex items-center rounded-lg border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted\"\n          >\n            {secondaryCtaLabel}\n          </a>\n        </div>\n\n        {/* Product Showcase Plate */}\n        <div className=\"relative mx-auto mt-14 max-w-5xl sm:mt-16\">\n          <div className=\"overflow-hidden rounded-2xl border border-border bg-card shadow-[0_24px_80px_-24px_rgba(15,17,21,0.18)] dark:shadow-[0_24px_80px_-24px_rgba(0,0,0,0.65)]\">\n            {/* Minimal Browser Top Bar */}\n            <div className=\"flex items-center justify-between border-b border-border bg-muted/60 px-4 py-2.5\">\n              <div className=\"flex items-center gap-1.5\" aria-hidden=\"true\">\n                <span className=\"h-2.5 w-2.5 rounded-full bg-border\" />\n                <span className=\"h-2.5 w-2.5 rounded-full bg-border\" />\n                <span className=\"h-2.5 w-2.5 rounded-full bg-border\" />\n              </div>\n              <span className=\"rounded-md bg-background/80 px-3 py-0.5 font-mono text-[11px] text-muted-foreground\">\n                {frameTitle}\n              </span>\n              <span className=\"w-10\" aria-hidden=\"true\" />\n            </div>\n            <div className=\"bg-muted/30\">\n              <img\n                src={previewImageSrc}\n                alt={previewImageAlt}\n                className=\"block h-auto w-full object-cover\"\n              />\n            </div>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default HeroGradientDefault;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

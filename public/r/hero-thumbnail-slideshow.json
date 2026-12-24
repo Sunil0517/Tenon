@@ -1,0 +1,98 @@
+{
+  "slug": "hero-thumbnail-slideshow",
+  "title": "Thumbnail Slideshow Hero",
+  "exportName": "HeroThumbnailSlideshow",
+  "description": "Full-bleed visual stage hero with smooth crossfade transitions, bottom clickable thumbnail selector rail, timer progress bar, and pause toggle.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "slideshow",
+    "thumbnails",
+    "interactive",
+    "full-bleed",
+    "progress-bar",
+    "dark"
+  ],
+  "featured": false,
+  "trending": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/heroes/hero-01.webp",
+    "/media/heroes/hero-08.webp",
+    "/media/heroes/hero-dark-01.webp",
+    "/media/heroes/hero-dark-02.webp"
+  ],
+  "props": [
+    {
+      "name": "brandLabel",
+      "type": "string",
+      "defaultValue": "\"Harbor Residencies\"",
+      "description": "Minimal uppercase label displayed in the top-left corner."
+    },
+    {
+      "name": "ctaLabel",
+      "type": "string",
+      "defaultValue": "\"Read monograph\"",
+      "description": "Action button label displayed beside the slide caption."
+    },
+    {
+      "name": "items",
+      "type": "SlideshowItem[]",
+      "defaultValue": "[4 residency slides]",
+      "description": "Array of full-bleed slides with image, location, headline, caption, and optional href."
+    },
+    {
+      "name": "intervalMs",
+      "type": "number",
+      "defaultValue": "5000",
+      "description": "Duration in milliseconds each slide stays visible while playing."
+    }
+  ],
+  "usageSnippet": "import HeroThumbnailSlideshow from \"@/registry/components/hero-thumbnail-slideshow\";\n\nexport default function Page() {\n  return <HeroThumbnailSlideshow intervalMs={6000} />;\n}",
+  "seo": {
+    "title": "Thumbnail Slideshow Hero — Tenon UI",
+    "description": "Full-bleed React and Tailwind v4 thumbnail slideshow hero with Framer Motion crossfades, animated progress bar, keyboard nav, and play toggle.",
+    "keywords": [
+      "thumbnail slideshow hero",
+      "image slider hero",
+      "full bleed slideshow",
+      "interactive hero",
+      "architecture slider"
+    ]
+  },
+  "relatedSlugs": [
+    "hero-product-carousel",
+    "hero-background-image",
+    "hero-parallax-gallery"
+  ],
+  "promptSpec": {
+    "purpose": "Present flagship visual stories, exhibitions, destinations, or featured case studies inside a cinematic self-contained hero stage.",
+    "visualMood": "Cinematic, moody, museum-grade, and restrained with frosted translucent thumbnail cards over full-bleed imagery.",
+    "layoutStructure": "Full-bleed dark viewport stage with top index counter and play/pause control, bottom caption + CTA row, and a 4-column clickable thumbnail selector rail.",
+    "typographyAndColor": "High-contrast white and zinc-200 overlay ink safeguarded by a layered bottom-to-top scrim gradient, independent of outer theme polarity.",
+    "motionSpec": "AnimatePresence crossfade with subtle 1.04 -> 1 image settle, animated scaleX progress bar synchronized to intervalMs, and arrow-key navigation; honors prefers-reduced-motion.",
+    "responsiveBehavior": "Thumbnail rail shifts from a 2x2 grid on narrow viewports to a single 4-column horizontal rail at sm+.",
+    "adaptationNotes": "Include keyboard focus states and accessible labels when wiring slides to CMS data or routing each slide CTA to its dedicated monograph.",
+    "customizationHooks": [
+      "Change intervalMs to control reading pace and progress bar duration",
+      "Set default isPlaying to false if auto-advance is undesired",
+      "Adjust scrim opacity stops when using brighter daylight imagery",
+      "Replace monospace index counter with brand logo mark if used without a navbar"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { ArrowUpRight, Pause, Play } from \"lucide-react\";\n\nexport interface SlideshowItem {\n  id: string;\n  label: string;\n  location: string;\n  headline: string;\n  caption: string;\n  imageSrc: string;\n  imageAlt: string;\n  href?: string;\n}\n\nexport interface HeroThumbnailSlideshowProps {\n  brandLabel?: string;\n  ctaLabel?: string;\n  items?: SlideshowItem[];\n  intervalMs?: number;\n}\n\nconst DEFAULT_ITEMS: SlideshowItem[] = [\n  {\n    id: \"north-wing\",\n    label: \"North Wing\",\n    location: \"Reykjavik · 2026\",\n    headline: \"Daylight calibrated for Nordic winters.\",\n    caption: \"Deep recessed glazing balances low winter sun against raw basalt walls.\",\n    imageSrc: \"/media/heroes/hero-01.webp\",\n    imageAlt: \"Modern living room with expansive architectural window framing daylight\",\n    href: \"#north-wing\",\n  },\n  {\n    id: \"glass-gallery\",\n    label: \"Glass Gallery\",\n    location: \"Kyoto · 2026\",\n    headline: \"Thresholds that erase the boundary to garden.\",\n    caption: \"Full-height sliding panels open twenty meters of uninterrupted courtyard airflow.\",\n    imageSrc: \"/media/heroes/hero-08.webp\",\n    imageAlt: \"Minimal empty interior framed by wide sliding glass doors\",\n    href: \"#glass-gallery\",\n  },\n  {\n    id: \"monolith-hall\",\n    label: \"Monolith Hall\",\n    location: \"Zurich · 2025\",\n    headline: \"Geometry distilled into concrete and shadow.\",\n    caption: \"A monochrome study in rhythmic vertical fins and natural zenithal lighting.\",\n    imageSrc: \"/media/heroes/hero-dark-01.webp\",\n    imageAlt: \"Monochrome architectural photograph of clean geometric building facade\",\n    href: \"#monolith-hall\",\n  },\n  {\n    id: \"acoustic-ribbon\",\n    label: \"Acoustic Ribbon\",\n    location: \"Oslo · 2025\",\n    headline: \"Curved form tuned for silent resonance.\",\n    caption: \"Continuous anodized arcs diffuse ambient reverberation across the atrium.\",\n    imageSrc: \"/media/heroes/hero-dark-02.webp\",\n    imageAlt: \"Curved black architectural ribbons with soft highlights against dark background\",\n    href: \"#acoustic-ribbon\",\n  },\n];\n\nexport function HeroThumbnailSlideshow({\n  brandLabel = \"Harbor Residencies\",\n  ctaLabel = \"Read monograph\",\n  items = DEFAULT_ITEMS,\n  intervalMs = 5000,\n}: HeroThumbnailSlideshowProps) {\n  const safeItems = items.length > 0 ? items : DEFAULT_ITEMS;\n  const [activeIndex, setActiveIndex] = useState(0);\n  const [isPlaying, setIsPlaying] = useState(true);\n  const prefersReducedMotion = useReducedMotion();\n\n  const current = safeItems[activeIndex % safeItems.length];\n\n  useEffect(() => {\n    if (prefersReducedMotion || !isPlaying || safeItems.length <= 1) return;\n    const id = window.setInterval(() => {\n      setActiveIndex((prev) => (prev + 1) % safeItems.length);\n    }, intervalMs);\n    return () => window.clearInterval(id);\n  }, [intervalMs, isPlaying, prefersReducedMotion, safeItems.length]);\n\n  const formattedIndex = String((activeIndex % safeItems.length) + 1).padStart(2, \"0\");\n  const formattedTotal = String(safeItems.length).padStart(2, \"0\");\n\n  return (\n    <section\n      className=\"relative min-h-[620px] w-full overflow-hidden bg-zinc-950 text-white sm:min-h-[700px]\"\n      onKeyDown={(e) => {\n        if (e.key === \"ArrowRight\") setActiveIndex((prev) => (prev + 1) % safeItems.length);\n        if (e.key === \"ArrowLeft\")\n          setActiveIndex((prev) => (prev - 1 + safeItems.length) % safeItems.length);\n      }}\n    >\n      {/* Crossfading Stage Image */}\n      <AnimatePresence mode=\"sync\" initial={false}>\n        <motion.img\n          key={current.id}\n          src={current.imageSrc}\n          alt={current.imageAlt}\n          initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.04 }}\n          animate={{ opacity: 1, scale: 1 }}\n          exit={prefersReducedMotion ? undefined : { opacity: 0 }}\n          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}\n          className=\"absolute inset-0 h-full w-full object-cover\"\n        />\n      </AnimatePresence>\n\n      {/* Readability Scrim */}\n      <div\n        className=\"pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/40\"\n        aria-hidden=\"true\"\n      />\n\n      {/* Foreground Content */}\n      <div className=\"relative z-10 flex min-h-[620px] flex-col justify-between px-6 py-8 sm:min-h-[700px] sm:px-10 sm:py-10 lg:px-12\">\n        {/* Top Metadata Row */}\n        <div className=\"mx-auto flex w-full max-w-7xl items-center justify-between gap-4 text-xs tracking-widest uppercase\">\n          <span className=\"font-medium text-white/90\">{brandLabel}</span>\n          <div className=\"flex items-center gap-3\">\n            <span className=\"font-mono text-white/75\">\n              {formattedIndex} / {formattedTotal}\n            </span>\n            <button\n              type=\"button\"\n              onClick={() => setIsPlaying((prev) => !prev)}\n              aria-label={isPlaying ? \"Pause slideshow\" : \"Play slideshow\"}\n              className=\"flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-black/35 text-white backdrop-blur-md transition-colors hover:bg-white/20\"\n            >\n              {isPlaying ? (\n                <Pause className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n              ) : (\n                <Play className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n              )}\n            </button>\n          </div>\n        </div>\n\n        {/* Bottom Caption & Thumbnail Rail */}\n        <div className=\"mx-auto w-full max-w-7xl\">\n          <div className=\"flex flex-col justify-between gap-6 pb-7 md:flex-row md:items-end\">\n            <AnimatePresence mode=\"wait\" initial={false}>\n              <motion.div\n                key={current.id}\n                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}\n                animate={{ opacity: 1, y: 0 }}\n                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -10 }}\n                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}\n                className=\"max-w-2xl\"\n              >\n                <p className=\"font-mono text-xs tracking-widest text-zinc-300 uppercase\">\n                  {current.location}\n                </p>\n                <h1 className=\"mt-3 text-3xl font-semibold leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl\">\n                  {current.headline}\n                </h1>\n                <p className=\"mt-3 max-w-xl text-sm leading-relaxed text-zinc-200 sm:text-base\">\n                  {current.caption}\n                </p>\n              </motion.div>\n            </AnimatePresence>\n\n            <a\n              href={current.href ?? \"#monograph\"}\n              className=\"group inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-200\"\n            >\n              {ctaLabel}\n              <ArrowUpRight\n                className=\"h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5\"\n                aria-hidden=\"true\"\n              />\n            </a>\n          </div>\n\n          {/* Clickable Thumbnail Selector Rail */}\n          <div className=\"grid grid-cols-2 gap-3 border-t border-white/15 pt-5 sm:grid-cols-4\">\n            {safeItems.map((item, idx) => {\n              const isActive = idx === activeIndex % safeItems.length;\n              return (\n                <button\n                  key={item.id}\n                  type=\"button\"\n                  onClick={() => setActiveIndex(idx)}\n                  aria-current={isActive ? \"true\" : undefined}\n                  className={`group relative overflow-hidden rounded-xl border text-left transition-all ${\n                    isActive\n                      ? \"border-white/70 bg-white/15\"\n                      : \"border-white/15 bg-black/35 opacity-75 hover:opacity-100\"\n                  }`}\n                >\n                  <div className=\"flex items-center gap-3 p-2\">\n                    <div className=\"h-12 w-16 shrink-0 overflow-hidden rounded-lg bg-zinc-800\">\n                      <img\n                        src={item.imageSrc}\n                        alt={item.label}\n                        className=\"h-full w-full object-cover\"\n                      />\n                    </div>\n                    <div className=\"min-w-0 pr-1\">\n                      <div className=\"truncate text-xs font-medium text-white\">{item.label}</div>\n                      <div className=\"truncate text-[11px] text-zinc-300\">{item.location}</div>\n                    </div>\n                  </div>\n                  {/* Progress Bar */}\n                  <div className=\"h-0.5 w-full bg-white/10\">\n                    {isActive && (\n                      <motion.div\n                        key={`${current.id}-${isPlaying}`}\n                        initial={{ scaleX: 0 }}\n                        animate={{ scaleX: isPlaying && !prefersReducedMotion ? 1 : 0.35 }}\n                        transition={{\n                          duration: isPlaying && !prefersReducedMotion ? intervalMs / 1000 : 0.25,\n                          ease: \"linear\",\n                        }}\n                        style={{ transformOrigin: \"left center\" }}\n                        className=\"h-full w-full bg-white\"\n                      />\n                    )}\n                  </div>\n                </button>\n              );\n            })}\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default HeroThumbnailSlideshow;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

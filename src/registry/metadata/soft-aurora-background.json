@@ -1,0 +1,85 @@
+{
+  "slug": "soft-aurora-background",
+  "title": "Soft Aurora Background",
+  "exportName": "SoftAuroraBackground",
+  "description": "Calm diffused atmospheric aurora shader rendered via OGL blending deep slate, cobalt indigo, muted violet, and soft teal ribbons with smooth fBM drift and anti-banding dither.",
+  "category": "background-effects",
+  "family": "Effects & Primitives",
+  "tags": ["webgl", "ogl", "aurora", "gradient", "shader", "atmospheric", "hero-background"],
+  "featured": true,
+  "trending": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "webgl",
+  "dependencies": ["ogl"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "defaultValue": "Default overlay label",
+      "description": "Optional foreground hero content displayed centered above the aurora bands."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "defaultValue": "1",
+      "description": "Ribbon curl drift speed multiplier."
+    },
+    {
+      "name": "intensity",
+      "type": "number",
+      "defaultValue": "1",
+      "description": "Brightness and saturation multiplier for the aurora ribbons (0.3 to 1.8)."
+    },
+    {
+      "name": "colorA",
+      "type": "string",
+      "defaultValue": "Theme-adaptive hex",
+      "description": "Hex color for the upper aurora ribbon (defaults to cobalt indigo)."
+    },
+    {
+      "name": "colorB",
+      "type": "string",
+      "defaultValue": "Theme-adaptive hex",
+      "description": "Hex color for the mid aurora ribbon (defaults to atmospheric teal)."
+    },
+    {
+      "name": "colorC",
+      "type": "string",
+      "defaultValue": "Theme-adaptive hex",
+      "description": "Hex color for the lower aurora ribbon (defaults to muted violet)."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer container."
+    }
+  ],
+  "usageSnippet": "import { SoftAuroraBackground } from \"@/components/soft-aurora-background\";\n\nexport function AuroraHero() {\n  return (\n    <SoftAuroraBackground speed={0.8} intensity={1.05}>\n      <h1 className=\"text-4xl font-semibold tracking-tight text-foreground\">\n        Calm clarity at scale\n      </h1>\n    </SoftAuroraBackground>\n  );\n}",
+  "seo": {
+    "title": "Soft Aurora Background – Diffused WebGL Shader | Tenon UI",
+    "description": "Calm diffused aurora gradient shader powered by OGL blending cobalt, teal, and violet ribbons with anti-banding dither, dark mode, and CSS fallback.",
+    "keywords": ["soft aurora background", "webgl gradient shader", "ogl aurora react", "diffused hero gradient", "tenon ui"]
+  },
+  "relatedSlugs": ["beams-background", "molten-metal-background", "sparkles-background"],
+  "promptSpec": {
+    "purpose": "Wrap modern SaaS heroes, waitlist pages, and editorial headers in a serene, color-calibrated atmospheric wash that never fights foreground typography.",
+    "visualMood": "Airy morning-mist pastels (cerulean, ice teal, lavender haze) in light mode; velvety northern-lights ribbons over deep obsidian slate in dark mode.",
+    "layoutStructure": "Full-width min-h-[420px] rounded wrapper holding an absolute WebGL Triangle shader quad beneath a centered max-w-2xl foreground children container.",
+    "typographyAndColor": "Monitors document.documentElement .dark class changes via MutationObserver to shift base color and ribbon mix modes between additive dark lighting and subtractive light washes.",
+    "motionSpec": "Two warped 4-octave fBM fields drive three Gaussian height bands drifting horizontally and vertically at gentle sub-Hz frequencies. Renders a single frame under prefers-reduced-motion.",
+    "responsiveBehavior": "Adapts seamlessly via ResizeObserver and clamps devicePixelRatio to 2, ensuring crisp gradient transitions and zero visible color banding on OLED displays.",
+    "adaptationNotes": "Pass custom colorA, colorB, and colorC hex values to match brand palettes. Gracefully drops to layered CSS radial gradients if WebGL cannot initialize.",
+    "customizationHooks": [
+      "Swap colorA/colorB/colorC for warm sunset, emerald, or monochrome slate themes.",
+      "Lower intensity to 0.65 behind long-form copy or documentation headers.",
+      "Increase speed slightly for energetic launch event hero banners."
+    ]
+  }
+}

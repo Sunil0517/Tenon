@@ -1,0 +1,114 @@
+{
+  "slug": "cta-lead-magnet",
+  "title": "Playbook Lead Magnet CTA",
+  "exportName": "CtaLeadMagnet",
+  "description": "Playbook download CTA featuring a styled tilted document preview card with chapter stack alongside an email capture form with client-side validation and confirmation state.",
+  "category": "cta-sections",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "cta",
+    "lead-magnet",
+    "ebook",
+    "email-capture",
+    "form",
+    "validation",
+    "interactive"
+  ],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Engineering Field Guide\"",
+      "description": "Uppercase monospace label with book icon."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Get the 2026 Design System Playbook.\"",
+      "description": "Primary offer heading."
+    },
+    {
+      "name": "guideEdition",
+      "type": "string",
+      "defaultValue": "\"Edition 03 · Free PDF\"",
+      "description": "Edition tag printed across the top of the tilted document cover."
+    },
+    {
+      "name": "guideTitle",
+      "type": "string",
+      "defaultValue": "\"Systems That Stay Quiet Under Scale\"",
+      "description": "Title rendered on the physical playbook cover mockup."
+    },
+    {
+      "name": "chapters",
+      "type": "string[]",
+      "defaultValue": "DEFAULT_CHAPTERS",
+      "description": "Table of contents rows listed inside the document preview card."
+    },
+    {
+      "name": "buttonLabel",
+      "type": "string",
+      "defaultValue": "\"Send the playbook\"",
+      "description": "Submit button text on the email capture form."
+    },
+    {
+      "name": "successTitle",
+      "type": "string",
+      "defaultValue": "\"Playbook sent to your inbox\"",
+      "description": "Confirmation heading displayed after successful submission."
+    },
+    {
+      "name": "privacyNote",
+      "type": "string",
+      "defaultValue": "\"No weekly spam. Unsubscribe anytime with one click.\"",
+      "description": "Helper text rendered beneath the input when no error is active."
+    }
+  ],
+  "usageSnippet": "import { CtaLeadMagnet } from \"@/components/cta-lead-magnet\";\n\nexport default function GuideSection() {\n  return (\n    <CtaLeadMagnet\n      guideTitle=\"Frontend Architecture Field Guide\"\n      buttonLabel=\"Get free PDF\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Playbook Lead Magnet CTA Form | Tenon UI",
+    "description": "Interactive React and Tailwind v4 lead magnet CTA with a tilted PDF document cover mockup, accessible email validation, and instant confirmation state.",
+    "keywords": [
+      "lead magnet cta",
+      "ebook download form",
+      "email capture tailwind",
+      "react playbook cta"
+    ]
+  },
+  "relatedSlugs": [
+    "cta-countdown",
+    "cta-split-image",
+    "cta-aurora-beam"
+  ],
+  "promptSpec": {
+    "purpose": "Capture qualified email leads for a whitepaper, guide, checklist, or benchmark report by making the downloadable artifact feel tangible and trustworthy.",
+    "visualMood": "Print-editorial clarity — tactile layered paper stack angled slightly off-grid beside a clean minimal pill email form with zero dark-pattern urgency.",
+    "layoutStructure": "12-column rounded-3xl card. Left 7 columns contain eyebrow, heading, value proposition, and single-row email input + submit button with inline error/status feedback. Right 5 columns showcase the rotated cover card over a slightly offset shadow sheet.",
+    "typographyAndColor": "Strong display copy paired with monospace chapter entries, edition metadata, and PDF badge. Uses semantic bg-card, bg-background, bg-muted, border-border, border-destructive, and bg-brand/5 tokens.",
+    "motionSpec": "CSS interactive state transitions: cover card gently straightens from -rotate-2 to rotate-0 on hover, and form transitions cleanly between input, inline validation error, and accessible role=\"status\" confirmation state.",
+    "responsiveBehavior": "Stacks form above the tilted document card below lg with comfortable padding so the angled shadow sheet never clips horizontally.",
+    "adaptationNotes": "Wire handleSubmit to your server action or API route to trigger actual email delivery while keeping the existing client-side validation and confirmation flow.",
+    "customizationHooks": [
+      "Connect handleSubmit to an email marketing or CRM endpoint",
+      "Replace chapters array with the actual sections of your guide or report",
+      "Swap PDF badge and edition text for CSV, Notion kit, or video series",
+      "Customize successMessage to include a direct immediate download link"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState, type FormEvent } from \"react\";\nimport { ArrowRight, BookOpen, CheckCircle2, FileText, RotateCcw } from \"lucide-react\";\n\nexport interface CtaLeadMagnetProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  guideEdition?: string;\n  guideTitle?: string;\n  guideSubtitle?: string;\n  guidePages?: string;\n  chapters?: string[];\n  buttonLabel?: string;\n  successTitle?: string;\n  successMessage?: string;\n  privacyNote?: string;\n  className?: string;\n}\n\nconst DEFAULT_CHAPTERS = [\n  \"01 · Token architecture & dark-mode parity\",\n  \"02 · Composing accessible async data states\",\n  \"03 · Motion budgets & reduced-motion defaults\",\n  \"04 · Rollout checklists for multi-team orgs\",\n];\n\nconst EMAIL_PATTERN = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n\nexport function CtaLeadMagnet({\n  eyebrow = \"Engineering Field Guide\",\n  heading = \"Get the 2026 Design System Playbook.\",\n  description = \"A concise 48-page manual covering token architecture, component governance, and zero-regression theming — distilled from real production migrations.\",\n  guideEdition = \"Edition 03 · Free PDF\",\n  guideTitle = \"Systems That Stay Quiet Under Scale\",\n  guideSubtitle = \"Architecture patterns for React, Tailwind v4, and accessible product teams.\",\n  guidePages = \"48 pages · 4 chapters\",\n  chapters = DEFAULT_CHAPTERS,\n  buttonLabel = \"Send the playbook\",\n  successTitle = \"Playbook sent to your inbox\",\n  successMessage = \"Check your email for the direct PDF download link and companion token checklist.\",\n  privacyNote = \"No weekly spam. Unsubscribe anytime with one click.\",\n  className = \"\",\n}: CtaLeadMagnetProps) {\n  const [email, setEmail] = useState(\"\");\n  const [error, setError] = useState<string | null>(null);\n  const [submittedEmail, setSubmittedEmail] = useState<string | null>(null);\n\n  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {\n    event.preventDefault();\n    const trimmed = email.trim();\n    if (!trimmed) {\n      setError(\"Please enter a work email address.\");\n      return;\n    }\n    if (!EMAIL_PATTERN.test(trimmed)) {\n      setError(\"That does not look like a valid email address.\");\n      return;\n    }\n    setError(null);\n    setSubmittedEmail(trimmed);\n  };\n\n  const handleReset = () => {\n    setSubmittedEmail(null);\n    setEmail(\"\");\n    setError(null);\n  };\n\n  return (\n    <section\n      aria-labelledby=\"cta-lead-magnet-heading\"\n      className={`w-full bg-background py-16 text-foreground md:py-24 ${className}`}\n    >\n      <div className=\"mx-auto max-w-6xl px-6\">\n        <div className=\"overflow-hidden rounded-3xl border border-border bg-card\">\n          <div className=\"grid grid-cols-1 items-center gap-10 p-8 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14\">\n            {/* Left Form Column */}\n            <div className=\"lg:col-span-7\">\n              <p className=\"mb-3 inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.16em] text-brand\">\n                <BookOpen className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                {eyebrow}\n              </p>\n              <h2\n                id=\"cta-lead-magnet-heading\"\n                className=\"text-balance text-3xl font-semibold tracking-tight text-card-foreground sm:text-4xl\"\n              >\n                {heading}\n              </h2>\n              <p className=\"mt-4 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground\">\n                {description}\n              </p>\n\n              <div className=\"mt-8 max-w-md\">\n                {submittedEmail ? (\n                  <div\n                    role=\"status\"\n                    className=\"rounded-2xl border border-brand/30 bg-brand/5 p-5\"\n                  >\n                    <div className=\"flex items-start gap-3\">\n                      <CheckCircle2\n                        className=\"mt-0.5 h-5 w-5 shrink-0 text-brand\"\n                        aria-hidden=\"true\"\n                      />\n                      <div className=\"min-w-0 flex-1\">\n                        <p className=\"text-sm font-semibold text-card-foreground\">\n                          {successTitle}\n                        </p>\n                        <p className=\"mt-1 text-xs leading-relaxed text-muted-foreground\">\n                          {successMessage} Sent to{\" \"}\n                          <span className=\"font-mono text-foreground\">{submittedEmail}</span>.\n                        </p>\n                        <button\n                          type=\"button\"\n                          onClick={handleReset}\n                          className=\"mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-brand hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n                        >\n                          <RotateCcw className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                          Use a different email\n                        </button>\n                      </div>\n                    </div>\n                  </div>\n                ) : (\n                  <form onSubmit={handleSubmit} noValidate className=\"space-y-3\">\n                    <div className=\"flex flex-col gap-2.5 sm:flex-row\">\n                      <label htmlFor=\"lead-magnet-email\" className=\"sr-only\">\n                        Work email address\n                      </label>\n                      <input\n                        id=\"lead-magnet-email\"\n                        type=\"email\"\n                        autoComplete=\"email\"\n                        placeholder=\"you@company.com\"\n                        value={email}\n                        onChange={(e) => {\n                          setEmail(e.target.value);\n                          if (error) setError(null);\n                        }}\n                        aria-invalid={Boolean(error)}\n                        aria-describedby={error ? \"lead-magnet-error\" : \"lead-magnet-note\"}\n                        className={`h-11 flex-1 rounded-full border bg-background px-4 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${\n                          error ? \"border-destructive\" : \"border-input\"\n                        }`}\n                      />\n                      <button\n                        type=\"submit\"\n                        className=\"inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card\"\n                      >\n                        {buttonLabel}\n                        <ArrowRight className=\"h-4 w-4\" aria-hidden=\"true\" />\n                      </button>\n                    </div>\n\n                    {error ? (\n                      <p\n                        id=\"lead-magnet-error\"\n                        role=\"alert\"\n                        className=\"pl-2 text-xs font-medium text-destructive\"\n                      >\n                        {error}\n                      </p>\n                    ) : (\n                      <p id=\"lead-magnet-note\" className=\"pl-2 text-xs text-muted-foreground\">\n                        {privacyNote}\n                      </p>\n                    )}\n                  </form>\n                )}\n              </div>\n            </div>\n\n            {/* Right Tilted Document Preview Card */}\n            <div className=\"flex items-center justify-center py-4 lg:col-span-5\">\n              <div className=\"relative w-full max-w-sm\">\n                {/* Back shadow sheet */}\n                <div\n                  aria-hidden=\"true\"\n                  className=\"absolute inset-0 translate-x-2 translate-y-2 rotate-3 rounded-2xl border border-border bg-muted/70\"\n                />\n\n                {/* Foreground tilted playbook cover */}\n                <div className=\"relative -rotate-2 rounded-2xl border border-border bg-background p-7 shadow-lg transition-transform duration-300 ease-out hover:rotate-0\">\n                  <div className=\"flex items-center justify-between border-b border-border pb-4\">\n                    <span className=\"font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-brand\">\n                      {guideEdition}\n                    </span>\n                    <FileText className=\"h-4 w-4 text-muted-foreground\" aria-hidden=\"true\" />\n                  </div>\n\n                  <h3 className=\"mt-6 text-balance text-2xl font-semibold leading-tight tracking-tight text-foreground\">\n                    {guideTitle}\n                  </h3>\n                  <p className=\"mt-2.5 text-xs leading-relaxed text-muted-foreground\">\n                    {guideSubtitle}\n                  </p>\n\n                  <ul className=\"mt-6 space-y-2 border-t border-border pt-4\">\n                    {chapters.map((chapter) => (\n                      <li\n                        key={chapter}\n                        className=\"font-mono text-[11px] leading-snug text-foreground/80\"\n                      >\n                        {chapter}\n                      </li>\n                    ))}\n                  </ul>\n\n                  <div className=\"mt-6 flex items-center justify-between border-t border-border pt-3.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground\">\n                    <span>{guidePages}</span>\n                    <span className=\"rounded bg-brand/10 px-1.5 py-0.5 text-brand\">PDF</span>\n                  </div>\n                </div>\n              </div>\n            </div>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default CtaLeadMagnet;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

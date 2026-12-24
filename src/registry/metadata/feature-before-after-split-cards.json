@@ -1,0 +1,106 @@
+{
+  "slug": "feature-before-after-split-cards",
+  "title": "Before vs. After Split Cards",
+  "exportName": "FeatureBeforeAfterSplitCards",
+  "description": "Side-by-side transformation cards contrasting manual legacy friction against automated outcomes with delta KPI strip below.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "comparison",
+    "before-after",
+    "split-cards",
+    "server-component",
+    "conversion",
+    "outcomes",
+    "saas"
+  ],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Workflow Shift\"",
+      "description": "Tracked uppercase label positioned above the heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Leave brittle hand-offs behind\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Compare the everyday friction of stitched-together tooling...\"",
+      "description": "Supporting subheading."
+    },
+    {
+      "name": "before",
+      "type": "ComparisonSide",
+      "defaultValue": "Legacy fragmented workflow",
+      "description": "Left card content highlighting manual pain points and time cost."
+    },
+    {
+      "name": "after",
+      "type": "ComparisonSide",
+      "defaultValue": "Unified automated delivery",
+      "description": "Right highlighted card content showing streamlined outcomes."
+    },
+    {
+      "name": "deltas",
+      "type": "TransformationDelta[]",
+      "defaultValue": "3 delta KPI metrics",
+      "description": "Bottom summary bar metrics quantifying improvement."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the section."
+    }
+  ],
+  "usageSnippet": "import { FeatureBeforeAfterSplitCards } from \"@/components/feature-before-after-split-cards\";\n\nexport default function TransformationSection() {\n  return (\n    <FeatureBeforeAfterSplitCards\n      eyebrow=\"Why Switch\"\n      title=\"From manual firefighting to calm releases\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Before vs. After Split Cards | Tenon UI",
+    "description": "Side-by-side React and Tailwind v4 before-and-after cards contrasting dashed legacy friction panels against elevated outcome cards with KPI deltas.",
+    "keywords": [
+      "before after cards react",
+      "comparison split cards tailwind",
+      "saas problem solution section",
+      "workflow transformation ui",
+      "nextjs comparison component"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-capability-matrix",
+    "feature-split-default",
+    "feature-centered-grid",
+    "feature-trust-cards"
+  ],
+  "promptSpec": {
+    "purpose": "Frame the product's core value proposition as an unmistakable shift from painful manual habits to a calm automated baseline.",
+    "visualMood": "High-contrast narrative pairing—intentionally muted dashed container for the old way contrasted with a crisp elevated brand-ringed card for the new way.",
+    "layoutStructure": "Centered header above a 2-column split grid bridged by a centered floating arrow disc on desktop (lg+), anchored by a 3-column horizontal KPI delta bar below.",
+    "typographyAndColor": "Uses surface contrast rather than aggressive red/green alarms: dashed muted/45 with outline X icons for Before vs. solid card, brand ring, filled brand checkmarks, and brand footer metric for After.",
+    "motionSpec": "Static Server Component with zero client JS and zero animation overhead.",
+    "responsiveBehavior": "Stacks Before above After on mobile/tablet and hides the floating horizontal arrow medallion until lg+ viewports. Bottom deltas stack vertically on narrow screens.",
+    "adaptationNotes": "Avoid exaggerated claims—ground the bullet points in real operational steps visitors immediately recognize from their own week.",
+    "customizationHooks": [
+      "Supply domain-specific before/after bullets and overhead metrics.",
+      "Modify deltas array to showcase 2 or 3 headline proof points.",
+      "Swap the arrow disc for a custom brand badge between the two cards.",
+      "Adjust border-dashed styling on the Before card if you prefer solid low-contrast borders."
+    ]
+  }
+}

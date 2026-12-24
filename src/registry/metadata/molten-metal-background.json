@@ -1,0 +1,79 @@
+{
+  "slug": "molten-metal-background",
+  "title": "Molten Metal Background",
+  "exportName": "MoltenMetalBackground",
+  "description": "Domain-warped liquid metallic fluid shader built with OGL featuring analytical surface normals, Blinn-Phong specular highlights, and Fresnel rim sheen across light and dark modes.",
+  "category": "background-effects",
+  "family": "Effects & Primitives",
+  "tags": ["webgl", "ogl", "liquid-metal", "shader", "fbm", "specular", "hero-background"],
+  "featured": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "webgl",
+  "dependencies": ["ogl"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "defaultValue": "Default overlay card",
+      "description": "Optional foreground hero content layered over the metallic fluid shader."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "defaultValue": "1",
+      "description": "Fluid swirl speed multiplier."
+    },
+    {
+      "name": "scale",
+      "type": "number",
+      "defaultValue": "2.1",
+      "description": "Spatial frequency scale of the liquid folds (0.8 to 4.5)."
+    },
+    {
+      "name": "specularStrength",
+      "type": "number",
+      "defaultValue": "1",
+      "description": "Intensity of the crisp key and rim specular highlights (0.2 to 2)."
+    },
+    {
+      "name": "tintColor",
+      "type": "string",
+      "defaultValue": "Theme-adaptive hex",
+      "description": "Hex tint blended subtly into the Fresnel edges and specular reflections."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer container."
+    }
+  ],
+  "usageSnippet": "import { MoltenMetalBackground } from \"@/components/molten-metal-background\";\n\nexport function LaunchShowcase() {\n  return (\n    <MoltenMetalBackground scale={2.2} specularStrength={1.15}>\n      <h2 className=\"text-3xl font-semibold text-foreground\">\n        Crafted in liquid slate\n      </h2>\n    </MoltenMetalBackground>\n  );\n}",
+  "seo": {
+    "title": "Molten Metal Background – Liquid WebGL Shader | Tenon UI",
+    "description": "Liquid metallic fluid shader background in OGL with domain-warped noise, crisp specular highlights, pointer pull, and automatic light/dark pearl modes.",
+    "keywords": ["liquid metal shader react", "molten metal background", "ogl fluid shader", "metallic hero background", "tenon ui"]
+  },
+  "relatedSlugs": ["beams-background", "soft-aurora-background", "flowing-lines-background"],
+  "promptSpec": {
+    "purpose": "Deliver a tactile, premium industrial backdrop for hardware launches, design studios, AI infrastructure platforms, and dramatic showcase cards.",
+    "visualMood": "Sculpted liquid titanium with cobalt rim highlights in dark mode and luminous brushed pearl silver in light mode.",
+    "layoutStructure": "Relative min-h-[420px] rounded viewport with a full-bleed WebGL quad and a centered glassmorphic content container keeping typography sharp over shifting highlights.",
+    "typographyAndColor": "Evaluates analytical height derivatives to compute surface normals and directional lighting, dynamically adjusting albedo curves on .dark class mutations.",
+    "motionSpec": "Two-pass domain-warped 4-octave fBM drifts organically at low frequency with subtle Gaussian pointer repulsion. Freezes cleanly to a balanced still frame under prefers-reduced-motion.",
+    "responsiveBehavior": "Automatically rescales aspect-corrected UV coordinates via ResizeObserver while capping DPR at 2 for consistent frame pacing on high-density displays.",
+    "adaptationNotes": "Lower specularStrength to 0.65 when placing light unboxed typography directly over the surface. Includes a clean radial-gradient CSS fallback when WebGL is unavailable.",
+    "customizationHooks": [
+      "Adjust scale for broad silk-like folds or tight rippled mercury textures.",
+      "Tint reflections via tintColor to harmonize with brand primary colors.",
+      "Slow speed to 0.4 for serene luxury brand landing pages.",
+      "Place custom cards, badges, or video play buttons inside children."
+    ]
+  }
+}

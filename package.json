@@ -1,5 +1,5 @@
 {
-  "name": "tenon-ui",
+  "name": "tenon",
   "version": "0.1.0",
   "private": true,
   "description": "Free, open-source React, Next.js & Tailwind CSS v4 component library with structured AI prompts.",

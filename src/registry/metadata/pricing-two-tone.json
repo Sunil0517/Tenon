@@ -1,0 +1,76 @@
+{
+  "slug": "pricing-two-tone",
+  "title": "Two-Tone Split Pricing",
+  "exportName": "PricingTwoTone",
+  "description": "Editorial two-tier split pairing a light, transparent Open-Source/Community card against a high-contrast inverted Pro Team card for immediate visual decision clarity.",
+  "category": "pricing-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["pricing", "two-tier", "editorial", "open-source", "high-contrast", "server-component"],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Two ways to run in production\"",
+      "description": "Primary left-aligned section headline."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Choose the freedom of self-hosted open source...\"",
+      "description": "Right-aligned supporting rationale note on desktop."
+    },
+    {
+      "name": "communityPlan",
+      "type": "TwoTonePlan",
+      "defaultValue": "DEFAULT_COMMUNITY",
+      "description": "Configuration for the light transparent self-hosted/free card."
+    },
+    {
+      "name": "proPlan",
+      "type": "TwoTonePlan",
+      "defaultValue": "DEFAULT_PRO",
+      "description": "Configuration for the high-contrast inverted managed/pro card."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the section element."
+    }
+  ],
+  "usageSnippet": "import { PricingTwoTone } from \"@/registry/components/pricing-two-tone\";\n\nexport default function PlansPage() {\n  return <PricingTwoTone />;\n}",
+  "seo": {
+    "title": "Two-Tone Open-Source & Pro Pricing | Tenon UI",
+    "description": "High-contrast two-tier React and Tailwind v4 pricing split pairing a light transparent Community card with an inverted Pro Team card in light and dark mode.",
+    "keywords": ["two tier pricing", "open source pricing", "inverted pricing card", "editorial pricing", "tailwind v4"]
+  },
+  "relatedSlugs": [
+    "pricing-classic",
+    "pricing-premium-overlay",
+    "pricing-comparison-table"
+  ],
+  "promptSpec": {
+    "purpose": "Simplify decision-making for open-core and developer products by contrasting self-hosted free usage directly against a fully managed team tier.",
+    "visualMood": "Bold editorial restraint: generous whitespace, asymmetric header pairing, and stark positive/negative polarity between the two plan cards.",
+    "layoutStructure": "Asymmetric 12-column header (7-col headline, 5-col right-aligned summary) above a spacious two-column split of rounded-3xl cards with pinned bottom CTAs and micro-footnotes.",
+    "typographyAndColor": "The Community card remains transparent with hairline border-border; the Pro card uses bg-primary and text-primary-foreground so it naturally stays high-contrast and inverted in both light (dark card) and dark (light card) themes.",
+    "motionSpec": "Static Server Component relying on crisp polarity contrast and subtle hover opacity/background transitions on action buttons.",
+    "responsiveBehavior": "Stacks header copy and both cards vertically below lg (1024px) with comfortable touch padding; switches to a balanced two-column split on desktop.",
+    "adaptationNotes": "Great for Free vs. Pro, Self-Hosted vs. Cloud, or Personal vs. Team product offerings where a third tier would dilute focus.",
+    "customizationHooks": [
+      "Swap the transparent Community surface for bg-card if placed over a patterned background",
+      "Replace the Recommended pill icon or copy with Annual savings messaging",
+      "Wire the left CTA to GitHub docs and the right CTA to a hosted workspace trial"
+    ]
+  }
+}

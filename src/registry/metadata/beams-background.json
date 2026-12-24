@@ -1,0 +1,92 @@
+{
+  "slug": "beams-background",
+  "title": "Beams Background",
+  "exportName": "BeamsBackground",
+  "description": "Volumetric diagonal light beams background rendered with an OGL GLSL fragment shader, smooth fBM streaks, anti-banding dither, and automatic light/dark palette adaptation.",
+  "category": "background-effects",
+  "family": "Effects & Primitives",
+  "tags": ["webgl", "ogl", "shader", "beams", "hero-background", "dark-mode", "volumetric"],
+  "featured": true,
+  "trending": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "webgl",
+  "dependencies": ["ogl"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "defaultValue": "Default overlay label",
+      "description": "Optional foreground hero content rendered centered above the WebGL light beam layer."
+    },
+    {
+      "name": "beamColor",
+      "type": "string",
+      "defaultValue": "Theme-adaptive hex",
+      "description": "Primary beam shaft color in hex format. Automatically shifts between cobalt blue and soft indigo by theme."
+    },
+    {
+      "name": "secondaryColor",
+      "type": "string",
+      "defaultValue": "Theme-adaptive hex",
+      "description": "Secondary alternating beam color in hex format for depth and chromatic separation."
+    },
+    {
+      "name": "intensity",
+      "type": "number",
+      "defaultValue": "1",
+      "description": "Brightness multiplier clamped between 0.2 and 2."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "defaultValue": "1",
+      "description": "Animation speed multiplier controlling ray drift and streak motion."
+    },
+    {
+      "name": "beamCount",
+      "type": "number",
+      "defaultValue": "7",
+      "description": "Number of layered volumetric shafts rendered by the shader (3 to 12)."
+    },
+    {
+      "name": "angle",
+      "type": "number",
+      "defaultValue": "-28",
+      "description": "Diagonal tilt angle of the ray fan in degrees."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer container."
+    }
+  ],
+  "usageSnippet": "import { BeamsBackground } from \"@/components/beams-background\";\n\nexport function HeroSection() {\n  return (\n    <BeamsBackground beamCount={8} angle={-26} intensity={1.05}>\n      <h1 className=\"text-4xl font-semibold tracking-tight text-foreground\">\n        Ship interfaces with crisp precision\n      </h1>\n    </BeamsBackground>\n  );\n}",
+  "seo": {
+    "title": "Beams Background – WebGL Light Rays | Tenon UI",
+    "description": "Drop-in volumetric diagonal light beams background powered by an OGL GLSL shader with dark mode adaptation, reduced-motion support, and CSS fallback.",
+    "keywords": ["webgl beams background", "ogl shader react", "volumetric light rays tailwind", "animated hero background", "tenon ui"]
+  },
+  "relatedSlugs": ["soft-aurora-background", "molten-metal-background", "flowing-lines-background"],
+  "promptSpec": {
+    "purpose": "Provide a high-craft, GPU-composited atmospheric backdrop for flagship hero sections, product launches, and full-bleed callout bands without visual clutter.",
+    "visualMood": "Architectural, crisp, and luminous—like angled daylight streaming through frosted glass in light mode and cobalt studio shafts over obsidian slate in dark mode.",
+    "layoutStructure": "Full-width rounded container (min-h-[420px]) with an isolated absolute WebGL canvas layer, a subtle bottom vignette fade, and a centered max-w-2xl z-10 slot for arbitrary hero content.",
+    "typographyAndColor": "Uses semantic Tailwind tokens (bg-background, border-border, text-foreground, text-muted-foreground). Shader observes document.documentElement class mutations to switch between alabaster/indigo-ice light palettes and obsidian/cobalt-cyan dark palettes.",
+    "motionSpec": "Runs a 60fps requestAnimationFrame loop feeding uTime into a 4-octave fBM shader that gently sways ray widths, horizontal drift, and internal light streaks. Renders a single static frame when prefers-reduced-motion is enabled.",
+    "responsiveBehavior": "Uses a ResizeObserver to update canvas dimensions and uResolution uniform smoothly across breakpoints while clamping devicePixelRatio to 2 for sharp yet battery-friendly output.",
+    "adaptationNotes": "Pass beamColor and secondaryColor hex strings to match any brand palette, tune angle to match asymmetric hero layouts, and cleanly fall back to a layered radial CSS gradient if WebGL context creation fails.",
+    "customizationHooks": [
+      "Adjust beamCount (3–12) and angle (-60 to 60 deg) for denser or wider light spreads.",
+      "Bind beamColor and secondaryColor to brand accent tokens.",
+      "Replace the default centered children slot with headlines, email forms, or product mockups.",
+      "Increase or reduce speed and intensity for calm documentation vs. dramatic launch pages."
+    ]
+  }
+}

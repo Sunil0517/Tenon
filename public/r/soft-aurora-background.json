@@ -1,0 +1,109 @@
+{
+  "slug": "soft-aurora-background",
+  "title": "Soft Aurora Background",
+  "exportName": "SoftAuroraBackground",
+  "description": "Calm diffused atmospheric aurora shader rendered via OGL blending deep slate, cobalt indigo, muted violet, and soft teal ribbons with smooth fBM drift and anti-banding dither.",
+  "category": "background-effects",
+  "family": "Effects & Primitives",
+  "tags": [
+    "webgl",
+    "ogl",
+    "aurora",
+    "gradient",
+    "shader",
+    "atmospheric",
+    "hero-background"
+  ],
+  "featured": true,
+  "trending": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "webgl",
+  "dependencies": [
+    "ogl"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "defaultValue": "Default overlay label",
+      "description": "Optional foreground hero content displayed centered above the aurora bands."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "defaultValue": "1",
+      "description": "Ribbon curl drift speed multiplier."
+    },
+    {
+      "name": "intensity",
+      "type": "number",
+      "defaultValue": "1",
+      "description": "Brightness and saturation multiplier for the aurora ribbons (0.3 to 1.8)."
+    },
+    {
+      "name": "colorA",
+      "type": "string",
+      "defaultValue": "Theme-adaptive hex",
+      "description": "Hex color for the upper aurora ribbon (defaults to cobalt indigo)."
+    },
+    {
+      "name": "colorB",
+      "type": "string",
+      "defaultValue": "Theme-adaptive hex",
+      "description": "Hex color for the mid aurora ribbon (defaults to atmospheric teal)."
+    },
+    {
+      "name": "colorC",
+      "type": "string",
+      "defaultValue": "Theme-adaptive hex",
+      "description": "Hex color for the lower aurora ribbon (defaults to muted violet)."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer container."
+    }
+  ],
+  "usageSnippet": "import { SoftAuroraBackground } from \"@/components/soft-aurora-background\";\n\nexport function AuroraHero() {\n  return (\n    <SoftAuroraBackground speed={0.8} intensity={1.05}>\n      <h1 className=\"text-4xl font-semibold tracking-tight text-foreground\">\n        Calm clarity at scale\n      </h1>\n    </SoftAuroraBackground>\n  );\n}",
+  "seo": {
+    "title": "Soft Aurora Background – Diffused WebGL Shader | Tenon UI",
+    "description": "Calm diffused aurora gradient shader powered by OGL blending cobalt, teal, and violet ribbons with anti-banding dither, dark mode, and CSS fallback.",
+    "keywords": [
+      "soft aurora background",
+      "webgl gradient shader",
+      "ogl aurora react",
+      "diffused hero gradient",
+      "tenon ui"
+    ]
+  },
+  "relatedSlugs": [
+    "beams-background",
+    "molten-metal-background",
+    "sparkles-background"
+  ],
+  "promptSpec": {
+    "purpose": "Wrap modern SaaS heroes, waitlist pages, and editorial headers in a serene, color-calibrated atmospheric wash that never fights foreground typography.",
+    "visualMood": "Airy morning-mist pastels (cerulean, ice teal, lavender haze) in light mode; velvety northern-lights ribbons over deep obsidian slate in dark mode.",
+    "layoutStructure": "Full-width min-h-[420px] rounded wrapper holding an absolute WebGL Triangle shader quad beneath a centered max-w-2xl foreground children container.",
+    "typographyAndColor": "Monitors document.documentElement .dark class changes via MutationObserver to shift base color and ribbon mix modes between additive dark lighting and subtractive light washes.",
+    "motionSpec": "Two warped 4-octave fBM fields drive three Gaussian height bands drifting horizontally and vertically at gentle sub-Hz frequencies. Renders a single frame under prefers-reduced-motion.",
+    "responsiveBehavior": "Adapts seamlessly via ResizeObserver and clamps devicePixelRatio to 2, ensuring crisp gradient transitions and zero visible color banding on OLED displays.",
+    "adaptationNotes": "Pass custom colorA, colorB, and colorC hex values to match brand palettes. Gracefully drops to layered CSS radial gradients if WebGL cannot initialize.",
+    "customizationHooks": [
+      "Swap colorA/colorB/colorC for warm sunset, emerald, or monochrome slate themes.",
+      "Lower intensity to 0.65 behind long-form copy or documentation headers.",
+      "Increase speed slightly for energetic launch event hero banners."
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport React, { useEffect, useRef } from \"react\";\nimport { Mesh, Program, Renderer, Triangle } from \"ogl\";\n\nexport interface SoftAuroraBackgroundProps {\n  /** Optional foreground content rendered centered over the aurora canvas. */\n  children?: React.ReactNode;\n  /** Additional class names applied to the outer container. */\n  className?: string;\n  /** Animation drift speed multiplier. */\n  speed?: number;\n  /** Ribbon brightness multiplier (0.3–1.8). */\n  intensity?: number;\n  /** First aurora ribbon hex color. Defaults adapt to theme. */\n  colorA?: string;\n  /** Second aurora ribbon hex color. Defaults adapt to theme. */\n  colorB?: string;\n  /** Third aurora ribbon hex color. Defaults adapt to theme. */\n  colorC?: string;\n}\n\nconst VERTEX_SHADER = /* glsl */ `\n  attribute vec2 position;\n  attribute vec2 uv;\n  varying vec2 vUv;\n\n  void main() {\n    vUv = uv;\n    gl_Position = vec4(position, 0.0, 1.0);\n  }\n`;\n\nconst FRAGMENT_SHADER = /* glsl */ `\n  precision highp float;\n\n  varying vec2 vUv;\n\n  uniform float uTime;\n  uniform vec2 uResolution;\n  uniform vec3 uBaseColor;\n  uniform vec3 uColorA;\n  uniform vec3 uColorB;\n  uniform vec3 uColorC;\n  uniform float uIntensity;\n  uniform float uIsDark;\n\n  float hash(vec2 p) {\n    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);\n  }\n\n  float noise(vec2 p) {\n    vec2 i = floor(p);\n    vec2 f = fract(p);\n    vec2 u = f * f * (3.0 - 2.0 * f);\n    return mix(\n      mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),\n      mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),\n      u.y\n    );\n  }\n\n  float fbm(vec2 p) {\n    float v = 0.0;\n    float a = 0.5;\n    for (int i = 0; i < 4; i++) {\n      v += a * noise(p);\n      p = p * 2.03 + vec2(1.7, -1.2);\n      a *= 0.5;\n    }\n    return v;\n  }\n\n  void main() {\n    vec2 uv = vUv;\n    float t = uTime * 0.22;\n\n    float warp1 = fbm(vec2(uv.x * 2.2 + t, uv.y * 1.4 - t * 0.6));\n    float warp2 = fbm(vec2(uv.x * 1.9 - t * 0.7, uv.y * 1.8 + t * 0.4));\n\n    float bandA = exp(-pow((uv.y - (0.64 + (warp1 - 0.5) * 0.42)) * 3.1, 2.0));\n    float bandB = exp(-pow((uv.y - (0.48 + (warp2 - 0.5) * 0.48)) * 2.8, 2.0));\n    float bandC = exp(-pow((uv.y - (0.34 + (warp1 * warp2 - 0.25) * 0.65)) * 2.6, 2.0));\n\n    float horizA = smoothstep(-0.1, 0.45, uv.x) * smoothstep(1.15, 0.3, uv.x);\n    float horizB = smoothstep(0.0, 0.65, uv.x) * smoothstep(1.1, 0.15, uv.x);\n    float horizC = smoothstep(-0.1, 0.35, uv.x) * smoothstep(1.05, 0.45, uv.x);\n\n    float wA = bandA * (0.42 + 0.58 * horizA) * (0.55 + 0.45 * sin(uv.x * 3.4 + t * 1.5));\n    float wB = bandB * (0.38 + 0.62 * horizB) * (0.55 + 0.45 * cos(uv.x * 2.8 - t * 1.2));\n    float wC = bandC * (0.45 + 0.55 * horizC) * (0.5 + 0.5 * sin(uv.x * 4.1 - t * 1.1));\n\n    vec3 color;\n    if (uIsDark > 0.5) {\n      color = uBaseColor;\n      color += uColorA * wA * 0.38 * uIntensity;\n      color += uColorB * wB * 0.32 * uIntensity;\n      color += uColorC * wC * 0.28 * uIntensity;\n      float glow = smoothstep(0.0, 0.85, wA + wB * 0.8 + wC * 0.6);\n      color += vec3(0.04, 0.05, 0.09) * glow;\n    } else {\n      color = uBaseColor;\n      color = mix(color, uColorA, clamp(wA * 0.26 * uIntensity, 0.0, 0.42));\n      color = mix(color, uColorB, clamp(wB * 0.22 * uIntensity, 0.0, 0.36));\n      color = mix(color, uColorC, clamp(wC * 0.20 * uIntensity, 0.0, 0.34));\n    }\n\n    float dither = (hash(gl_FragCoord.xy) - 0.5) / 255.0;\n    gl_FragColor = vec4(clamp(color + dither, 0.0, 1.0), 1.0);\n  }\n`;\n\nfunction hexToVec3(hex: string, fallback: [number, number, number]): [number, number, number] {\n  const clean = hex.trim().replace(\"#\", \"\");\n  if (!/^[0-9a-fA-F]{6}$/.test(clean) && !/^[0-9a-fA-F]{3}$/.test(clean)) {\n    return fallback;\n  }\n  const expanded =\n    clean.length === 3\n      ? clean\n          .split(\"\")\n          .map((c) => c + c)\n          .join(\"\")\n      : clean;\n  const num = parseInt(expanded, 16);\n  return [((num >> 16) & 255) / 255, ((num >> 8) & 255) / 255, (num & 255) / 255];\n}\n\nexport function SoftAuroraBackground({\n  children,\n  className = \"\",\n  speed = 1,\n  intensity = 1,\n  colorA,\n  colorB,\n  colorC,\n}: SoftAuroraBackgroundProps) {\n  const containerRef = useRef<HTMLDivElement>(null);\n  const canvasRef = useRef<HTMLCanvasElement>(null);\n\n  useEffect(() => {\n    const container = containerRef.current;\n    const canvas = canvasRef.current;\n    if (!container || !canvas) return;\n\n    const prefersReduced =\n      typeof window !== \"undefined\" &&\n      window.matchMedia?.(\"(prefers-reduced-motion: reduce)\").matches;\n\n    let renderer: Renderer | null = null;\n    try {\n      renderer = new Renderer({\n        canvas,\n        alpha: false,\n        antialias: true,\n        depth: false,\n        stencil: false,\n        dpr: Math.min(window.devicePixelRatio || 1, 2),\n      });\n    } catch {\n      canvas.style.display = \"none\";\n      return;\n    }\n\n    const gl = renderer.gl;\n    if (!gl) {\n      canvas.style.display = \"none\";\n      return;\n    }\n\n    canvas.style.display = \"block\";\n\n    const resolvePalette = () => {\n      const dark = document.documentElement.classList.contains(\"dark\");\n      return {\n        isDark: dark ? 1.0 : 0.0,\n        base: dark\n          ? ([0.035, 0.039, 0.047] as [number, number, number])\n          : ([0.98, 0.98, 0.985] as [number, number, number]),\n        a: colorA\n          ? hexToVec3(colorA, [0.32, 0.45, 0.95])\n          : dark\n            ? ([0.26, 0.42, 0.94] as [number, number, number])\n            : ([0.38, 0.52, 0.96] as [number, number, number]),\n        b: colorB\n          ? hexToVec3(colorB, [0.18, 0.72, 0.76])\n          : dark\n            ? ([0.14, 0.66, 0.74] as [number, number, number])\n            : ([0.28, 0.76, 0.80] as [number, number, number]),\n        c: colorC\n          ? hexToVec3(colorC, [0.48, 0.36, 0.88])\n          : dark\n            ? ([0.44, 0.32, 0.82] as [number, number, number])\n            : ([0.58, 0.48, 0.92] as [number, number, number]),\n      };\n    };\n\n    const initial = resolvePalette();\n    const uniforms = {\n      uTime: { value: 9.0 },\n      uResolution: { value: [container.clientWidth || 800, container.clientHeight || 420] },\n      uBaseColor: { value: initial.base },\n      uColorA: { value: initial.a },\n      uColorB: { value: initial.b },\n      uColorC: { value: initial.c },\n      uIntensity: { value: Math.max(0.3, Math.min(1.8, intensity)) },\n      uIsDark: { value: initial.isDark },\n    };\n\n    const geometry = new Triangle(gl);\n    const program = new Program(gl, {\n      vertex: VERTEX_SHADER,\n      fragment: FRAGMENT_SHADER,\n      uniforms,\n    });\n    const mesh = new Mesh(gl, { geometry, program });\n\n    const resize = () => {\n      if (!renderer) return;\n      const width = Math.max(container.clientWidth, 1);\n      const height = Math.max(container.clientHeight, 1);\n      renderer.setSize(width, height);\n      uniforms.uResolution.value = [width, height];\n      if (prefersReduced) {\n        renderer.render({ scene: mesh });\n      }\n    };\n\n    resize();\n    const resizeObserver = new ResizeObserver(resize);\n    resizeObserver.observe(container);\n\n    const themeObserver = new MutationObserver(() => {\n      const next = resolvePalette();\n      uniforms.uBaseColor.value = next.base;\n      uniforms.uColorA.value = next.a;\n      uniforms.uColorB.value = next.b;\n      uniforms.uColorC.value = next.c;\n      uniforms.uIsDark.value = next.isDark;\n      if (prefersReduced && renderer) {\n        renderer.render({ scene: mesh });\n      }\n    });\n    themeObserver.observe(document.documentElement, {\n      attributes: true,\n      attributeFilter: [\"class\"],\n    });\n\n    let rafId = 0;\n    const start = performance.now();\n\n    const renderFrame = (now: number) => {\n      if (!renderer) return;\n      uniforms.uTime.value = 9.0 + (now - start) * 0.001 * speed;\n      renderer.render({ scene: mesh });\n      if (!prefersReduced) {\n        rafId = window.requestAnimationFrame(renderFrame);\n      }\n    };\n\n    if (prefersReduced) {\n      renderer.render({ scene: mesh });\n    } else {\n      rafId = window.requestAnimationFrame(renderFrame);\n    }\n\n    return () => {\n      if (rafId) window.cancelAnimationFrame(rafId);\n      resizeObserver.disconnect();\n      themeObserver.disconnect();\n      const loseExt = gl.getExtension(\"WEBGL_lose_context\") as {\n        loseContext?: () => void;\n      } | null;\n      loseExt?.loseContext?.();\n    };\n  }, [colorA, colorB, colorC, intensity, speed]);\n\n  return (\n    <div\n      ref={containerRef}\n      className={`relative isolate flex min-h-[420px] w-full items-center justify-center overflow-hidden rounded-xl border border-border bg-background ${className}`}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_25%_30%,color-mix(in_srgb,var(--brand)_26%,transparent),transparent_58%),radial-gradient(ellipse_at_72%_52%,color-mix(in_srgb,#14b8a6_20%,transparent),transparent_56%),radial-gradient(ellipse_at_50%_75%,color-mix(in_srgb,#7c3aed_18%,transparent),transparent_60%)]\"\n      />\n      <canvas\n        ref={canvasRef}\n        aria-hidden=\"true\"\n        className=\"pointer-events-none absolute inset-0 h-full w-full\"\n      />\n\n      <div className=\"relative z-10 flex w-full max-w-2xl flex-col items-center justify-center px-6 py-12 text-center\">\n        {children ?? (\n          <div className=\"space-y-3\">\n            <span className=\"inline-flex items-center rounded-full border border-border/80 bg-background/60 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground backdrop-blur-md\">\n              Soft Aurora Shader\n            </span>\n            <h3 className=\"text-balance text-2xl font-semibold tracking-tight text-foreground sm:text-3xl\">\n              Calm atmospheric bands for modern heroes\n            </h3>\n            <p className=\"mx-auto max-w-md text-sm text-muted-foreground\">\n              Diffused cobalt, teal, and violet ribbons blend smoothly with anti-banding dither.\n            </p>\n          </div>\n        )}\n      </div>\n    </div>\n  );\n}\n\nexport default SoftAuroraBackground;\n",
+  "installDependencies": [
+    "ogl"
+  ]
+}

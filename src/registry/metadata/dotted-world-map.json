@@ -1,0 +1,90 @@
+{
+  "slug": "dotted-world-map",
+  "title": "Dotted World Map",
+  "exportName": "DottedWorldMap",
+  "description": "Responsive SVG dotted world map with animated arched Bezier routes, traveling signal pulses, pulsing hub markers, and hover latency tooltips across global regions.",
+  "category": "interactive-ui",
+  "family": "Effects & Primitives",
+  "tags": ["world-map", "svg", "dotted-map", "framer-motion", "arcs", "latency", "interactive"],
+  "featured": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Worldwide Mesh\"",
+      "description": "Uppercase eyebrow label rendered above the heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Connected across eight active edge zones\"",
+      "description": "Primary section heading text."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Hover any regional node to inspect live route hops...\"",
+      "description": "Supporting subtitle under the section heading."
+    },
+    {
+      "name": "hubs",
+      "type": "MapHub[]",
+      "defaultValue": "8 edge hubs",
+      "description": "Global city nodes plotted using lat/lon coordinates."
+    },
+    {
+      "name": "routes",
+      "type": "MapRoute[]",
+      "defaultValue": "8 arched connections",
+      "description": "Pairs of hub ids linked with animated Bezier arcs."
+    },
+    {
+      "name": "dotSpacingDeg",
+      "type": "number",
+      "defaultValue": "4.6",
+      "description": "Angular spacing in degrees between matrix landmass dots (3.5 to 8)."
+    },
+    {
+      "name": "showHeader",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Show or hide the top heading and active-region count pill."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { DottedWorldMap } from \"@/components/dotted-world-map\";\n\nexport function GlobalPresence() {\n  return <DottedWorldMap showHeader dotSpacingDeg={4.5} />;\n}",
+  "seo": {
+    "title": "Dotted World Map – Animated SVG Arcs | Tenon UI",
+    "description": "Responsive SVG dotted world map with Framer Motion pathLength arcs, traveling signal dots, interactive region tooltips, and light/dark theme tokens.",
+    "keywords": ["dotted world map react", "svg animated map arcs", "framer motion world map", "edge region map tailwind", "tenon ui"]
+  },
+  "relatedSlugs": ["interactive-globe", "curved-integration-flow", "gradient-line-reveal"],
+  "promptSpec": {
+    "purpose": "Display global coverage, multi-region replication, CDN PoP connectivity, or remote team presence in a crisp, flat SVG map that works at every viewport width.",
+    "visualMood": "Clean editorial cartography—subtle dotted continent silhouettes with glowing cobalt-to-teal route arcs and calm glassmorphic status chips.",
+    "layoutStructure": "Card container featuring an optional header bar with region count pill, a responsive 960x460 viewBox SVG map with a floating bottom-left hover tooltip, and quick-select region pills below.",
+    "typographyAndColor": "Driven directly by CSS custom properties (--brand, --border, --muted-foreground, --card), giving flawless automatic light and dark theme switching without JS observers.",
+    "motionSpec": "Framer Motion animates route pathLength reveals with staggered delays while SVG animateMotion glides glowing dots along active arcs. Respects useReducedMotion() by showing static routes cleanly.",
+    "responsiveBehavior": "SVG viewBox scales fluidly from mobile screens to wide desktops while bottom city pill buttons provide effortless touch selection without relying on hover.",
+    "adaptationNotes": "Pass custom hubs and routes arrays with real lat/lon values to highlight specific deployment regions, supply chain lanes, or office links.",
+    "customizationHooks": [
+      "Adjust dotSpacingDeg for denser fine-grain dots or a bolder halftone look.",
+      "Supply real region codes, statuses, and latency numbers in the hubs array.",
+      "Set showHeader={false} when embedding inside bento grids or feature tabs."
+    ]
+  }
+}

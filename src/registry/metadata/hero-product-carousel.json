@@ -1,0 +1,58 @@
+{
+  "slug": "hero-product-carousel",
+  "title": "Product Carousel Hero",
+  "exportName": "HeroProductCarousel",
+  "description": "Split product launch hero featuring an interactive slide switcher cycling four showcase plates with layoutId pill tabs, arrows, and live specs.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["carousel", "interactive", "tabs", "product", "showcase", "saas"],
+  "featured": true,
+  "trending": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/workflow-canvas.svg",
+    "/media/features/api-metrics.svg",
+    "/media/features/design-tokens.svg",
+    "/media/features/global-latency.svg"
+  ],
+  "props": [
+    { "name": "eyebrow", "type": "string", "defaultValue": "\"Kestrel Platform 3.0\"", "description": "Compact release badge above the split hero headline." },
+    { "name": "headline", "type": "string", "defaultValue": "\"Every surface your operations team runs...\"", "description": "Main display headline inside the left column." },
+    { "name": "description", "type": "string", "defaultValue": "\"Switch between live automation canvases...\"", "description": "Overview copy summarizing the multi-module suite." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Start building\"", "description": "Primary CTA button text." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#start\"", "description": "Primary CTA URL." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"Book a technical demo\"", "description": "Secondary CTA button text." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#demo\"", "description": "Secondary CTA URL." },
+    { "name": "slides", "type": "ProductHeroSlide[]", "defaultValue": "[4 module slides]", "description": "Array of showcase slides with tab label, metric, copy, and SVG/image plate." },
+    { "name": "autoPlayMs", "type": "number", "defaultValue": "5200", "description": "Milliseconds between auto-advances when not hovered." }
+  ],
+  "usageSnippet": "import HeroProductCarousel from \"@/registry/components/hero-product-carousel\";\n\nexport default function Page() {\n  return <HeroProductCarousel autoPlayMs={6000} />;\n}",
+  "seo": {
+    "title": "Product Carousel Hero — Tenon UI",
+    "description": "Interactive React and Tailwind v4 product carousel hero with Framer Motion layoutId tabs, smooth slide transitions, pause-on-hover, and KPIs.",
+    "keywords": ["product carousel hero", "interactive hero", "tabbed hero section", "framer motion carousel", "saas product showcase"]
+  },
+  "relatedSlugs": ["hero-thumbnail-slideshow", "hero-image-bottom", "hero-scroll-perspective"],
+  "promptSpec": {
+    "purpose": "Showcase multi-module platforms inside a single crisp hero frame so visitors can inspect each core surface without scrolling away.",
+    "visualMood": "Structured, utilitarian, responsive, and confident with crisp rounded-3xl hardware-style framing.",
+    "layoutStructure": "12-column asymmetric split placing copy, CTAs, animated pill tabs, and a dynamic metric card on the left (5 cols) opposite a 16:10 framed showcase stage with indicators and prev/next buttons (7 cols).",
+    "typographyAndColor": "Semantic card/border tokens keep light and dark modes cohesive; monospace metric figures pop in --brand inside the live slide spec box.",
+    "motionSpec": "Shared layoutId spring pill indicator moves cleanly across tabs while AnimatePresence slides and crossfades the active plate; auto-play pauses on pointer hover and honors prefers-reduced-motion.",
+    "responsiveBehavior": "Stacks vertically below lg so the headline and tabs lead smoothly into the full-width carousel viewport.",
+    "adaptationNotes": "Replace the four feature SVGs with real application screenshots or light/dark pairs; pass any number of slides via props.",
+    "customizationHooks": [
+      "Adjust autoPlayMs or pass 0/disable timer for purely manual browsing",
+      "Swap the pill indicator layoutId if rendering multiple carousels on one page",
+      "Add keyboard arrow support to the tablist container",
+      "Swap the 16:10 container aspect ratio for portrait mobile captures"
+    ]
+  }
+}

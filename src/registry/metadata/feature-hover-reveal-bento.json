@@ -1,0 +1,93 @@
+{
+  "slug": "feature-hover-reveal-bento",
+  "title": "Hover-Reveal Feature Bento",
+  "exportName": "FeatureHoverRevealBento",
+  "description": "Asymmetric six-tile bento grid featuring inline SVG micro-charts, latency bars, photography, and smooth hover-reveal detail cues.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "bento",
+    "hover-reveal",
+    "interactive",
+    "micro-charts",
+    "asymmetric",
+    "framer-motion",
+    "grid"
+  ],
+  "featured": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/portfolios/portfolio-07.webp",
+    "/media/portfolios/portfolio-11.webp",
+    "/media/features/global-latency.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Interactive Bento\"",
+      "description": "Tracked uppercase label shown above the heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Layers of capability waiting beneath the surface\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Hover any tile to uncover live metrics, architectural cues...\"",
+      "description": "Supporting paragraph positioned opposite the heading on desktop."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the section."
+    }
+  ],
+  "usageSnippet": "import { FeatureHoverRevealBento } from \"@/components/feature-hover-reveal-bento\";\n\nexport default function BentoOverview() {\n  return (\n    <FeatureHoverRevealBento\n      eyebrow=\"Platform\"\n      title=\"Designed for clarity at every zoom level\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Hover-Reveal Feature Bento Grid | Tenon UI",
+    "description": "Asymmetric React and Tailwind v4 bento feature grid with hover-revealed details, inline sparkline SVG, regional latency bars, photography, and arrow cues.",
+    "keywords": [
+      "hover reveal bento grid",
+      "asymmetric bento react",
+      "tailwind v4 feature bento",
+      "micro chart bento cards",
+      "framer motion bento layout"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-glow-card-grid",
+    "feature-expanding-panels",
+    "feature-centered-grid",
+    "feature-terminal-matrix"
+  ],
+  "promptSpec": {
+    "purpose": "Combine quantitative telemetry visuals, concise narrative copy, and editorial photography inside one cohesive high-density asymmetric showcase.",
+    "visualMood": "Modern product showcase—crisp neutral tile borders blended with subtle dark-scrimmed photography and brand-accented data visualizations.",
+    "layoutStructure": "6-column CSS grid (md:grid-cols-6) arranged as: row 1 wide sparkline tile (4 cols) + tall portrait photo tile (2 cols, row-span-2); row 2 latency bar tile (2 cols) + security tile (2 cols); row 3 wide topology split tile (4 cols) + architectural uptime tile (2 cols).",
+    "typographyAndColor": "Inline SVG sparkline uses CSS var(--brand) stroke and linearGradient fill so dark mode automatically shifts accent tone. Photography overlays use zinc-950 gradients for strong legibility.",
+    "motionSpec": "Staggered scroll reveal with Framer Motion while hover transitions expand subtle caption notes, brighten data bars to brand color, scale photos slightly, and nudge directional arrows.",
+    "responsiveBehavior": "Collapses neatly to a single-column vertical stack under 768px with preserved min-heights so no chart or photo tile collapses awkwardly.",
+    "adaptationNotes": "Great as a flagship mid-page showcase summarizing diverse product strengths. Ensure base tile states stay fully informative on touch devices where hover is absent.",
+    "customizationHooks": [
+      "Update LATENCY_BARS and SPARKLINE_POINTS with your product's real telemetry.",
+      "Replace portfolio imagery with custom studio product photography.",
+      "Wrap any tile in an anchor tag to link directly to deep-dive documentation.",
+      "Change grid gap-4 lg:gap-5 to tighten or loosen tile cadence."
+    ]
+  }
+}

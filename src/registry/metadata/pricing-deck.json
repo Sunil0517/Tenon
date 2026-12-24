@@ -1,0 +1,82 @@
+{
+  "slug": "pricing-deck",
+  "title": "Interactive Layered Pricing Deck",
+  "exportName": "PricingDeck",
+  "description": "Interactive layered plan deck where selecting Starter, Growth, or Scale brings that tier card smoothly forward with spring motion, capacity specs, and a clean mobile stack.",
+  "category": "pricing-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["pricing", "card-deck", "framer-motion", "interactive", "spring", "tabs"],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Interactive Plan Deck\"",
+      "description": "Uppercase eyebrow label paired with a subtle layers icon."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Bring the right tier into focus\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Step through each plan card to compare capacity...\"",
+      "description": "Short guidance sentence beneath the headline."
+    },
+    {
+      "name": "defaultTierId",
+      "type": "string",
+      "defaultValue": "\"growth\"",
+      "description": "ID of the tier brought forward on initial mount."
+    },
+    {
+      "name": "tiers",
+      "type": "PricingDeckTier[]",
+      "defaultValue": "DEFAULT_TIERS",
+      "description": "Ordered array of tier objects including SLA, capacity, pricing, features, and CTA details."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the section element."
+    }
+  ],
+  "usageSnippet": "import { PricingDeck } from \"@/registry/components/pricing-deck\";\n\nexport default function PlansDeck() {\n  return <PricingDeck defaultTierId=\"growth\" />;\n}",
+  "seo": {
+    "title": "Interactive Layered Pricing Card Deck | Tenon UI",
+    "description": "Tactile Framer Motion pricing deck for React and Tailwind v4 where Starter, Growth, and Scale cards spring forward with specs and smooth mobile tabs.",
+    "keywords": ["pricing deck", "stacked pricing cards", "framer motion tabs", "interactive pricing", "tailwind v4"]
+  },
+  "relatedSlugs": [
+    "pricing-billing-toggle",
+    "pricing-package-builder",
+    "pricing-classic"
+  ],
+  "promptSpec": {
+    "purpose": "Present tiered pricing with tactile storytelling focus—letting buyers inspect one plan in depth while keeping sibling plans visibly accessible behind it.",
+    "visualMood": "Physical index-card elegance with crisp depth layering, restrained brand accents, and responsive spring mechanics.",
+    "layoutStructure": "12-column split on desktop: 5-column left selector rail with active vertical indicator bar and previous/next step buttons; 7-column right layered card stack. On mobile, converts to horizontal pill tabs above a single animated card.",
+    "typographyAndColor": "Uses semantic background, card, muted, border, and brand tokens so stacked back cards recede cleanly against both light and dark surfaces. Tabular numerals align rates and step counter (01 / 03).",
+    "motionSpec": "Spring-driven x/y/scale/opacity offsets rotate the deck whenever a selector item, back card, or prev/next control is activated. Selector rail indicator slides via layoutId; mobile panel transitions with AnimatePresence mode=\"wait\". Full useReducedMotion compliance.",
+    "responsiveBehavior": "Switches cleanly from absolute depth-stacked deck on lg+ to a zero-overlap horizontal pill bar and single animated card stack below lg.",
+    "adaptationNotes": "Best suited for 3 to 4 tiers where each tier benefits from showing capacity and SLA metadata alongside its checklist.",
+    "customizationHooks": [
+      "Adjust x/y/scale offset multipliers to make the peeking deck tighter or more dramatic",
+      "Replace capacity and sla summary blocks with any two plan-differentiating metrics",
+      "Bind activeIndex changes to analytics events to measure tier interest"
+    ]
+  }
+}

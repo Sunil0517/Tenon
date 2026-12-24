@@ -1,0 +1,116 @@
+{
+  "slug": "cta-split-image",
+  "title": "Split Studio Image CTA",
+  "exportName": "CtaSplitImage",
+  "description": "Balanced two-column conversion card pairing concise editorial copy, proof checkmarks, and dual action buttons on the left with a crisp rounded studio image on the right.",
+  "category": "cta-sections",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "cta",
+    "split",
+    "image",
+    "studio",
+    "static",
+    "server-component",
+    "conversion"
+  ],
+  "featured": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/features/feature-05.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Schedule a Walkthrough\"",
+      "description": "Monospace uppercase kicker positioned above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Bring your design and engineering teams onto the same grid.\"",
+      "description": "Main conversion headline inside the left column."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"See how modern product groups structure shared systems...\"",
+      "description": "Supporting paragraph explaining what the session or offer includes."
+    },
+    {
+      "name": "highlights",
+      "type": "string[]",
+      "defaultValue": "DEFAULT_HIGHLIGHTS",
+      "description": "Short checkmark bullet points reinforcing trust before clicking."
+    },
+    {
+      "name": "primaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Book a live session\"",
+      "description": "Primary solid button text."
+    },
+    {
+      "name": "secondaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"View pricing\"",
+      "description": "Secondary outlined button text."
+    },
+    {
+      "name": "imageSrc",
+      "type": "string",
+      "defaultValue": "\"/media/features/feature-05.webp\"",
+      "description": "Local studio photograph displayed inside the right column frame."
+    },
+    {
+      "name": "imageCaption",
+      "type": "string",
+      "defaultValue": "\"Studio operations · Direct team onboarding\"",
+      "description": "Frosted monospace caption pinned along the bottom edge of the photo."
+    }
+  ],
+  "usageSnippet": "import { CtaSplitImage } from \"@/components/cta-split-image\";\n\nexport default function DemoBanner() {\n  return (\n    <CtaSplitImage\n      primaryCtaLabel=\"Schedule demo\"\n      primaryCtaHref=\"/demo\"\n      secondaryCtaLabel=\"Compare plans\"\n      secondaryCtaHref=\"/pricing\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Split Image CTA Card Component | Tenon UI",
+    "description": "Static 2-column React and Tailwind v4 CTA card pairing concise pitch copy, checkmarks, and dual buttons with a framed rounded studio photograph.",
+    "keywords": [
+      "split image cta",
+      "tailwind cta card",
+      "two column conversion section",
+      "server component cta"
+    ]
+  },
+  "relatedSlugs": [
+    "cta-image-tiles",
+    "cta-aurora-beam",
+    "cta-lead-magnet"
+  ],
+  "promptSpec": {
+    "purpose": "Drive demo bookings or consultation signups with a calm, human, photographic split layout that feels grounded and trustworthy rather than loud.",
+    "visualMood": "Editorial SaaS hospitality — generous whitespace, warm architectural photography inside crisp rounded corners, and minimal checkmark reassurance.",
+    "layoutStructure": "Single rounded-3xl card divided across a 12-column grid at lg: 7 columns of centered left-aligned copy/buttons beside 5 columns housing a full-height rounded-2xl figure with frosted caption bar.",
+    "typographyAndColor": "Balanced semibold headline, muted body copy, brand-colored checkmark icons, and semantic bg-card, bg-primary, text-primary-foreground, border-border tokens for automatic dark-mode fidelity.",
+    "motionSpec": "Static Server Component with crisp hover opacity/accent transitions and zero runtime JavaScript.",
+    "responsiveBehavior": "Stacks copy above the photo on mobile and tablet with min-h-[280px] framing; aligns side-by-side at lg with matched vertical edges.",
+    "adaptationNotes": "Swap imageSrc to reflect real workspace photography, product hardware, or studio architecture that complements the conversion offer.",
+    "customizationHooks": [
+      "Change imageSrc and imageCaption to match your team or product environment",
+      "Replace highlights list with SLA, onboarding speed, or guarantee bullets",
+      "Flip column order on alternating bands by adding lg:order-last to copy column",
+      "Clear imageCaption string to hide the frosted overlay pill"
+    ]
+  },
+  "sourceCode": "import { ArrowRight, CheckCircle2 } from \"lucide-react\";\n\nexport interface CtaSplitImageProps {\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  highlights?: string[];\n  primaryCtaLabel?: string;\n  primaryCtaHref?: string;\n  secondaryCtaLabel?: string;\n  secondaryCtaHref?: string;\n  imageSrc?: string;\n  imageAlt?: string;\n  imageCaption?: string;\n  className?: string;\n}\n\nconst DEFAULT_HIGHLIGHTS = [\n  \"Guided onboarding completed in a single afternoon\",\n  \"Dedicated solutions engineer for enterprise rollouts\",\n];\n\nexport function CtaSplitImage({\n  eyebrow = \"Schedule a Walkthrough\",\n  heading = \"Bring your design and engineering teams onto the same grid.\",\n  description = \"See how modern product groups structure shared systems, accelerate release cycles, and eliminate UI drift across every customer surface.\",\n  highlights = DEFAULT_HIGHLIGHTS,\n  primaryCtaLabel = \"Book a live session\",\n  primaryCtaHref = \"#book\",\n  secondaryCtaLabel = \"View pricing\",\n  secondaryCtaHref = \"#pricing\",\n  imageSrc = \"/media/features/feature-05.webp\",\n  imageAlt = \"Modern studio office space with warm wood paneling and indoor plants\",\n  imageCaption = \"Studio operations · Direct team onboarding\",\n  className = \"\",\n}: CtaSplitImageProps) {\n  return (\n    <section\n      aria-labelledby=\"cta-split-image-heading\"\n      className={`w-full bg-background py-16 text-foreground md:py-24 ${className}`}\n    >\n      <div className=\"mx-auto max-w-6xl px-6\">\n        <div className=\"overflow-hidden rounded-3xl border border-border bg-card\">\n          <div className=\"grid grid-cols-1 items-stretch lg:grid-cols-12\">\n            {/* Left Copy Column */}\n            <div className=\"flex flex-col justify-center p-8 sm:p-10 lg:col-span-7 lg:p-14\">\n              <p className=\"mb-3 font-mono text-xs font-medium uppercase tracking-[0.16em] text-brand\">\n                {eyebrow}\n              </p>\n              <h2\n                id=\"cta-split-image-heading\"\n                className=\"text-balance text-3xl font-semibold tracking-tight text-card-foreground sm:text-4xl\"\n              >\n                {heading}\n              </h2>\n              <p className=\"mt-4 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground\">\n                {description}\n              </p>\n\n              <ul className=\"mt-6 space-y-2.5\">\n                {highlights.map((item) => (\n                  <li\n                    key={item}\n                    className=\"flex items-center gap-2.5 text-sm text-card-foreground/90\"\n                  >\n                    <CheckCircle2 className=\"h-4 w-4 shrink-0 text-brand\" aria-hidden=\"true\" />\n                    <span>{item}</span>\n                  </li>\n                ))}\n              </ul>\n\n              <div className=\"mt-9 flex flex-col gap-3 sm:flex-row sm:items-center\">\n                <a\n                  href={primaryCtaHref}\n                  className=\"inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card\"\n                >\n                  {primaryCtaLabel}\n                  <ArrowRight className=\"h-4 w-4\" aria-hidden=\"true\" />\n                </a>\n                <a\n                  href={secondaryCtaHref}\n                  className=\"inline-flex h-11 items-center justify-center rounded-full border border-border bg-background px-6 text-sm font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n                >\n                  {secondaryCtaLabel}\n                </a>\n              </div>\n            </div>\n\n            {/* Right Image Column */}\n            <div className=\"p-4 pt-0 sm:p-6 sm:pt-0 lg:col-span-5 lg:p-6 lg:pl-0\">\n              <figure className=\"relative h-full min-h-[280px] overflow-hidden rounded-2xl border border-border bg-muted lg:min-h-full\">\n                <img\n                  src={imageSrc}\n                  alt={imageAlt}\n                  className=\"h-full w-full object-cover\"\n                />\n                {imageCaption && (\n                  <figcaption className=\"absolute inset-x-3 bottom-3 rounded-xl border border-white/15 bg-black/55 px-3.5 py-2 font-mono text-[11px] text-white backdrop-blur-md\">\n                    {imageCaption}\n                  </figcaption>\n                )}\n              </figure>\n            </div>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default CtaSplitImage;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "slug": "footer-simple",
+  "title": "Simple Horizontal Footer",
+  "exportName": "FooterSimple",
+  "description": "Clean horizontal single-band Server Component footer with geometric brand mark, inline navigation links, social icons, and MIT/copyright metadata.",
+  "category": "footers",
+  "family": "Navigation",
+  "tags": ["footer", "minimal", "single-band", "server-component", "static", "social-links"],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Kestrel\"",
+      "description": "Brand wordmark shown beside the geometric icon."
+    },
+    {
+      "name": "brandHref",
+      "type": "string",
+      "defaultValue": "\"#home\"",
+      "description": "Destination URL for the brand link."
+    },
+    {
+      "name": "links",
+      "type": "FooterSimpleLink[]",
+      "defaultValue": "5 links (Product, Docs, Changelog, Privacy, Terms)",
+      "description": "Inline navigation links centered across the footer band."
+    },
+    {
+      "name": "socials",
+      "type": "FooterSimpleSocial[]",
+      "defaultValue": "4 social icons (GitHub, X / Twitter, Website, Email)",
+      "description": "Compact icon-only social links aligned on the right."
+    },
+    {
+      "name": "copyrightText",
+      "type": "string",
+      "defaultValue": "\"© 2026 Kestrel Systems\"",
+      "description": "Copyright line displayed next to the brand mark."
+    },
+    {
+      "name": "licenseText",
+      "type": "string",
+      "defaultValue": "\"MIT Licensed\"",
+      "description": "Short license or edition note separated by a dot."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the footer element."
+    }
+  ],
+  "usageSnippet": "import { FooterSimple } from \"@/components/footer-simple\";\n\nexport default function SiteFooter() {\n  return (\n    <FooterSimple\n      brandName=\"Kestrel\"\n      copyrightText=\"© 2026 Kestrel Systems\"\n      licenseText=\"MIT Licensed\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Simple Single-Band React Footer | Tenon UI",
+    "description": "Clean horizontal single-band footer with geometric brand mark, inline navigation links, social icons, and MIT copyright line for Tailwind CSS v4.",
+    "keywords": [
+      "simple react footer",
+      "minimal tailwind footer",
+      "single row footer component",
+      "next.js server component footer",
+      "open source footer"
+    ]
+  },
+  "relatedSlugs": ["header-simple", "footer-columns", "footer-display-cta"],
+  "promptSpec": {
+    "purpose": "Close documentation sites, micro-products, open-source landing pages, and web apps with a calm, compact single-band footer that adds zero client JavaScript.",
+    "visualMood": "Quiet, balanced, crisp Swiss-inspired minimalism matching light and dark surfaces effortlessly.",
+    "layoutStructure": "Single horizontal row inside a max-w-6xl container: brand + copyright left, wrapping inline nav links center, and four square icon-button social links right.",
+    "typographyAndColor": "Rendered on bg-background with border-t border-border. Secondary text uses text-muted-foreground at text-xs/text-sm, shifting smoothly to text-foreground on hover.",
+    "motionSpec": "Static Server Component with no runtime animation libraries; relies on subtle CSS border and color hover transitions.",
+    "responsiveBehavior": "Stacks neatly into centered vertical bands on mobile below md, separating copyright and brand cleanly on sm+.",
+    "adaptationNotes": "Safe to render inside React Server Components with zero 'use client' overhead. Pair directly with HeaderSimple for a matched minimal shell.",
+    "customizationHooks": [
+      "Swap BrandMark SVG to match your product logo.",
+      "Update socials array with your repository, X, website, or support mailto URLs.",
+      "Remove licenseText if not publishing an open-source project.",
+      "Widen max-w-6xl to max-w-7xl for dashboard shells."
+    ]
+  }
+}

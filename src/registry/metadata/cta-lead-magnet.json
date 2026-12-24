@@ -1,0 +1,91 @@
+{
+  "slug": "cta-lead-magnet",
+  "title": "Playbook Lead Magnet CTA",
+  "exportName": "CtaLeadMagnet",
+  "description": "Playbook download CTA featuring a styled tilted document preview card with chapter stack alongside an email capture form with client-side validation and confirmation state.",
+  "category": "cta-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["cta", "lead-magnet", "ebook", "email-capture", "form", "validation", "interactive"],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Engineering Field Guide\"",
+      "description": "Uppercase monospace label with book icon."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Get the 2026 Design System Playbook.\"",
+      "description": "Primary offer heading."
+    },
+    {
+      "name": "guideEdition",
+      "type": "string",
+      "defaultValue": "\"Edition 03 · Free PDF\"",
+      "description": "Edition tag printed across the top of the tilted document cover."
+    },
+    {
+      "name": "guideTitle",
+      "type": "string",
+      "defaultValue": "\"Systems That Stay Quiet Under Scale\"",
+      "description": "Title rendered on the physical playbook cover mockup."
+    },
+    {
+      "name": "chapters",
+      "type": "string[]",
+      "defaultValue": "DEFAULT_CHAPTERS",
+      "description": "Table of contents rows listed inside the document preview card."
+    },
+    {
+      "name": "buttonLabel",
+      "type": "string",
+      "defaultValue": "\"Send the playbook\"",
+      "description": "Submit button text on the email capture form."
+    },
+    {
+      "name": "successTitle",
+      "type": "string",
+      "defaultValue": "\"Playbook sent to your inbox\"",
+      "description": "Confirmation heading displayed after successful submission."
+    },
+    {
+      "name": "privacyNote",
+      "type": "string",
+      "defaultValue": "\"No weekly spam. Unsubscribe anytime with one click.\"",
+      "description": "Helper text rendered beneath the input when no error is active."
+    }
+  ],
+  "usageSnippet": "import { CtaLeadMagnet } from \"@/components/cta-lead-magnet\";\n\nexport default function GuideSection() {\n  return (\n    <CtaLeadMagnet\n      guideTitle=\"Frontend Architecture Field Guide\"\n      buttonLabel=\"Get free PDF\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Playbook Lead Magnet CTA Form | Tenon UI",
+    "description": "Interactive React and Tailwind v4 lead magnet CTA with a tilted PDF document cover mockup, accessible email validation, and instant confirmation state.",
+    "keywords": ["lead magnet cta", "ebook download form", "email capture tailwind", "react playbook cta"]
+  },
+  "relatedSlugs": ["cta-countdown", "cta-split-image", "cta-aurora-beam"],
+  "promptSpec": {
+    "purpose": "Capture qualified email leads for a whitepaper, guide, checklist, or benchmark report by making the downloadable artifact feel tangible and trustworthy.",
+    "visualMood": "Print-editorial clarity — tactile layered paper stack angled slightly off-grid beside a clean minimal pill email form with zero dark-pattern urgency.",
+    "layoutStructure": "12-column rounded-3xl card. Left 7 columns contain eyebrow, heading, value proposition, and single-row email input + submit button with inline error/status feedback. Right 5 columns showcase the rotated cover card over a slightly offset shadow sheet.",
+    "typographyAndColor": "Strong display copy paired with monospace chapter entries, edition metadata, and PDF badge. Uses semantic bg-card, bg-background, bg-muted, border-border, border-destructive, and bg-brand/5 tokens.",
+    "motionSpec": "CSS interactive state transitions: cover card gently straightens from -rotate-2 to rotate-0 on hover, and form transitions cleanly between input, inline validation error, and accessible role=\"status\" confirmation state.",
+    "responsiveBehavior": "Stacks form above the tilted document card below lg with comfortable padding so the angled shadow sheet never clips horizontally.",
+    "adaptationNotes": "Wire handleSubmit to your server action or API route to trigger actual email delivery while keeping the existing client-side validation and confirmation flow.",
+    "customizationHooks": [
+      "Connect handleSubmit to an email marketing or CRM endpoint",
+      "Replace chapters array with the actual sections of your guide or report",
+      "Swap PDF badge and edition text for CSV, Notion kit, or video series",
+      "Customize successMessage to include a direct immediate download link"
+    ]
+  }
+}

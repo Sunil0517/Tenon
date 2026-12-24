@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-24  
 **Brand Name:** Tenon *(SEO display title: "Tenon UI — Free React, Next.js & Tailwind Components + AI Prompts")*  
-**Workspace:** `/Users/voldemort/Desktop/Open Source/NextDesign`  
+**Workspace:** `/Users/voldemort/Desktop/Open Source/Tenon`  
 **License:** MIT *(default call — confirm on approval)*  
 **Status:** Updated After Builder Review — Pending User Approval
 
@@ -28,7 +28,7 @@ Developers today face two fragmented workflows:
 ## 2. Goals, Non-Goals & Anti-Goals
 
 ### Goals
-- Ship a standalone Next.js App Router + Tailwind CSS v4 platform inside `/Users/voldemort/Desktop/Open Source/NextDesign` as a completely clean, independent repository.
+- Ship a standalone Next.js App Router + Tailwind CSS v4 platform inside `/Users/voldemort/Desktop/Open Source/Tenon` as a completely clean, independent repository.
 - Extract **all 227 registered variants** (150 animated, 77 static across 25 source categories), **7 WebGL/Canvas background effects**, and **4 interactive UI showcases** into clean, self-contained standalone `.tsx` components.
 - Source and bundle **brand-new, legally clean, open-license local media assets** directly inside `public/media/` (committed with the repository) — matched strictly to each component's purpose, with **zero external hotlinking** and **zero reused legacy third-party URLs**.
 - Write **100% fresh, realistic, domain-appropriate content** matching each component's exact purpose (zero reused internal demo brands, zero Lorem Ipsum).
@@ -148,7 +148,7 @@ Every extracted component at `src/registry/components/<slug>.tsx` MUST follow th
 4. **Typed Props with Fresh Realistic Defaults:** Both named and default export, every prop optional with freshly authored domain-matched sample data.
 5. **Client Directive Only When Needed:** Add `"use client"` strictly for hooks, events, Framer Motion, canvas, or WebGL.
 6. **Zero Legacy/Placeholder Leakage:** No internal demo names, no Lorem Ipsum, and **zero references to any forbidden legacy hostnames anywhere**.
-7. **Local Bundled Assets Only:** Every image/media reference points to `/media/<category>/<filename>` committed directly inside `NextDesign/public/media/`.
+7. **Local Bundled Assets Only:** Every image/media reference points to `/media/<category>/<filename>` committed directly inside `Tenon/public/media/`.
 
 ---
 
@@ -157,7 +157,7 @@ Every extracted component at `src/registry/components/<slug>.tsx` MUST follow th
 > [!IMPORTANT]
 > **Strict Clean-Room Rule:** Tenon must **never** download from, hotlink to, reference, or mention any legacy hostnames, internal product names, or reference repository names anywhere in the repository.
 
-- Curate and download/generate **fresh, legally clean, open-license media assets** (e.g., freshly sourced Unsplash/Pexels photos under permissive licenses, custom generated cohesive editorial/product visuals, and crisp inline SVGs/animated canvas posters where better suited) and commit them directly under `NextDesign/public/media/`:
+- Curate and download/generate **fresh, legally clean, open-license media assets** (e.g., freshly sourced Unsplash/Pexels photos under permissive licenses, custom generated cohesive editorial/product visuals, and crisp inline SVGs/animated canvas posters where better suited) and commit them directly under `Tenon/public/media/`:
   ```text
   public/media/
   ├── heroes/          # Product, studio, architecture, editorial scenes
@@ -189,7 +189,7 @@ Place both skill docs (`.agents/skills/tenon-*/SKILL.md`) and runnable Node/TS s
 ## 9. Architecture & Directory Structure
 
 ```text
-NextDesign/
+Tenon/
 ├── .agents/skills/                 # 5 reusable Tenon workflow skills
 ├── docs/superpowers/specs/         # This design doc
 ├── LICENSE                         # MIT license
@@ -267,7 +267,7 @@ Distinct, crisp, architectural developer aesthetic (not an Aceternity clone):
 
 | Wave | Scope | Exit Gate |
 |---|---|---|
-| **Wave 0 — Foundation, Assets & Pipeline** | Init git inside `NextDesign`, create `LICENSE` (MIT), scaffold Next.js + Tailwind v4 + Shadcn-compatible tokens, curate/bundle initial clean open-license media pack into `public/media/` + `media-credits.json`, author 5 skills + pipeline scripts (incl. strict forbidden-domain validator), build Homepage, Explorer, Detail shell, `/preview/[slug]`, Category hubs, Prompts/Saved, SEO infra. | `validate-registry`, `tsc --noEmit`, `eslint`, and `next build` pass cleanly. |
+| **Wave 0 — Foundation, Assets & Pipeline** | Init git inside `Tenon`, create `LICENSE` (MIT), scaffold Next.js + Tailwind v4 + Shadcn-compatible tokens, curate/bundle initial clean open-license media pack into `public/media/` + `media-credits.json`, author 5 skills + pipeline scripts (incl. strict forbidden-domain validator), build Homepage, Explorer, Detail shell, `/preview/[slug]`, Category hubs, Prompts/Saved, SEO infra. | `validate-registry`, `tsc --noEmit`, `eslint`, and `next build` pass cleanly. |
 | **Wave 1 — Core Flagship (65)** | 12 Heroes, 12 Features, 6 Headers, 6 Footers, 5 Bento Grids, 7 Pricing, 6 CTAs, 7 Background Effects, 4 Interactive UI = **65 components**. | Full 5-skill pass, clean fresh assets & copy, zero validator hits, passing build, Playwright desktop + mobile visual QA. |
 | **Wave 2 — Social Proof & Remaining Core (59)** | 16 Heroes, 12 Features, 13 Testimonials, 9 Stats, 9 Logo Clouds = **59 components**. | Same gate. |
 | **Wave 3 — Narrative, Media & Team (58)** | 5 Headers, 4 Footers, 20 Content, 10 Portfolios, 7 Process, 6 FAQ, 6 Team = **58 components**. | Same gate. |
@@ -282,6 +282,6 @@ Distinct, crisp, architectural developer aesthetic (not an Aceternity clone):
 - **`DynamicIcon` replacement:** Static `lucide-react` imports in all extracted components (no dynamic loader boilerplate).
 - **AI Prompt architecture:** Pre-authored component-specific prompt fields inside each `metadata/<slug>.json`, merged deterministically at runtime with customizer toggles.
 - **Video-background sections:** Lightweight local poster image + subtle CSS/SVG motion + optional user-supplied `videoSrc` prop (no huge raw `.mp4` committed to git).
-- **Git init scope:** Initialize a fresh git repository inside `/Users/voldemort/Desktop/Open Source/NextDesign` (never touch the parent home directory `.git`).
+- **Git init scope:** Initialize a fresh git repository inside `/Users/voldemort/Desktop/Open Source/Tenon` (never touch the parent home directory `.git`).
 - **Typography & accent:** `Geist` (or `Plus Jakarta Sans`) + `JetBrains Mono` with restrained signal indigo (`#3B5BDB` / `#6C8CFF`).
 - **`STATS_INTERACTIVE_CHART`:** Inspect in Wave 2 before deciding between pure SVG or adding `recharts`.

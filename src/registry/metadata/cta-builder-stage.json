@@ -1,0 +1,79 @@
+{
+  "slug": "cta-builder-stage",
+  "title": "Developer Builder Stage CTA",
+  "exportName": "CtaBuilderStage",
+  "description": "Developer-focused framed CTA stage featuring a radial dot-grid backdrop, registration corner marks, interlocking geometric joinery SVG motif, dual CTAs, and copyable quickstart command pill.",
+  "category": "cta-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["cta", "developer", "cli", "copy-command", "dot-grid", "framer-motion", "geometric"],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Developer Quickstart\"",
+      "description": "Uppercase monospace kicker above the heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Ship your first section in one command.\"",
+      "description": "Primary developer conversion heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Drop standalone TSX files straight into your repository...\"",
+      "description": "Supporting technical summary."
+    },
+    {
+      "name": "command",
+      "type": "string",
+      "defaultValue": "\"npx tenon-ui add bento-grid-default\"",
+      "description": "Shell command rendered and copied to clipboard via the quickstart pill."
+    },
+    {
+      "name": "primaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Read documentation\"",
+      "description": "Label for the solid primary button."
+    },
+    {
+      "name": "secondaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Explore components\"",
+      "description": "Label for the secondary outlined button."
+    }
+  ],
+  "usageSnippet": "import { CtaBuilderStage } from \"@/components/cta-builder-stage\";\n\nexport default function QuickstartCta() {\n  return (\n    <CtaBuilderStage\n      command=\"npm install @your-org/sdk\"\n      primaryCtaLabel=\"Read quickstart\"\n      primaryCtaHref=\"/docs\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Developer Builder Stage CTA | Tenon UI",
+    "description": "Framed developer CTA section for React and Tailwind v4 with dot-grid backdrop, animated geometric SVG joinery motif, and copyable CLI quickstart pill.",
+    "keywords": ["developer cta section", "cli command copy pill", "dot grid cta tailwind", "framer motion devtools cta"]
+  },
+  "relatedSlugs": ["cta-aurora-beam", "bento-motion-lab", "bento-two-row-three-column"],
+  "promptSpec": {
+    "purpose": "Convert engineers on developer-tool, SDK, or open-source landing pages by placing a one-click copyable CLI command right alongside docs and exploration links.",
+    "visualMood": "Precision drafting-board aesthetic — subtle radial dot grid masked smoothly toward the card border, hairline registration corners, and an interlocking geometric joinery mark rendered in signal indigo.",
+    "layoutStructure": "12-column rounded-3xl card with inline radial-gradient dot grid and corner tick marks. Left 7 columns carry kicker, headline, description, copyable command pill, and dual CTAs. Right 5 columns frame a 288px interlocking square SVG composition.",
+    "typographyAndColor": "Display sans heading balanced with crisp JetBrains Mono CLI command text. Relies strictly on semantic CSS custom properties (--foreground, --card, --brand) so the dot grid and SVG strokes remain crisp in both light and dark modes.",
+    "motionSpec": "SVG joinery rectangles draw onto the canvas with pathLength and gentle scale/rotate reveals triggered on viewport entry (once: true), wrapped in MotionConfig reducedMotion=\"user\". Copy button toggles Copy to Check state for 1.8s.",
+    "responsiveBehavior": "Stacks the copy/command block neatly above the geometric mark on mobile; command pill truncates long commands gracefully while keeping the Copy button clickable.",
+    "adaptationNotes": "Change the command prop to your real CLI install snippet and ensure the primary CTA links straight to your quickstart guide.",
+    "customizationHooks": [
+      "Replace command string with your package manager or CLI invocation",
+      "Swap SVG joinery primitives for your own minimalist geometric brand mark",
+      "Toggle dot-grid spacing or fade mask radius to adjust drafting-board texture",
+      "Add package manager tabs (npm / pnpm / bun) inside the command pill frame"
+    ]
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "slug": "hero-scroll-perspective",
+  "title": "Scroll Perspective Hero",
+  "exportName": "HeroScrollPerspective",
+  "description": "High-craft perspective tilt hero where a framed product console smoothly rotates flat from a 3D angle and scales into place on scroll.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "perspective",
+    "3d",
+    "scroll",
+    "dashboard",
+    "product",
+    "animated"
+  ],
+  "featured": true,
+  "trending": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/api-metrics.svg"
+  ],
+  "props": [
+    {
+      "name": "badge",
+      "type": "string",
+      "defaultValue": "\"Pebble Ops Console\"",
+      "description": "Icon pill displayed above the headline."
+    },
+    {
+      "name": "headline",
+      "type": "string",
+      "defaultValue": "\"Release observability that settles flat as you ship.\"",
+      "description": "Centered display heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Track live deployment health, tail latency percentiles...\"",
+      "description": "Supporting summary below the headline."
+    },
+    {
+      "name": "primaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Open sandbox\"",
+      "description": "Primary action button text."
+    },
+    {
+      "name": "primaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#sandbox\"",
+      "description": "Primary button URL."
+    },
+    {
+      "name": "secondaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Explore telemetry\"",
+      "description": "Secondary button text."
+    },
+    {
+      "name": "secondaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#telemetry\"",
+      "description": "Secondary button URL."
+    },
+    {
+      "name": "frameLabel",
+      "type": "string",
+      "defaultValue": "\"status.pebble.dev · production-us-east\"",
+      "description": "Centered status label inside the window chrome header."
+    },
+    {
+      "name": "imageSrc",
+      "type": "string",
+      "defaultValue": "\"/media/features/api-metrics.svg\"",
+      "description": "Product console graphic displayed inside the perspective frame."
+    },
+    {
+      "name": "imageAlt",
+      "type": "string",
+      "defaultValue": "\"Pebble API observability console showing p95 latency...\"",
+      "description": "Accessible alternative text for the console graphic."
+    }
+  ],
+  "usageSnippet": "import HeroScrollPerspective from \"@/registry/components/hero-scroll-perspective\";\n\nexport default function Page() {\n  return <HeroScrollPerspective badge=\"Ops Console\" frameLabel=\"app.acme.dev\" />;\n}",
+  "seo": {
+    "title": "Scroll Perspective Hero — Tenon UI",
+    "description": "High-craft React and Tailwind v4 scroll perspective hero where a framed product UI flattens smoothly from 3D tilt using Framer Motion useScroll.",
+    "keywords": [
+      "scroll perspective hero",
+      "3d tilt scroll hero",
+      "framer motion useScroll",
+      "saas hero",
+      "product showcase hero"
+    ]
+  },
+  "relatedSlugs": [
+    "hero-image-bottom",
+    "hero-gradient-default",
+    "hero-product-carousel"
+  ],
+  "promptSpec": {
+    "purpose": "Turn a static product screenshot into a tactile centerpiece by rewarding initial scrolling with a smooth 3D leveling reveal.",
+    "visualMood": "Sleek, precision-engineered, luminous, and modern with crisp window chrome and deep soft ambient shadow.",
+    "layoutStructure": "Centered header stack with icon badge, display headline, description, and dual CTAs above a 1200px perspective stage holding a max-w-5xl rounded-3xl application window.",
+    "typographyAndColor": "Clean semantic tokens across surfaces, window chrome, and live status indicator dot; top brand-tinted radial wash adds atmospheric depth.",
+    "motionSpec": "useScroll + useTransform maps scroll progress from [start start, center center] to rotateX (18deg -> 0deg), scale (0.94 -> 1), and y (24 -> 0); safely flat under prefers-reduced-motion.",
+    "responsiveBehavior": "Window chrome and inner graphic scale fluidly from mobile through wide desktop without horizontal overflow.",
+    "adaptationNotes": "Swap the static SVG plate for an interactive mini-app preview or video embed inside the rounded-b-2xl frame body.",
+    "customizationHooks": [
+      "Tune starting rotateX angle between 10deg and 24deg for subtle or dramatic depth",
+      "Swap transform offset to finish earlier or later across tall hero viewports",
+      "Replace the window chrome Live indicator with environment switcher badges",
+      "Adjust perspective CSS value (900px–1600px) to modify foreshortening strength"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useRef } from \"react\";\nimport { motion, useReducedMotion, useScroll, useTransform } from \"framer-motion\";\nimport { ArrowRight, Layers } from \"lucide-react\";\n\nexport interface HeroScrollPerspectiveProps {\n  badge?: string;\n  headline?: string;\n  description?: string;\n  primaryCtaLabel?: string;\n  primaryCtaHref?: string;\n  secondaryCtaLabel?: string;\n  secondaryCtaHref?: string;\n  frameLabel?: string;\n  imageSrc?: string;\n  imageAlt?: string;\n}\n\nexport function HeroScrollPerspective({\n  badge = \"Pebble Ops Console\",\n  headline = \"Release observability that settles flat as you ship.\",\n  description = \"Track live deployment health, tail latency percentiles, and error budgets inside a responsive command plane engineered for fast incident response.\",\n  primaryCtaLabel = \"Open sandbox\",\n  primaryCtaHref = \"#sandbox\",\n  secondaryCtaLabel = \"Explore telemetry\",\n  secondaryCtaHref = \"#telemetry\",\n  frameLabel = \"status.pebble.dev · production-us-east\",\n  imageSrc = \"/media/features/api-metrics.svg\",\n  imageAlt = \"Pebble API observability console showing p95 latency sparklines, throughput histogram, and endpoint health table\",\n}: HeroScrollPerspectiveProps) {\n  const containerRef = useRef<HTMLElement>(null);\n  const prefersReducedMotion = useReducedMotion();\n\n  const { scrollYProgress } = useScroll({\n    target: containerRef,\n    offset: [\"start start\", \"center center\"],\n  });\n\n  const rotateX = useTransform(scrollYProgress, [0, 1], [18, 0]);\n  const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);\n  const translateY = useTransform(scrollYProgress, [0, 1], [24, 0]);\n\n  return (\n    <section\n      ref={containerRef}\n      className=\"relative w-full overflow-hidden bg-background text-foreground\"\n    >\n      {/* Subtle Top Glow */}\n      <div\n        className=\"pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,color-mix(in_srgb,var(--brand)_14%,transparent),transparent_70%)]\"\n        aria-hidden=\"true\"\n      />\n\n      <div className=\"relative mx-auto max-w-6xl px-6 pb-20 pt-16 sm:px-10 sm:pb-28 sm:pt-24 lg:px-12\">\n        {/* Centered Intro */}\n        <div className=\"mx-auto max-w-3xl text-center\">\n          <div className=\"inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground\">\n            <Layers className=\"h-3.5 w-3.5 text-brand\" aria-hidden=\"true\" />\n            <span>{badge}</span>\n          </div>\n\n          <h1 className=\"mt-6 text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-foreground sm:text-5xl lg:text-6xl\">\n            {headline}\n          </h1>\n\n          <p className=\"mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg\">\n            {description}\n          </p>\n\n          <div className=\"mt-8 flex flex-wrap items-center justify-center gap-3.5\">\n            <a\n              href={primaryCtaHref}\n              className=\"group inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90\"\n            >\n              {primaryCtaLabel}\n              <ArrowRight\n                className=\"h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5\"\n                aria-hidden=\"true\"\n              />\n            </a>\n            <a\n              href={secondaryCtaHref}\n              className=\"inline-flex items-center rounded-lg border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted\"\n            >\n              {secondaryCtaLabel}\n            </a>\n          </div>\n        </div>\n\n        {/* 3D Scroll Perspective Stage */}\n        <div className=\"mt-14 sm:mt-16\" style={{ perspective: \"1200px\" }}>\n          <motion.div\n            style={\n              prefersReducedMotion\n                ? undefined\n                : {\n                    rotateX,\n                    scale,\n                    y: translateY,\n                    transformOrigin: \"center top\",\n                  }\n            }\n            className=\"mx-auto max-w-5xl rounded-3xl border border-border bg-card p-2 shadow-[0_32px_90px_-30px_rgba(15,17,21,0.28)] dark:shadow-[0_32px_90px_-30px_rgba(0,0,0,0.85)] sm:p-3\"\n          >\n            {/* Window Header */}\n            <div className=\"flex items-center justify-between rounded-t-2xl border-b border-border bg-muted/60 px-4 py-2.5\">\n              <div className=\"flex items-center gap-1.5\" aria-hidden=\"true\">\n                <span className=\"h-2.5 w-2.5 rounded-full bg-border\" />\n                <span className=\"h-2.5 w-2.5 rounded-full bg-border\" />\n                <span className=\"h-2.5 w-2.5 rounded-full bg-border\" />\n              </div>\n              <span className=\"font-mono text-[11px] text-muted-foreground\">{frameLabel}</span>\n              <span className=\"inline-flex items-center gap-1.5 font-mono text-[10px] font-medium text-brand uppercase\">\n                <span className=\"h-1.5 w-1.5 rounded-full bg-brand\" aria-hidden=\"true\" />\n                Live\n              </span>\n            </div>\n\n            {/* Product Plate */}\n            <div className=\"overflow-hidden rounded-b-2xl bg-muted/30\">\n              <img\n                src={imageSrc}\n                alt={imageAlt}\n                className=\"block h-auto w-full object-cover\"\n              />\n            </div>\n          </motion.div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default HeroScrollPerspective;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

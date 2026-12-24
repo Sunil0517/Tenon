@@ -1,0 +1,95 @@
+{
+  "slug": "pricing-two-tone",
+  "title": "Two-Tone Split Pricing",
+  "exportName": "PricingTwoTone",
+  "description": "Editorial two-tier split pairing a light, transparent Open-Source/Community card against a high-contrast inverted Pro Team card for immediate visual decision clarity.",
+  "category": "pricing-sections",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "pricing",
+    "two-tier",
+    "editorial",
+    "open-source",
+    "high-contrast",
+    "server-component"
+  ],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Two ways to run in production\"",
+      "description": "Primary left-aligned section headline."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Choose the freedom of self-hosted open source...\"",
+      "description": "Right-aligned supporting rationale note on desktop."
+    },
+    {
+      "name": "communityPlan",
+      "type": "TwoTonePlan",
+      "defaultValue": "DEFAULT_COMMUNITY",
+      "description": "Configuration for the light transparent self-hosted/free card."
+    },
+    {
+      "name": "proPlan",
+      "type": "TwoTonePlan",
+      "defaultValue": "DEFAULT_PRO",
+      "description": "Configuration for the high-contrast inverted managed/pro card."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the section element."
+    }
+  ],
+  "usageSnippet": "import { PricingTwoTone } from \"@/registry/components/pricing-two-tone\";\n\nexport default function PlansPage() {\n  return <PricingTwoTone />;\n}",
+  "seo": {
+    "title": "Two-Tone Open-Source & Pro Pricing | Tenon UI",
+    "description": "High-contrast two-tier React and Tailwind v4 pricing split pairing a light transparent Community card with an inverted Pro Team card in light and dark mode.",
+    "keywords": [
+      "two tier pricing",
+      "open source pricing",
+      "inverted pricing card",
+      "editorial pricing",
+      "tailwind v4"
+    ]
+  },
+  "relatedSlugs": [
+    "pricing-classic",
+    "pricing-premium-overlay",
+    "pricing-comparison-table"
+  ],
+  "promptSpec": {
+    "purpose": "Simplify decision-making for open-core and developer products by contrasting self-hosted free usage directly against a fully managed team tier.",
+    "visualMood": "Bold editorial restraint: generous whitespace, asymmetric header pairing, and stark positive/negative polarity between the two plan cards.",
+    "layoutStructure": "Asymmetric 12-column header (7-col headline, 5-col right-aligned summary) above a spacious two-column split of rounded-3xl cards with pinned bottom CTAs and micro-footnotes.",
+    "typographyAndColor": "The Community card remains transparent with hairline border-border; the Pro card uses bg-primary and text-primary-foreground so it naturally stays high-contrast and inverted in both light (dark card) and dark (light card) themes.",
+    "motionSpec": "Static Server Component relying on crisp polarity contrast and subtle hover opacity/background transitions on action buttons.",
+    "responsiveBehavior": "Stacks header copy and both cards vertically below lg (1024px) with comfortable touch padding; switches to a balanced two-column split on desktop.",
+    "adaptationNotes": "Great for Free vs. Pro, Self-Hosted vs. Cloud, or Personal vs. Team product offerings where a third tier would dilute focus.",
+    "customizationHooks": [
+      "Swap the transparent Community surface for bg-card if placed over a patterned background",
+      "Replace the Recommended pill icon or copy with Annual savings messaging",
+      "Wire the left CTA to GitHub docs and the right CTA to a hosted workspace trial"
+    ]
+  },
+  "sourceCode": "import React from \"react\";\nimport { ArrowUpRight, Check, Sparkles } from \"lucide-react\";\n\nexport interface TwoTonePlan {\n  name: string;\n  eyebrow: string;\n  price: string;\n  cadence: string;\n  summary: string;\n  ctaLabel: string;\n  ctaHref: string;\n  features: string[];\n  footnote?: string;\n}\n\nexport interface PricingTwoToneProps {\n  heading?: string;\n  subheading?: string;\n  communityPlan?: TwoTonePlan;\n  proPlan?: TwoTonePlan;\n  className?: string;\n}\n\nconst DEFAULT_COMMUNITY: TwoTonePlan = {\n  eyebrow: \"Open Source\",\n  name: \"Community\",\n  price: \"$0\",\n  cadence: \"MIT licensed, forever free\",\n  summary:\n    \"Self-host the complete engine on your own infrastructure with full source access, CLI tooling, and zero feature gates on core APIs.\",\n  ctaLabel: \"Read self-hosting docs\",\n  ctaHref: \"#community\",\n  features: [\n    \"Full core runtime under MIT license\",\n    \"Docker image & Helm deployment chart\",\n    \"Unlimited local projects & pipelines\",\n    \"Active community discussions & plugins\",\n    \"Export data in open JSON & CSV formats\",\n  ],\n  footnote: \"No account or telemetry required.\",\n};\n\nconst DEFAULT_PRO: TwoTonePlan = {\n  eyebrow: \"Managed Cloud\",\n  name: \"Pro Team\",\n  price: \"$32\",\n  cadence: \"per seat / month, billed annually\",\n  summary:\n    \"Let our platform handle zero-downtime upgrades, global backups, SSO, and round-the-clock incident response so your team stays focused on product.\",\n  ctaLabel: \"Start 14-day Pro trial\",\n  ctaHref: \"#pro-team\",\n  features: [\n    \"Managed multi-region clusters & failover\",\n    \"Automated hourly backups & point-in-time recovery\",\n    \"SAML SSO, role permissions & audit history\",\n    \"Zero-downtime version upgrades handled for you\",\n    \"Priority Slack channel with core engineers\",\n    \"99.95% uptime SLA with transparent status page\",\n  ],\n  footnote: \"Migrate seamlessly from self-hosted in minutes.\",\n};\n\nexport function PricingTwoTone({\n  heading = \"Two ways to run in production\",\n  subheading = \"Choose the freedom of self-hosted open source or the quiet confidence of our fully managed team cloud.\",\n  communityPlan = DEFAULT_COMMUNITY,\n  proPlan = DEFAULT_PRO,\n  className = \"\",\n}: PricingTwoToneProps) {\n  return (\n    <section\n      aria-labelledby=\"pricing-two-tone-heading\"\n      className={`w-full bg-background py-20 text-foreground sm:py-28 ${className}`}\n    >\n      <div className=\"mx-auto max-w-6xl px-4 sm:px-6 lg:px-8\">\n        <div className=\"grid grid-cols-1 items-end gap-6 lg:grid-cols-12\">\n          <div className=\"lg:col-span-7\">\n            <h2\n              id=\"pricing-two-tone-heading\"\n              className=\"text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl\"\n            >\n              {heading}\n            </h2>\n          </div>\n          <div className=\"lg:col-span-5\">\n            <p className=\"text-pretty text-base leading-relaxed text-muted-foreground lg:text-right\">\n              {subheading}\n            </p>\n          </div>\n        </div>\n\n        <div className=\"mt-12 grid grid-cols-1 gap-6 lg:mt-14 lg:grid-cols-2 lg:gap-8\">\n          {/* Light / Transparent Open-Source Card */}\n          <article className=\"flex flex-col justify-between rounded-3xl border border-border bg-transparent p-8 sm:p-10\">\n            <div>\n              <div className=\"flex items-center justify-between gap-3\">\n                <span className=\"text-xs font-semibold tracking-widest text-muted-foreground uppercase\">\n                  {communityPlan.eyebrow}\n                </span>\n                <span className=\"rounded-full border border-border px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground\">\n                  Self-hosted\n                </span>\n              </div>\n\n              <h3 className=\"mt-5 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl\">\n                {communityPlan.name}\n              </h3>\n\n              <div className=\"mt-5 flex items-baseline gap-2.5\">\n                <span className=\"text-5xl font-semibold tracking-tight text-foreground tabular-nums\">\n                  {communityPlan.price}\n                </span>\n                <span className=\"text-sm text-muted-foreground\">\n                  {communityPlan.cadence}\n                </span>\n              </div>\n\n              <p className=\"mt-5 text-sm leading-relaxed text-muted-foreground sm:text-base\">\n                {communityPlan.summary}\n              </p>\n\n              <div className=\"my-8 border-t border-border\" />\n\n              <ul className=\"space-y-3.5 text-sm text-foreground\">\n                {communityPlan.features.map((feature) => (\n                  <li key={feature} className=\"flex items-start gap-3\">\n                    <span className=\"mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border bg-muted text-foreground\">\n                      <Check className=\"h-3 w-3\" strokeWidth={2.5} aria-hidden=\"true\" />\n                    </span>\n                    <span className=\"leading-snug\">{feature}</span>\n                  </li>\n                ))}\n              </ul>\n            </div>\n\n            <div className=\"mt-10\">\n              <a\n                href={communityPlan.ctaHref}\n                className=\"inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-card px-5 py-3 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n              >\n                <span>{communityPlan.ctaLabel}</span>\n                <ArrowUpRight className=\"h-4 w-4\" aria-hidden=\"true\" />\n              </a>\n              {communityPlan.footnote ? (\n                <p className=\"mt-3 text-center text-xs text-muted-foreground\">\n                  {communityPlan.footnote}\n                </p>\n              ) : null}\n            </div>\n          </article>\n\n          {/* High-Contrast Inverted Pro Team Card */}\n          <article className=\"flex flex-col justify-between rounded-3xl border border-primary bg-primary p-8 text-primary-foreground shadow-xl sm:p-10\">\n            <div>\n              <div className=\"flex items-center justify-between gap-3\">\n                <span className=\"text-xs font-semibold tracking-widest text-primary-foreground/75 uppercase\">\n                  {proPlan.eyebrow}\n                </span>\n                <span className=\"inline-flex items-center gap-1.5 rounded-full bg-primary-foreground/15 px-3 py-0.5 text-[11px] font-medium text-primary-foreground\">\n                  <Sparkles className=\"h-3 w-3\" aria-hidden=\"true\" />\n                  Recommended\n                </span>\n              </div>\n\n              <h3 className=\"mt-5 text-2xl font-semibold tracking-tight text-primary-foreground sm:text-3xl\">\n                {proPlan.name}\n              </h3>\n\n              <div className=\"mt-5 flex items-baseline gap-2.5\">\n                <span className=\"text-5xl font-semibold tracking-tight text-primary-foreground tabular-nums\">\n                  {proPlan.price}\n                </span>\n                <span className=\"text-sm text-primary-foreground/75\">\n                  {proPlan.cadence}\n                </span>\n              </div>\n\n              <p className=\"mt-5 text-sm leading-relaxed text-primary-foreground/80 sm:text-base\">\n                {proPlan.summary}\n              </p>\n\n              <div className=\"my-8 border-t border-primary-foreground/15\" />\n\n              <ul className=\"space-y-3.5 text-sm text-primary-foreground\">\n                {proPlan.features.map((feature) => (\n                  <li key={feature} className=\"flex items-start gap-3\">\n                    <span className=\"mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary-foreground/15 text-primary-foreground\">\n                      <Check className=\"h-3 w-3\" strokeWidth={2.5} aria-hidden=\"true\" />\n                    </span>\n                    <span className=\"leading-snug\">{feature}</span>\n                  </li>\n                ))}\n              </ul>\n            </div>\n\n            <div className=\"mt-10\">\n              <a\n                href={proPlan.ctaHref}\n                className=\"inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary-foreground px-5 py-3 text-sm font-semibold text-primary transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary\"\n              >\n                <span>{proPlan.ctaLabel}</span>\n                <ArrowUpRight className=\"h-4 w-4\" aria-hidden=\"true\" />\n              </a>\n              {proPlan.footnote ? (\n                <p className=\"mt-3 text-center text-xs text-primary-foreground/70\">\n                  {proPlan.footnote}\n                </p>\n              ) : null}\n            </div>\n          </article>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default PricingTwoTone;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

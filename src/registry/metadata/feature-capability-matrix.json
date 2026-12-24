@@ -1,0 +1,100 @@
+{
+  "slug": "feature-capability-matrix",
+  "title": "Structured Capability Matrix",
+  "exportName": "FeatureCapabilityMatrix",
+  "description": "Grouped platform capability comparison matrix across three tiers with checkmarks, badge pills, sticky first column, and horizontal scroll.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "matrix",
+    "comparison",
+    "table",
+    "tiers",
+    "server-component",
+    "enterprise",
+    "checklist"
+  ],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Capability Matrix\"",
+      "description": "Tracked uppercase label positioned above the heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Compare every platform pillar side by side\"",
+      "description": "Primary section heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"A transparent breakdown of runtime capacity, governance controls...\"",
+      "description": "Brief summary introducing the comparison table."
+    },
+    {
+      "name": "tiers",
+      "type": "[MatrixTier, MatrixTier, MatrixTier]",
+      "defaultValue": "Starter, Growth (Popular), Enterprise",
+      "description": "Tuple of three column tier definitions with optional badge and highlight flag."
+    },
+    {
+      "name": "groups",
+      "type": "MatrixGroup[]",
+      "defaultValue": "3 platform pillar groups (12 rows)",
+      "description": "Grouped capability rows containing feature labels, descriptions, and per-tier boolean or string values."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the section."
+    }
+  ],
+  "usageSnippet": "import { FeatureCapabilityMatrix } from \"@/components/feature-capability-matrix\";\n\nexport default function ComparisonSection() {\n  return (\n    <FeatureCapabilityMatrix\n      eyebrow=\"Specifications\"\n      title=\"Clear limits at every stage of growth\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Structured Capability Matrix Table | Tenon UI",
+    "description": "Accessible React and Tailwind v4 capability matrix grouped by platform pillar with sticky labels, tier badges, check icons, and horizontal scroll.",
+    "keywords": [
+      "capability matrix react",
+      "feature comparison table tailwind",
+      "grouped specification table",
+      "tier comparison matrix",
+      "nextjs server component table"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-trust-cards",
+    "feature-before-after-split-cards",
+    "feature-centered-grid",
+    "feature-split-default"
+  ],
+  "promptSpec": {
+    "purpose": "Deliver exact, scannable specification parity across three product tiers or deployment modes using semantic HTML tables.",
+    "visualMood": "High-signal engineering datasheet—clean row rhythm, quiet muted group headers, crisp icon states, and a subtly tinted recommended column.",
+    "layoutStructure": "Left-aligned intro above a rounded-2xl bordered table wrapper with overflow-x-auto and min-w-[680px]. The capability name column stays sticky left while users scroll horizontally on phones.",
+    "typographyAndColor": "Highlighted tier column uses subtle brand/[0.04] wash and a solid brand pill badge. Monospace uppercase group headers separate pillars clearly in both light and dark modes.",
+    "motionSpec": "Static Server Component with subtle CSS row hover highlighting (hover:bg-accent/40) and zero client-side JavaScript.",
+    "responsiveBehavior": "Scrolls horizontally inside its rounded card container on viewports under 680px while pinning the capability label column to keep row context legible.",
+    "adaptationNotes": "Use scope='col', scope='colgroup', and scope='row' as provided for strong screen-reader table announcements. Keep boolean and short string values concise to preserve column symmetry.",
+    "customizationHooks": [
+      "Pass custom groups and rows directly from your CMS or pricing config.",
+      "Toggle highlighted on any MatrixTier entry to shift the tinted column.",
+      "Swap boolean icons in CellRenderer for partial/add-on badges if needed.",
+      "Update min-w-[680px] when extending to 4 comparison columns."
+    ]
+  }
+}

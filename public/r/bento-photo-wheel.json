@@ -1,0 +1,110 @@
+{
+  "slug": "bento-photo-wheel",
+  "title": "Editorial Photo Wheel Bento",
+  "exportName": "BentoPhotoWheel",
+  "description": "Visual storytelling bento pairing editorial copy and studio notes with an interactive AnimatePresence photo deck, prev/next controls, keyboard navigation, and clickable thumbnail rail.",
+  "category": "bento-grids",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "bento",
+    "gallery",
+    "photo-deck",
+    "animate-presence",
+    "framer-motion",
+    "editorial",
+    "interactive"
+  ],
+  "featured": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/heroes/hero-studio-monolith.jpg",
+    "/media/portfolios/portfolio-01.webp",
+    "/media/portfolios/portfolio-04.webp",
+    "/media/portfolios/portfolio-05.webp",
+    "/media/portfolios/portfolio-06.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Visual Archive\"",
+      "description": "Monospace kicker displayed above the section heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Objects shaped by light, weight, and restraint.\"",
+      "description": "Editorial section headline."
+    },
+    {
+      "name": "editorialTitle",
+      "type": "string",
+      "defaultValue": "\"Editorial Sequencing\"",
+      "description": "Label displayed above the live caption inside the right-hand card."
+    },
+    {
+      "name": "editorialBody",
+      "type": "string",
+      "defaultValue": "\"Step through five studio plates paired with tactile notes...\"",
+      "description": "Persistent explanatory note below the animated slide caption."
+    },
+    {
+      "name": "studioNotes",
+      "type": "{ label: string; value: string }[]",
+      "defaultValue": "DEFAULT_NOTES",
+      "description": "Key-value specification list anchored in the lower right muted tile."
+    },
+    {
+      "name": "slides",
+      "type": "PhotoWheelSlide[]",
+      "defaultValue": "DEFAULT_SLIDES",
+      "description": "Ordered deck of local studio images with titles, categories, and captions."
+    }
+  ],
+  "usageSnippet": "import { BentoPhotoWheel } from \"@/components/bento-photo-wheel\";\n\nexport default function StudioArchive() {\n  return <BentoPhotoWheel eyebrow=\"Selected Works\" />;\n}",
+  "seo": {
+    "title": "Interactive Photo Wheel Bento Grid | Tenon UI",
+    "description": "Editorial React bento grid with an interactive Framer Motion photo deck, smooth AnimatePresence transitions, keyboard controls, and thumbnail rail.",
+    "keywords": [
+      "photo wheel bento",
+      "editorial image deck",
+      "framer motion gallery",
+      "interactive portfolio bento"
+    ]
+  },
+  "relatedSlugs": [
+    "bento-motion-lab",
+    "bento-grid-default",
+    "cta-image-tiles"
+  ],
+  "promptSpec": {
+    "purpose": "Showcase curated photography, architecture, or industrial design studies inside an interactive editorial deck paired with contextual captions and project metadata.",
+    "visualMood": "Warm gallery monograph restraint — generous whitespace, clean photographic framing, subtle dark bottom gradient for legible overlay titles, and crisp hairline thumbnail selection.",
+    "layoutStructure": "12-column grid beneath a split heading + prev/next control bar. Primary AnimatePresence photo stage spans 8 columns on desktop beside a 4-column stack containing the animated caption tile and studio spec sheet. A 5-column thumbnail selector rail runs full width underneath.",
+    "typographyAndColor": "Balanced display headline with monospace plate counters (01 / 05) and tabular indices. Surfaces rely on bg-background, bg-card, bg-muted, border-border, and brand ring highlights for active thumbnail state.",
+    "motionSpec": "Directional AnimatePresence mode=\"wait\" slide-and-fade transitions (0.42s custom cubic bezier) synchronized across both the main photograph and the adjacent caption card. Respects reducedMotion=\"user\".",
+    "responsiveBehavior": "Stacks photo stage, caption/metadata cards, and compact 5-across thumbnail strip cleanly on mobile while preserving keyboard ArrowLeft/ArrowRight navigation when the deck container has focus.",
+    "adaptationNotes": "Use consistently cropped landscape studio imagery (4:3 or 16:11) so object-cover preserves subjects across slide changes.",
+    "customizationHooks": [
+      "Pass custom slides array with case study imagery and metadata",
+      "Replace studioNotes with client, year, deliverables, or location attributes",
+      "Adjust transition easing or switch AnimatePresence to crossfade-only",
+      "Wire external URL hash state to deep-link individual plates"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useState, type KeyboardEvent } from \"react\";\nimport { AnimatePresence, motion, MotionConfig } from \"framer-motion\";\nimport { ArrowLeft, ArrowRight, Camera } from \"lucide-react\";\n\nexport interface PhotoWheelSlide {\n  src: string;\n  alt: string;\n  title: string;\n  category: string;\n  caption: string;\n}\n\nexport interface BentoPhotoWheelProps {\n  eyebrow?: string;\n  heading?: string;\n  editorialTitle?: string;\n  editorialBody?: string;\n  studioNotes?: Array<{ label: string; value: string }>;\n  slides?: PhotoWheelSlide[];\n  className?: string;\n}\n\nconst DEFAULT_SLIDES: PhotoWheelSlide[] = [\n  {\n    src: \"/media/heroes/hero-studio-monolith.jpg\",\n    alt: \"Matte anodized dark aluminum monoliths on pale limestone under soft natural studio lighting\",\n    title: \"Monolith Study 01\",\n    category: \"Material\",\n    caption: \"Bead-blasted aluminum forms positioned across honed limestone under diffuse daylight.\",\n  },\n  {\n    src: \"/media/portfolios/portfolio-01.webp\",\n    alt: \"Turned-on warm pendant lamp against a calm studio backdrop\",\n    title: \"Pendant Illumination\",\n    category: \"Lighting\",\n    caption: \"Warm diffused glow calibrated to soften architectural shadow edges in evening rooms.\",\n  },\n  {\n    src: \"/media/portfolios/portfolio-04.webp\",\n    alt: \"Row of matte white ceramic vases aligned along a studio counter\",\n    title: \"Vessel Series\",\n    category: \"Ceramics\",\n    caption: \"Slip-cast porcelain studies exploring proportion, rhythm, and quiet matte glazes.\",\n  },\n  {\n    src: \"/media/portfolios/portfolio-05.webp\",\n    alt: \"Minimal white room featuring a sculptural vase and floor object\",\n    title: \"Gallery Quiet\",\n    category: \"Spatial\",\n    caption: \"Negative space treated as a structural material between low-contrast studio pieces.\",\n  },\n  {\n    src: \"/media/portfolios/portfolio-06.webp\",\n    alt: \"White ceramic object with subtle surface relief design\",\n    title: \"Relief Surface\",\n    category: \"Detail\",\n    caption: \"Hand-scored geometric grooves catching directional raking light at mid-morning.\",\n  },\n];\n\nconst DEFAULT_NOTES = [\n  { label: \"Location\", value: \"Copenhagen / Kyoto\" },\n  { label: \"Medium\", value: \"Stone, ceramic, anodized metal\" },\n  { label: \"Archive\", value: \"2024–2026 Editions\" },\n];\n\nexport function BentoPhotoWheel({\n  eyebrow = \"Visual Archive\",\n  heading = \"Objects shaped by light, weight, and restraint.\",\n  editorialTitle = \"Editorial Sequencing\",\n  editorialBody = \"Step through five studio plates paired with tactile notes. Use the wheel controls, thumbnail rail, or arrow keys to move across studies.\",\n  studioNotes = DEFAULT_NOTES,\n  slides = DEFAULT_SLIDES,\n  className = \"\",\n}: BentoPhotoWheelProps) {\n  const [state, setState] = useState({ index: 0, direction: 1 });\n  const total = slides.length;\n  const activeSlide = slides[state.index] ?? slides[0];\n\n  const goTo = (nextIndex: number) => {\n    const normalized = (nextIndex + total) % total;\n    const dir = normalized === state.index ? 0 : normalized > state.index ? 1 : -1;\n    setState({ index: normalized, direction: dir === 0 ? 1 : dir });\n  };\n\n  const step = (delta: number) => {\n    setState((prev) => ({\n      index: (prev.index + delta + total) % total,\n      direction: delta >= 0 ? 1 : -1,\n    }));\n  };\n\n  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {\n    if (event.key === \"ArrowRight\") {\n      event.preventDefault();\n      step(1);\n    } else if (event.key === \"ArrowLeft\") {\n      event.preventDefault();\n      step(-1);\n    }\n  };\n\n  return (\n    <MotionConfig reducedMotion=\"user\">\n      <section\n        aria-labelledby=\"bento-photo-wheel-heading\"\n        className={`w-full bg-background py-16 text-foreground md:py-24 ${className}`}\n      >\n        <div className=\"mx-auto max-w-6xl px-6\">\n          <div className=\"mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between\">\n            <div className=\"max-w-2xl\">\n              <p className=\"mb-3 font-mono text-xs font-medium uppercase tracking-[0.16em] text-brand\">\n                {eyebrow}\n              </p>\n              <h2\n                id=\"bento-photo-wheel-heading\"\n                className=\"text-balance text-3xl font-semibold tracking-tight text-foreground md:text-4xl\"\n              >\n                {heading}\n              </h2>\n            </div>\n\n            <div className=\"flex items-center gap-2\">\n              <button\n                type=\"button\"\n                aria-label=\"Previous plate\"\n                onClick={() => step(-1)}\n                className=\"inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n              >\n                <ArrowLeft className=\"h-4 w-4\" aria-hidden=\"true\" />\n              </button>\n              <span className=\"min-w-14 text-center font-mono text-xs tabular-nums text-muted-foreground\">\n                {String(state.index + 1).padStart(2, \"0\")} / {String(total).padStart(2, \"0\")}\n              </span>\n              <button\n                type=\"button\"\n                aria-label=\"Next plate\"\n                onClick={() => step(1)}\n                className=\"inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n              >\n                <ArrowRight className=\"h-4 w-4\" aria-hidden=\"true\" />\n              </button>\n            </div>\n          </div>\n\n          <div\n            tabIndex={0}\n            onKeyDown={handleKeyDown}\n            aria-label=\"Interactive studio photo deck\"\n            className=\"grid grid-cols-1 gap-5 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background lg:grid-cols-12\"\n          >\n            {/* Primary Animated Photo Deck */}\n            <article className=\"relative overflow-hidden rounded-2xl border border-border bg-muted lg:col-span-8\">\n              <div className=\"relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/11]\">\n                <AnimatePresence mode=\"wait\" initial={false} custom={state.direction}>\n                  <motion.div\n                    key={activeSlide.src}\n                    custom={state.direction}\n                    initial={{ opacity: 0, x: state.direction > 0 ? 36 : -36, scale: 1.02 }}\n                    animate={{ opacity: 1, x: 0, scale: 1 }}\n                    exit={{ opacity: 0, x: state.direction > 0 ? -36 : 36, scale: 0.99 }}\n                    transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}\n                    className=\"absolute inset-0\"\n                  >\n                    <img\n                      src={activeSlide.src}\n                      alt={activeSlide.alt}\n                      className=\"h-full w-full object-cover\"\n                    />\n                  </motion.div>\n                </AnimatePresence>\n\n                <div className=\"pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/70 via-black/25 to-transparent\" />\n\n                <div className=\"absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white sm:p-6\">\n                  <div>\n                    <span className=\"inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] backdrop-blur-sm\">\n                      <Camera className=\"h-3 w-3\" aria-hidden=\"true\" />\n                      {activeSlide.category}\n                    </span>\n                    <h3 className=\"mt-2 text-xl font-semibold tracking-tight sm:text-2xl\">\n                      {activeSlide.title}\n                    </h3>\n                  </div>\n                  <span className=\"hidden font-mono text-xs tabular-nums text-white/80 sm:inline\">\n                    Plate {String(state.index + 1).padStart(2, \"0\")}\n                  </span>\n                </div>\n              </div>\n            </article>\n\n            {/* Right Editorial & Caption Stack */}\n            <div className=\"flex flex-col gap-5 lg:col-span-4\">\n              <article className=\"flex flex-1 flex-col justify-between rounded-2xl border border-border bg-card p-6\">\n                <div>\n                  <span className=\"font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground\">\n                    {editorialTitle}\n                  </span>\n                  <AnimatePresence mode=\"wait\">\n                    <motion.p\n                      key={activeSlide.caption}\n                      initial={{ opacity: 0, y: 8 }}\n                      animate={{ opacity: 1, y: 0 }}\n                      exit={{ opacity: 0, y: -8 }}\n                      transition={{ duration: 0.25 }}\n                      className=\"mt-3 text-base font-medium leading-relaxed text-card-foreground\"\n                    >\n                      {activeSlide.caption}\n                    </motion.p>\n                  </AnimatePresence>\n                </div>\n\n                <p className=\"mt-5 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground\">\n                  {editorialBody}\n                </p>\n              </article>\n\n              <article className=\"rounded-2xl border border-border bg-muted/40 p-6\">\n                <dl className=\"space-y-3\">\n                  {studioNotes.map((note) => (\n                    <div\n                      key={note.label}\n                      className=\"flex items-baseline justify-between gap-4 border-b border-border/70 pb-2.5 last:border-b-0 last:pb-0\"\n                    >\n                      <dt className=\"font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground\">\n                        {note.label}\n                      </dt>\n                      <dd className=\"text-right text-xs font-medium text-foreground\">\n                        {note.value}\n                      </dd>\n                    </div>\n                  ))}\n                </dl>\n              </article>\n            </div>\n\n            {/* Thumbnail Wheel Selector Rail */}\n            <div className=\"grid grid-cols-5 gap-3 lg:col-span-12\">\n              {slides.map((slide, idx) => {\n                const isActive = idx === state.index;\n                return (\n                  <button\n                    key={slide.src}\n                    type=\"button\"\n                    aria-label={`View ${slide.title}`}\n                    aria-current={isActive ? \"true\" : undefined}\n                    onClick={() => goTo(idx)}\n                    className={`group relative overflow-hidden rounded-xl border text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${\n                      isActive\n                        ? \"border-brand ring-1 ring-brand/40\"\n                        : \"border-border opacity-75 hover:opacity-100\"\n                    }`}\n                  >\n                    <div className=\"aspect-[16/10] w-full overflow-hidden bg-muted\">\n                      <img\n                        src={slide.src}\n                        alt=\"\"\n                        className=\"h-full w-full object-cover transition-transform duration-300 group-hover:scale-105\"\n                      />\n                    </div>\n                    <div className=\"hidden items-center justify-between gap-2 bg-card px-3 py-2 sm:flex\">\n                      <span className=\"truncate text-xs font-medium text-card-foreground\">\n                        {slide.title}\n                      </span>\n                      <span\n                        className={`font-mono text-[10px] tabular-nums ${\n                          isActive ? \"text-brand\" : \"text-muted-foreground\"\n                        }`}\n                      >\n                        {String(idx + 1).padStart(2, \"0\")}\n                      </span>\n                    </div>\n                  </button>\n                );\n              })}\n            </div>\n          </div>\n        </div>\n      </section>\n    </MotionConfig>\n  );\n}\n\nexport default BentoPhotoWheel;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

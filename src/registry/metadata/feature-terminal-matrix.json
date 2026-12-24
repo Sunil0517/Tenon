@@ -1,0 +1,101 @@
+{
+  "slug": "feature-terminal-matrix",
+  "title": "Interactive Developer Terminal",
+  "exportName": "FeatureTerminalMatrix",
+  "description": "Developer-focused feature section pairing highlight cards with a tabbed CLI/SDK terminal, copy-to-clipboard button, and output console.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "developer",
+    "terminal",
+    "cli",
+    "sdk",
+    "copy-code",
+    "interactive",
+    "framer-motion"
+  ],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Developer Ergonomics\"",
+      "description": "Tracked uppercase label shown above the heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Script every release cleanly from terminal or code\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Drop into the CLI, typed SDK, or declarative config...\"",
+      "description": "Short introductory copy for the developer section."
+    },
+    {
+      "name": "tabs",
+      "type": "TerminalTabItem[]",
+      "defaultValue": "4 tabs (CLI Deploy, TypeScript SDK, REST Webhook, Declarative Spec)",
+      "description": "Interactive terminal tab definitions including command, optional output, filename, language, and icon key."
+    },
+    {
+      "name": "highlights",
+      "type": "TerminalHighlightItem[]",
+      "defaultValue": "4 developer highlight cards",
+      "description": "Concise technical advantages stacked beside the terminal frame."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the section."
+    }
+  ],
+  "usageSnippet": "import { FeatureTerminalMatrix } from \"@/components/feature-terminal-matrix\";\n\nexport default function DeveloperSection() {\n  return (\n    <FeatureTerminalMatrix\n      eyebrow=\"API & CLI\"\n      title=\"Built for engineers who live in the terminal\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Interactive Developer Terminal | Tenon UI",
+    "description": "Developer-centric React and Tailwind v4 feature section with tabbed CLI/SDK terminal, copy-to-clipboard button, simulated output, and Framer Motion tab pills.",
+    "keywords": [
+      "developer terminal component",
+      "cli tab switcher react",
+      "copy command button tailwind",
+      "sdk code preview section",
+      "devtools feature section"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-glow-card-grid",
+    "feature-trust-cards",
+    "feature-capability-rail",
+    "feature-hover-reveal-bento"
+  ],
+  "promptSpec": {
+    "purpose": "Demonstrate developer ergonomics immediately with runnable, copyable CLI, SDK, REST, and declarative config snippets alongside crisp value highlights.",
+    "visualMood": "Focused dark console framed against light or dark semantic canvases—high contrast zinc-950 terminal shell paired with calm emerald output feedback.",
+    "layoutStructure": "12-column split placing heading and 4 stacked highlight cards on the left (lg:col-span-5) beside the tabbed interactive terminal window on the right (lg:col-span-7).",
+    "typographyAndColor": "Terminal uses explicit zinc-950/zinc-900 surface tokens so monospace code stays equally legible in both light and dark modes. Emerald check and output text signal successful runs cleanly.",
+    "motionSpec": "Shared layoutId pill slides smoothly behind active tabs while AnimatePresence mode='wait' swaps command and output panes. Honors useReducedMotion.",
+    "responsiveBehavior": "Stacks highlights cleanly (2 columns on sm) above the full-width terminal on viewports under 1024px. Long command lines scroll horizontally inside <pre>.",
+    "adaptationNotes": "Replace placeholder URLs and package names with your real CLI binary, SDK import path, and API endpoints. Clipboard API failures are caught silently.",
+    "customizationHooks": [
+      "Pass custom tabs with CLI, cURL, Python, Go, or Terraform snippets.",
+      "Omit output on any tab to display a pure code card without a console divider.",
+      "Swap highlight card Zap icons for distinct per-item icons if desired.",
+      "Flip columns with lg:order-2 to anchor the terminal on the left."
+    ]
+  }
+}

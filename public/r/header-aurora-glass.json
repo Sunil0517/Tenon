@@ -1,0 +1,134 @@
+{
+  "slug": "header-aurora-glass",
+  "title": "Aurora Glass Header",
+  "exportName": "HeaderAuroraGlass",
+  "description": "Frosted glass navigation header featuring an ultra-subtle animated top-edge brand shimmer gradient, two-column icon dropdown preview panel, and polished mobile menu.",
+  "category": "navigation-headers",
+  "family": "Navigation",
+  "tags": [
+    "glassmorphism",
+    "aurora",
+    "dropdown",
+    "shimmer",
+    "framer-motion",
+    "header"
+  ],
+  "featured": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Cairn\"",
+      "description": "Product name displayed next to the geometric prism emblem."
+    },
+    {
+      "name": "brandHref",
+      "type": "string",
+      "defaultValue": "\"#home\"",
+      "description": "Target URL for the brand link."
+    },
+    {
+      "name": "dropdownLabel",
+      "type": "string",
+      "defaultValue": "\"Platform\"",
+      "description": "Label for the expandable dropdown trigger button."
+    },
+    {
+      "name": "dropdownItems",
+      "type": "AuroraDropdownItem[]",
+      "defaultValue": "4 platform feature items with icons and descriptions",
+      "description": "Two-column grid of feature links rendered inside the animated dropdown panel."
+    },
+    {
+      "name": "links",
+      "type": "HeaderAuroraGlassLink[]",
+      "defaultValue": "3 links (Enterprise, Pricing, Docs)",
+      "description": "Direct navigation links rendered beside the dropdown trigger."
+    },
+    {
+      "name": "loginLabel",
+      "type": "string",
+      "defaultValue": "\"Log in\"",
+      "description": "Label for the secondary authentication link."
+    },
+    {
+      "name": "loginHref",
+      "type": "string",
+      "defaultValue": "\"#login\"",
+      "description": "Href for the secondary authentication link."
+    },
+    {
+      "name": "ctaLabel",
+      "type": "string",
+      "defaultValue": "\"Book demo\"",
+      "description": "Label for the primary action button."
+    },
+    {
+      "name": "ctaHref",
+      "type": "string",
+      "defaultValue": "\"#demo\"",
+      "description": "Href for the primary action button."
+    },
+    {
+      "name": "sticky",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Pins the glass header to the top edge on scroll."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the root header."
+    }
+  ],
+  "usageSnippet": "import { HeaderAuroraGlass } from \"@/components/header-aurora-glass\";\n\nexport default function TopNav() {\n  return (\n    <HeaderAuroraGlass\n      brandName=\"Cairn\"\n      dropdownLabel=\"Platform\"\n      ctaLabel=\"Book demo\"\n      ctaHref=\"/demo\"\n      sticky\n    />\n  );\n}",
+  "seo": {
+    "title": "Aurora Glass Header with Dropdown Menu | Tenon UI",
+    "description": "Frosted glass header featuring an animated top-edge brand shimmer gradient, two-column dropdown preview panel, and smooth mobile navigation menu.",
+    "keywords": [
+      "aurora glass header",
+      "frosted glass navbar react",
+      "animated dropdown header",
+      "tailwind v4 shimmer navbar",
+      "framer motion header dropdown"
+    ]
+  },
+  "relatedSlugs": [
+    "header-spotlight-mega",
+    "header-capsule",
+    "footer-display-cta"
+  ],
+  "promptSpec": {
+    "purpose": "Present modern cloud, observability, or AI platforms with an atmospheric yet restrained frosted header and a scannable product dropdown menu.",
+    "visualMood": "Refined nocturnal-friendly frosted glass with a whisper-thin animated brand light beam along the top edge.",
+    "layoutStructure": "Full-width 64px bar with brand and left-aligned nav cluster (dropdown button + direct links) separated from right-aligned Log in and Book demo CTAs. Dropdown opens a 30rem rounded-2xl two-column popover card.",
+    "typographyAndColor": "Surface uses bg-card/70 with backdrop-blur-xl and border-b border-border/80. Icons inside the dropdown sit in crisp bordered squares accented with text-brand.",
+    "motionSpec": "Continuous 10-second gentle horizontal sweep on the 1px top-edge brand gradient shimmer, paired with 180ms AnimatePresence popover scaling and smooth mobile height collapse.",
+    "responsiveBehavior": "Desktop shows inline dropdown popover; mobile collapses the dropdown items under an uppercase section label above direct links and a two-column CTA button grid.",
+    "adaptationNotes": "Closes automatically on outside click and Escape key. Use previewHeight md or taller when embedding in isolated component galleries so the open dropdown has breathing room.",
+    "customizationHooks": [
+      "Adjust the shimmer speed or swap via-brand/70 for a multi-stop gradient.",
+      "Extend DropdownIcon switch to support additional lucide-react icons.",
+      "Convert dropdown open state to hover+click if desktop users prefer hover menus.",
+      "Add a subtle bottom divider inside the popover for a quick footer link row."
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport React, { useEffect, useId, useRef, useState } from \"react\";\nimport { AnimatePresence, motion } from \"framer-motion\";\nimport {\n  Activity,\n  ChevronDown,\n  Layers,\n  Menu,\n  ShieldCheck,\n  Sparkles,\n  X,\n} from \"lucide-react\";\n\nexport interface AuroraDropdownItem {\n  title: string;\n  description: string;\n  href: string;\n  iconKey?: \"activity\" | \"layers\" | \"shield\" | \"sparkles\";\n}\n\nexport interface HeaderAuroraGlassLink {\n  label: string;\n  href: string;\n}\n\nexport interface HeaderAuroraGlassProps {\n  brandName?: string;\n  brandHref?: string;\n  dropdownLabel?: string;\n  dropdownItems?: AuroraDropdownItem[];\n  links?: HeaderAuroraGlassLink[];\n  loginLabel?: string;\n  loginHref?: string;\n  ctaLabel?: string;\n  ctaHref?: string;\n  sticky?: boolean;\n  className?: string;\n}\n\nconst DEFAULT_DROPDOWN: AuroraDropdownItem[] = [\n  {\n    title: \"Live Tracing\",\n    description: \"Follow latency across services in real time.\",\n    href: \"#tracing\",\n    iconKey: \"activity\",\n  },\n  {\n    title: \"Incident Timeline\",\n    description: \"Correlate deploys, alerts, and root causes.\",\n    href: \"#incidents\",\n    iconKey: \"layers\",\n  },\n  {\n    title: \"SLO Guardrails\",\n    description: \"Catch error-budget burn before users notice.\",\n    href: \"#slos\",\n    iconKey: \"shield\",\n  },\n  {\n    title: \"AI Summaries\",\n    description: \"Draft crisp postmortems from raw telemetry.\",\n    href: \"#summaries\",\n    iconKey: \"sparkles\",\n  },\n];\n\nconst DEFAULT_LINKS: HeaderAuroraGlassLink[] = [\n  { label: \"Enterprise\", href: \"#enterprise\" },\n  { label: \"Pricing\", href: \"#pricing\" },\n  { label: \"Docs\", href: \"#docs\" },\n];\n\nfunction DropdownIcon({ kind }: { kind?: AuroraDropdownItem[\"iconKey\"] }) {\n  switch (kind) {\n    case \"layers\":\n      return <Layers className=\"h-4 w-4 text-brand\" aria-hidden=\"true\" />;\n    case \"shield\":\n      return <ShieldCheck className=\"h-4 w-4 text-brand\" aria-hidden=\"true\" />;\n    case \"sparkles\":\n      return <Sparkles className=\"h-4 w-4 text-brand\" aria-hidden=\"true\" />;\n    case \"activity\":\n    default:\n      return <Activity className=\"h-4 w-4 text-brand\" aria-hidden=\"true\" />;\n  }\n}\n\nfunction BrandMark() {\n  return (\n    <svg\n      width=\"20\"\n      height=\"20\"\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      aria-hidden=\"true\"\n      className=\"shrink-0\"\n    >\n      <path\n        d=\"M12 3L20.5 19.5H3.5L12 3Z\"\n        className=\"stroke-foreground\"\n        strokeWidth=\"2\"\n        strokeLinejoin=\"round\"\n      />\n      <circle cx=\"12\" cy=\"14.5\" r=\"2.25\" className=\"fill-brand\" />\n    </svg>\n  );\n}\n\nexport function HeaderAuroraGlass({\n  brandName = \"Cairn\",\n  brandHref = \"#home\",\n  dropdownLabel = \"Platform\",\n  dropdownItems = DEFAULT_DROPDOWN,\n  links = DEFAULT_LINKS,\n  loginLabel = \"Log in\",\n  loginHref = \"#login\",\n  ctaLabel = \"Book demo\",\n  ctaHref = \"#demo\",\n  sticky = false,\n  className = \"\",\n}: HeaderAuroraGlassProps) {\n  const [dropdownOpen, setDropdownOpen] = useState(false);\n  const [mobileOpen, setMobileOpen] = useState(false);\n  const dropdownRef = useRef<HTMLDivElement>(null);\n  const dropdownId = useId();\n  const mobileId = useId();\n\n  useEffect(() => {\n    const onPointerDown = (event: MouseEvent) => {\n      if (\n        dropdownRef.current &&\n        !dropdownRef.current.contains(event.target as Node)\n      ) {\n        setDropdownOpen(false);\n      }\n    };\n    const onKeyDown = (event: KeyboardEvent) => {\n      if (event.key === \"Escape\") {\n        setDropdownOpen(false);\n        setMobileOpen(false);\n      }\n    };\n    document.addEventListener(\"mousedown\", onPointerDown);\n    window.addEventListener(\"keydown\", onKeyDown);\n    return () => {\n      document.removeEventListener(\"mousedown\", onPointerDown);\n      window.removeEventListener(\"keydown\", onKeyDown);\n    };\n  }, []);\n\n  return (\n    <header\n      className={[\n        sticky ? \"sticky top-0 z-40\" : \"relative z-20\",\n        \"w-full border-b border-border/80 bg-card/70 backdrop-blur-xl\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n    >\n      {/* Ultra-subtle top edge brand shimmer */}\n      <div className=\"pointer-events-none absolute inset-x-0 top-0 h-px overflow-hidden\">\n        <motion.div\n          initial={{ x: \"-35%\" }}\n          animate={{ x: [\"-35%\", \"35%\", \"-35%\"] }}\n          transition={{ duration: 10, repeat: Infinity, ease: \"easeInOut\" }}\n          className=\"h-full w-full bg-gradient-to-r from-transparent via-brand/70 to-transparent\"\n        />\n      </div>\n\n      <div className=\"mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8\">\n        <div className=\"flex items-center gap-6\">\n          <a\n            href={brandHref}\n            className=\"inline-flex items-center gap-2 rounded-md text-sm font-semibold tracking-tight text-foreground transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n          >\n            <BrandMark />\n            <span>{brandName}</span>\n          </a>\n\n          <nav aria-label=\"Primary navigation\" className=\"hidden items-center gap-1 md:flex\">\n            <div ref={dropdownRef} className=\"relative\">\n              <button\n                type=\"button\"\n                onClick={() => setDropdownOpen((prev) => !prev)}\n                aria-expanded={dropdownOpen}\n                aria-controls={dropdownId}\n                className=\"inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n              >\n                <span>{dropdownLabel}</span>\n                <ChevronDown\n                  className={[\n                    \"h-3.5 w-3.5 transition-transform duration-200\",\n                    dropdownOpen ? \"rotate-180 text-foreground\" : \"\",\n                  ].join(\" \")}\n                  aria-hidden=\"true\"\n                />\n              </button>\n\n              <AnimatePresence>\n                {dropdownOpen && (\n                  <motion.div\n                    id={dropdownId}\n                    initial={{ opacity: 0, y: 8, scale: 0.98 }}\n                    animate={{ opacity: 1, y: 0, scale: 1 }}\n                    exit={{ opacity: 0, y: 6, scale: 0.98 }}\n                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] as const }}\n                    className=\"absolute left-0 top-full mt-2 w-[30rem] rounded-2xl border border-border bg-popover/95 p-2 shadow-xl shadow-foreground/[0.06] backdrop-blur-xl\"\n                  >\n                    <div className=\"grid grid-cols-2 gap-1\">\n                      {dropdownItems.map((item) => (\n                        <a\n                          key={item.title}\n                          href={item.href}\n                          onClick={() => setDropdownOpen(false)}\n                          className=\"group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n                        >\n                          <div className=\"mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background transition-colors group-hover:border-brand/40\">\n                            <DropdownIcon kind={item.iconKey} />\n                          </div>\n                          <div className=\"min-w-0\">\n                            <p className=\"text-sm font-medium text-foreground\">\n                              {item.title}\n                            </p>\n                            <p className=\"mt-0.5 text-xs leading-relaxed text-muted-foreground\">\n                              {item.description}\n                            </p>\n                          </div>\n                        </a>\n                      ))}\n                    </div>\n                  </motion.div>\n                )}\n              </AnimatePresence>\n            </div>\n\n            {links.map((link) => (\n              <a\n                key={link.label}\n                href={link.href}\n                className=\"rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n              >\n                {link.label}\n              </a>\n            ))}\n          </nav>\n        </div>\n\n        <div className=\"hidden items-center gap-2 md:flex\">\n          <a\n            href={loginHref}\n            className=\"rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n          >\n            {loginLabel}\n          </a>\n          <a\n            href={ctaHref}\n            className=\"relative inline-flex items-center justify-center overflow-hidden rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-xs transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card\"\n          >\n            {ctaLabel}\n          </a>\n        </div>\n\n        <button\n          type=\"button\"\n          onClick={() => setMobileOpen((prev) => !prev)}\n          aria-expanded={mobileOpen}\n          aria-controls={mobileId}\n          aria-label={mobileOpen ? \"Close menu\" : \"Open menu\"}\n          className=\"inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background/80 text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden\"\n        >\n          {mobileOpen ? (\n            <X className=\"h-4 w-4\" aria-hidden=\"true\" />\n          ) : (\n            <Menu className=\"h-4 w-4\" aria-hidden=\"true\" />\n          )}\n        </button>\n      </div>\n\n      <AnimatePresence>\n        {mobileOpen && (\n          <motion.div\n            id={mobileId}\n            initial={{ opacity: 0, height: 0 }}\n            animate={{ opacity: 1, height: \"auto\" }}\n            exit={{ opacity: 0, height: 0 }}\n            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] as const }}\n            className=\"overflow-hidden border-t border-border bg-card/95 backdrop-blur-xl md:hidden\"\n          >\n            <div className=\"mx-auto max-w-6xl space-y-4 px-4 py-4 sm:px-6\">\n              <div>\n                <p className=\"px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground\">\n                  {dropdownLabel}\n                </p>\n                <div className=\"mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2\">\n                  {dropdownItems.map((item) => (\n                    <a\n                      key={item.title}\n                      href={item.href}\n                      onClick={() => setMobileOpen(false)}\n                      className=\"flex items-start gap-2.5 rounded-lg p-2.5 transition-colors hover:bg-accent\"\n                    >\n                      <DropdownIcon kind={item.iconKey} />\n                      <div>\n                        <p className=\"text-sm font-medium text-foreground\">\n                          {item.title}\n                        </p>\n                        <p className=\"text-xs text-muted-foreground\">\n                          {item.description}\n                        </p>\n                      </div>\n                    </a>\n                  ))}\n                </div>\n              </div>\n\n              <div className=\"flex flex-col gap-1 border-t border-border pt-3\">\n                {links.map((link) => (\n                  <a\n                    key={link.label}\n                    href={link.href}\n                    onClick={() => setMobileOpen(false)}\n                    className=\"rounded-lg px-2.5 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground\"\n                  >\n                    {link.label}\n                  </a>\n                ))}\n              </div>\n\n              <div className=\"grid grid-cols-2 gap-2 border-t border-border pt-3\">\n                <a\n                  href={loginHref}\n                  onClick={() => setMobileOpen(false)}\n                  className=\"inline-flex items-center justify-center rounded-lg border border-border bg-background px-4 py-2 text-sm font-medium text-foreground\"\n                >\n                  {loginLabel}\n                </a>\n                <a\n                  href={ctaHref}\n                  onClick={() => setMobileOpen(false)}\n                  className=\"inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground\"\n                >\n                  {ctaLabel}\n                </a>\n              </div>\n            </div>\n          </motion.div>\n        )}\n      </AnimatePresence>\n    </header>\n  );\n}\n\nexport default HeaderAuroraGlass;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

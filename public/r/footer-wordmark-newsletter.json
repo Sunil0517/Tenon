@@ -1,0 +1,115 @@
+{
+  "slug": "footer-wordmark-newsletter",
+  "title": "Wordmark Newsletter Footer",
+  "exportName": "FooterWordmarkNewsletter",
+  "description": "Interactive newsletter subscription footer with real email validation and success feedback above a clean sitemap grid and a monumental cropped display wordmark spanning the bottom edge.",
+  "category": "footers",
+  "family": "Navigation",
+  "tags": [
+    "footer",
+    "wordmark",
+    "newsletter",
+    "oversized-type",
+    "form-validation",
+    "editorial"
+  ],
+  "featured": true,
+  "trending": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "wordmark",
+      "type": "string",
+      "defaultValue": "\"GRIDLINE\"",
+      "description": "Monumental uppercase wordmark cropped along the bottom edge of the footer."
+    },
+    {
+      "name": "newsletterTitle",
+      "type": "string",
+      "defaultValue": "\"Stay in the loop\"",
+      "description": "Heading above the email signup form."
+    },
+    {
+      "name": "newsletterDescription",
+      "type": "string",
+      "defaultValue": "\"Monthly notes on UI craft, Tailwind v4 patterns...\"",
+      "description": "Short cadence description explaining what subscribers receive."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "defaultValue": "\"you@company.com\"",
+      "description": "Input placeholder text for the email field."
+    },
+    {
+      "name": "submitLabel",
+      "type": "string",
+      "defaultValue": "\"Subscribe\"",
+      "description": "Button label for submitting the newsletter form."
+    },
+    {
+      "name": "columns",
+      "type": "FooterWordmarkColumn[]",
+      "defaultValue": "3 columns (Library, Resources, Connect)",
+      "description": "Sitemap link columns arranged to the right of the newsletter block."
+    },
+    {
+      "name": "copyrightText",
+      "type": "string",
+      "defaultValue": "\"© 2026 Gridline Studio\"",
+      "description": "Copyright notice in the metadata strip above the wordmark."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the footer element."
+    }
+  ],
+  "usageSnippet": "import { FooterWordmarkNewsletter } from \"@/components/footer-wordmark-newsletter\";\n\nexport default function Footer() {\n  return (\n    <FooterWordmarkNewsletter\n      wordmark=\"GRIDLINE\"\n      newsletterTitle=\"Stay in the loop\"\n      copyrightText=\"© 2026 Gridline Studio\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Oversized Wordmark Newsletter Footer | Tenon UI",
+    "description": "Interactive newsletter signup footer with email validation and success state, multi-column sitemap, and monumental cropped display wordmark below.",
+    "keywords": [
+      "oversized wordmark footer",
+      "newsletter footer react",
+      "giant text footer tailwind",
+      "editorial brand footer",
+      "validated email signup footer"
+    ]
+  },
+  "relatedSlugs": [
+    "header-capsule",
+    "footer-spotlight-grid",
+    "footer-curtain-reveal"
+  ],
+  "promptSpec": {
+    "purpose": "Combine an effective email capture form and concise sitemap with an unmistakable typographic brand signature anchored along the bottom viewport edge.",
+    "visualMood": "Editorial, iconic, contemporary design-studio confidence with monumental ghosted display typography.",
+    "layoutStructure": "12-column upper band (5-column newsletter form left, 7-column 3-up sitemap right), hairline metadata bar, and an edge-cropped centered wordmark using overflow-hidden and negative bottom margin.",
+    "typographyAndColor": "Rendered on bg-card with border-t border-border. The monumental wordmark uses text-foreground/[0.06] (dark:text-foreground/[0.08]) with tight -0.06em tracking so it feels architectural without competing with links.",
+    "motionSpec": "Interactive client state transitions smoothly between idle input, accessible role='alert' error message, and confirmed emerald subscription banner without heavy motion dependencies.",
+    "responsiveBehavior": "Input and Subscribe button stack on mobile and join horizontally at sm+. Wordmark scales fluidly with viewport width (text-[18vw] → sm:text-[15.5vw] → lg:text-[14rem]) so it never clips horizontally.",
+    "adaptationNotes": "Replace the handleSubmit success toggle with a POST request to your newsletter API route or Server Action while preserving inline validation and aria-live feedback.",
+    "customizationHooks": [
+      "Swap the wordmark string and adjust vw font sizing if your brand name is longer than 9 letters.",
+      "Increase wordmark opacity to text-foreground/12 for a bolder poster aesthetic.",
+      "Connect handleSubmit to Resend, Buttondown, or a custom Next.js Server Action.",
+      "Pair with HeaderCapsule for a cohesive design-system marketing site."
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport React, { useState } from \"react\";\nimport { ArrowRight, Check, Mail } from \"lucide-react\";\n\nexport interface FooterWordmarkColumn {\n  title: string;\n  links: { label: string; href: string }[];\n}\n\nexport interface FooterWordmarkNewsletterProps {\n  wordmark?: string;\n  newsletterTitle?: string;\n  newsletterDescription?: string;\n  placeholder?: string;\n  submitLabel?: string;\n  columns?: FooterWordmarkColumn[];\n  copyrightText?: string;\n  className?: string;\n}\n\nconst DEFAULT_COLUMNS: FooterWordmarkColumn[] = [\n  {\n    title: \"Library\",\n    links: [\n      { label: \"Components\", href: \"#components\" },\n      { label: \"Design Tokens\", href: \"#tokens\" },\n      { label: \"Templates\", href: \"#templates\" },\n      { label: \"Icons\", href: \"#icons\" },\n    ],\n  },\n  {\n    title: \"Resources\",\n    links: [\n      { label: \"Documentation\", href: \"#docs\" },\n      { label: \"Changelog\", href: \"#changelog\" },\n      { label: \"Showcase\", href: \"#showcase\" },\n      { label: \"Figma Kit\", href: \"#figma\" },\n    ],\n  },\n  {\n    title: \"Connect\",\n    links: [\n      { label: \"GitHub\", href: \"#github\" },\n      { label: \"X / Twitter\", href: \"#twitter\" },\n      { label: \"Discord\", href: \"#discord\" },\n      { label: \"Contact\", href: \"#contact\" },\n    ],\n  },\n];\n\nconst EMAIL_PATTERN = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\n\nexport function FooterWordmarkNewsletter({\n  wordmark = \"GRIDLINE\",\n  newsletterTitle = \"Stay in the loop\",\n  newsletterDescription = \"Monthly notes on UI craft, Tailwind v4 patterns, and newly released primitives. Zero spam.\",\n  placeholder = \"you@company.com\",\n  submitLabel = \"Subscribe\",\n  columns = DEFAULT_COLUMNS,\n  copyrightText = \"© 2026 Gridline Studio\",\n  className = \"\",\n}: FooterWordmarkNewsletterProps) {\n  const [email, setEmail] = useState(\"\");\n  const [status, setStatus] = useState<\"idle\" | \"error\" | \"subscribed\">(\"idle\");\n  const [errorMessage, setErrorMessage] = useState(\"\");\n\n  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {\n    event.preventDefault();\n    const trimmed = email.trim();\n    if (!trimmed) {\n      setStatus(\"error\");\n      setErrorMessage(\"Please enter your email address.\");\n      return;\n    }\n    if (!EMAIL_PATTERN.test(trimmed)) {\n      setStatus(\"error\");\n      setErrorMessage(\"Enter a valid email address like name@domain.com.\");\n      return;\n    }\n    setErrorMessage(\"\");\n    setStatus(\"subscribed\");\n  }\n\n  return (\n    <footer\n      className={[\n        \"relative w-full overflow-hidden border-t border-border bg-card text-card-foreground\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n    >\n      <div className=\"mx-auto max-w-6xl px-4 pt-14 sm:px-6 lg:px-8 lg:pt-16\">\n        <div className=\"grid grid-cols-1 gap-12 lg:grid-cols-12\">\n          {/* Newsletter Block */}\n          <div className=\"lg:col-span-5\">\n            <h2 className=\"text-xl font-semibold tracking-tight text-foreground sm:text-2xl\">\n              {newsletterTitle}\n            </h2>\n            <p className=\"mt-2.5 max-w-sm text-sm leading-relaxed text-muted-foreground\">\n              {newsletterDescription}\n            </p>\n\n            {status === \"subscribed\" ? (\n              <div\n                role=\"status\"\n                aria-live=\"polite\"\n                className=\"mt-5 flex items-center gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-foreground\"\n              >\n                <span className=\"flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white\">\n                  <Check className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                </span>\n                <div>\n                  <p className=\"font-medium\">You&apos;re subscribed.</p>\n                  <p className=\"text-xs text-muted-foreground\">\n                    We&apos;ll send the next issue to {email.trim()}.\n                  </p>\n                </div>\n              </div>\n            ) : (\n              <form onSubmit={handleSubmit} noValidate className=\"mt-5 max-w-md\">\n                <div className=\"flex flex-col gap-2.5 sm:flex-row\">\n                  <label htmlFor=\"wordmark-footer-email\" className=\"sr-only\">\n                    Email address\n                  </label>\n                  <div className=\"relative flex-1\">\n                    <Mail\n                      className=\"pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground\"\n                      aria-hidden=\"true\"\n                    />\n                    <input\n                      id=\"wordmark-footer-email\"\n                      type=\"email\"\n                      value={email}\n                      onChange={(event) => {\n                        setEmail(event.target.value);\n                        if (status === \"error\") {\n                          setStatus(\"idle\");\n                          setErrorMessage(\"\");\n                        }\n                      }}\n                      placeholder={placeholder}\n                      aria-invalid={status === \"error\"}\n                      className={[\n                        \"h-10 w-full rounded-lg border bg-background pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\",\n                        status === \"error\"\n                          ? \"border-destructive\"\n                          : \"border-input\",\n                      ].join(\" \")}\n                    />\n                  </div>\n                  <button\n                    type=\"submit\"\n                    className=\"inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n                  >\n                    <span>{submitLabel}</span>\n                    <ArrowRight className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n                  </button>\n                </div>\n                {status === \"error\" && (\n                  <p role=\"alert\" className=\"mt-2 text-xs text-destructive\">\n                    {errorMessage}\n                  </p>\n                )}\n              </form>\n            )}\n          </div>\n\n          {/* Sitemap Columns */}\n          <div className=\"grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7 lg:pl-12\">\n            {columns.map((column) => (\n              <div key={column.title}>\n                <h3 className=\"text-xs font-semibold uppercase tracking-wider text-foreground\">\n                  {column.title}\n                </h3>\n                <ul className=\"mt-4 space-y-2.5\">\n                  {column.links.map((link) => (\n                    <li key={link.label}>\n                      <a\n                        href={link.href}\n                        className=\"text-sm text-muted-foreground transition-colors hover:text-foreground\"\n                      >\n                        {link.label}\n                      </a>\n                    </li>\n                  ))}\n                </ul>\n              </div>\n            ))}\n          </div>\n        </div>\n\n        {/* Metadata Strip */}\n        <div className=\"mt-12 flex flex-col items-start justify-between gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center\">\n          <p>{copyrightText}</p>\n          <div className=\"flex items-center gap-5\">\n            <a href=\"#privacy\" className=\"transition-colors hover:text-foreground\">\n              Privacy\n            </a>\n            <a href=\"#terms\" className=\"transition-colors hover:text-foreground\">\n              Terms\n            </a>\n            <a href=\"#security\" className=\"transition-colors hover:text-foreground\">\n              Security\n            </a>\n          </div>\n        </div>\n      </div>\n\n      {/* Monumental Oversized Cropped Display Wordmark */}\n      <div\n        aria-hidden=\"true\"\n        className=\"pointer-events-none mt-4 select-none overflow-hidden px-2 sm:mt-6\"\n      >\n        <p className=\"-mb-[0.18em] text-center font-sans text-[18vw] font-bold leading-[0.82] tracking-[-0.06em] text-foreground/[0.06] dark:text-foreground/[0.08] sm:text-[15.5vw] lg:text-[14rem]\">\n          {wordmark}\n        </p>\n      </div>\n    </footer>\n  );\n}\n\nexport default FooterWordmarkNewsletter;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

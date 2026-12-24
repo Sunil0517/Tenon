@@ -1,0 +1,117 @@
+{
+  "slug": "header-capsule",
+  "title": "Capsule Floating Header",
+  "exportName": "HeaderCapsule",
+  "description": "Floating centered pill navbar with frosted glass backdrop blur, hairline border, Framer Motion layoutId active/hover pill indicator, and an animated mobile sheet.",
+  "category": "navigation-headers",
+  "family": "Navigation",
+  "tags": [
+    "floating",
+    "capsule",
+    "pill",
+    "glassmorphism",
+    "layoutId",
+    "framer-motion"
+  ],
+  "featured": true,
+  "trending": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Gridline\"",
+      "description": "Wordmark rendered beside the circular crosshair mark."
+    },
+    {
+      "name": "brandHref",
+      "type": "string",
+      "defaultValue": "\"#home\"",
+      "description": "Href target for the brand logo link."
+    },
+    {
+      "name": "links",
+      "type": "HeaderCapsuleLink[]",
+      "defaultValue": "4 links (Components, Tokens, Showcase, Pricing)",
+      "description": "Navigation links housed inside the recessed pill track."
+    },
+    {
+      "name": "defaultActiveLabel",
+      "type": "string",
+      "defaultValue": "\"Components\"",
+      "description": "Label of the link that starts with the sliding active pill highlight."
+    },
+    {
+      "name": "ctaLabel",
+      "type": "string",
+      "defaultValue": "\"Try studio\"",
+      "description": "Text label for the pill-shaped right-side CTA."
+    },
+    {
+      "name": "ctaHref",
+      "type": "string",
+      "defaultValue": "\"#studio\"",
+      "description": "Destination URL for the CTA button."
+    },
+    {
+      "name": "sticky",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Pins the floating capsule to the top of the viewport on scroll."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional Tailwind classes merged onto the outer header wrapper."
+    }
+  ],
+  "usageSnippet": "import { HeaderCapsule } from \"@/components/header-capsule\";\n\nexport default function LandingHeader() {\n  return (\n    <HeaderCapsule\n      brandName=\"Gridline\"\n      defaultActiveLabel=\"Components\"\n      ctaLabel=\"Try studio\"\n      ctaHref=\"/studio\"\n      sticky\n    />\n  );\n}",
+  "seo": {
+    "title": "Floating Capsule Pill Navbar | Tenon UI",
+    "description": "Floating centered pill navbar with frosted glass blur, hairline border, Framer Motion layoutId active highlight, and responsive mobile sheet menu.",
+    "keywords": [
+      "floating pill navbar",
+      "capsule header react",
+      "framer motion layoutid navbar",
+      "glassmorphism navigation bar",
+      "tailwind floating header"
+    ]
+  },
+  "relatedSlugs": [
+    "header-floating-trio",
+    "header-aurora-glass",
+    "footer-wordmark-newsletter"
+  ],
+  "promptSpec": {
+    "purpose": "Give design-forward products, creative tools, and component libraries a compact floating navigation capsule that feels tactile and light over hero imagery or dot grids.",
+    "visualMood": "Sleek, modern, tactile frosted-glass aesthetic with crisp pill geometry and restrained micro-contrast.",
+    "layoutStructure": "Centered max-w-4xl rounded-full container floating within padded outer header space. Internally aligns brand left, a muted pill track housing links in the center, and a compact pill CTA button on the right.",
+    "typographyAndColor": "Uses bg-card/75 with backdrop-blur-xl and border-border/80. The active sliding pill uses bg-background with border-border/70 so it reads clearly in both light and dark modes.",
+    "motionSpec": "Framer Motion layoutId spring (stiffness 420, damping 34) glides the active/hover pill between links; unique useId() prevents collisions when multiple instances mount. Mobile sheet uses AnimatePresence fade/scale/y exit.",
+    "responsiveBehavior": "Displays the full capsule track on md+ viewports. Below 768px, condenses into brand + round menu button, expanding a rounded-2xl frosted floating sheet directly beneath the pill.",
+    "adaptationNotes": "When used sticky over dark or vibrant hero sections, consider increasing backdrop opacity from bg-card/75 to bg-card/85 for strong text legibility.",
+    "customizationHooks": [
+      "Control active pill from router state for multi-page Next.js apps.",
+      "Tune spring stiffness/damping on the layoutId pill indicator.",
+      "Adjust max-w-4xl to widen the capsule for 5–6 links.",
+      "Pair with a subtle top offset (top-3) when enabling sticky mode."
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport React, { useEffect, useId, useState } from \"react\";\nimport { AnimatePresence, motion } from \"framer-motion\";\nimport { ArrowUpRight, Menu, X } from \"lucide-react\";\n\nexport interface HeaderCapsuleLink {\n  label: string;\n  href: string;\n}\n\nexport interface HeaderCapsuleProps {\n  brandName?: string;\n  brandHref?: string;\n  links?: HeaderCapsuleLink[];\n  defaultActiveLabel?: string;\n  ctaLabel?: string;\n  ctaHref?: string;\n  sticky?: boolean;\n  className?: string;\n}\n\nconst DEFAULT_LINKS: HeaderCapsuleLink[] = [\n  { label: \"Components\", href: \"#components\" },\n  { label: \"Tokens\", href: \"#tokens\" },\n  { label: \"Showcase\", href: \"#showcase\" },\n  { label: \"Pricing\", href: \"#pricing\" },\n];\n\nfunction BrandMark() {\n  return (\n    <svg\n      width=\"20\"\n      height=\"20\"\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      aria-hidden=\"true\"\n      className=\"shrink-0\"\n    >\n      <circle cx=\"12\" cy=\"12\" r=\"9.5\" className=\"stroke-foreground\" strokeWidth=\"2\" />\n      <path\n        d=\"M7 12h10M12 7v10\"\n        className=\"stroke-brand\"\n        strokeWidth=\"2\"\n        strokeLinecap=\"round\"\n      />\n    </svg>\n  );\n}\n\nexport function HeaderCapsule({\n  brandName = \"Gridline\",\n  brandHref = \"#home\",\n  links = DEFAULT_LINKS,\n  defaultActiveLabel = \"Components\",\n  ctaLabel = \"Try studio\",\n  ctaHref = \"#studio\",\n  sticky = false,\n  className = \"\",\n}: HeaderCapsuleProps) {\n  const [active, setActive] = useState(defaultActiveLabel);\n  const [hovered, setHovered] = useState<string | null>(null);\n  const [mobileOpen, setMobileOpen] = useState(false);\n  const pillGroupId = useId();\n  const sheetId = useId();\n\n  const highlightLabel = hovered ?? active;\n\n  useEffect(() => {\n    if (!mobileOpen) return;\n    const onKeyDown = (event: KeyboardEvent) => {\n      if (event.key === \"Escape\") setMobileOpen(false);\n    };\n    window.addEventListener(\"keydown\", onKeyDown);\n    return () => window.removeEventListener(\"keydown\", onKeyDown);\n  }, [mobileOpen]);\n\n  return (\n    <header\n      className={[\n        sticky ? \"sticky top-0 z-40\" : \"relative z-20\",\n        \"w-full px-4 py-4 sm:px-6\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n    >\n      <div className=\"mx-auto flex max-w-4xl items-center justify-between rounded-full border border-border/80 bg-card/75 px-3 py-2 shadow-sm shadow-foreground/[0.03] backdrop-blur-xl sm:px-4\">\n        <a\n          href={brandHref}\n          className=\"inline-flex items-center gap-2 rounded-full pl-1 pr-2 text-sm font-semibold tracking-tight text-foreground transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n        >\n          <BrandMark />\n          <span>{brandName}</span>\n        </a>\n\n        <nav\n          aria-label=\"Primary navigation\"\n          onMouseLeave={() => setHovered(null)}\n          className=\"hidden items-center gap-0.5 rounded-full bg-muted/50 p-1 md:flex\"\n        >\n          {links.map((link) => {\n            const isHighlighted = highlightLabel === link.label;\n            const isSelected = active === link.label;\n            return (\n              <a\n                key={link.label}\n                href={link.href}\n                onMouseEnter={() => setHovered(link.label)}\n                onFocus={() => setHovered(link.label)}\n                onBlur={() => setHovered(null)}\n                onClick={() => setActive(link.label)}\n                aria-current={isSelected ? \"page\" : undefined}\n                className={[\n                  \"relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\",\n                  isHighlighted\n                    ? \"text-foreground\"\n                    : \"text-muted-foreground hover:text-foreground\",\n                ].join(\" \")}\n              >\n                {isHighlighted && (\n                  <motion.span\n                    layoutId={`capsule-pill-${pillGroupId}`}\n                    transition={{ type: \"spring\", stiffness: 420, damping: 34 }}\n                    className=\"absolute inset-0 rounded-full border border-border/70 bg-background shadow-xs\"\n                  />\n                )}\n                <span className=\"relative z-10\">{link.label}</span>\n              </a>\n            );\n          })}\n        </nav>\n\n        <div className=\"hidden items-center gap-2 md:flex\">\n          <a\n            href={ctaHref}\n            className=\"inline-flex items-center gap-1 rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-primary-foreground transition-all hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card\"\n          >\n            <span>{ctaLabel}</span>\n            <ArrowUpRight className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n          </a>\n        </div>\n\n        <button\n          type=\"button\"\n          onClick={() => setMobileOpen((prev) => !prev)}\n          aria-expanded={mobileOpen}\n          aria-controls={sheetId}\n          aria-label={mobileOpen ? \"Close navigation\" : \"Open navigation\"}\n          className=\"inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background/90 text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden\"\n        >\n          {mobileOpen ? (\n            <X className=\"h-4 w-4\" aria-hidden=\"true\" />\n          ) : (\n            <Menu className=\"h-4 w-4\" aria-hidden=\"true\" />\n          )}\n        </button>\n      </div>\n\n      <AnimatePresence>\n        {mobileOpen && (\n          <motion.div\n            id={sheetId}\n            initial={{ opacity: 0, y: -8, scale: 0.98 }}\n            animate={{ opacity: 1, y: 0, scale: 1 }}\n            exit={{ opacity: 0, y: -8, scale: 0.98 }}\n            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] as const }}\n            className=\"mx-auto mt-2.5 max-w-4xl rounded-2xl border border-border/80 bg-card/95 p-3 shadow-lg backdrop-blur-xl md:hidden\"\n          >\n            <nav aria-label=\"Mobile navigation\" className=\"flex flex-col gap-1\">\n              {links.map((link) => {\n                const isSelected = active === link.label;\n                return (\n                  <a\n                    key={link.label}\n                    href={link.href}\n                    onClick={() => {\n                      setActive(link.label);\n                      setMobileOpen(false);\n                    }}\n                    aria-current={isSelected ? \"page\" : undefined}\n                    className={[\n                      \"flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\",\n                      isSelected\n                        ? \"bg-muted text-foreground\"\n                        : \"text-muted-foreground hover:bg-muted/60 hover:text-foreground\",\n                    ].join(\" \")}\n                  >\n                    <span>{link.label}</span>\n                    {isSelected && (\n                      <span className=\"h-1.5 w-1.5 rounded-full bg-brand\" aria-hidden=\"true\" />\n                    )}\n                  </a>\n                );\n              })}\n              <a\n                href={ctaHref}\n                onClick={() => setMobileOpen(false)}\n                className=\"mt-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n              >\n                <span>{ctaLabel}</span>\n                <ArrowUpRight className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n              </a>\n            </nav>\n          </motion.div>\n        )}\n      </AnimatePresence>\n    </header>\n  );\n}\n\nexport default HeaderCapsule;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "slug": "hover-ripple-field",
+  "title": "Hover Ripple Field",
+  "exportName": "HoverRippleField",
+  "description": "Interactive Canvas2D architectural dot grid where pointer glides and clicks launch smooth damped radial ripple waves displacing dot size, position, and cobalt tint.",
+  "category": "background-effects",
+  "family": "Effects & Primitives",
+  "tags": ["canvas", "dot-grid", "ripple", "interactive", "zero-dependency", "cursor-effect"],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "defaultValue": "Default overlay card",
+      "description": "Optional content centered above the interactive dot matrix."
+    },
+    {
+      "name": "dotSpacing",
+      "type": "number",
+      "defaultValue": "26",
+      "description": "Pixel spacing between adjacent grid dots horizontally and vertically."
+    },
+    {
+      "name": "dotRadius",
+      "type": "number",
+      "defaultValue": "1.6",
+      "description": "Resting radius in pixels for undisturbed grid dots."
+    },
+    {
+      "name": "rippleStrength",
+      "type": "number",
+      "defaultValue": "10",
+      "description": "Peak radial displacement in pixels along expanding wave crests."
+    },
+    {
+      "name": "rippleRadius",
+      "type": "number",
+      "defaultValue": "56",
+      "description": "Band width in pixels of each traveling ripple ring."
+    },
+    {
+      "name": "accentColor",
+      "type": "string",
+      "defaultValue": "Theme-adaptive hex",
+      "description": "Hex color tint interpolated onto energized wave crests."
+    },
+    {
+      "name": "ambientPulses",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Emit subtle autonomous ripples every few seconds when idle."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer container."
+    }
+  ],
+  "usageSnippet": "import { HoverRippleField } from \"@/components/hover-ripple-field\";\n\nexport function InteractiveCallout() {\n  return (\n    <HoverRippleField dotSpacing={24} rippleStrength={12}>\n      <p className=\"text-lg font-medium text-foreground\">\n        Move or click anywhere on the surface\n      </p>\n    </HoverRippleField>\n  );\n}",
+  "seo": {
+    "title": "Hover Ripple Field – Interactive Dot Grid | Tenon UI",
+    "description": "Zero-dependency Canvas2D interactive dot grid background that radiates smooth indigo ripple waves from cursor movement and clicks with dark mode support.",
+    "keywords": ["interactive dot grid react", "hover ripple canvas", "tailwind dot field effect", "zero dependency background", "tenon ui"]
+  },
+  "relatedSlugs": ["ripple-background", "sparkles-background", "flowing-lines-background"],
+  "promptSpec": {
+    "purpose": "Turn empty architectural grid backgrounds into tactile interactive surfaces for CTAs, empty states, feature headers, and playful portfolio sections without adding bundle weight.",
+    "visualMood": "Crisp, Swiss-grid inspired, and responsive—muted slate dots resting symmetrically until brushed by luminous cobalt ripples.",
+    "layoutStructure": "Full-width min-h-[420px] bordered container with a crosshair cursor cue, an edge-to-edge Canvas2D layer, and a pointer-events-none centered content wrapper.",
+    "typographyAndColor": "Adapts neutral slate resting dots and cobalt accent highlights automatically when document.documentElement toggles the .dark class.",
+    "motionSpec": "Throttled pointermove spawns and click impulses propagate outward as cosine-squared ring envelopes up to 1600ms, smoothly decaying displacement and opacity. Renders a calm radial static pattern when prefers-reduced-motion is active.",
+    "responsiveBehavior": "Recalculates centered dot rows and columns on every ResizeObserver tick and clamps devicePixelRatio to 2 so grids remain crisp on Retina displays.",
+    "adaptationNotes": "Use pointer-events-auto on any interactive buttons placed inside children so clicks pass through only on open grid space.",
+    "customizationHooks": [
+      "Adjust dotSpacing and dotRadius for finer micro-grids or bolder Swiss polka patterns.",
+      "Override accentColor with any brand hex value.",
+      "Set ambientPulses={false} for purely cursor-triggered feedback.",
+      "Increase rippleStrength for dramatic click bursts in interactive demos."
+    ]
+  }
+}

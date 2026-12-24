@@ -1,0 +1,95 @@
+{
+  "slug": "feature-centered-grid",
+  "title": "Centered Feature Grid",
+  "exportName": "FeatureCenteredGrid",
+  "description": "A zero-client-JS 3×2 hairline feature grid with centered editorial header, Lucide icon badges, and monospace metric tags.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "features",
+    "grid",
+    "hairline",
+    "server-component",
+    "saas",
+    "icons",
+    "minimal"
+  ],
+  "featured": true,
+  "trending": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Platform Capabilities\"",
+      "description": "Uppercase tracked label displayed above the centered heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Everything product teams need to ship with calm precision\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"A cohesive foundation for routing, observability, and release safety...\"",
+      "description": "Supporting subheading below the main title."
+    },
+    {
+      "name": "features",
+      "type": "CenteredGridFeatureItem[]",
+      "defaultValue": "6 platform capability items",
+      "description": "Array of feature items with id, title, description, icon key, and optional monospace metric tag."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the root section element."
+    }
+  ],
+  "usageSnippet": "import { FeatureCenteredGrid } from \"@/components/feature-centered-grid\";\n\nexport default function CapabilitiesSection() {\n  return (\n    <FeatureCenteredGrid\n      eyebrow=\"Architecture\"\n      title=\"Built for dependable software teams\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Centered Feature Grid Component | Tenon UI",
+    "description": "Drop-in React and Tailwind v4 3×2 centered feature grid with hairline border dividers, Lucide icons, metric tags, and dark mode as a Server Component.",
+    "keywords": [
+      "react feature grid",
+      "tailwind v4 feature section",
+      "3x2 hairline grid component",
+      "nextjs server component features",
+      "saas capability grid"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-split-default",
+    "feature-glow-card-grid",
+    "feature-trust-cards",
+    "feature-capability-matrix"
+  ],
+  "promptSpec": {
+    "purpose": "Present six core product capabilities with maximum scanability directly beneath a hero or social-proof band without shipping client-side JavaScript.",
+    "visualMood": "Architectural, crisp, and restrained—relying on 1px hairline border dividers, generous internal card padding, and disciplined typographic contrast.",
+    "layoutStructure": "Centered header block (max-w-2xl) with eyebrow, H2, and supporting copy, followed by a rounded-2xl container using gap-px with bg-border to create seamless internal dividers across 1 column on mobile, 2 on tablet, and 3 on desktop.",
+    "typographyAndColor": "Uses semantic bg-background, bg-card, border-border, text-foreground, text-muted-foreground, and brand accents for the eyebrow and hover top-edge rule. Monospace tabular-nums labels keep metrics vertically balanced.",
+    "motionSpec": "Static Server Component with subtle CSS color transitions on hover (background tint to accent/50, icon border highlight, and a 1px brand top rule reveal). Zero runtime animation overhead.",
+    "responsiveBehavior": "Reflows cleanly from 1 column (<640px) to 2 columns (sm) to 3 columns (lg) while maintaining uniform card borders via CSS grid gap-px.",
+    "adaptationNotes": "Ideal for SaaS homepages, developer platforms, and documentation hubs. Swap ICON_MAP entries for domain-specific Lucide icons and omit metrics to fall back automatically to zero-padded indices.",
+    "customizationHooks": [
+      "Replace DEFAULT_FEATURES array with your own 3, 6, or 9 capability objects.",
+      "Extend ICON_MAP with additional static Lucide icon imports.",
+      "Change lg:grid-cols-3 to lg:grid-cols-2 for a wider 4-item layout.",
+      "Customize --brand CSS variable to shift the eyebrow and hover accent line."
+    ]
+  }
+}

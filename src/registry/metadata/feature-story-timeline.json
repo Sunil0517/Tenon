@@ -1,0 +1,99 @@
+{
+  "slug": "feature-story-timeline",
+  "title": "Editorial Story Timeline",
+  "exportName": "FeatureStoryTimeline",
+  "description": "Vertical editorial product story timeline with scroll-linked animated progress rail, milestone dates, and alternating visual plates.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "timeline",
+    "story",
+    "scroll-linked",
+    "editorial",
+    "milestones",
+    "framer-motion",
+    "alternating"
+  ],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "full",
+  "assets": [
+    "/media/features/feature-01.webp",
+    "/media/features/feature-04.webp",
+    "/media/features/feature-09.webp",
+    "/media/heroes/hero-04.webp"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Product Story\"",
+      "description": "Tracked uppercase label shown above the centered heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Built methodically, one dependable milestone at a time\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Follow the evolution of the platform from early studio sketches...\"",
+      "description": "Introductory paragraph below the headline."
+    },
+    {
+      "name": "milestones",
+      "type": "StoryTimelineMilestone[]",
+      "defaultValue": "4 chronological product milestones",
+      "description": "Ordered timeline entries with date, phase pill, title, copy, optional metric, and photo path."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the section."
+    }
+  ],
+  "usageSnippet": "import { FeatureStoryTimeline } from \"@/components/feature-story-timeline\";\n\nexport default function HistorySection() {\n  return (\n    <FeatureStoryTimeline\n      eyebrow=\"Journey\"\n      title=\"How our platform evolved\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Editorial Story Timeline | Tenon UI",
+    "description": "Vertical editorial product timeline in React, Tailwind v4, and Framer Motion featuring a scroll-linked progress line, milestone markers, and alternating photos.",
+    "keywords": [
+      "editorial story timeline react",
+      "scroll linked timeline tailwind",
+      "product milestone timeline",
+      "framer motion usescroll timeline",
+      "alternating timeline section"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-pinned-chapters",
+    "feature-split-default",
+    "feature-expanding-panels",
+    "feature-before-after-split-cards"
+  ],
+  "promptSpec": {
+    "purpose": "Tell a company or product evolution narrative across chronological milestones with visual warmth and steady vertical reading rhythm.",
+    "visualMood": "Architectural monograph—minimal central spine, calm studio photography in muted frames, and crisp right/left alternating typography.",
+    "layoutStructure": "Centered header above a relative timeline wrapper containing a vertical hairline track and alternating 2-column milestone rows around a centered node marker on md+ viewports.",
+    "typographyAndColor": "Brand-colored scroll line and node rings draw focus down the spine; monospace dates and milestone metrics add editorial precision.",
+    "motionSpec": "useScroll + useSpring animate scaleY on the brand-colored spine line as the user scrolls; milestone rows reveal upward once on entry. Respects useReducedMotion.",
+    "responsiveBehavior": "Aligns the spine rail along the left edge (15px) on mobile screens with copy stacked neatly above each 16:10 visual plate.",
+    "adaptationNotes": "Works equally well for product changelogs, company about pages, or project process breakdowns. Swap milestone dates for step labels if used as a non-chronological guide.",
+    "customizationHooks": [
+      "Adjust useScroll offset tuple to control when the progress line completes.",
+      "Provide any number of milestones in chronological order.",
+      "Replace photography under public/media/ with matching 16:10 images.",
+      "Customize phase pill labels for sprints, quarters, or release versions."
+    ]
+  }
+}

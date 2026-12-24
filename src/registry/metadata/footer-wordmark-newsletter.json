@@ -1,0 +1,98 @@
+{
+  "slug": "footer-wordmark-newsletter",
+  "title": "Wordmark Newsletter Footer",
+  "exportName": "FooterWordmarkNewsletter",
+  "description": "Interactive newsletter subscription footer with real email validation and success feedback above a clean sitemap grid and a monumental cropped display wordmark spanning the bottom edge.",
+  "category": "footers",
+  "family": "Navigation",
+  "tags": ["footer", "wordmark", "newsletter", "oversized-type", "form-validation", "editorial"],
+  "featured": true,
+  "trending": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "interactive",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "wordmark",
+      "type": "string",
+      "defaultValue": "\"GRIDLINE\"",
+      "description": "Monumental uppercase wordmark cropped along the bottom edge of the footer."
+    },
+    {
+      "name": "newsletterTitle",
+      "type": "string",
+      "defaultValue": "\"Stay in the loop\"",
+      "description": "Heading above the email signup form."
+    },
+    {
+      "name": "newsletterDescription",
+      "type": "string",
+      "defaultValue": "\"Monthly notes on UI craft, Tailwind v4 patterns...\"",
+      "description": "Short cadence description explaining what subscribers receive."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "defaultValue": "\"you@company.com\"",
+      "description": "Input placeholder text for the email field."
+    },
+    {
+      "name": "submitLabel",
+      "type": "string",
+      "defaultValue": "\"Subscribe\"",
+      "description": "Button label for submitting the newsletter form."
+    },
+    {
+      "name": "columns",
+      "type": "FooterWordmarkColumn[]",
+      "defaultValue": "3 columns (Library, Resources, Connect)",
+      "description": "Sitemap link columns arranged to the right of the newsletter block."
+    },
+    {
+      "name": "copyrightText",
+      "type": "string",
+      "defaultValue": "\"© 2026 Gridline Studio\"",
+      "description": "Copyright notice in the metadata strip above the wordmark."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the footer element."
+    }
+  ],
+  "usageSnippet": "import { FooterWordmarkNewsletter } from \"@/components/footer-wordmark-newsletter\";\n\nexport default function Footer() {\n  return (\n    <FooterWordmarkNewsletter\n      wordmark=\"GRIDLINE\"\n      newsletterTitle=\"Stay in the loop\"\n      copyrightText=\"© 2026 Gridline Studio\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Oversized Wordmark Newsletter Footer | Tenon UI",
+    "description": "Interactive newsletter signup footer with email validation and success state, multi-column sitemap, and monumental cropped display wordmark below.",
+    "keywords": [
+      "oversized wordmark footer",
+      "newsletter footer react",
+      "giant text footer tailwind",
+      "editorial brand footer",
+      "validated email signup footer"
+    ]
+  },
+  "relatedSlugs": ["header-capsule", "footer-spotlight-grid", "footer-curtain-reveal"],
+  "promptSpec": {
+    "purpose": "Combine an effective email capture form and concise sitemap with an unmistakable typographic brand signature anchored along the bottom viewport edge.",
+    "visualMood": "Editorial, iconic, contemporary design-studio confidence with monumental ghosted display typography.",
+    "layoutStructure": "12-column upper band (5-column newsletter form left, 7-column 3-up sitemap right), hairline metadata bar, and an edge-cropped centered wordmark using overflow-hidden and negative bottom margin.",
+    "typographyAndColor": "Rendered on bg-card with border-t border-border. The monumental wordmark uses text-foreground/[0.06] (dark:text-foreground/[0.08]) with tight -0.06em tracking so it feels architectural without competing with links.",
+    "motionSpec": "Interactive client state transitions smoothly between idle input, accessible role='alert' error message, and confirmed emerald subscription banner without heavy motion dependencies.",
+    "responsiveBehavior": "Input and Subscribe button stack on mobile and join horizontally at sm+. Wordmark scales fluidly with viewport width (text-[18vw] → sm:text-[15.5vw] → lg:text-[14rem]) so it never clips horizontally.",
+    "adaptationNotes": "Replace the handleSubmit success toggle with a POST request to your newsletter API route or Server Action while preserving inline validation and aria-live feedback.",
+    "customizationHooks": [
+      "Swap the wordmark string and adjust vw font sizing if your brand name is longer than 9 letters.",
+      "Increase wordmark opacity to text-foreground/12 for a bolder poster aesthetic.",
+      "Connect handleSubmit to Resend, Buttondown, or a custom Next.js Server Action.",
+      "Pair with HeaderCapsule for a cohesive design-system marketing site."
+    ]
+  }
+}

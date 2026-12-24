@@ -1,0 +1,128 @@
+{
+  "slug": "hero-product-carousel",
+  "title": "Product Carousel Hero",
+  "exportName": "HeroProductCarousel",
+  "description": "Split product launch hero featuring an interactive slide switcher cycling four showcase plates with layoutId pill tabs, arrows, and live specs.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "carousel",
+    "interactive",
+    "tabs",
+    "product",
+    "showcase",
+    "saas"
+  ],
+  "featured": true,
+  "trending": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/workflow-canvas.svg",
+    "/media/features/api-metrics.svg",
+    "/media/features/design-tokens.svg",
+    "/media/features/global-latency.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Kestrel Platform 3.0\"",
+      "description": "Compact release badge above the split hero headline."
+    },
+    {
+      "name": "headline",
+      "type": "string",
+      "defaultValue": "\"Every surface your operations team runs...\"",
+      "description": "Main display headline inside the left column."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Switch between live automation canvases...\"",
+      "description": "Overview copy summarizing the multi-module suite."
+    },
+    {
+      "name": "primaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Start building\"",
+      "description": "Primary CTA button text."
+    },
+    {
+      "name": "primaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#start\"",
+      "description": "Primary CTA URL."
+    },
+    {
+      "name": "secondaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Book a technical demo\"",
+      "description": "Secondary CTA button text."
+    },
+    {
+      "name": "secondaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#demo\"",
+      "description": "Secondary CTA URL."
+    },
+    {
+      "name": "slides",
+      "type": "ProductHeroSlide[]",
+      "defaultValue": "[4 module slides]",
+      "description": "Array of showcase slides with tab label, metric, copy, and SVG/image plate."
+    },
+    {
+      "name": "autoPlayMs",
+      "type": "number",
+      "defaultValue": "5200",
+      "description": "Milliseconds between auto-advances when not hovered."
+    }
+  ],
+  "usageSnippet": "import HeroProductCarousel from \"@/registry/components/hero-product-carousel\";\n\nexport default function Page() {\n  return <HeroProductCarousel autoPlayMs={6000} />;\n}",
+  "seo": {
+    "title": "Product Carousel Hero — Tenon UI",
+    "description": "Interactive React and Tailwind v4 product carousel hero with Framer Motion layoutId tabs, smooth slide transitions, pause-on-hover, and KPIs.",
+    "keywords": [
+      "product carousel hero",
+      "interactive hero",
+      "tabbed hero section",
+      "framer motion carousel",
+      "saas product showcase"
+    ]
+  },
+  "relatedSlugs": [
+    "hero-thumbnail-slideshow",
+    "hero-image-bottom",
+    "hero-scroll-perspective"
+  ],
+  "promptSpec": {
+    "purpose": "Showcase multi-module platforms inside a single crisp hero frame so visitors can inspect each core surface without scrolling away.",
+    "visualMood": "Structured, utilitarian, responsive, and confident with crisp rounded-3xl hardware-style framing.",
+    "layoutStructure": "12-column asymmetric split placing copy, CTAs, animated pill tabs, and a dynamic metric card on the left (5 cols) opposite a 16:10 framed showcase stage with indicators and prev/next buttons (7 cols).",
+    "typographyAndColor": "Semantic card/border tokens keep light and dark modes cohesive; monospace metric figures pop in --brand inside the live slide spec box.",
+    "motionSpec": "Shared layoutId spring pill indicator moves cleanly across tabs while AnimatePresence slides and crossfades the active plate; auto-play pauses on pointer hover and honors prefers-reduced-motion.",
+    "responsiveBehavior": "Stacks vertically below lg so the headline and tabs lead smoothly into the full-width carousel viewport.",
+    "adaptationNotes": "Replace the four feature SVGs with real application screenshots or light/dark pairs; pass any number of slides via props.",
+    "customizationHooks": [
+      "Adjust autoPlayMs or pass 0/disable timer for purely manual browsing",
+      "Swap the pill indicator layoutId if rendering multiple carousels on one page",
+      "Add keyboard arrow support to the tablist container",
+      "Swap the 16:10 container aspect ratio for portrait mobile captures"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { useEffect, useState } from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"framer-motion\";\nimport { ArrowRight, ChevronLeft, ChevronRight } from \"lucide-react\";\n\nexport interface ProductHeroSlide {\n  id: string;\n  tabLabel: string;\n  title: string;\n  description: string;\n  metric: string;\n  metricLabel: string;\n  imageSrc: string;\n  imageAlt: string;\n}\n\nexport interface HeroProductCarouselProps {\n  eyebrow?: string;\n  headline?: string;\n  description?: string;\n  primaryCtaLabel?: string;\n  primaryCtaHref?: string;\n  secondaryCtaLabel?: string;\n  secondaryCtaHref?: string;\n  slides?: ProductHeroSlide[];\n  autoPlayMs?: number;\n}\n\nconst DEFAULT_SLIDES: ProductHeroSlide[] = [\n  {\n    id: \"workflows\",\n    tabLabel: \"Workflows\",\n    title: \"Branching automation graph\",\n    description: \"Route webhooks, approvals, and retries across teams with typed conditionals and zero glue scripts.\",\n    metric: \"1.8M\",\n    metricLabel: \"Runs orchestrated daily\",\n    imageSrc: \"/media/features/workflow-canvas.svg\",\n    imageAlt: \"Connected node graph workflow automation board with conditional branching and property inspector\",\n  },\n  {\n    id: \"observability\",\n    tabLabel: \"Observability\",\n    title: \"Real-time API telemetry\",\n    description: \"Inspect percentile latency, throughput spikes, and endpoint health from a single unified console.\",\n    metric: \"p99 · 38ms\",\n    metricLabel: \"Global ingestion latency\",\n    imageSrc: \"/media/features/api-metrics.svg\",\n    imageAlt: \"API observability console featuring latency percentile sparklines and throughput histogram\",\n  },\n  {\n    id: \"tokens\",\n    tabLabel: \"Design Tokens\",\n    title: \"Synchronized UI primitives\",\n    description: \"Distribute typography scales, surface tokens, and contrast-verified themes across every client app.\",\n    metric: \"48\",\n    metricLabel: \"Connected brand packages\",\n    imageSrc: \"/media/features/design-tokens.svg\",\n    imageAlt: \"Layered design system cards illustrating typography scale, color tokens, and spacing bars\",\n  },\n  {\n    id: \"edge\",\n    tabLabel: \"Edge Mesh\",\n    title: \"Regional failover routing\",\n    description: \"Shift traffic automatically across seven continents before degraded nodes touch end-user sessions.\",\n    metric: \"99.99%\",\n    metricLabel: \"Measured annual uptime\",\n    imageSrc: \"/media/features/global-latency.svg\",\n    imageAlt: \"Isometric edge network lattice with signal indigo routing arcs connecting global regions\",\n  },\n];\n\nexport function HeroProductCarousel({\n  eyebrow = \"Kestrel Platform 3.0\",\n  headline = \"Every surface your operations team runs, unified in one shell.\",\n  description = \"Switch between live automation canvases, endpoint telemetry, design systems, and global edge routing without bouncing across four tools.\",\n  primaryCtaLabel = \"Start building\",\n  primaryCtaHref = \"#start\",\n  secondaryCtaLabel = \"Book a technical demo\",\n  secondaryCtaHref = \"#demo\",\n  slides = DEFAULT_SLIDES,\n  autoPlayMs = 5200,\n}: HeroProductCarouselProps) {\n  const safeSlides = slides.length > 0 ? slides : DEFAULT_SLIDES;\n  const [activeIndex, setActiveIndex] = useState(0);\n  const [isPaused, setIsPaused] = useState(false);\n  const prefersReducedMotion = useReducedMotion();\n\n  const current = safeSlides[activeIndex % safeSlides.length];\n\n  useEffect(() => {\n    if (prefersReducedMotion || isPaused || safeSlides.length <= 1) return;\n    const id = window.setInterval(() => {\n      setActiveIndex((prev) => (prev + 1) % safeSlides.length);\n    }, autoPlayMs);\n    return () => window.clearInterval(id);\n  }, [autoPlayMs, isPaused, prefersReducedMotion, safeSlides.length]);\n\n  const goPrev = () => {\n    setActiveIndex((prev) => (prev - 1 + safeSlides.length) % safeSlides.length);\n  };\n\n  const goNext = () => {\n    setActiveIndex((prev) => (prev + 1) % safeSlides.length);\n  };\n\n  return (\n    <section\n      className=\"w-full overflow-hidden bg-background text-foreground\"\n      onMouseEnter={() => setIsPaused(true)}\n      onMouseLeave={() => setIsPaused(false)}\n    >\n      <div className=\"mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 py-16 sm:px-10 sm:py-24 lg:grid-cols-12 lg:gap-10 lg:px-12\">\n        {/* Left Copy & Slide Selector */}\n        <div className=\"lg:col-span-5\">\n          <p className=\"inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground\">\n            <span className=\"h-1.5 w-1.5 rounded-full bg-brand\" aria-hidden=\"true\" />\n            {eyebrow}\n          </p>\n\n          <h1 className=\"mt-6 text-3xl font-semibold leading-[1.08] tracking-[-0.035em] text-foreground sm:text-5xl\">\n            {headline}\n          </h1>\n\n          <p className=\"mt-5 text-base leading-relaxed text-muted-foreground\">\n            {description}\n          </p>\n\n          <div className=\"mt-8 flex flex-wrap items-center gap-3\">\n            <a\n              href={primaryCtaHref}\n              className=\"group inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90\"\n            >\n              {primaryCtaLabel}\n              <ArrowRight\n                className=\"h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5\"\n                aria-hidden=\"true\"\n              />\n            </a>\n            <a\n              href={secondaryCtaHref}\n              className=\"inline-flex items-center rounded-lg border border-border bg-card px-5 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted\"\n            >\n              {secondaryCtaLabel}\n            </a>\n          </div>\n\n          {/* Interactive Slide Tabs */}\n          <div className=\"mt-10 border-t border-border pt-6\">\n            <div className=\"flex flex-wrap gap-1.5\" role=\"tablist\" aria-label=\"Product showcase views\">\n              {safeSlides.map((slide, idx) => {\n                const selected = idx === activeIndex % safeSlides.length;\n                return (\n                  <button\n                    key={slide.id}\n                    type=\"button\"\n                    role=\"tab\"\n                    aria-selected={selected}\n                    onClick={() => setActiveIndex(idx)}\n                    className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${\n                      selected\n                        ? \"text-primary-foreground\"\n                        : \"text-muted-foreground hover:text-foreground\"\n                    }`}\n                  >\n                    {selected && (\n                      <motion.span\n                        layoutId=\"hero-product-carousel-pill\"\n                        transition={{ type: \"spring\", stiffness: 380, damping: 32 }}\n                        className=\"absolute inset-0 rounded-full bg-primary\"\n                        aria-hidden=\"true\"\n                      />\n                    )}\n                    <span className=\"relative z-10\">{slide.tabLabel}</span>\n                  </button>\n                );\n              })}\n            </div>\n\n            <div className=\"mt-5 flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-4\">\n              <div className=\"min-w-0\">\n                <div className=\"text-sm font-semibold text-card-foreground\">{current.title}</div>\n                <p className=\"mt-1 text-xs leading-relaxed text-muted-foreground\">\n                  {current.description}\n                </p>\n              </div>\n              <div className=\"shrink-0 text-right\">\n                <div className=\"font-mono text-base font-semibold text-brand\">{current.metric}</div>\n                <div className=\"text-[11px] text-muted-foreground\">{current.metricLabel}</div>\n              </div>\n            </div>\n          </div>\n        </div>\n\n        {/* Right Showcase Stage */}\n        <div className=\"lg:col-span-7\">\n          <div className=\"relative overflow-hidden rounded-3xl border border-border bg-card p-2.5 shadow-[0_24px_70px_-28px_rgba(15,17,21,0.2)] dark:shadow-[0_24px_70px_-28px_rgba(0,0,0,0.72)] sm:p-3.5\">\n            <div className=\"relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-muted/40\">\n              <AnimatePresence mode=\"wait\" initial={false}>\n                <motion.img\n                  key={current.id}\n                  src={current.imageSrc}\n                  alt={current.imageAlt}\n                  initial={prefersReducedMotion ? false : { opacity: 0, x: 24, scale: 0.99 }}\n                  animate={{ opacity: 1, x: 0, scale: 1 }}\n                  exit={prefersReducedMotion ? undefined : { opacity: 0, x: -24, scale: 0.99 }}\n                  transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}\n                  className=\"h-full w-full object-cover\"\n                />\n              </AnimatePresence>\n            </div>\n\n            {/* Bottom Controls Bar */}\n            <div className=\"mt-3 flex items-center justify-between gap-4 px-2 pb-1\">\n              <div className=\"flex items-center gap-1.5\">\n                {safeSlides.map((slide, idx) => (\n                  <button\n                    key={slide.id}\n                    type=\"button\"\n                    aria-label={`Show ${slide.tabLabel}`}\n                    onClick={() => setActiveIndex(idx)}\n                    className={`h-1.5 rounded-full transition-all duration-300 ${\n                      idx === activeIndex % safeSlides.length\n                        ? \"w-8 bg-brand\"\n                        : \"w-2 bg-border hover:bg-muted-foreground/50\"\n                    }`}\n                  />\n                ))}\n              </div>\n              <div className=\"flex items-center gap-2\">\n                <button\n                  type=\"button\"\n                  onClick={goPrev}\n                  aria-label=\"Previous slide\"\n                  className=\"flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:bg-muted\"\n                >\n                  <ChevronLeft className=\"h-4 w-4\" aria-hidden=\"true\" />\n                </button>\n                <button\n                  type=\"button\"\n                  onClick={goNext}\n                  aria-label=\"Next slide\"\n                  className=\"flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:bg-muted\"\n                >\n                  <ChevronRight className=\"h-4 w-4\" aria-hidden=\"true\" />\n                </button>\n              </div>\n            </div>\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default HeroProductCarousel;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "slug": "hero-kinetic-type",
+  "title": "Kinetic Typography Hero",
+  "exportName": "HeroKineticType",
+  "description": "Expressive kinetic headline hero cycling product verbs with spring mask transitions, interactive verb selector pills, dot-grid backdrop, and stat strip.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["kinetic", "typography", "spring", "masked", "developer", "animated"],
+  "featured": true,
+  "trending": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    { "name": "badge", "type": "string", "defaultValue": "\"Gridline System Engine\"", "description": "Icon pill rendered above the kinetic headline." },
+    { "name": "prefix", "type": "string", "defaultValue": "\"One design graph to\"", "description": "Static leading line preceding the animated verb." },
+    { "name": "verbs", "type": "string[]", "defaultValue": "[\"compose\", \"validate\", \"document\", \"publish\"]", "description": "Array of rotating verbs transitioned inside the mask." },
+    { "name": "suffix", "type": "string", "defaultValue": "\"every interface.\"", "description": "Static trailing phrase following the animated verb." },
+    { "name": "description", "type": "string", "defaultValue": "\"Keep Figma tokens, React primitives...\"", "description": "Supporting summary below the headline." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Explore the platform\"", "description": "Primary solid button text." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#platform\"", "description": "Primary action link." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"Read the docs\"", "description": "Secondary button text." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#docs\"", "description": "Secondary action link." },
+    { "name": "intervalMs", "type": "number", "defaultValue": "2400", "description": "Duration in milliseconds between automatic verb cycles." },
+    { "name": "stats", "type": "HeroStatItem[]", "defaultValue": "[3 system metrics]", "description": "Bottom hairline row of monospace product figures." }
+  ],
+  "usageSnippet": "import HeroKineticType from \"@/registry/components/hero-kinetic-type\";\n\nexport default function Page() {\n  return <HeroKineticType verbs={[\"design\", \"build\", \"verify\", \"ship\"]} />;\n}",
+  "seo": {
+    "title": "Kinetic Typography Hero — Tenon UI",
+    "description": "Animated React and Tailwind v4 kinetic typography hero with spring-masked rotating verbs, selectable tabs, dot-grid backdrop, and stat strip.",
+    "keywords": ["kinetic typography hero", "rotating text hero", "animated headline", "framer motion text", "design system hero"]
+  },
+  "relatedSlugs": ["hero-wordmark-stage", "hero-glass-cube", "hero-gradient-default"],
+  "promptSpec": {
+    "purpose": "Communicate multi-stage platform capabilities without cluttering the viewport by cyclically foregrounding sharp action verbs inside a tight typographic mask.",
+    "visualMood": "Precision technical, crisp, energetic yet restrained, anchored by a faint radial dot-matrix canvas.",
+    "layoutStructure": "Left-aligned max-w-6xl layout with pill badge, multi-line display headline containing a fixed-height overflow mask, action row opposite interactive verb tabs, and a 3-column bottom stat bar.",
+    "typographyAndColor": "High-weight display sans with -0.04em tracking, brand-accented rotating verb, monospace tab buttons, and semantic light/dark surfaces throughout.",
+    "motionSpec": "AnimatePresence mode=\"wait\" vertical spring slide (stiffness 340, damping 32) on the masked verb container; auto-cycles on intervalMs and freezes immediately when prefers-reduced-motion is active.",
+    "responsiveBehavior": "Verb selector pills wrap gracefully below the CTAs on compact viewports; bottom stats transition from stacked to 3 equal columns at sm+.",
+    "adaptationNotes": "Supply 3–5 concise single-word verbs of similar character width to prevent horizontal wrapping shifts around the suffix.",
+    "customizationHooks": [
+      "Tune intervalMs for faster or calmer editorial pacing",
+      "Replace monospace tab pills with a subtle progress dot indicator",
+      "Swap the Terminal icon for any static lucide-react symbol matching your product",
+      "Customize the 24px dot-grid density and radial mask size"
+    ]
+  }
+}

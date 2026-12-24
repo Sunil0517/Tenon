@@ -1,0 +1,85 @@
+{
+  "slug": "flowing-lines-background",
+  "title": "Flowing Lines Background",
+  "exportName": "FlowingLinesBackground",
+  "description": "Shader-driven flowing topographic contour lines rendered with OGL that drift smoothly across the canvas and deflect softly around pointer movement.",
+  "category": "background-effects",
+  "family": "Effects & Primitives",
+  "tags": ["webgl", "ogl", "topographic", "wave-lines", "interactive", "shader", "hero-background"],
+  "featured": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "webgl",
+  "dependencies": ["ogl"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "defaultValue": "Default overlay card",
+      "description": "Optional foreground content rendered centered over the contour wave field."
+    },
+    {
+      "name": "lineColor",
+      "type": "string",
+      "defaultValue": "Theme-adaptive hex",
+      "description": "Base contour stroke color in hex format."
+    },
+    {
+      "name": "accentColor",
+      "type": "string",
+      "defaultValue": "Theme-adaptive hex",
+      "description": "Accent highlight hex color blended onto lines near the cursor."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "defaultValue": "1",
+      "description": "Flow speed multiplier for the traveling wave field."
+    },
+    {
+      "name": "lineDensity",
+      "type": "number",
+      "defaultValue": "7",
+      "description": "Number of topographic contour bands across the viewport (3 to 14)."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Enable smooth pointer-driven ripple distortion across the contour lines."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer container."
+    }
+  ],
+  "usageSnippet": "import { FlowingLinesBackground } from \"@/components/flowing-lines-background\";\n\nexport function FeatureBanner() {\n  return (\n    <FlowingLinesBackground lineDensity={8} speed={0.85} interactive>\n      <h2 className=\"text-3xl font-semibold text-foreground\">\n        Precision telemetry in motion\n      </h2>\n    </FlowingLinesBackground>\n  );\n}",
+  "seo": {
+    "title": "Flowing Lines Background – OGL Contour Shader | Tenon UI",
+    "description": "Interactive topographic wave line background built with OGL GLSL shaders, smooth pointer deflection, theme-aware colors, and clean unmount disposal.",
+    "keywords": ["flowing lines background", "topographic shader react", "interactive wave canvas", "ogl contour lines", "tenon ui"]
+  },
+  "relatedSlugs": ["beams-background", "hover-ripple-field", "soft-aurora-background"],
+  "promptSpec": {
+    "purpose": "Add an understated, precision-engineered topographic motion backdrop suitable for developer tools, analytics heroes, and infrastructure landing pages.",
+    "visualMood": "Technical, calm, and tactile—resembling crisp cartographic contour ribbons gliding softly beneath frosted glass UI.",
+    "layoutStructure": "Relative min-h-[420px] rounded frame containing a full-bleed WebGL canvas and a centered z-10 slot with an optional translucent backdrop-blur card ensuring readable contrast.",
+    "typographyAndColor": "Pairs muted slate base strokes with cobalt-indigo active highlights near the pointer. Dynamically re-tints on .dark class toggles using a MutationObserver.",
+    "motionSpec": "Layered trigonometric wave fields evaluate contour modulo bands smoothly every frame, with pointer coordinates eased via linear interpolation (0.08 factor) for buttery deflection. Static frame under prefers-reduced-motion.",
+    "responsiveBehavior": "Tracks container bounds via ResizeObserver and adjusts aspect ratio uniforms automatically so ribbons never stretch or clip on ultrawide or mobile screens.",
+    "adaptationNotes": "Disable interactive for static ambient headers or reduce lineDensity for sparse editorial layouts. Automatically renders a CSS repeating-radial-gradient fallback if WebGL is disabled.",
+    "customizationHooks": [
+      "Tune lineDensity (3–14) to balance minimalism vs. topographic detail.",
+      "Supply custom lineColor and accentColor hex values for brand matching.",
+      "Toggle interactive to disable pointer tracking on mobile-only sections.",
+      "Replace the default translucent label card with a custom CTA or metric strip."
+    ]
+  }
+}

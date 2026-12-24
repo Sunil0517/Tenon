@@ -1,0 +1,120 @@
+{
+  "slug": "footer-columns",
+  "title": "5-Column Sitemap Footer",
+  "exportName": "FooterColumns",
+  "description": "Classic five-column SaaS Server Component footer with brand blurb, animated system status indicator dot, four grouped sitemap columns, social buttons, and a crisp legal row.",
+  "category": "footers",
+  "family": "Navigation",
+  "tags": [
+    "footer",
+    "sitemap",
+    "multi-column",
+    "status-dot",
+    "saas",
+    "server-component"
+  ],
+  "featured": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Fieldnote\"",
+      "description": "Brand title rendered in the left overview column."
+    },
+    {
+      "name": "brandHref",
+      "type": "string",
+      "defaultValue": "\"#home\"",
+      "description": "Href for the brand mark link."
+    },
+    {
+      "name": "tagline",
+      "type": "string",
+      "defaultValue": "\"Structured research notebooks and living product specs...\"",
+      "description": "Short mission blurb positioned underneath the brand mark."
+    },
+    {
+      "name": "statusLabel",
+      "type": "string",
+      "defaultValue": "\"All systems operational\"",
+      "description": "Text label inside the live system status pill."
+    },
+    {
+      "name": "statusHref",
+      "type": "string",
+      "defaultValue": "\"#status\"",
+      "description": "Destination link for the status page pill."
+    },
+    {
+      "name": "columns",
+      "type": "FooterColumnGroup[]",
+      "defaultValue": "4 link groups (Product, Developers, Company, Resources)",
+      "description": "Sitemap link columns with optional inline pill badges."
+    },
+    {
+      "name": "copyrightText",
+      "type": "string",
+      "defaultValue": "\"© 2026 Fieldnote Inc. All rights reserved.\"",
+      "description": "Legal copyright notice shown on the bottom left."
+    },
+    {
+      "name": "legalLinks",
+      "type": "FooterColumnLink[]",
+      "defaultValue": "4 legal links (Privacy Policy, Terms of Service, Cookie Preferences, DPA)",
+      "description": "Inline legal navigation links on the bottom right."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the root footer."
+    }
+  ],
+  "usageSnippet": "import { FooterColumns } from \"@/components/footer-columns\";\n\nexport default function Footer() {\n  return (\n    <FooterColumns\n      brandName=\"Fieldnote\"\n      statusLabel=\"All systems operational\"\n      statusHref=\"/status\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Five-Column SaaS Sitemap Footer | Tenon UI",
+    "description": "Classic five-column SaaS footer featuring a brand blurb, live system status indicator dot, grouped sitemap links, social icons, and crisp legal row.",
+    "keywords": [
+      "5 column saas footer",
+      "tailwind sitemap footer",
+      "react multi column footer",
+      "status indicator footer",
+      "next.js enterprise footer"
+    ]
+  },
+  "relatedSlugs": [
+    "header-classic",
+    "footer-display-cta",
+    "footer-simple"
+  ],
+  "promptSpec": {
+    "purpose": "Organize a full SaaS information architecture—product, developer docs, company, and resources—while reassuring visitors with an understated live status badge.",
+    "visualMood": "Trustworthy, structured, calm software company footer with clear typographic hierarchy and generous column rhythm.",
+    "layoutStructure": "12-column responsive grid inside max-w-7xl: a 4-column brand/status/social overview block alongside four 2-column sitemap lists, anchored by a hairline-separated legal bar.",
+    "typographyAndColor": "Rendered on bg-card with border-t border-border. Column headings use text-xs uppercase tracking-wider; inline badges use bg-brand/10 text-brand; status dot uses emerald-500.",
+    "motionSpec": "Server Component with zero JavaScript animation runtime; uses subtle Tailwind animate-ping on the tiny emerald status dot and hover color shifts.",
+    "responsiveBehavior": "Reflows from a crisp 5-column desktop row (lg) to a balanced 2-column tablet grid (md) and compact 2-column mobile link layout with full-width brand header.",
+    "adaptationNotes": "Fetch your real status page summary in a parent Server Component and pass it into statusLabel without turning the footer into a client component.",
+    "customizationHooks": [
+      "Connect statusLabel to a cached uptime check in your Next.js Server Component.",
+      "Add or remove badge flags on individual links such as Changelog or Careers.",
+      "Change emerald-500 status dot to amber-500 when displaying degraded service.",
+      "Swap social icon links to match your active community channels."
+    ]
+  },
+  "sourceCode": "import React from \"react\";\nimport { Github, Linkedin, Twitter } from \"lucide-react\";\n\nexport interface FooterColumnLink {\n  label: string;\n  href: string;\n  badge?: string;\n}\n\nexport interface FooterColumnGroup {\n  title: string;\n  links: FooterColumnLink[];\n}\n\nexport interface FooterColumnsProps {\n  brandName?: string;\n  brandHref?: string;\n  tagline?: string;\n  statusLabel?: string;\n  statusHref?: string;\n  columns?: FooterColumnGroup[];\n  copyrightText?: string;\n  legalLinks?: FooterColumnLink[];\n  className?: string;\n}\n\nconst DEFAULT_COLUMNS: FooterColumnGroup[] = [\n  {\n    title: \"Product\",\n    links: [\n      { label: \"Workspaces\", href: \"#workspaces\" },\n      { label: \"Templates\", href: \"#templates\" },\n      { label: \"Integrations\", href: \"#integrations\" },\n      { label: \"Pricing\", href: \"#pricing\" },\n      { label: \"Changelog\", href: \"#changelog\", badge: \"New\" },\n    ],\n  },\n  {\n    title: \"Developers\",\n    links: [\n      { label: \"Documentation\", href: \"#docs\" },\n      { label: \"API Reference\", href: \"#api\" },\n      { label: \"CLI Tooling\", href: \"#cli\" },\n      { label: \"SDKs\", href: \"#sdks\" },\n      { label: \"System Status\", href: \"#status\" },\n    ],\n  },\n  {\n    title: \"Company\",\n    links: [\n      { label: \"About\", href: \"#about\" },\n      { label: \"Blog\", href: \"#blog\" },\n      { label: \"Careers\", href: \"#careers\" },\n      { label: \"Press Kit\", href: \"#press\" },\n      { label: \"Contact\", href: \"#contact\" },\n    ],\n  },\n  {\n    title: \"Resources\",\n    links: [\n      { label: \"Guides\", href: \"#guides\" },\n      { label: \"Customer Stories\", href: \"#stories\" },\n      { label: \"Security\", href: \"#security\" },\n      { label: \"Community\", href: \"#community\" },\n      { label: \"Help Center\", href: \"#help\" },\n    ],\n  },\n];\n\nconst DEFAULT_LEGAL_LINKS: FooterColumnLink[] = [\n  { label: \"Privacy Policy\", href: \"#privacy\" },\n  { label: \"Terms of Service\", href: \"#terms\" },\n  { label: \"Cookie Preferences\", href: \"#cookies\" },\n  { label: \"DPA\", href: \"#dpa\" },\n];\n\nfunction BrandMark() {\n  return (\n    <svg\n      width=\"22\"\n      height=\"22\"\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      aria-hidden=\"true\"\n      className=\"shrink-0\"\n    >\n      <rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"6\" className=\"fill-primary\" />\n      <path\n        d=\"M8 8.5h8M8 12h5.5M8 15.5h3.5\"\n        stroke=\"currentColor\"\n        strokeWidth=\"2\"\n        strokeLinecap=\"round\"\n        className=\"text-primary-foreground\"\n      />\n      <circle cx=\"15.5\" cy=\"15.5\" r=\"1.75\" className=\"fill-brand\" />\n    </svg>\n  );\n}\n\nexport function FooterColumns({\n  brandName = \"Fieldnote\",\n  brandHref = \"#home\",\n  tagline = \"Structured research notebooks and living product specs for fast-moving engineering teams.\",\n  statusLabel = \"All systems operational\",\n  statusHref = \"#status\",\n  columns = DEFAULT_COLUMNS,\n  copyrightText = \"© 2026 Fieldnote Inc. All rights reserved.\",\n  legalLinks = DEFAULT_LEGAL_LINKS,\n  className = \"\",\n}: FooterColumnsProps) {\n  return (\n    <footer\n      className={[\n        \"w-full border-t border-border bg-card text-card-foreground\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n    >\n      <div className=\"mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16\">\n        <div className=\"grid grid-cols-2 gap-10 md:grid-cols-6 lg:grid-cols-12\">\n          {/* Brand Column */}\n          <div className=\"col-span-2 flex flex-col justify-between gap-6 md:col-span-6 lg:col-span-4 lg:pr-8\">\n            <div>\n              <a\n                href={brandHref}\n                className=\"inline-flex items-center gap-2.5 text-base font-semibold tracking-tight text-foreground transition-opacity hover:opacity-80\"\n              >\n                <BrandMark />\n                <span>{brandName}</span>\n              </a>\n              <p className=\"mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground\">\n                {tagline}\n              </p>\n              <a\n                href={statusHref}\n                className=\"mt-5 inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted\"\n              >\n                <span className=\"relative flex h-2 w-2\" aria-hidden=\"true\">\n                  <span className=\"absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/70 opacity-75\" />\n                  <span className=\"relative inline-flex h-2 w-2 rounded-full bg-emerald-500\" />\n                </span>\n                <span>{statusLabel}</span>\n              </a>\n            </div>\n\n            <div className=\"flex items-center gap-2\">\n              <a\n                href=\"#github\"\n                aria-label=\"GitHub\"\n                className=\"inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:text-foreground\"\n              >\n                <Github className=\"h-4 w-4\" aria-hidden=\"true\" />\n              </a>\n              <a\n                href=\"#twitter\"\n                aria-label=\"Twitter\"\n                className=\"inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:text-foreground\"\n              >\n                <Twitter className=\"h-4 w-4\" aria-hidden=\"true\" />\n              </a>\n              <a\n                href=\"#linkedin\"\n                aria-label=\"LinkedIn\"\n                className=\"inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:text-foreground\"\n              >\n                <Linkedin className=\"h-4 w-4\" aria-hidden=\"true\" />\n              </a>\n            </div>\n          </div>\n\n          {/* 4 Sitemap Columns */}\n          {columns.map((column) => (\n            <div key={column.title} className=\"col-span-1 md:col-span-3 lg:col-span-2\">\n              <h3 className=\"text-xs font-semibold uppercase tracking-wider text-foreground\">\n                {column.title}\n              </h3>\n              <ul className=\"mt-4 space-y-2.5\">\n                {column.links.map((link) => (\n                  <li key={link.label}>\n                    <a\n                      href={link.href}\n                      className=\"inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n                    >\n                      <span>{link.label}</span>\n                      {link.badge && (\n                        <span className=\"rounded-full bg-brand/10 px-1.5 py-0.5 text-[10px] font-medium text-brand\">\n                          {link.badge}\n                        </span>\n                      )}\n                    </a>\n                  </li>\n                ))}\n              </ul>\n            </div>\n          ))}\n        </div>\n\n        {/* Bottom Legal Row */}\n        <div className=\"mt-12 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 sm:flex-row sm:items-center\">\n          <p className=\"text-xs text-muted-foreground\">{copyrightText}</p>\n          <nav\n            aria-label=\"Legal links\"\n            className=\"flex flex-wrap items-center gap-x-5 gap-y-2\"\n          >\n            {legalLinks.map((link) => (\n              <a\n                key={link.label}\n                href={link.href}\n                className=\"text-xs text-muted-foreground transition-colors hover:text-foreground\"\n              >\n                {link.label}\n              </a>\n            ))}\n          </nav>\n        </div>\n      </div>\n    </footer>\n  );\n}\n\nexport default FooterColumns;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

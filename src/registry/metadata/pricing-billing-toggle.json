@@ -1,0 +1,95 @@
+{
+  "slug": "pricing-billing-toggle",
+  "title": "Pricing with Animated Billing Toggle",
+  "exportName": "PricingBillingToggle",
+  "description": "Interactive three-tier SaaS pricing section with a spring-animated Monthly/Annual segmented switcher, Save 20% badge, and smooth AnimatePresence price transitions.",
+  "category": "pricing-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["pricing", "billing-toggle", "framer-motion", "interactive", "annual-discount", "saas"],
+  "featured": true,
+  "trending": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Transparent Pricing\"",
+      "description": "Short uppercase category label above the main headline."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Pay monthly or save 20% annually\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Every plan includes unlimited API reads...\"",
+      "description": "Supporting context paragraph."
+    },
+    {
+      "name": "discountBadge",
+      "type": "string",
+      "defaultValue": "\"Save 20%\"",
+      "description": "Badge rendered inside the Annual option pill."
+    },
+    {
+      "name": "defaultInterval",
+      "type": "\"monthly\" | \"annual\"",
+      "defaultValue": "\"annual\"",
+      "description": "Initial active billing frequency on first render."
+    },
+    {
+      "name": "tiers",
+      "type": "PricingToggleTier[]",
+      "defaultValue": "DEFAULT_TIERS",
+      "description": "Plan definitions containing both monthlyPrice and annualPrice numbers."
+    },
+    {
+      "name": "note",
+      "type": "string",
+      "defaultValue": "\"Switch billing frequency or adjust seat counts anytime...\"",
+      "description": "Footer note clarifying proration and switching rules."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes on the section wrapper."
+    }
+  ],
+  "usageSnippet": "import { PricingBillingToggle } from \"@/registry/components/pricing-billing-toggle\";\n\nexport default function BillingSection() {\n  return <PricingBillingToggle defaultInterval=\"annual\" discountBadge=\"Save 20%\" />;\n}",
+  "seo": {
+    "title": "Pricing Table with Billing Toggle | Tenon UI",
+    "description": "Interactive React pricing grid with a Framer Motion Monthly/Annual switcher, Save 20% badge, animated tabular prices, and full dark mode support.",
+    "keywords": ["pricing toggle", "monthly annual switcher", "framer motion pricing", "saas pricing component", "tailwind v4"]
+  },
+  "relatedSlugs": [
+    "pricing-classic",
+    "pricing-package-builder",
+    "pricing-deck"
+  ],
+  "promptSpec": {
+    "purpose": "Increase annual plan conversion by giving prospects a tactile, transparent toggle between monthly and annual pricing with instant visual savings.",
+    "visualMood": "Refined modern SaaS interface combining crisp hairline cards, a tactile pill segmented control, and unmistakable savings cues without garish banners.",
+    "layoutStructure": "Centered header stack containing the eyebrow, headline, subhead, and accessible radiogroup toggle pill, followed by a balanced three-column card grid with aligned CTAs and feature checklists.",
+    "typographyAndColor": "Built on Tenon semantic tokens (bg-background, bg-muted, bg-card, border-border, text-brand, bg-brand/15). Price numerals use tabular-nums and show muted strikethrough monthly anchors when Annual is active.",
+    "motionSpec": "Shared-element layoutId spring indicator slides smoothly between Monthly and Annual options. Price numerals and billing sub-captions transition via AnimatePresence mode=\"wait\" with a crisp vertical slide and fade, honoring useReducedMotion.",
+    "responsiveBehavior": "Cards stack vertically on small screens with the pill switcher remaining centered and tap-friendly. Expands to three equal-height columns at lg (1024px+).",
+    "adaptationNotes": "Sync the active interval with URL query parameters or checkout state via a controlled callback if you link directly to Stripe price IDs.",
+    "customizationHooks": [
+      "Replace monthlyPrice/annualPrice values with server-fetched regional currency tiers",
+      "Customize discountBadge text or hide it for flat-rate billing models",
+      "Tune spring stiffness and damping on the layoutId pill indicator"
+    ]
+  }
+}

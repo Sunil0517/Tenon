@@ -1,0 +1,53 @@
+{
+  "slug": "hero-thumbnail-slideshow",
+  "title": "Thumbnail Slideshow Hero",
+  "exportName": "HeroThumbnailSlideshow",
+  "description": "Full-bleed visual stage hero with smooth crossfade transitions, bottom clickable thumbnail selector rail, timer progress bar, and pause toggle.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["slideshow", "thumbnails", "interactive", "full-bleed", "progress-bar", "dark"],
+  "featured": false,
+  "trending": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/heroes/hero-01.webp",
+    "/media/heroes/hero-08.webp",
+    "/media/heroes/hero-dark-01.webp",
+    "/media/heroes/hero-dark-02.webp"
+  ],
+  "props": [
+    { "name": "brandLabel", "type": "string", "defaultValue": "\"Harbor Residencies\"", "description": "Minimal uppercase label displayed in the top-left corner." },
+    { "name": "ctaLabel", "type": "string", "defaultValue": "\"Read monograph\"", "description": "Action button label displayed beside the slide caption." },
+    { "name": "items", "type": "SlideshowItem[]", "defaultValue": "[4 residency slides]", "description": "Array of full-bleed slides with image, location, headline, caption, and optional href." },
+    { "name": "intervalMs", "type": "number", "defaultValue": "5000", "description": "Duration in milliseconds each slide stays visible while playing." }
+  ],
+  "usageSnippet": "import HeroThumbnailSlideshow from \"@/registry/components/hero-thumbnail-slideshow\";\n\nexport default function Page() {\n  return <HeroThumbnailSlideshow intervalMs={6000} />;\n}",
+  "seo": {
+    "title": "Thumbnail Slideshow Hero — Tenon UI",
+    "description": "Full-bleed React and Tailwind v4 thumbnail slideshow hero with Framer Motion crossfades, animated progress bar, keyboard nav, and play toggle.",
+    "keywords": ["thumbnail slideshow hero", "image slider hero", "full bleed slideshow", "interactive hero", "architecture slider"]
+  },
+  "relatedSlugs": ["hero-product-carousel", "hero-background-image", "hero-parallax-gallery"],
+  "promptSpec": {
+    "purpose": "Present flagship visual stories, exhibitions, destinations, or featured case studies inside a cinematic self-contained hero stage.",
+    "visualMood": "Cinematic, moody, museum-grade, and restrained with frosted translucent thumbnail cards over full-bleed imagery.",
+    "layoutStructure": "Full-bleed dark viewport stage with top index counter and play/pause control, bottom caption + CTA row, and a 4-column clickable thumbnail selector rail.",
+    "typographyAndColor": "High-contrast white and zinc-200 overlay ink safeguarded by a layered bottom-to-top scrim gradient, independent of outer theme polarity.",
+    "motionSpec": "AnimatePresence crossfade with subtle 1.04 -> 1 image settle, animated scaleX progress bar synchronized to intervalMs, and arrow-key navigation; honors prefers-reduced-motion.",
+    "responsiveBehavior": "Thumbnail rail shifts from a 2x2 grid on narrow viewports to a single 4-column horizontal rail at sm+.",
+    "adaptationNotes": "Include keyboard focus states and accessible labels when wiring slides to CMS data or routing each slide CTA to its dedicated monograph.",
+    "customizationHooks": [
+      "Change intervalMs to control reading pace and progress bar duration",
+      "Set default isPlaying to false if auto-advance is undesired",
+      "Adjust scrim opacity stops when using brighter daylight imagery",
+      "Replace monospace index counter with brand logo mark if used without a navbar"
+    ]
+  }
+}

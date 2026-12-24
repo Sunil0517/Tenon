@@ -1,0 +1,106 @@
+{
+  "slug": "feature-trust-cards",
+  "title": "Enterprise Trust & Security Cards",
+  "exportName": "FeatureTrustCards",
+  "description": "Four-column enterprise security and compliance strip featuring SOC 2, encryption, audit log, and uptime SLA cards with metric badges.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "trust",
+    "security",
+    "compliance",
+    "soc2",
+    "enterprise",
+    "framer-motion",
+    "sla"
+  ],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Security & Reliability\"",
+      "description": "Tracked uppercase label positioned above the heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Built to clear enterprise security reviews on day one\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Verifiable compliance posture, cryptographic isolation...\"",
+      "description": "Supporting paragraph explaining the trust architecture."
+    },
+    {
+      "name": "cards",
+      "type": "TrustCardItem[]",
+      "defaultValue": "4 security and SLA cards",
+      "description": "List of trust cards with icon key, badge label, copy, primary metric, and metric caption."
+    },
+    {
+      "name": "complianceStandards",
+      "type": "string[]",
+      "defaultValue": "[\"SOC 2 Type II\", \"ISO 27001\", ...]",
+      "description": "List of verified compliance frameworks displayed along the footer bar."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the section."
+    }
+  ],
+  "usageSnippet": "import { FeatureTrustCards } from \"@/components/feature-trust-cards\";\n\nexport default function SecuritySection() {\n  return (\n    <FeatureTrustCards\n      eyebrow=\"Trust Center\"\n      title=\"Security engineered into every layer\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Enterprise Trust & Security Cards | Tenon UI",
+    "description": "Enterprise React and Tailwind v4 trust section highlighting SOC 2 Type II, AES-256 encryption, audit logs, and uptime SLA metrics with staggered reveal.",
+    "keywords": [
+      "enterprise security section",
+      "soc2 trust cards react",
+      "tailwind v4 compliance strip",
+      "uptime sla feature cards",
+      "saas trust center ui"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-centered-grid",
+    "feature-capability-matrix",
+    "feature-glow-card-grid",
+    "feature-terminal-matrix"
+  ],
+  "promptSpec": {
+    "purpose": "Reassure procurement, legal, and security stakeholders about compliance posture, encryption standards, auditability, and availability without cluttering pricing pages.",
+    "visualMood": "Composed, authoritative, and verifiable—pairing restrained hairline cards with live operational status feedback and monospace certification pills.",
+    "layoutStructure": "Header row pairing section copy with a live status pill, followed by a 4-column responsive card strip (each with footer KPI anchor) and a subtle horizontal compliance standards footer bar.",
+    "typographyAndColor": "Neutral card surfaces with high-contrast tabular-nums KPIs, subtle emerald ping dot for status indicator, and brand-accent checkmarks in the compliance bar.",
+    "motionSpec": "Cards stagger upward on viewport entry (70ms cadence, once: true) using framer-motion and respect useReducedMotion. Live dot uses Tailwind animate-ping for understated presence.",
+    "responsiveBehavior": "Adapts from 1 column on mobile to 2×2 on tablet (sm) and 4 across on desktop (lg). Compliance bar wraps cleanly across viewports.",
+    "adaptationNotes": "Only display certifications and SLA figures that your organization actively maintains. Link the status pill directly to your live status page when deploying to production.",
+    "customizationHooks": [
+      "Pass actual certification lists via complianceStandards prop.",
+      "Replace the static status pill text with live health endpoint data.",
+      "Customize card metrics for retention windows, regions, or uptime figures.",
+      "Adjust lg:grid-cols-4 to lg:grid-cols-2 when presenting detailed narrative cards."
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { motion, useReducedMotion } from \"framer-motion\";\nimport {\n  Activity,\n  CheckCircle2,\n  FileCheck2,\n  Lock,\n  ShieldCheck,\n} from \"lucide-react\";\n\nexport interface TrustCardItem {\n  id: string;\n  title: string;\n  description: string;\n  badge: string;\n  metric: string;\n  metricLabel: string;\n  icon: \"shield\" | \"lock\" | \"audit\" | \"uptime\";\n}\n\nexport interface FeatureTrustCardsProps {\n  eyebrow?: string;\n  title?: string;\n  description?: string;\n  cards?: TrustCardItem[];\n  complianceStandards?: string[];\n  className?: string;\n}\n\nconst ICON_MAP: Record<TrustCardItem[\"icon\"], ReactNode> = {\n  shield: <ShieldCheck className=\"h-5 w-5\" aria-hidden=\"true\" />,\n  lock: <Lock className=\"h-5 w-5\" aria-hidden=\"true\" />,\n  audit: <FileCheck2 className=\"h-5 w-5\" aria-hidden=\"true\" />,\n  uptime: <Activity className=\"h-5 w-5\" aria-hidden=\"true\" />,\n};\n\nconst DEFAULT_CARDS: TrustCardItem[] = [\n  {\n    id: \"soc2\",\n    title: \"Continuous Compliance\",\n    description:\n      \"Independently audited controls verified year-round with automated evidence snapshots available inside your security portal.\",\n    badge: \"SOC 2 Type II\",\n    metric: \"Annual\",\n    metricLabel: \"External audit cycle\",\n    icon: \"shield\",\n  },\n  {\n    id: \"encryption\",\n    title: \"Zero-Trust Encryption\",\n    description:\n      \"Customer payloads stay protected with TLS 1.3 in transit and AES-256 envelope encryption backed by customer-managed KMS keys.\",\n    badge: \"AES-256 / TLS 1.3\",\n    metric: \"256-bit\",\n    metricLabel: \"Key rotation every 90d\",\n    icon: \"lock\",\n  },\n  {\n    id: \"audit-logs\",\n    title: \"Immutable Audit Trails\",\n    description:\n      \"Every permission edit, token rotation, and data export writes to a tamper-evident ledger ready for SIEM streaming.\",\n    badge: \"Tamper-Evident\",\n    metric: \"7-year\",\n    metricLabel: \"Retention window\",\n    icon: \"audit\",\n  },\n  {\n    id: \"sla\",\n    title: \"Resilient Uptime SLA\",\n    description:\n      \"Active-active regional clusters isolate faults automatically with real-time public status reporting and contractual uptime guarantees.\",\n    badge: \"Contractual SLA\",\n    metric: \"99.99%\",\n    metricLabel: \"Trailing 12m availability\",\n    icon: \"uptime\",\n  },\n];\n\nconst DEFAULT_STANDARDS = [\n  \"SOC 2 Type II\",\n  \"ISO 27001\",\n  \"GDPR Ready\",\n  \"HIPAA BAA\",\n  \"SAML 2.0 & SCIM\",\n];\n\nexport function FeatureTrustCards({\n  eyebrow = \"Security & Reliability\",\n  title = \"Built to clear enterprise security reviews on day one\",\n  description = \"Verifiable compliance posture, cryptographic isolation, and operational transparency baked into every workspace tier.\",\n  cards = DEFAULT_CARDS,\n  complianceStandards = DEFAULT_STANDARDS,\n  className = \"\",\n}: FeatureTrustCardsProps) {\n  const shouldReduceMotion = useReducedMotion();\n\n  return (\n    <section\n      className={`bg-background text-foreground w-full py-20 sm:py-28 ${className}`}\n      aria-labelledby=\"feature-trust-cards-heading\"\n    >\n      <div className=\"mx-auto max-w-6xl px-6 sm:px-8\">\n        <div className=\"flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between\">\n          <div className=\"max-w-2xl\">\n            <p className=\"text-brand mb-3 text-xs font-semibold tracking-[0.14em] uppercase\">\n              {eyebrow}\n            </p>\n            <h2\n              id=\"feature-trust-cards-heading\"\n              className=\"text-foreground text-3xl font-semibold tracking-tight text-balance sm:text-4xl\"\n            >\n              {title}\n            </h2>\n            <p className=\"text-muted-foreground mt-4 text-base leading-relaxed text-pretty\">\n              {description}\n            </p>\n          </div>\n\n          <div className=\"border-border bg-card inline-flex items-center gap-2.5 self-start rounded-full border px-4 py-2 text-xs font-medium lg:self-end\">\n            <span className=\"relative flex h-2 w-2\" aria-hidden=\"true\">\n              <span className=\"absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60\" />\n              <span className=\"relative inline-flex h-2 w-2 rounded-full bg-emerald-500\" />\n            </span>\n            <span className=\"text-foreground\">All regions operational</span>\n            <span className=\"text-muted-foreground font-mono tabular-nums\">\n              99.99%\n            </span>\n          </div>\n        </div>\n\n        <div className=\"mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4\">\n          {cards.map((card, index) => (\n            <motion.article\n              key={card.id}\n              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}\n              whileInView={{ opacity: 1, y: 0 }}\n              viewport={{ once: true, amount: 0.15 }}\n              transition={{\n                duration: 0.42,\n                delay: shouldReduceMotion ? 0 : index * 0.07,\n                ease: [0.22, 1, 0.36, 1],\n              }}\n              className=\"border-border bg-card text-card-foreground hover:border-brand/40 flex flex-col rounded-2xl border p-6 transition-colors duration-200\"\n            >\n              <div className=\"flex items-center justify-between gap-2\">\n                <span className=\"border-border bg-muted text-foreground inline-flex h-10 w-10 items-center justify-center rounded-xl border\">\n                  {ICON_MAP[card.icon]}\n                </span>\n                <span className=\"border-border bg-background text-muted-foreground rounded-md border px-2 py-0.5 font-mono text-[10px] font-medium tracking-wider uppercase\">\n                  {card.badge}\n                </span>\n              </div>\n\n              <h3 className=\"text-foreground mt-5 text-base font-semibold tracking-tight\">\n                {card.title}\n              </h3>\n              <p className=\"text-muted-foreground mt-2 flex-1 text-sm leading-relaxed\">\n                {card.description}\n              </p>\n\n              <div className=\"mt-6 border-t border-border pt-4\">\n                <p className=\"text-foreground text-2xl font-semibold tracking-tight tabular-nums\">\n                  {card.metric}\n                </p>\n                <p className=\"text-muted-foreground mt-0.5 text-xs\">\n                  {card.metricLabel}\n                </p>\n              </div>\n            </motion.article>\n          ))}\n        </div>\n\n        <div className=\"border-border bg-muted/40 mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border px-5 py-4\">\n          <span className=\"text-muted-foreground text-xs font-medium tracking-wider uppercase\">\n            Verified Frameworks\n          </span>\n          <div className=\"flex flex-wrap items-center gap-x-6 gap-y-2\">\n            {complianceStandards.map((standard) => (\n              <span\n                key={standard}\n                className=\"text-foreground/90 inline-flex items-center gap-1.5 text-xs font-medium\"\n              >\n                <CheckCircle2\n                  className=\"text-brand h-3.5 w-3.5 shrink-0\"\n                  aria-hidden=\"true\"\n                />\n                {standard}\n              </span>\n            ))}\n          </div>\n        </div>\n      </div>\n    </section>\n  );\n}\n\nexport default FeatureTrustCards;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

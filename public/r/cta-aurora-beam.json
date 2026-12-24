@@ -1,0 +1,117 @@
+{
+  "slug": "cta-aurora-beam",
+  "title": "Aurora Beam Dark CTA",
+  "exportName": "CtaAuroraBeam",
+  "description": "Atmospheric dark-capable centered CTA panel featuring slow-drifting indigo aurora light beams, faint architectural grid lines, crisp display copy, and dual action buttons.",
+  "category": "cta-sections",
+  "family": "Social Proof & Conversion",
+  "tags": [
+    "cta",
+    "aurora",
+    "dark-mode",
+    "framer-motion",
+    "centered",
+    "indigo",
+    "conversion"
+  ],
+  "featured": true,
+  "trending": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "badge",
+      "type": "string",
+      "defaultValue": "\"Ready to ship faster\"",
+      "description": "Compact pill label centered above the headline."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Turn complex product workflows into calm, measurable software.\"",
+      "description": "High-impact centered display headline."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Launch with zero lock-in, full source ownership, and semantic tokens...\"",
+      "description": "Concise conversion pitch beneath the headline."
+    },
+    {
+      "name": "primaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Start free workspace\"",
+      "description": "Label for the brand-indigo primary button."
+    },
+    {
+      "name": "primaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#start\"",
+      "description": "Destination URL for the primary action."
+    },
+    {
+      "name": "secondaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Book architecture review\"",
+      "description": "Label for the outlined secondary button."
+    },
+    {
+      "name": "secondaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#demo\"",
+      "description": "Destination URL for the secondary action."
+    },
+    {
+      "name": "footnote",
+      "type": "string",
+      "defaultValue": "\"No credit card required · Deploy in under five minutes\"",
+      "description": "Micro reassurance copy below the CTA buttons."
+    }
+  ],
+  "usageSnippet": "import { CtaAuroraBeam } from \"@/components/cta-aurora-beam\";\n\nexport default function FinalCta() {\n  return (\n    <CtaAuroraBeam\n      primaryCtaLabel=\"Get started free\"\n      primaryCtaHref=\"/signup\"\n      secondaryCtaLabel=\"Talk to engineering\"\n      secondaryCtaHref=\"/contact\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Aurora Beam Dark CTA Section | Tenon UI",
+    "description": "Atmospheric centered CTA banner for React and Tailwind v4 with drifting Framer Motion indigo light beams, hairline grid texture, and dual action buttons.",
+    "keywords": [
+      "aurora cta section",
+      "dark mode cta banner",
+      "animated tailwind cta",
+      "framer motion call to action"
+    ]
+  },
+  "relatedSlugs": [
+    "cta-builder-stage",
+    "cta-split-image",
+    "cta-countdown"
+  ],
+  "promptSpec": {
+    "purpose": "Close a marketing or product landing page with an unmistakable, calm high-contrast conversion focal point that feels premium in both light and dark modes.",
+    "visualMood": "Atmospheric obsidian studio stage illuminated by restrained signal-indigo ambient light behind crisp editorial typography and a whisper-quiet architectural grid.",
+    "layoutStructure": "Single rounded-3xl framed container inside max-w-6xl. Centered vertical stack containing pill badge, display headline (max-w-2xl), supporting copy, side-by-side button row, and monospace footnote.",
+    "typographyAndColor": "Uses bg-foreground text-background in light mode and bg-card text-card-foreground in dark mode so the panel always anchors cleanly as a dark stage while staying semantic. Primary action pops with bg-brand text-brand-foreground.",
+    "motionSpec": "Two heavily blurred radial beams drift lazily on independent 18s and 22s easeInOut loops behind a vignette scrim. Wrapped in MotionConfig reducedMotion=\"user\" to halt drift when requested.",
+    "responsiveBehavior": "Buttons stack full-width on narrow viewports and align inline at sm+; headline scales smoothly from text-3xl to text-5xl with balanced wrapping.",
+    "adaptationNotes": "Avoid loud rainbow gradients; keep aurora opacity low so text contrast stays comfortably above WCAG AA across all animation frames.",
+    "customizationHooks": [
+      "Adjust beam colors from bg-brand/35 to match a custom accent hue",
+      "Swap the hairline grid opacity or remove the overlay for a purer glow",
+      "Replace footnote with SOC 2, trial length, or onboarding timing proof",
+      "Link primary CTA to signup modal or pricing anchor"
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport { motion, MotionConfig } from \"framer-motion\";\nimport { ArrowRight, Sparkles } from \"lucide-react\";\n\nexport interface CtaAuroraBeamProps {\n  badge?: string;\n  heading?: string;\n  description?: string;\n  primaryCtaLabel?: string;\n  primaryCtaHref?: string;\n  secondaryCtaLabel?: string;\n  secondaryCtaHref?: string;\n  footnote?: string;\n  className?: string;\n}\n\nexport function CtaAuroraBeam({\n  badge = \"Ready to ship faster\",\n  heading = \"Turn complex product workflows into calm, measurable software.\",\n  description = \"Launch with zero lock-in, full source ownership, and semantic tokens calibrated for both crisp daylight and deep studio dark modes.\",\n  primaryCtaLabel = \"Start free workspace\",\n  primaryCtaHref = \"#start\",\n  secondaryCtaLabel = \"Book architecture review\",\n  secondaryCtaHref = \"#demo\",\n  footnote = \"No credit card required · Deploy in under five minutes\",\n  className = \"\",\n}: CtaAuroraBeamProps) {\n  return (\n    <MotionConfig reducedMotion=\"user\">\n      <section\n        aria-labelledby=\"cta-aurora-heading\"\n        className={`w-full bg-background py-16 md:py-24 ${className}`}\n      >\n        <div className=\"mx-auto max-w-6xl px-6\">\n          <div className=\"relative overflow-hidden rounded-3xl border border-border bg-foreground px-6 py-20 text-center text-background shadow-sm sm:px-12 md:py-24 dark:bg-card dark:text-card-foreground\">\n            {/* Subtle architectural grid overlay */}\n            <div\n              aria-hidden=\"true\"\n              className=\"pointer-events-none absolute inset-0 opacity-[0.07]\"\n              style={{\n                backgroundImage:\n                  \"linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)\",\n                backgroundSize: \"48px 48px\",\n              }}\n            />\n\n            {/* Slow-drifting indigo aurora beams */}\n            <motion.div\n              aria-hidden=\"true\"\n              initial={{ x: \"-10%\", y: \"-8%\", scale: 1 }}\n              animate={{\n                x: [\"-10%\", \"12%\", \"-6%\", \"-10%\"],\n                y: [\"-8%\", \"6%\", \"10%\", \"-8%\"],\n                scale: [1, 1.12, 0.96, 1],\n              }}\n              transition={{ duration: 18, repeat: Infinity, ease: \"easeInOut\" }}\n              className=\"pointer-events-none absolute -top-32 left-1/2 h-96 w-[36rem] -translate-x-1/2 rounded-full bg-brand/35 blur-[110px] dark:bg-brand/25\"\n            />\n            <motion.div\n              aria-hidden=\"true\"\n              initial={{ x: \"18%\", y: \"10%\", opacity: 0.45 }}\n              animate={{\n                x: [\"18%\", \"-14%\", \"10%\", \"18%\"],\n                y: [\"10%\", \"-10%\", \"4%\", \"10%\"],\n                opacity: [0.4, 0.65, 0.4, 0.4],\n              }}\n              transition={{ duration: 22, repeat: Infinity, ease: \"easeInOut\" }}\n              className=\"pointer-events-none absolute -bottom-36 left-1/2 h-80 w-[30rem] -translate-x-1/2 rounded-full bg-indigo-400/25 blur-[100px] dark:bg-brand/20\"\n            />\n\n            {/* Vignette for clean typography legibility */}\n            <div\n              aria-hidden=\"true\"\n              className=\"pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.28)_100%)] dark:bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.45)_100%)]\"\n            />\n\n            <div className=\"relative z-10 mx-auto max-w-2xl\">\n              <div className=\"mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-background/90 backdrop-blur-xs dark:border-border dark:bg-muted/70 dark:text-muted-foreground\">\n                <Sparkles className=\"h-3.5 w-3.5 text-brand\" aria-hidden=\"true\" />\n                {badge}\n              </div>\n\n              <h2\n                id=\"cta-aurora-heading\"\n                className=\"text-balance text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl md:leading-[1.1]\"\n              >\n                {heading}\n              </h2>\n\n              <p className=\"mx-auto mt-5 max-w-xl text-pretty text-base leading-relaxed text-background/75 sm:text-lg dark:text-muted-foreground\">\n                {description}\n              </p>\n\n              <div className=\"mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row\">\n                <a\n                  href={primaryCtaHref}\n                  className=\"inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-brand px-6 text-sm font-medium text-brand-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-foreground sm:w-auto dark:focus-visible:ring-offset-card\"\n                >\n                  {primaryCtaLabel}\n                  <ArrowRight className=\"h-4 w-4\" aria-hidden=\"true\" />\n                </a>\n                <a\n                  href={secondaryCtaHref}\n                  className=\"inline-flex h-11 w-full items-center justify-center rounded-full border border-white/20 bg-white/5 px-6 text-sm font-medium text-background transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:w-auto dark:border-border dark:bg-background/40 dark:text-foreground dark:hover:bg-accent\"\n                >\n                  {secondaryCtaLabel}\n                </a>\n              </div>\n\n              <p className=\"mt-7 font-mono text-[11px] tracking-wide text-background/60 dark:text-muted-foreground\">\n                {footnote}\n              </p>\n            </div>\n          </div>\n        </div>\n      </section>\n    </MotionConfig>\n  );\n}\n\nexport default CtaAuroraBeam;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

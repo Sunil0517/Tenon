@@ -1,0 +1,82 @@
+{
+  "slug": "pricing-classic",
+  "title": "Classic Three-Tier Pricing",
+  "exportName": "PricingClassic",
+  "description": "A crisp three-tier SaaS pricing grid featuring Starter, a highlighted Pro plan with a brand ring and Recommended badge, and Enterprise with aligned check-icon feature lists.",
+  "category": "pricing-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["pricing", "saas", "three-tier", "cards", "server-component", "static"],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Pricing\"",
+      "description": "Optional pill label displayed above the section heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Simple plans that scale with your team\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Start free while you explore...\"",
+      "description": "Supporting paragraph directly beneath the headline."
+    },
+    {
+      "name": "tiers",
+      "type": "PricingClassicTier[]",
+      "defaultValue": "DEFAULT_TIERS",
+      "description": "Array of pricing tier objects with pricing, CTA links, highlight flag, and feature bullet lists."
+    },
+    {
+      "name": "footnote",
+      "type": "string",
+      "defaultValue": "\"14-day free trial on Pro · No credit card required · Prices in USD\"",
+      "description": "Reassurance line paired with a shield icon beneath the tier grid."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional extra Tailwind utility classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { PricingClassic } from \"@/registry/components/pricing-classic\";\n\nexport default function PricingPage() {\n  return <PricingClassic />;\n}",
+  "seo": {
+    "title": "Classic Three-Tier SaaS Pricing | Tenon UI",
+    "description": "Responsive three-tier React and Tailwind v4 pricing grid with a highlighted Pro tier, Recommended pill, aligned check-icon lists, and dark mode.",
+    "keywords": ["pricing table", "three tier pricing", "saas pricing", "tailwind v4", "react server component"]
+  },
+  "relatedSlugs": [
+    "pricing-billing-toggle",
+    "pricing-comparison-table",
+    "pricing-two-tone"
+  ],
+  "promptSpec": {
+    "purpose": "Present three canonical SaaS plans side by side so buyers can immediately identify the entry tier, the recommended team tier, and the custom enterprise path.",
+    "visualMood": "Clean, calm, and high-trust editorial SaaS design with subtle brand emphasis on the recommended column and zero visual clutter.",
+    "layoutStructure": "Centered eyebrow, headline, and subhead above an equal-height three-column grid (1 column on mobile, 3 columns from lg). Each card uses vertical flex layout so headers, prices, CTAs, dividers, and feature lists align cleanly.",
+    "typographyAndColor": "Uses semantic Tailwind v4 tokens (bg-background, bg-card, border-border, text-foreground, text-muted-foreground, bg-brand, text-brand-foreground). Tabular numerals keep prices optically crisp across tiers in both light and dark themes.",
+    "motionSpec": "Static Server Component with zero JavaScript animation payload. Subtle hover shadow elevation on standard cards and clean focus-visible rings on interactive links.",
+    "responsiveBehavior": "Stacks neatly into a single column with comfortable card padding on mobile, expanding into a symmetric three-column grid at lg (1024px+).",
+    "adaptationNotes": "Pass custom tiers arrays to swap currencies, cadence labels, or add a fourth tier by adjusting the grid column utility. Keep taglines under two lines so price rows align across siblings.",
+    "customizationHooks": [
+      "Replace DEFAULT_TIERS with live billing catalog data from Stripe or Lemon Squeezy",
+      "Adjust the highlighted tier ring and top gradient wash intensity using brand opacity tokens",
+      "Swap the footnote line with regional tax notices or compliance links"
+    ]
+  }
+}

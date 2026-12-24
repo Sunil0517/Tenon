@@ -4,7 +4,7 @@
 
 **Goal:** Build **Tenon**, a free, open-source React / Next.js / Tailwind CSS v4 component library and AI Prompt Studio with all **238 standalone components**, 100% fresh local media assets in `public/media/`, 5 executable workflow skills, and SEO-first static architecture.
 
-**Architecture:** Clean standalone Next.js App Router + Tailwind v4 app inside `/Users/voldemort/Desktop/Open Source/NextDesign`. Each component lives as a self-contained single-file `src/registry/components/<slug>.tsx` paired with `src/registry/metadata/<slug>.json` (SEO + props + pre-authored AI prompt specs). A build-time compiler emits `src/registry/index.generated.ts`, `src/registry/loaders.ts`, and `public/r/<slug>.json`. A strict validator enforces clean-room rules, Shadcn semantic tokens, local asset integrity, and unique SEO metadata.
+**Architecture:** Clean standalone Next.js App Router + Tailwind v4 app inside `/Users/voldemort/Desktop/Open Source/Tenon`. Each component lives as a self-contained single-file `src/registry/components/<slug>.tsx` paired with `src/registry/metadata/<slug>.json` (SEO + props + pre-authored AI prompt specs). A build-time compiler emits `src/registry/index.generated.ts`, `src/registry/loaders.ts`, and `public/r/<slug>.json`. A strict validator enforces clean-room rules, Shadcn semantic tokens, local asset integrity, and unique SEO metadata.
 
 **Tech Stack:** Next.js (App Router, SSG), React 19, TypeScript 5, Tailwind CSS v4 (`@custom-variant dark` + `@theme inline`), Framer Motion, Lucide React (static imports only), OGL, Matter.js, Shiki, Bun (package manager + unit tests).
 
@@ -19,7 +19,7 @@
 - **Static Icon Rule:** Replace all dynamic icon loaders with explicit static `lucide-react` imports.
 - **Local Assets Only:** Every image/SVG/media reference points to `/media/<category>/<filename>` committed directly inside `public/media/` and documented in `src/registry/media-credits.json`. Zero external hotlinks.
 - **Fresh Content Only:** Zero Lorem Ipsum, zero reused demo copy, zero trademarked real logos.
-- **Git Scope:** Fresh `git init` strictly inside `/Users/voldemort/Desktop/Open Source/NextDesign` (never touch parent directories).
+- **Git Scope:** Fresh `git init` strictly inside `/Users/voldemort/Desktop/Open Source/Tenon` (never touch parent directories).
 - **Skill Installs:** Notify and confirm with the user before installing any external skill from `skills.sh`.
 
 ## Review Focus
@@ -47,7 +47,7 @@
 - Produces `CATEGORIES: CategoryDef[]` (all 20 public categories), `CATEGORY_MAP`, `FAMILIES`, `getCategoryBySlug(slug)` in `src/registry/categories.ts`.
 - Produces Tailwind v4 `@custom-variant dark` + `@theme inline` semantic tokens in `src/app/globals.css` matching Shadcn conventions plus Tenon's restrained signal indigo accent (`#3B5BDB` light / `#6C8CFF` dark).
 
-- [ ] **Step 1:** Run `git init` inside `/Users/voldemort/Desktop/Open Source/NextDesign` and create scaffold config files + `LICENSE` (MIT).
+- [ ] **Step 1:** Run `git init` inside `/Users/voldemort/Desktop/Open Source/Tenon` and create scaffold config files + `LICENSE` (MIT).
 - [ ] **Step 2:** Run `bun install` for pinned dependencies (`next`, `react`, `react-dom`, `framer-motion`, `lucide-react`, `clsx`, `tailwind-merge`, `ogl`, `matter-js`, `shiki`, `@tailwindcss/postcss`, `tailwindcss`, `typescript`, `@types/react`, `@types/react-dom`, `@types/node`, `@types/matter-js`, `eslint`, `eslint-config-next`).
 - [ ] **Step 3:** Write `src/app/globals.css`, `src/registry/types.ts`, and `src/registry/categories.ts`.
 - [ ] **Step 4:** Verify `bun run typecheck` passes on the base types.

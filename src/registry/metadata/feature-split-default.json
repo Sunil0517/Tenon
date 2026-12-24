@@ -1,0 +1,98 @@
+{
+  "slug": "feature-split-default",
+  "title": "Alternating Split Features",
+  "exportName": "FeatureSplitDefault",
+  "description": "Alternating two-column feature showcase pairing numbered editorial copy, check bullets, and metric callouts with framed visual plates.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "features",
+    "split",
+    "alternating",
+    "two-column",
+    "server-component",
+    "checklist",
+    "showcase"
+  ],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/analytics-dashboard.svg",
+    "/media/features/workflow-canvas.svg",
+    "/media/features/design-tokens.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Workflow Walkthrough\"",
+      "description": "Tracked uppercase label shown above the section heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Focused tooling for every stage of delivery\"",
+      "description": "Main section heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Move from signal to shipped decision with alternating modules...\"",
+      "description": "Introductory paragraph introducing the split rows."
+    },
+    {
+      "name": "rows",
+      "type": "SplitFeatureRow[]",
+      "defaultValue": "3 alternating feature rows",
+      "description": "Ordered feature rows containing copy, checklist bullets, metric badge, CTA link, and local visual asset path."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the root section."
+    }
+  ],
+  "usageSnippet": "import { FeatureSplitDefault } from \"@/components/feature-split-default\";\n\nexport default function ProductTour() {\n  return (\n    <FeatureSplitDefault\n      eyebrow=\"Core Workflows\"\n      title=\"Designed around how teams actually operate\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Alternating Split Feature Section | Tenon UI",
+    "description": "Alternating two-column React and Tailwind v4 feature showcase pairing check-bullet benefits, outcome KPIs, and framed UI visual plates with dark mode.",
+    "keywords": [
+      "alternating feature section",
+      "two column split feature",
+      "tailwind v4 product tour",
+      "react checklist showcase",
+      "saas feature rows"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-centered-grid",
+    "feature-pinned-chapters",
+    "feature-story-timeline",
+    "feature-capability-rail"
+  ],
+  "promptSpec": {
+    "purpose": "Explain 2 to 4 flagship workflows in depth by alternating visual plates and scannable benefit copy down the page.",
+    "visualMood": "Balanced, editorial, and trustworthy—evoking architectural product brochures with double-framed media plates and clean horizontal rule rhythm.",
+    "layoutStructure": "Left-aligned section header above a divide-y list of 12-column rows (5 cols copy / 7 cols media). Odd indices reverse column order on lg+ viewports via Tailwind order classes while keeping copy first on mobile.",
+    "typographyAndColor": "Index numbers in monospace tabular-nums paired with hairline dashes and brand eyebrows. High-contrast foreground titles, muted descriptions, soft tinted check circles, and neutral muted/40 outer media frames.",
+    "motionSpec": "Zero client-side JavaScript or motion dependency; subtle CSS hover transition on the optional pill CTA link.",
+    "responsiveBehavior": "Stacks copy above the 16:10 framed visual plate on viewports under 1024px, switching to alternating 5/7 split rows at lg+.",
+    "adaptationNotes": "Swap the three default SVG mockups for real product screenshots or photography matching a 16:10 ratio. Keep bullet count between 2 and 4 lines per row for balanced vertical symmetry.",
+    "customizationHooks": [
+      "Pass custom rows with any number of alternating entries.",
+      "Replace imageSrc with 16:10 screenshots under public/media/.",
+      "Toggle ctaLabel and ctaHref per row to show or hide pill links.",
+      "Adjust lg:col-span-5 / lg:col-span-7 ratio for wider or tighter visuals."
+    ]
+  }
+}

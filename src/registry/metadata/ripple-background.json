@@ -1,0 +1,84 @@
+{
+  "slug": "ripple-background",
+  "title": "Ripple Background",
+  "exportName": "RippleBackground",
+  "description": "Ultra-lightweight pure CSS concentric geometric ring pulse background featuring alternating solid and dashed circles, a radial edge mask, and a soft central cobalt glow.",
+  "category": "background-effects",
+  "family": "Effects & Primitives",
+  "tags": ["css", "ripple", "rings", "zero-dependency", "lightweight", "animated", "geometric"],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": [],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "defaultValue": "Default overlay label",
+      "description": "Optional content centered inside the innermost geometric ring."
+    },
+    {
+      "name": "ringCount",
+      "type": "number",
+      "defaultValue": "7",
+      "description": "Total number of concentric rings rendered (3 to 12)."
+    },
+    {
+      "name": "ringSize",
+      "type": "number",
+      "defaultValue": "180",
+      "description": "Diameter in pixels of the innermost circle."
+    },
+    {
+      "name": "ringSpacing",
+      "type": "number",
+      "defaultValue": "74",
+      "description": "Diameter increment in pixels between adjacent rings."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "defaultValue": "4.2",
+      "description": "Keyframe breathing animation duration in seconds."
+    },
+    {
+      "name": "accentCenter",
+      "type": "boolean",
+      "defaultValue": "true",
+      "description": "Toggle the soft blurred cobalt radial halo behind the center."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer container."
+    }
+  ],
+  "usageSnippet": "import { RippleBackground } from \"@/components/ripple-background\";\n\nexport function BroadcastCTA() {\n  return (\n    <RippleBackground ringCount={8} ringSpacing={70} duration={4.5}>\n      <h2 className=\"text-3xl font-semibold text-foreground\">\n        Broadcast to every region\n      </h2>\n    </RippleBackground>\n  );\n}",
+  "seo": {
+    "title": "Ripple Background – CSS Concentric Rings | Tenon UI",
+    "description": "Lightweight zero-dependency concentric ring pulse background using pure CSS keyframes, dashed accents, radial masking, and reduced-motion support.",
+    "keywords": ["css ripple background", "concentric rings tailwind", "geometric pulse effect", "zero dependency react", "tenon ui"]
+  },
+  "relatedSlugs": ["hover-ripple-field", "sparkles-background", "curved-integration-flow"],
+  "promptSpec": {
+    "purpose": "Frame centered announcements, live status callouts, icons, or avatars with rhythmic concentric sonar geometry at near-zero CPU and bundle cost.",
+    "visualMood": "Minimalist, architectural, and calm—technical blueprint rings fading gently into the background edge.",
+    "layoutStructure": "Relative min-h-[420px] container with a scoped style tag, blurred central accent orb, radially masked ring stack, and centered z-10 content area.",
+    "typographyAndColor": "Uses semantic foreground opacity borders and color-mix(--brand) inner shadows so light and dark themes remain harmonious with zero runtime JS observers.",
+    "motionSpec": "CSS keyframe pulse gently scales rings between 1 and 0.935 with staggered 0.16s delays and opacity breathing. Disables animation entirely under prefers-reduced-motion: reduce.",
+    "responsiveBehavior": "Centered transform positioning and radial mask keep the focal area balanced from mobile phones to ultrawide monitors while overflowing outer rings clip cleanly.",
+    "adaptationNotes": "Great for SSR-first sections and performance-critical pages where WebGL or Canvas overhead is unnecessary. Pair with a centered logo mark or pricing headline.",
+    "customizationHooks": [
+      "Tune ringCount and ringSpacing to match the footprint of centered content.",
+      "Adjust duration for slower meditative or brisk radar-like pulsing.",
+      "Disable accentCenter for purely monochrome blueprint styling."
+    ]
+  }
+}

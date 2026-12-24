@@ -1,0 +1,122 @@
+{
+  "slug": "header-floating-trio",
+  "title": "Floating Trio Header",
+  "exportName": "HeaderFloatingTrio",
+  "description": "Three distinct floating glass islands—brand pill left, navigation cluster center, and action pill right—that gain crisp elevation polish on scroll.",
+  "category": "navigation-headers",
+  "family": "Navigation",
+  "tags": [
+    "floating",
+    "islands",
+    "glassmorphism",
+    "scroll-aware",
+    "framer-motion",
+    "navbar"
+  ],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Harbor\"",
+      "description": "Brand label inside the left floating glass island."
+    },
+    {
+      "name": "brandHref",
+      "type": "string",
+      "defaultValue": "\"#home\"",
+      "description": "Destination URL for the brand pill."
+    },
+    {
+      "name": "links",
+      "type": "HeaderFloatingTrioLink[]",
+      "defaultValue": "4 links (Pipelines, Connectors, Security, Pricing)",
+      "description": "Navigation links rendered in the center glass island."
+    },
+    {
+      "name": "secondaryLabel",
+      "type": "string",
+      "defaultValue": "\"Sign in\"",
+      "description": "Label for the secondary link in the right island."
+    },
+    {
+      "name": "secondaryHref",
+      "type": "string",
+      "defaultValue": "\"#signin\"",
+      "description": "Href for the secondary link."
+    },
+    {
+      "name": "ctaLabel",
+      "type": "string",
+      "defaultValue": "\"Deploy\"",
+      "description": "Label for the high-contrast action button inside the right island."
+    },
+    {
+      "name": "ctaHref",
+      "type": "string",
+      "defaultValue": "\"#deploy\"",
+      "description": "Href for the primary action button."
+    },
+    {
+      "name": "sticky",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Keeps the three floating islands pinned to the top edge while scrolling."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the outer header."
+    }
+  ],
+  "usageSnippet": "import { HeaderFloatingTrio } from \"@/components/header-floating-trio\";\n\nexport default function MarketingNav() {\n  return (\n    <HeaderFloatingTrio\n      brandName=\"Harbor\"\n      secondaryLabel=\"Sign in\"\n      ctaLabel=\"Deploy\"\n      sticky\n    />\n  );\n}",
+  "seo": {
+    "title": "Three-Island Floating Glass Navbar | Tenon UI",
+    "description": "Three distinct floating glass islands for brand, nav links, and actions with scroll elevation polish, active pill state, and mobile drawer.",
+    "keywords": [
+      "floating island navbar",
+      "three pill header react",
+      "scroll aware header tailwind",
+      "framer motion glass navbar",
+      "split floating header"
+    ]
+  },
+  "relatedSlugs": [
+    "header-capsule",
+    "header-simple",
+    "footer-curtain-reveal"
+  ],
+  "promptSpec": {
+    "purpose": "Create open visual breathing room across wide hero canvases by separating branding, navigation, and conversion actions into three airy floating glass pills.",
+    "visualMood": "Editorial, architectural, light-touch minimalism where background artwork or grids shine cleanly between navigation islands.",
+    "layoutStructure": "Flex justify-between layout inside max-w-6xl containing three equal-height (h-11) rounded-full glass pills. Below md, collapses to left brand pill and right circular menu trigger pill.",
+    "typographyAndColor": "Each island transitions from bg-card/70 border-border/80 shadow-xs at rest to bg-card/90 border-border shadow-md after 16px of scroll. Active nav link uses a subtle bg-muted capsule.",
+    "motionSpec": "Subtle staggered entrance (y: -6 → 0) across the three islands on mount, plus a Framer Motion layoutId spring pill tracking the active link and AnimatePresence mobile drawer.",
+    "responsiveBehavior": "At 768px and above, displays all three islands independently. On smaller screens, keeps only the brand pill and circular menu icon pill for uncluttered mobile ergonomics.",
+    "adaptationNotes": "Mount with sticky={true} over hero sections with generous top padding so the floating gap between islands never collides with hero headlines.",
+    "customizationHooks": [
+      "Adjust the scroll threshold (currently 16px) for earlier or later elevation transition.",
+      "Replace the Sign in link inside the right island with a theme toggle button.",
+      "Use max-w-7xl on wide desktop dashboards or marketing sites.",
+      "Swap the BrandMark SVG to reflect your product geometry."
+    ]
+  },
+  "sourceCode": "\"use client\";\n\nimport React, { useEffect, useId, useState } from \"react\";\nimport { AnimatePresence, motion } from \"framer-motion\";\nimport { ArrowRight, Menu, X } from \"lucide-react\";\n\nexport interface HeaderFloatingTrioLink {\n  label: string;\n  href: string;\n}\n\nexport interface HeaderFloatingTrioProps {\n  brandName?: string;\n  brandHref?: string;\n  links?: HeaderFloatingTrioLink[];\n  secondaryLabel?: string;\n  secondaryHref?: string;\n  ctaLabel?: string;\n  ctaHref?: string;\n  sticky?: boolean;\n  className?: string;\n}\n\nconst DEFAULT_LINKS: HeaderFloatingTrioLink[] = [\n  { label: \"Pipelines\", href: \"#pipelines\" },\n  { label: \"Connectors\", href: \"#connectors\" },\n  { label: \"Security\", href: \"#security\" },\n  { label: \"Pricing\", href: \"#pricing\" },\n];\n\nfunction BrandMark() {\n  return (\n    <svg\n      width=\"18\"\n      height=\"18\"\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      aria-hidden=\"true\"\n      className=\"shrink-0\"\n    >\n      <path\n        d=\"M4 16.5L12 5l8 11.5\"\n        className=\"stroke-foreground\"\n        strokeWidth=\"2.2\"\n        strokeLinecap=\"round\"\n        strokeLinejoin=\"round\"\n      />\n      <path\n        d=\"M7.5 19h9\"\n        className=\"stroke-brand\"\n        strokeWidth=\"2.2\"\n        strokeLinecap=\"round\"\n      />\n    </svg>\n  );\n}\n\nexport function HeaderFloatingTrio({\n  brandName = \"Harbor\",\n  brandHref = \"#home\",\n  links = DEFAULT_LINKS,\n  secondaryLabel = \"Sign in\",\n  secondaryHref = \"#signin\",\n  ctaLabel = \"Deploy\",\n  ctaHref = \"#deploy\",\n  sticky = false,\n  className = \"\",\n}: HeaderFloatingTrioProps) {\n  const [scrolled, setScrolled] = useState(false);\n  const [active, setActive] = useState<string>(links[0]?.label ?? \"\");\n  const [mobileOpen, setMobileOpen] = useState(false);\n  const layoutKey = useId();\n  const drawerId = useId();\n\n  useEffect(() => {\n    const onScroll = () => setScrolled(window.scrollY > 16);\n    window.addEventListener(\"scroll\", onScroll, { passive: true });\n    return () => window.removeEventListener(\"scroll\", onScroll);\n  }, []);\n\n  useEffect(() => {\n    if (!mobileOpen) return;\n    const onKeyDown = (event: KeyboardEvent) => {\n      if (event.key === \"Escape\") setMobileOpen(false);\n    };\n    window.addEventListener(\"keydown\", onKeyDown);\n    return () => window.removeEventListener(\"keydown\", onKeyDown);\n  }, [mobileOpen]);\n\n  const islandClass = [\n    \"rounded-full border backdrop-blur-xl transition-all duration-200\",\n    scrolled\n      ? \"border-border bg-card/90 shadow-md shadow-foreground/[0.06]\"\n      : \"border-border/80 bg-card/70 shadow-xs\",\n  ].join(\" \");\n\n  return (\n    <header\n      className={[\n        sticky ? \"sticky top-0 z-40\" : \"relative z-20\",\n        \"w-full px-4 py-4 sm:px-6 lg:px-8\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n    >\n      <div className=\"mx-auto flex max-w-6xl items-center justify-between gap-3\">\n        {/* Left Island: Brand Pill */}\n        <motion.a\n          href={brandHref}\n          initial={{ opacity: 0, y: -6 }}\n          animate={{ opacity: 1, y: 0 }}\n          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] as const }}\n          className={[\n            islandClass,\n            \"inline-flex h-11 items-center gap-2 px-4 text-sm font-semibold tracking-tight text-foreground hover:border-foreground/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\",\n          ].join(\" \")}\n        >\n          <BrandMark />\n          <span>{brandName}</span>\n        </motion.a>\n\n        {/* Center Island: Nav Cluster */}\n        <motion.nav\n          aria-label=\"Primary navigation\"\n          initial={{ opacity: 0, y: -6 }}\n          animate={{ opacity: 1, y: 0 }}\n          transition={{ duration: 0.35, delay: 0.05, ease: [0.22, 1, 0.36, 1] as const }}\n          className={[islandClass, \"hidden h-11 items-center gap-1 px-1.5 md:flex\"].join(\n            \" \"\n          )}\n        >\n          {links.map((link) => {\n            const isActive = active === link.label;\n            return (\n              <a\n                key={link.label}\n                href={link.href}\n                onClick={() => setActive(link.label)}\n                aria-current={isActive ? \"page\" : undefined}\n                className={[\n                  \"relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\",\n                  isActive\n                    ? \"text-foreground\"\n                    : \"text-muted-foreground hover:text-foreground\",\n                ].join(\" \")}\n              >\n                {isActive && (\n                  <motion.span\n                    layoutId={`trio-active-${layoutKey}`}\n                    transition={{ type: \"spring\", stiffness: 450, damping: 36 }}\n                    className=\"absolute inset-0 rounded-full bg-muted\"\n                  />\n                )}\n                <span className=\"relative z-10\">{link.label}</span>\n              </a>\n            );\n          })}\n        </motion.nav>\n\n        {/* Right Island: Actions Pill */}\n        <motion.div\n          initial={{ opacity: 0, y: -6 }}\n          animate={{ opacity: 1, y: 0 }}\n          transition={{ duration: 0.4, delay: 0.1, ease: [0.22, 1, 0.36, 1] as const }}\n          className={[islandClass, \"hidden h-11 items-center gap-1.5 px-1.5 md:flex\"].join(\n            \" \"\n          )}\n        >\n          <a\n            href={secondaryHref}\n            className=\"rounded-full px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n          >\n            {secondaryLabel}\n          </a>\n          <a\n            href={ctaHref}\n            className=\"inline-flex h-8 items-center gap-1.5 rounded-full bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n          >\n            <span>{ctaLabel}</span>\n            <ArrowRight className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n          </a>\n        </motion.div>\n\n        {/* Mobile Menu Trigger Island */}\n        <button\n          type=\"button\"\n          onClick={() => setMobileOpen((prev) => !prev)}\n          aria-expanded={mobileOpen}\n          aria-controls={drawerId}\n          aria-label={mobileOpen ? \"Close menu\" : \"Open menu\"}\n          className={[\n            islandClass,\n            \"inline-flex h-11 w-11 items-center justify-center text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden\",\n          ].join(\" \")}\n        >\n          {mobileOpen ? (\n            <X className=\"h-4 w-4\" aria-hidden=\"true\" />\n          ) : (\n            <Menu className=\"h-4 w-4\" aria-hidden=\"true\" />\n          )}\n        </button>\n      </div>\n\n      <AnimatePresence>\n        {mobileOpen && (\n          <motion.div\n            id={drawerId}\n            initial={{ opacity: 0, y: -8 }}\n            animate={{ opacity: 1, y: 0 }}\n            exit={{ opacity: 0, y: -8 }}\n            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] as const }}\n            className=\"mx-auto mt-3 max-w-6xl rounded-2xl border border-border bg-card/95 p-3 shadow-lg backdrop-blur-xl md:hidden\"\n          >\n            <nav aria-label=\"Mobile navigation\" className=\"flex flex-col gap-1\">\n              {links.map((link) => (\n                <a\n                  key={link.label}\n                  href={link.href}\n                  onClick={() => {\n                    setActive(link.label);\n                    setMobileOpen(false);\n                  }}\n                  className=\"rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground\"\n                >\n                  {link.label}\n                </a>\n              ))}\n            </nav>\n            <div className=\"mt-3 grid grid-cols-2 gap-2 border-t border-border pt-3\">\n              <a\n                href={secondaryHref}\n                onClick={() => setMobileOpen(false)}\n                className=\"inline-flex items-center justify-center rounded-xl border border-border bg-background px-4 py-2 text-sm font-medium text-foreground\"\n              >\n                {secondaryLabel}\n              </a>\n              <a\n                href={ctaHref}\n                onClick={() => setMobileOpen(false)}\n                className=\"inline-flex items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground\"\n              >\n                <span>{ctaLabel}</span>\n                <ArrowRight className=\"h-3.5 w-3.5\" aria-hidden=\"true\" />\n              </a>\n            </div>\n          </motion.div>\n        )}\n      </AnimatePresence>\n    </header>\n  );\n}\n\nexport default HeaderFloatingTrio;\n",
+  "installDependencies": [
+    "framer-motion",
+    "lucide-react"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "slug": "footer-curtain-reveal",
+  "title": "Curtain Reveal Footer",
+  "exportName": "FooterCurtainReveal",
+  "description": "Editorial dark-capable reveal footer featuring an oversized interactive CTA link, quiet metadata strip, subtle radial brand aura, and staggered Framer Motion column entrances.",
+  "category": "footers",
+  "family": "Navigation",
+  "tags": ["footer", "editorial", "reveal", "dark", "framer-motion", "oversized-cta"],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Harbor\"",
+      "description": "Brand title rendered in the lower overview column."
+    },
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Start a conversation\"",
+      "description": "Small uppercase editorial lead-in above the oversized CTA."
+    },
+    {
+      "name": "ctaText",
+      "type": "string",
+      "defaultValue": "\"Let's build something lasting\"",
+      "description": "Monumental headline link spanning the top band of the footer."
+    },
+    {
+      "name": "ctaHref",
+      "type": "string",
+      "defaultValue": "\"#contact\"",
+      "description": "Destination URL for the oversized CTA link."
+    },
+    {
+      "name": "email",
+      "type": "string",
+      "defaultValue": "\"hello@harbor.example\"",
+      "description": "Direct contact email rendered with an editorial underline."
+    },
+    {
+      "name": "columns",
+      "type": "FooterCurtainColumn[]",
+      "defaultValue": "3 columns (Navigation, Channels, Offices)",
+      "description": "Stagger-revealed sitemap columns aligned to the right."
+    },
+    {
+      "name": "copyrightText",
+      "type": "string",
+      "defaultValue": "\"© 2026 Harbor Digital\"",
+      "description": "Bottom-left copyright statement."
+    },
+    {
+      "name": "editionText",
+      "type": "string",
+      "defaultValue": "\"Vol. 04 — Q4 2026\"",
+      "description": "Monospace edition or release tag aligned bottom-right."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the root footer."
+    }
+  ],
+  "usageSnippet": "import { FooterCurtainReveal } from \"@/components/footer-curtain-reveal\";\n\nexport default function StudioFooter() {\n  return (\n    <FooterCurtainReveal\n      brandName=\"Harbor\"\n      ctaText=\"Let's build something lasting\"\n      ctaHref=\"/contact\"\n      email=\"hello@harbor.example\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Editorial Curtain Reveal Footer | Tenon UI",
+    "description": "Editorial dark-capable reveal footer with oversized interactive CTA link, quiet metadata strip, and smooth staggered Framer Motion column entrances.",
+    "keywords": [
+      "curtain reveal footer",
+      "editorial dark footer react",
+      "framer motion staggered footer",
+      "agency portfolio footer tailwind",
+      "oversized cta link footer"
+    ]
+  },
+  "relatedSlugs": ["footer-display-cta", "footer-wordmark-newsletter", "header-floating-trio"],
+  "promptSpec": {
+    "purpose": "Deliver a memorable, high-contrast closing chapter for design studios, creative agencies, and flagship product launches.",
+    "visualMood": "Dramatic editorial monograph energy with deep ink surface contrast, restrained hairlines, and a subtle top-right radial brand glow.",
+    "layoutStructure": "Upper oversized link headline paired with a circular ArrowUpRight button; middle 12-column row splitting brand/email left (5 cols) and three right-aligned link lists (col-start-7); bottom monospace edition bar.",
+    "typographyAndColor": "Uses bg-primary text-primary-foreground in light mode for an instant dark editorial anchor and switches to bg-card text-foreground in .dark mode with border hairlines.",
+    "motionSpec": "Framer Motion whileInView reveals (viewport once: true, amount: 'some') stagger headline, brand block, sitemap columns (0.07s step), and metadata strip using a custom ease-out cubic bezier.",
+    "responsiveBehavior": "Circular CTA icon scales from h-12 w-12 on mobile to h-16 w-16 on sm+. Columns arrange cleanly in 2-up rows below md before locking into the 12-column editorial grid.",
+    "adaptationNotes": "To achieve a classic sticky curtain reveal beneath your page content, wrap <main> with z-10 bg-background and place this footer behind it with sticky bottom-0 z-0.",
+    "customizationHooks": [
+      "Wrap inside a sticky bottom-0 layer behind <main> for a true parallax curtain unveil.",
+      "Replace editionText with a live local clock or build SHA.",
+      "Tone down or remove the radial brand gradient for a pure monochrome look.",
+      "Swap Offices column with Legal links for SaaS products."
+    ]
+  }
+}

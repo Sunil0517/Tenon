@@ -1,0 +1,106 @@
+{
+  "slug": "feature-capability-rail",
+  "title": "Interactive Capability Rail",
+  "exportName": "FeatureCapabilityRail",
+  "description": "Vertical interactive tab rail with layoutId indicator and progress bar driving an AnimatePresence visual plate switcher on the right.",
+  "category": "feature-sections",
+  "family": "Marketing & Narrative",
+  "tags": [
+    "tabs",
+    "rail",
+    "interactive",
+    "switcher",
+    "progress-bar",
+    "framer-motion",
+    "product-tour"
+  ],
+  "featured": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": [
+    "framer-motion",
+    "lucide-react"
+  ],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [
+    "/media/features/analytics-dashboard.svg",
+    "/media/features/api-metrics.svg",
+    "/media/features/global-latency.svg",
+    "/media/features/mobile-app-shell.svg"
+  ],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Interactive Tour\"",
+      "description": "Tracked uppercase label displayed above the heading."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"One connected system viewed from every angle\"",
+      "description": "Main section heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Select any capability on the rail to preview its live visual surface...\"",
+      "description": "Short introductory copy under the heading."
+    },
+    {
+      "name": "items",
+      "type": "CapabilityRailItem[]",
+      "defaultValue": "4 interactive capability tabs",
+      "description": "Tab entries containing label, title, description, stat, icon key, and visual asset path."
+    },
+    {
+      "name": "autoAdvanceMs",
+      "type": "number",
+      "defaultValue": "6000",
+      "description": "Interval in milliseconds for auto-advancing tabs; set to 0 to disable auto-play."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the section."
+    }
+  ],
+  "usageSnippet": "import { FeatureCapabilityRail } from \"@/components/feature-capability-rail\";\n\nexport default function PlatformTour() {\n  return (\n    <FeatureCapabilityRail\n      eyebrow=\"Product Tour\"\n      title=\"Explore every workflow surface\"\n      autoAdvanceMs={5000}\n    />\n  );\n}",
+  "seo": {
+    "title": "Interactive Capability Tab Rail | Tenon UI",
+    "description": "Vertical React and Tailwind v4 capability tab rail with layoutId indicator, auto-advance progress bar, pause toggle, and animated visual switcher.",
+    "keywords": [
+      "vertical tab feature switcher",
+      "interactive product tour react",
+      "framer motion capability rail",
+      "auto advance tabs tailwind",
+      "saas screenshot switcher"
+    ]
+  },
+  "relatedSlugs": [
+    "feature-expanding-panels",
+    "feature-pinned-chapters",
+    "feature-split-default",
+    "feature-terminal-matrix"
+  ],
+  "promptSpec": {
+    "purpose": "Walk visitors through 3 to 5 product surfaces inside a single compact viewport band with automatic progress cycling and manual tab selection.",
+    "visualMood": "Structured SaaS showroom—crisp window-chrome preview plate on the right anchored by a tactile vertical rail on the left.",
+    "layoutStructure": "Header with auto-play toggle button above a 12-column grid (5-column vertical tab rail on left, 7-column double-framed preview window on right).",
+    "typographyAndColor": "Uses semantic surface layering (bg-background, bg-muted/40 frame, bg-card window) with a brand-colored active rail edge, progress bar, and stat pill.",
+    "motionSpec": "Shared layoutId left border indicator, linear scaleX progress bar synced to autoAdvanceMs, and AnimatePresence mode='wait' crossfade/scale transition between visuals. Auto-pauses on hover and honors useReducedMotion.",
+    "responsiveBehavior": "Stacks vertical tab buttons directly above the visual plate on viewports below 1024px so every preview remains visible without horizontal scrolling.",
+    "adaptationNotes": "Ideal for hero follow-ups or dedicated platform overview pages. Pass autoAdvanceMs={0} for strictly user-driven exploration in dense documentation sites.",
+    "customizationHooks": [
+      "Change autoAdvanceMs to tune cycle duration or pass 0 to disable.",
+      "Replace default SVGs with 16:10 product captures in public/media/.",
+      "Flip rail to the right by swapping lg:order-2 / lg:order-1.",
+      "Extend ICON_MAP with domain-specific Lucide icons."
+    ]
+  }
+}

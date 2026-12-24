@@ -1,0 +1,98 @@
+{
+  "slug": "header-capsule",
+  "title": "Capsule Floating Header",
+  "exportName": "HeaderCapsule",
+  "description": "Floating centered pill navbar with frosted glass backdrop blur, hairline border, Framer Motion layoutId active/hover pill indicator, and an animated mobile sheet.",
+  "category": "navigation-headers",
+  "family": "Navigation",
+  "tags": ["floating", "capsule", "pill", "glassmorphism", "layoutId", "framer-motion"],
+  "featured": true,
+  "trending": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "sm",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Gridline\"",
+      "description": "Wordmark rendered beside the circular crosshair mark."
+    },
+    {
+      "name": "brandHref",
+      "type": "string",
+      "defaultValue": "\"#home\"",
+      "description": "Href target for the brand logo link."
+    },
+    {
+      "name": "links",
+      "type": "HeaderCapsuleLink[]",
+      "defaultValue": "4 links (Components, Tokens, Showcase, Pricing)",
+      "description": "Navigation links housed inside the recessed pill track."
+    },
+    {
+      "name": "defaultActiveLabel",
+      "type": "string",
+      "defaultValue": "\"Components\"",
+      "description": "Label of the link that starts with the sliding active pill highlight."
+    },
+    {
+      "name": "ctaLabel",
+      "type": "string",
+      "defaultValue": "\"Try studio\"",
+      "description": "Text label for the pill-shaped right-side CTA."
+    },
+    {
+      "name": "ctaHref",
+      "type": "string",
+      "defaultValue": "\"#studio\"",
+      "description": "Destination URL for the CTA button."
+    },
+    {
+      "name": "sticky",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Pins the floating capsule to the top of the viewport on scroll."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional Tailwind classes merged onto the outer header wrapper."
+    }
+  ],
+  "usageSnippet": "import { HeaderCapsule } from \"@/components/header-capsule\";\n\nexport default function LandingHeader() {\n  return (\n    <HeaderCapsule\n      brandName=\"Gridline\"\n      defaultActiveLabel=\"Components\"\n      ctaLabel=\"Try studio\"\n      ctaHref=\"/studio\"\n      sticky\n    />\n  );\n}",
+  "seo": {
+    "title": "Floating Capsule Pill Navbar | Tenon UI",
+    "description": "Floating centered pill navbar with frosted glass blur, hairline border, Framer Motion layoutId active highlight, and responsive mobile sheet menu.",
+    "keywords": [
+      "floating pill navbar",
+      "capsule header react",
+      "framer motion layoutid navbar",
+      "glassmorphism navigation bar",
+      "tailwind floating header"
+    ]
+  },
+  "relatedSlugs": ["header-floating-trio", "header-aurora-glass", "footer-wordmark-newsletter"],
+  "promptSpec": {
+    "purpose": "Give design-forward products, creative tools, and component libraries a compact floating navigation capsule that feels tactile and light over hero imagery or dot grids.",
+    "visualMood": "Sleek, modern, tactile frosted-glass aesthetic with crisp pill geometry and restrained micro-contrast.",
+    "layoutStructure": "Centered max-w-4xl rounded-full container floating within padded outer header space. Internally aligns brand left, a muted pill track housing links in the center, and a compact pill CTA button on the right.",
+    "typographyAndColor": "Uses bg-card/75 with backdrop-blur-xl and border-border/80. The active sliding pill uses bg-background with border-border/70 so it reads clearly in both light and dark modes.",
+    "motionSpec": "Framer Motion layoutId spring (stiffness 420, damping 34) glides the active/hover pill between links; unique useId() prevents collisions when multiple instances mount. Mobile sheet uses AnimatePresence fade/scale/y exit.",
+    "responsiveBehavior": "Displays the full capsule track on md+ viewports. Below 768px, condenses into brand + round menu button, expanding a rounded-2xl frosted floating sheet directly beneath the pill.",
+    "adaptationNotes": "When used sticky over dark or vibrant hero sections, consider increasing backdrop opacity from bg-card/75 to bg-card/85 for strong text legibility.",
+    "customizationHooks": [
+      "Control active pill from router state for multi-page Next.js apps.",
+      "Tune spring stiffness/damping on the layoutId pill indicator.",
+      "Adjust max-w-4xl to widen the capsule for 5–6 links.",
+      "Pair with a subtle top offset (top-3) when enabling sticky mode."
+    ]
+  }
+}

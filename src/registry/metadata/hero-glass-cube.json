@@ -1,0 +1,53 @@
+{
+  "slug": "hero-glass-cube",
+  "title": "Glass Cube Developer Hero",
+  "exportName": "HeroGlassCube",
+  "description": "Technical developer hero pairing a rotating CSS 3D layered glass cube with a glowing brand core, CLI copy-to-clipboard snippet, and dual CTAs.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["3d", "glass", "cube", "developer", "cli", "animated"],
+  "featured": false,
+  "trending": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    { "name": "badge", "type": "string", "defaultValue": "\"Meridian Edge Runtime\"", "description": "Compact pill badge above the headline." },
+    { "name": "headline", "type": "string", "defaultValue": "\"Compute close to every user without managing regions.\"", "description": "Primary developer-focused display heading." },
+    { "name": "description", "type": "string", "defaultValue": "\"Deploy stateless TypeScript handlers across 36 edge PoPs...\"", "description": "Supporting technical summary." },
+    { "name": "cliCommand", "type": "string", "defaultValue": "\"npx meridian@latest init my-edge-app\"", "description": "Shell command rendered in the copyable CLI bar." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Deploy first route\"", "description": "Primary button label." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#deploy\"", "description": "Primary button URL." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"Runtime benchmark\"", "description": "Secondary outlined button label." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#benchmark\"", "description": "Secondary button URL." },
+    { "name": "cubeCaption", "type": "string", "defaultValue": "\"36 PoPs · Isolates · Zero Cold-Start Drift\"", "description": "Monospace technical label centered beneath the 3D cube." }
+  ],
+  "usageSnippet": "import HeroGlassCube from \"@/registry/components/hero-glass-cube\";\n\nexport default function Page() {\n  return <HeroGlassCube cliCommand=\"npm create meridian@latest\" />;\n}",
+  "seo": {
+    "title": "Glass Cube Developer Hero — Tenon UI",
+    "description": "Developer-focused React and Tailwind v4 hero with a rotating CSS 3D layered glass cube, glowing brand core, and copyable CLI install command.",
+    "keywords": ["3d glass cube hero", "developer hero", "cli snippet hero", "css 3d hero", "edge runtime landing page"]
+  },
+  "relatedSlugs": ["hero-kinetic-type", "hero-background-image", "hero-scroll-perspective"],
+  "promptSpec": {
+    "purpose": "Give developer tools, SDKs, databases, and edge runtimes an iconic hardware-free 3D focal point without heavy WebGL bundles.",
+    "visualMood": "Precision technical, futuristic, crisp, and atmospheric with luminous inner geometry balanced across both dark and light themes.",
+    "layoutStructure": "12-column split placing developer headline, description, copyable monospace CLI bar, and CTAs on the left (7 cols) beside a centered CSS preserve-3d nested glass cube stage (5 cols).",
+    "typographyAndColor": "Semantic tokens power grid lines, card glass faces, and the inner brand-tinted luminous prism core using color-mix with --brand.",
+    "motionSpec": "Continuous 22-second linear Y-axis rotation on the nested 3D glass cube (rotateX fixed at -22deg); falls back to a crisp static isometric angle when prefers-reduced-motion is enabled.",
+    "responsiveBehavior": "Stacks vertically below lg so the copy and CLI command remain immediately accessible above the centered 3D centerpiece.",
+    "adaptationNotes": "Change cube dimensions and face translateZ together (half the face width) if scaling the prism up or down.",
+    "customizationHooks": [
+      "Adjust outer/inner cube rotation duration for calmer or livelier motion",
+      "Replace CLI copy command with npm, pnpm, bun, or cargo quickstart snippets",
+      "Swap the radial brand glow tint by changing --brand in globals.css",
+      "Add subtle interactive pointer-tilt using useMotionValue on desktop"
+    ]
+  }
+}

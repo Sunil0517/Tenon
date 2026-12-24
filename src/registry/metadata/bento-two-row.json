@@ -1,0 +1,91 @@
+{
+  "slug": "bento-two-row",
+  "title": "Two-Row Architectural Bento",
+  "exportName": "BentoTwoRow",
+  "description": "Crisp two-row asymmetric bento grid pairing 2/3 + 1/3 top orchestration cards with inverted 1/3 + 2/3 bottom observability cards for structured product storytelling.",
+  "category": "bento-grids",
+  "family": "Marketing & Narrative",
+  "tags": ["bento", "two-row", "workflow", "observability", "architecture", "static", "server-component"],
+  "featured": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": ["/media/features/workflow-canvas.svg", "/media/features/api-metrics.svg"],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Workflow Overview\"",
+      "description": "Uppercase monospace section label."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Two architectural rows. Every critical signal in reach.\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "workflowImage",
+      "type": "string",
+      "defaultValue": "\"/media/features/workflow-canvas.svg\"",
+      "description": "Visual plate rendered in the top-left 2/3 card."
+    },
+    {
+      "name": "highlights",
+      "type": "BentoHighlightItem[]",
+      "defaultValue": "DEFAULT_HIGHLIGHTS",
+      "description": "Checklist items with title and short description in the top-right 1/3 card."
+    },
+    {
+      "name": "latencyValue",
+      "type": "string",
+      "defaultValue": "\"18 ms\"",
+      "description": "Hero numeric callout in the bottom-left muted card."
+    },
+    {
+      "name": "latencyStats",
+      "type": "{ label: string; value: string }[]",
+      "defaultValue": "DEFAULT_LATENCY_STATS",
+      "description": "Three compact footer metrics displayed beneath the latency summary."
+    },
+    {
+      "name": "apiImage",
+      "type": "string",
+      "defaultValue": "\"/media/features/api-metrics.svg\"",
+      "description": "Observability diagram rendered in the bottom-right 2/3 card."
+    },
+    {
+      "name": "ctaLabel",
+      "type": "string",
+      "defaultValue": "\"Read architecture guide\"",
+      "description": "Pill action button label aligned opposite the header."
+    }
+  ],
+  "usageSnippet": "import { BentoTwoRow } from \"@/components/bento-two-row\";\n\nexport default function PlatformSection() {\n  return (\n    <BentoTwoRow\n      latencyValue=\"14 ms\"\n      ctaLabel=\"Read docs\"\n      ctaHref=\"/docs/architecture\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Two-Row Bento Grid Section | Tenon UI",
+    "description": "Static 2-row architectural bento grid for React and Tailwind v4 with inverted 2/3 and 1/3 rows, workflow plates, checklist highlights, and KPI metrics.",
+    "keywords": ["two row bento grid", "architectural bento ui", "tailwind product showcase", "server component grid"]
+  },
+  "relatedSlugs": ["bento-grid-default", "bento-two-row-three-column", "bento-photo-wheel"],
+  "promptSpec": {
+    "purpose": "Explain two flagship product pillars alongside concise proof points using an alternating wide-narrow, narrow-wide two-row visual cadence.",
+    "visualMood": "Editorial technical blueprint with generous padding, hairline dividers, calm muted metric tiles, and crisp monochrome card framing.",
+    "layoutStructure": "Flex header with right-aligned pill CTA followed by two stacked 3-column grids at lg breakpoint: Row 1 renders a 2-column visual plate beside a 1-column checklist; Row 2 flips to a 1-column muted metric block beside a 2-column diagnostics plate.",
+    "typographyAndColor": "Strong semibold headings paired with 01 / 02 monospace index labels and tabular-nums stats. Built entirely on semantic tokens (bg-background, bg-card, bg-muted, border-border, text-brand) for effortless theming.",
+    "motionSpec": "Completely static with zero runtime JS overhead; ideal for fast-loading marketing pages and Core Web Vitals-sensitive sections.",
+    "responsiveBehavior": "Each row collapses vertically to a single column below lg with consistent gap-5 spacing, while media frames lock to aspect-[16/9] before widening on desktop.",
+    "adaptationNotes": "Maintain parallel narrative structure between the left/right pairs: visual plate describes how the feature works, adjacent 1/3 card summarizes why buyers should trust it.",
+    "customizationHooks": [
+      "Swap workflowImage and apiImage for light/dark themed product captures",
+      "Replace highlights checklist items with compliance or SLA bullet points",
+      "Update latencyStats for throughput, uptime, or conversion metrics",
+      "Toggle CTA pill destination between documentation and interactive tour"
+    ]
+  }
+}

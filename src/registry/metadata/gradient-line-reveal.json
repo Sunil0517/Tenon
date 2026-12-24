@@ -1,0 +1,84 @@
+{
+  "slug": "gradient-line-reveal",
+  "title": "Gradient Line Reveal",
+  "exportName": "GradientLineReveal",
+  "description": "Scroll-linked architectural editorial reveal pairing a vertical cobalt-to-teal animated hairline with interactive milestone cards and a sticky analytics dashboard product plate.",
+  "category": "interactive-ui",
+  "family": "Effects & Primitives",
+  "tags": ["scroll-reveal", "framer-motion", "timeline", "editorial", "gradient-line", "interactive"],
+  "featured": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": ["/media/features/analytics-dashboard.svg"],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Editorial Timeline\"",
+      "description": "Small uppercase eyebrow label above the section title."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "defaultValue": "\"Progress traced with architectural precision\"",
+      "description": "Primary section heading text."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"As you scroll through each stage—or select a milestone directly...\"",
+      "description": "Introductory paragraph below the heading."
+    },
+    {
+      "name": "steps",
+      "type": "RevealStep[]",
+      "defaultValue": "4 workflow milestones",
+      "description": "Ordered step objects containing id, index, title, summary, and metric."
+    },
+    {
+      "name": "imageSrc",
+      "type": "string",
+      "defaultValue": "\"/media/features/analytics-dashboard.svg\"",
+      "description": "Local image path rendered inside the sticky product preview frame."
+    },
+    {
+      "name": "imageAlt",
+      "type": "string",
+      "defaultValue": "\"Analytics dashboard interface showing latency trends...\"",
+      "description": "Accessible alt description for the product preview plate."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Additional Tailwind utility classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { GradientLineReveal } from \"@/components/gradient-line-reveal\";\n\nexport function WorkflowSection() {\n  return (\n    <GradientLineReveal\n      imageSrc=\"/media/features/analytics-dashboard.svg\"\n      imageAlt=\"Analytics dashboard plate\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Gradient Line Reveal – Scroll Timeline | Tenon UI",
+    "description": "Scroll-linked gradient hairline timeline with Framer Motion spring progress, interactive milestone cards, and a sticky product preview plate for SaaS.",
+    "keywords": ["gradient line reveal react", "scroll linked timeline", "framer motion useScroll", "sticky product showcase", "tenon ui"]
+  },
+  "relatedSlugs": ["curved-integration-flow", "dotted-world-map", "beams-background"],
+  "promptSpec": {
+    "purpose": "Walk readers step-by-step through a product workflow, release pipeline, or case study narrative with scroll-linked visual progression anchored beside a live product plate.",
+    "visualMood": "Editorial, crisp, and architectural—a luminous cobalt-to-teal vertical hairline drawing alongside clean rounded milestone cards and a framed UI plate.",
+    "layoutStructure": "2-column responsive layout pairing a left vertical hairline rail with four interactive milestone buttons and a right lg:sticky framed product preview plate with live active-step footer.",
+    "typographyAndColor": "Uses semantic Tailwind surface and border tokens paired with monospace index numbers and pill metrics; the gradient rail smoothly transitions from var(--brand) through sky-500 to teal-400.",
+    "motionSpec": "Framer Motion useScroll + useSpring drive smooth scaleY progression along the vertical hairline from top center, while milestone cards animate into view and cross-fade the sticky caption. Static full hairline under useReducedMotion().",
+    "responsiveBehavior": "Stacks cleanly into a single column below lg breakpoints with the product plate following the timeline stack and full tap targets on every milestone card.",
+    "adaptationNotes": "Swap imageSrc to any local screenshot or SVG product plate and replace steps with your own onboarding, migration, or technical workflow stages.",
+    "customizationHooks": [
+      "Replace the steps array with 3 to 6 domain-specific milestones and metrics.",
+      "Swap imageSrc to match the featured product screen or dashboard plate.",
+      "Adjust the gradient stops on the animated vertical rail to match brand accents."
+    ]
+  }
+}

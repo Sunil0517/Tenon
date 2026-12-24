@@ -1,0 +1,113 @@
+{
+  "slug": "header-spotlight-mega",
+  "title": "Spotlight Mega-Menu Header",
+  "exportName": "HeaderSpotlightMega",
+  "description": "Modern SaaS mega-menu header with animated AnimatePresence multi-column dropdown panels combining icon link rows with a highlighted feature preview card.",
+  "category": "navigation-headers",
+  "family": "Navigation",
+  "tags": ["mega-menu", "dropdown", "spotlight", "preview-card", "framer-motion", "saas"],
+  "featured": true,
+  "trending": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "interactive",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [
+    "/media/features/analytics-dashboard.svg",
+    "/media/features/workflow-canvas.svg"
+  ],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Meridian\"",
+      "description": "Product name shown beside the primary rounded brand mark."
+    },
+    {
+      "name": "brandHref",
+      "type": "string",
+      "defaultValue": "\"#home\"",
+      "description": "Destination URL for the brand link."
+    },
+    {
+      "name": "groups",
+      "type": "MegaMenuGroup[]",
+      "defaultValue": "2 groups (Product, Developers) with spotlight previews",
+      "description": "Dropdown menu definitions pairing icon-led link rows with a featured preview card."
+    },
+    {
+      "name": "directLinks",
+      "type": "{ label: string; href: string }[]",
+      "defaultValue": "2 links (Pricing, Customers)",
+      "description": "Standalone top-level links displayed alongside the mega-menu triggers."
+    },
+    {
+      "name": "secondaryLabel",
+      "type": "string",
+      "defaultValue": "\"Sign in\"",
+      "description": "Label for the secondary authentication action."
+    },
+    {
+      "name": "secondaryHref",
+      "type": "string",
+      "defaultValue": "\"#signin\"",
+      "description": "Href for the secondary action."
+    },
+    {
+      "name": "ctaLabel",
+      "type": "string",
+      "defaultValue": "\"Start building\"",
+      "description": "Label for the primary conversion button."
+    },
+    {
+      "name": "ctaHref",
+      "type": "string",
+      "defaultValue": "\"#start\"",
+      "description": "Href for the primary conversion button."
+    },
+    {
+      "name": "sticky",
+      "type": "boolean",
+      "defaultValue": "false",
+      "description": "Switches the header between relative preview positioning and sticky top navigation."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional Tailwind classes merged onto the outer header."
+    }
+  ],
+  "usageSnippet": "import { HeaderSpotlightMega } from \"@/components/header-spotlight-mega\";\n\nexport default function AppHeader() {\n  return (\n    <HeaderSpotlightMega\n      brandName=\"Meridian\"\n      ctaLabel=\"Start building\"\n      ctaHref=\"/signup\"\n      sticky\n    />\n  );\n}",
+  "seo": {
+    "title": "Spotlight Mega-Menu Header Component | Tenon UI",
+    "description": "Modern SaaS mega-menu header with animated multi-column panels, icon link rows, featured product preview cards, and responsive mobile navigation.",
+    "keywords": [
+      "mega menu header react",
+      "tailwind mega menu component",
+      "framer motion mega menu",
+      "saas navigation spotlight card",
+      "multi column dropdown navbar"
+    ]
+  },
+  "relatedSlugs": ["header-aurora-glass", "header-classic", "footer-spotlight-grid"],
+  "promptSpec": {
+    "purpose": "Organize rich multi-product SaaS suites and developer documentation hubs under a single calm top bar while spotlighting new releases with visual preview cards.",
+    "visualMood": "High-craft modern software marketing feel with spacious padding, crisp bordered icon badges, and editorial preview imagery.",
+    "layoutStructure": "A 64px top bar above a full-width absolute dropdown surface divided into a 12-column grid: 7 columns of descriptive icon rows on the left and a 5-column rounded-2xl spotlight preview card with 16:9 image on the right.",
+    "typographyAndColor": "Header uses bg-background/95; mega panel uses bg-popover/98 with shadow-xl and border-b border-border. Spotlight badges pair bg-brand/10 with text-brand.",
+    "motionSpec": "AnimatePresence mode='wait' smoothly swaps panels on hover or click with subtle vertical easing (duration 200ms). Row hover arrows slide into view; preview image gently scales to 1.03 on hover.",
+    "responsiveBehavior": "Desktop supports hover and click opening with Escape and outside-click dismissal. Mobile replaces the floating mega panel with a clean stacked accordion-free drawer listing every group.",
+    "adaptationNotes": "Point spotlight.imageSrc to verified local assets under public/media/features/ or your own 16:9 product screenshots so image ratios never shift on hover.",
+    "customizationHooks": [
+      "Add a third MegaMenuGroup (e.g., Resources) without altering panel layout.",
+      "Swap the local SVG previews for product screenshots or interactive GIFs.",
+      "Add a bottom utility strip inside the mega panel for changelog or status links.",
+      "Adjust group grid-cols-1 to grid-cols-2 when a group holds 5–6 links."
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "slug": "footer-display-cta",
+  "title": "Display CTA Footer",
+  "exportName": "FooterDisplayCta",
+  "description": "High-impact Server Component footer uniting a dramatic top conversion band ('Ready to build?') with dual CTAs, a multi-column directory, and a clean metadata strip.",
+  "category": "footers",
+  "family": "Navigation",
+  "tags": [
+    "footer",
+    "cta",
+    "conversion",
+    "display-type",
+    "multi-column",
+    "server-component"
+  ],
+  "featured": true,
+  "trending": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Cairn\"",
+      "description": "Brand title shown beside the geometric emblem in the directory row."
+    },
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Get started today\"",
+      "description": "Small uppercase accent label above the display CTA headline."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Ready to build?\"",
+      "description": "Oversized headline inside the top conversion band."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "defaultValue": "\"Launch observability across your services in under ten minutes...\"",
+      "description": "Short supporting sentence beneath the display headline."
+    },
+    {
+      "name": "primaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Start free trial\"",
+      "description": "Label for the filled primary conversion button."
+    },
+    {
+      "name": "primaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#trial\"",
+      "description": "Href for the primary conversion button."
+    },
+    {
+      "name": "secondaryCtaLabel",
+      "type": "string",
+      "defaultValue": "\"Talk to sales\"",
+      "description": "Label for the bordered secondary action button."
+    },
+    {
+      "name": "secondaryCtaHref",
+      "type": "string",
+      "defaultValue": "\"#sales\"",
+      "description": "Href for the secondary action button."
+    },
+    {
+      "name": "columns",
+      "type": "FooterDisplayColumn[]",
+      "defaultValue": "4 columns (Platform, Developers, Company, Legal)",
+      "description": "Sitemap link groups rendered below the conversion band."
+    },
+    {
+      "name": "locationText",
+      "type": "string",
+      "defaultValue": "\"Built in Seattle & Zurich\"",
+      "description": "Quiet studio or office location string in the metadata strip."
+    },
+    {
+      "name": "copyrightText",
+      "type": "string",
+      "defaultValue": "\"© 2026 Cairn Reliability Labs\"",
+      "description": "Bottom-left copyright statement."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the outer footer."
+    }
+  ],
+  "usageSnippet": "import { FooterDisplayCta } from \"@/components/footer-display-cta\";\n\nexport default function LandingFooter() {\n  return (\n    <FooterDisplayCta\n      brandName=\"Cairn\"\n      heading=\"Ready to build?\"\n      primaryCtaLabel=\"Start free trial\"\n      primaryCtaHref=\"/signup\"\n      secondaryCtaLabel=\"Talk to sales\"\n      secondaryCtaHref=\"/contact\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Display CTA Conversion Footer | Tenon UI",
+    "description": "Dramatic top conversion band with oversized headline and dual CTAs flowing cleanly into a multi-column sitemap directory and bottom metadata bar.",
+    "keywords": [
+      "cta footer react",
+      "conversion footer tailwind",
+      "display heading footer",
+      "next.js landing page footer",
+      "server component cta footer"
+    ]
+  },
+  "relatedSlugs": [
+    "footer-columns",
+    "footer-curtain-reveal",
+    "header-aurora-glass"
+  ],
+  "promptSpec": {
+    "purpose": "Capture end-of-page buyer intent cleanly by combining a dramatic final conversion band and full sitemap directory inside one cohesive Server Component footer.",
+    "visualMood": "Bold yet disciplined typographic hierarchy with strong contrast between the soft tinted CTA band and clean background directory.",
+    "layoutStructure": "Two stacked bands inside border-t border-border: upper bg-muted/35 conversion banner aligning display copy left and dual buttons bottom-right; lower 5-column sitemap grid plus thin copyright/uptime metadata bar.",
+    "typographyAndColor": "Eyebrow highlights text-brand; display heading scales text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight. Primary button uses bg-primary text-primary-foreground.",
+    "motionSpec": "Static Server Component with zero JS bundle impact; relies on crisp CSS opacity and border hover transitions.",
+    "responsiveBehavior": "CTA buttons stack full-width on narrow mobile screens, turn horizontal at sm+, and align cleanly to the baseline of the display heading on md+.",
+    "adaptationNotes": "Great default closer for marketing pages when you want to omit a separate standalone CTA section above the footer.",
+    "customizationHooks": [
+      "Replace the muted/35 upper band with a subtle dot grid for extra texture.",
+      "Customize uptime label or swap it for SOC 2 / ISO badge copy.",
+      "Tune heading scale down to text-4xl for tighter interior documentation pages.",
+      "Update BrandMark SVG to match your product identity."
+    ]
+  },
+  "sourceCode": "import React from \"react\";\nimport { ArrowRight, ArrowUpRight } from \"lucide-react\";\n\nexport interface FooterDisplayColumn {\n  title: string;\n  links: { label: string; href: string }[];\n}\n\nexport interface FooterDisplayCtaProps {\n  brandName?: string;\n  eyebrow?: string;\n  heading?: string;\n  description?: string;\n  primaryCtaLabel?: string;\n  primaryCtaHref?: string;\n  secondaryCtaLabel?: string;\n  secondaryCtaHref?: string;\n  columns?: FooterDisplayColumn[];\n  locationText?: string;\n  copyrightText?: string;\n  className?: string;\n}\n\nconst DEFAULT_COLUMNS: FooterDisplayColumn[] = [\n  {\n    title: \"Platform\",\n    links: [\n      { label: \"Live Tracing\", href: \"#tracing\" },\n      { label: \"Incident Timeline\", href: \"#incidents\" },\n      { label: \"SLO Guardrails\", href: \"#slos\" },\n      { label: \"Pricing\", href: \"#pricing\" },\n    ],\n  },\n  {\n    title: \"Developers\",\n    links: [\n      { label: \"Quickstart\", href: \"#quickstart\" },\n      { label: \"OpenTelemetry\", href: \"#otel\" },\n      { label: \"API Docs\", href: \"#api\" },\n      { label: \"Status Page\", href: \"#status\" },\n    ],\n  },\n  {\n    title: \"Company\",\n    links: [\n      { label: \"About\", href: \"#about\" },\n      { label: \"Engineering Blog\", href: \"#blog\" },\n      { label: \"Security\", href: \"#security\" },\n      { label: \"Careers\", href: \"#careers\" },\n    ],\n  },\n  {\n    title: \"Legal\",\n    links: [\n      { label: \"Privacy\", href: \"#privacy\" },\n      { label: \"Terms\", href: \"#terms\" },\n      { label: \"SOC 2\", href: \"#soc2\" },\n      { label: \"Subprocessors\", href: \"#subprocessors\" },\n    ],\n  },\n];\n\nfunction BrandMark() {\n  return (\n    <svg\n      width=\"20\"\n      height=\"20\"\n      viewBox=\"0 0 24 24\"\n      fill=\"none\"\n      aria-hidden=\"true\"\n      className=\"shrink-0\"\n    >\n      <path\n        d=\"M12 3L20.5 19.5H3.5L12 3Z\"\n        className=\"stroke-foreground\"\n        strokeWidth=\"2\"\n        strokeLinejoin=\"round\"\n      />\n      <circle cx=\"12\" cy=\"14.5\" r=\"2.25\" className=\"fill-brand\" />\n    </svg>\n  );\n}\n\nexport function FooterDisplayCta({\n  brandName = \"Cairn\",\n  eyebrow = \"Get started today\",\n  heading = \"Ready to build?\",\n  description = \"Launch observability across your services in under ten minutes with zero sampling surprises.\",\n  primaryCtaLabel = \"Start free trial\",\n  primaryCtaHref = \"#trial\",\n  secondaryCtaLabel = \"Talk to sales\",\n  secondaryCtaHref = \"#sales\",\n  columns = DEFAULT_COLUMNS,\n  locationText = \"Built in Seattle & Zurich\",\n  copyrightText = \"© 2026 Cairn Reliability Labs\",\n  className = \"\",\n}: FooterDisplayCtaProps) {\n  return (\n    <footer\n      className={[\n        \"w-full border-t border-border bg-background text-foreground\",\n        className,\n      ]\n        .filter(Boolean)\n        .join(\" \")}\n    >\n      {/* Top Conversion Band */}\n      <div className=\"border-b border-border bg-muted/35\">\n        <div className=\"mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-4 py-14 sm:px-6 md:flex-row md:items-end lg:px-8 lg:py-20\">\n          <div className=\"max-w-2xl\">\n            <p className=\"text-xs font-semibold uppercase tracking-[0.14em] text-brand\">\n              {eyebrow}\n            </p>\n            <h2 className=\"mt-3 text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-6xl\">\n              {heading}\n            </h2>\n            <p className=\"mt-4 max-w-xl text-base leading-relaxed text-muted-foreground\">\n              {description}\n            </p>\n          </div>\n\n          <div className=\"flex w-full flex-col gap-3 sm:w-auto sm:flex-row\">\n            <a\n              href={primaryCtaHref}\n              className=\"inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-medium text-primary-foreground shadow-xs transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background\"\n            >\n              <span>{primaryCtaLabel}</span>\n              <ArrowRight className=\"h-4 w-4\" aria-hidden=\"true\" />\n            </a>\n            <a\n              href={secondaryCtaHref}\n              className=\"inline-flex items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring\"\n            >\n              <span>{secondaryCtaLabel}</span>\n              <ArrowUpRight className=\"h-4 w-4 text-muted-foreground\" aria-hidden=\"true\" />\n            </a>\n          </div>\n        </div>\n      </div>\n\n      {/* Multi-column Directory */}\n      <div className=\"mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14\">\n        <div className=\"grid grid-cols-2 gap-8 sm:grid-cols-4 lg:grid-cols-5\">\n          <div className=\"col-span-2 sm:col-span-4 lg:col-span-1\">\n            <a\n              href=\"#home\"\n              className=\"inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-foreground\"\n            >\n              <BrandMark />\n              <span>{brandName}</span>\n            </a>\n            <p className=\"mt-3 text-xs leading-relaxed text-muted-foreground\">\n              Calm telemetry for teams that ship frequently.\n            </p>\n          </div>\n\n          {columns.map((column) => (\n            <div key={column.title}>\n              <h3 className=\"text-xs font-semibold uppercase tracking-wider text-foreground\">\n                {column.title}\n              </h3>\n              <ul className=\"mt-3.5 space-y-2.5\">\n                {column.links.map((link) => (\n                  <li key={link.label}>\n                    <a\n                      href={link.href}\n                      className=\"text-sm text-muted-foreground transition-colors hover:text-foreground\"\n                    >\n                      {link.label}\n                    </a>\n                  </li>\n                ))}\n              </ul>\n            </div>\n          ))}\n        </div>\n\n        {/* Bottom Metadata Bar */}\n        <div className=\"mt-12 flex flex-col items-start justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center\">\n          <p>{copyrightText}</p>\n          <div className=\"flex items-center gap-4\">\n            <span>{locationText}</span>\n            <span className=\"h-3 w-px bg-border\" aria-hidden=\"true\" />\n            <span className=\"inline-flex items-center gap-1.5 text-foreground\">\n              <span className=\"h-1.5 w-1.5 rounded-full bg-emerald-500\" aria-hidden=\"true\" />\n              99.99% uptime\n            </span>\n          </div>\n        </div>\n      </div>\n    </footer>\n  );\n}\n\nexport default FooterDisplayCta;\n",
+  "installDependencies": [
+    "lucide-react"
+  ]
+}

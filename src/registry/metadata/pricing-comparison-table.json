@@ -1,0 +1,82 @@
+{
+  "slug": "pricing-comparison-table",
+  "title": "Feature Comparison Pricing Matrix",
+  "exportName": "PricingComparisonTable",
+  "description": "Structured pricing comparison matrix grouped into Core Platform, Collaboration, and Security & Compliance with crisp check/dash states, sticky plan headers, and mobile horizontal scroll.",
+  "category": "pricing-sections",
+  "family": "Social Proof & Conversion",
+  "tags": ["pricing", "comparison-table", "matrix", "sticky-header", "server-component", "enterprise"],
+  "featured": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": [],
+  "props": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "defaultValue": "\"Compare Plans\"",
+      "description": "Uppercase label above the comparison table heading."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "defaultValue": "\"Every capability side by side\"",
+      "description": "Primary section headline."
+    },
+    {
+      "name": "subheading",
+      "type": "string",
+      "defaultValue": "\"Review infrastructure limits, collaboration workflows...\"",
+      "description": "Introductory sentence framing the comparison matrix."
+    },
+    {
+      "name": "plans",
+      "type": "ComparisonPlan[]",
+      "defaultValue": "DEFAULT_PLANS",
+      "description": "Column definitions containing plan id, name, price, cadence, CTA, and highlight flag."
+    },
+    {
+      "name": "groups",
+      "type": "ComparisonCategoryGroup[]",
+      "defaultValue": "DEFAULT_GROUPS",
+      "description": "Categorized feature rows mapping each plan id to a boolean check/dash or string limit value."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the outer section."
+    }
+  ],
+  "usageSnippet": "import { PricingComparisonTable } from \"@/registry/components/pricing-comparison-table\";\n\nexport default function ComparePage() {\n  return <PricingComparisonTable />;\n}",
+  "seo": {
+    "title": "Pricing Feature Comparison Table | Tenon UI",
+    "description": "Accessible React and Tailwind v4 pricing comparison matrix with grouped categories, sticky plan headers, check/dash states, and clean mobile scroll.",
+    "keywords": ["pricing comparison table", "feature matrix", "saas comparison", "sticky header table", "tailwind v4"]
+  },
+  "relatedSlugs": [
+    "pricing-classic",
+    "pricing-two-tone",
+    "pricing-premium-overlay"
+  ],
+  "promptSpec": {
+    "purpose": "Help analytical buyers and procurement teams compare exact quotas, collaboration tools, and security controls across plans without leaving the page.",
+    "visualMood": "Precision data-table clarity inspired by technical documentation: calm hairline rules, subtle highlighted column tint, and unmistakable binary check/dash states.",
+    "layoutStructure": "Left-aligned editorial section header above a bordered rounded table container featuring a sticky translucent header row, grouped tbody category banners, and alternating hover-tinted rows.",
+    "typographyAndColor": "Semantic tokens (bg-card, bg-muted/60, border-border, bg-brand/[0.06], text-brand) ensure sharp readability in both light and dark modes. Tabular numerals align prices and numeric quotas.",
+    "motionSpec": "Static Server Component with crisp row hover color transitions only; zero client-side JavaScript overhead.",
+    "responsiveBehavior": "On viewports below md, the table scrolls smoothly inside an overflow-x-auto wrapper with a min-w-[680px] floor so columns never crush. From md upward, overflow becomes visible so sticky plan headers pin to the top of the viewport.",
+    "adaptationNotes": "Use concise row labels and optional single-line hint text. Screen-reader-only labels are generated automatically for every boolean check and dash icon.",
+    "customizationHooks": [
+      "Add or remove category groups and rows dynamically from CMS or feature-flag metadata",
+      "Highlight a different plan column by toggling plan.highlighted",
+      "Link header CTA buttons directly to checkout or contact modals"
+    ]
+  }
+}

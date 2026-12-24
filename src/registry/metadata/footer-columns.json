@@ -1,0 +1,103 @@
+{
+  "slug": "footer-columns",
+  "title": "5-Column Sitemap Footer",
+  "exportName": "FooterColumns",
+  "description": "Classic five-column SaaS Server Component footer with brand blurb, animated system status indicator dot, four grouped sitemap columns, social buttons, and a crisp legal row.",
+  "category": "footers",
+  "family": "Navigation",
+  "tags": ["footer", "sitemap", "multi-column", "status-dot", "saas", "server-component"],
+  "featured": true,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": false,
+  "motionLevel": "static",
+  "dependencies": ["lucide-react"],
+  "isClientComponent": false,
+  "supportsDarkMode": true,
+  "previewHeight": "md",
+  "assets": [],
+  "props": [
+    {
+      "name": "brandName",
+      "type": "string",
+      "defaultValue": "\"Fieldnote\"",
+      "description": "Brand title rendered in the left overview column."
+    },
+    {
+      "name": "brandHref",
+      "type": "string",
+      "defaultValue": "\"#home\"",
+      "description": "Href for the brand mark link."
+    },
+    {
+      "name": "tagline",
+      "type": "string",
+      "defaultValue": "\"Structured research notebooks and living product specs...\"",
+      "description": "Short mission blurb positioned underneath the brand mark."
+    },
+    {
+      "name": "statusLabel",
+      "type": "string",
+      "defaultValue": "\"All systems operational\"",
+      "description": "Text label inside the live system status pill."
+    },
+    {
+      "name": "statusHref",
+      "type": "string",
+      "defaultValue": "\"#status\"",
+      "description": "Destination link for the status page pill."
+    },
+    {
+      "name": "columns",
+      "type": "FooterColumnGroup[]",
+      "defaultValue": "4 link groups (Product, Developers, Company, Resources)",
+      "description": "Sitemap link columns with optional inline pill badges."
+    },
+    {
+      "name": "copyrightText",
+      "type": "string",
+      "defaultValue": "\"© 2026 Fieldnote Inc. All rights reserved.\"",
+      "description": "Legal copyright notice shown on the bottom left."
+    },
+    {
+      "name": "legalLinks",
+      "type": "FooterColumnLink[]",
+      "defaultValue": "4 legal links (Privacy Policy, Terms of Service, Cookie Preferences, DPA)",
+      "description": "Inline legal navigation links on the bottom right."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "defaultValue": "\"\"",
+      "description": "Optional additional utility classes applied to the root footer."
+    }
+  ],
+  "usageSnippet": "import { FooterColumns } from \"@/components/footer-columns\";\n\nexport default function Footer() {\n  return (\n    <FooterColumns\n      brandName=\"Fieldnote\"\n      statusLabel=\"All systems operational\"\n      statusHref=\"/status\"\n    />\n  );\n}",
+  "seo": {
+    "title": "Five-Column SaaS Sitemap Footer | Tenon UI",
+    "description": "Classic five-column SaaS footer featuring a brand blurb, live system status indicator dot, grouped sitemap links, social icons, and crisp legal row.",
+    "keywords": [
+      "5 column saas footer",
+      "tailwind sitemap footer",
+      "react multi column footer",
+      "status indicator footer",
+      "next.js enterprise footer"
+    ]
+  },
+  "relatedSlugs": ["header-classic", "footer-display-cta", "footer-simple"],
+  "promptSpec": {
+    "purpose": "Organize a full SaaS information architecture—product, developer docs, company, and resources—while reassuring visitors with an understated live status badge.",
+    "visualMood": "Trustworthy, structured, calm software company footer with clear typographic hierarchy and generous column rhythm.",
+    "layoutStructure": "12-column responsive grid inside max-w-7xl: a 4-column brand/status/social overview block alongside four 2-column sitemap lists, anchored by a hairline-separated legal bar.",
+    "typographyAndColor": "Rendered on bg-card with border-t border-border. Column headings use text-xs uppercase tracking-wider; inline badges use bg-brand/10 text-brand; status dot uses emerald-500.",
+    "motionSpec": "Server Component with zero JavaScript animation runtime; uses subtle Tailwind animate-ping on the tiny emerald status dot and hover color shifts.",
+    "responsiveBehavior": "Reflows from a crisp 5-column desktop row (lg) to a balanced 2-column tablet grid (md) and compact 2-column mobile link layout with full-width brand header.",
+    "adaptationNotes": "Fetch your real status page summary in a parent Server Component and pass it into statusLabel without turning the footer into a client component.",
+    "customizationHooks": [
+      "Connect statusLabel to a cached uptime check in your Next.js Server Component.",
+      "Add or remove badge flags on individual links such as Changelog or Careers.",
+      "Change emerald-500 status dot to amber-500 when displaying degraded service.",
+      "Swap social icon links to match your active community channels."
+    ]
+  }
+}

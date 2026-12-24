@@ -1,0 +1,60 @@
+{
+  "slug": "hero-split-inset-review",
+  "title": "Split Inset Review Hero",
+  "exportName": "HeroSplitInsetReview",
+  "description": "Asymmetric 12-column split hero pairing editorial copy, dual CTAs, and a customer rating card with an inset full-height photograph.",
+  "category": "hero-sections",
+  "family": "Marketing & Narrative",
+  "tags": ["split", "testimonial", "review", "architecture", "inset", "animated"],
+  "featured": true,
+  "trending": false,
+  "wave": 1,
+  "addedAt": "2026-12-24",
+  "isAnimated": true,
+  "motionLevel": "animated",
+  "dependencies": ["framer-motion", "lucide-react"],
+  "isClientComponent": true,
+  "supportsDarkMode": true,
+  "previewHeight": "lg",
+  "assets": ["/media/avatars/avatar-02.webp", "/media/heroes/hero-03.webp"],
+  "props": [
+    { "name": "badge", "type": "string", "defaultValue": "\"Spatial Planning Studio\"", "description": "Category pill displayed above the display headline." },
+    { "name": "headline", "type": "string", "defaultValue": "\"Rooms shaped by daylight, not floorplan templates.\"", "description": "Primary hero heading on the left column." },
+    { "name": "description", "type": "string", "defaultValue": "\"Cairn helps residential architects model sun paths...\"", "description": "Supporting paragraph explaining the core value proposition." },
+    { "name": "primaryCtaLabel", "type": "string", "defaultValue": "\"Book a walkthrough\"", "description": "Primary solid button label." },
+    { "name": "primaryCtaHref", "type": "string", "defaultValue": "\"#walkthrough\"", "description": "Primary button destination URL." },
+    { "name": "secondaryCtaLabel", "type": "string", "defaultValue": "\"View projects\"", "description": "Secondary outlined button label." },
+    { "name": "secondaryCtaHref", "type": "string", "defaultValue": "\"#projects\"", "description": "Secondary button destination URL." },
+    { "name": "rating", "type": "string", "defaultValue": "\"4.9\"", "description": "Numeric score shown beside the five star icons." },
+    { "name": "reviewCount", "type": "string", "defaultValue": "\"340+ practices\"", "description": "Volume label on the right of the rating card header." },
+    { "name": "quote", "type": "string", "defaultValue": "\"We cut schematic revision cycles in half...\"", "description": "Customer testimonial text displayed inside the review card." },
+    { "name": "reviewerName", "type": "string", "defaultValue": "\"Hannah Okafor\"", "description": "Name of the attributed reviewer." },
+    { "name": "reviewerRole", "type": "string", "defaultValue": "\"Principal, Alder & Birch\"", "description": "Role and studio name of the reviewer." },
+    { "name": "reviewerAvatar", "type": "string", "defaultValue": "\"/media/avatars/avatar-02.webp\"", "description": "Portrait image path for the reviewer avatar." },
+    { "name": "imageSrc", "type": "string", "defaultValue": "\"/media/heroes/hero-03.webp\"", "description": "Right-column inset hero photograph path." },
+    { "name": "imageAlt", "type": "string", "defaultValue": "\"Minimal modern room with tall floor-to-ceiling window...\"", "description": "Accessible alt description for the inset photo." },
+    { "name": "imageLabel", "type": "string", "defaultValue": "\"Courtyard Pavilion · Autumn Solstice Study\"", "description": "Frosted corner caption pill overlaying the bottom of the photograph." }
+  ],
+  "usageSnippet": "import HeroSplitInsetReview from \"@/registry/components/hero-split-inset-review\";\n\nexport default function Page() {\n  return <HeroSplitInsetReview rating=\"4.9\" reviewCount=\"340+ practices\" />;\n}",
+  "seo": {
+    "title": "Split Inset Review Hero — Tenon UI",
+    "description": "Asymmetric React and Tailwind v4 split hero pairing a customer rating card, avatar quote, and dual CTAs with an inset architectural photo frame.",
+    "keywords": ["split hero", "testimonial hero", "review card hero", "tailwind v4 split layout", "nextjs hero section"]
+  },
+  "relatedSlugs": ["hero-wordmark-stage", "hero-editorial-collage", "hero-gradient-default"],
+  "promptSpec": {
+    "purpose": "Combine crisp editorial positioning with immediate social proof inside the first fold for studios, B2B services, or premium SaaS products.",
+    "visualMood": "Warm minimalist, trustworthy, sunlit, and grounded with crisp card borders and rounded photographic framing.",
+    "layoutStructure": "Balanced 12-column CSS grid splitting 6 columns for stacked headline/CTAs plus a bottom-anchored review card, and 6 columns for an inset rounded-3xl full-height photograph with a frosted bottom caption.",
+    "typographyAndColor": "Tightly tracked display sans headline, muted paragraph copy, amber star glyphs inside a semantic card container, and crisp black/45 translucent caption chip over the photograph.",
+    "motionSpec": "Staggered entrance fade-up transitions for the badge, headline, copy, CTAs, and review card paired with a subtle 0.97 -> 1 scale arrival on the inset image; honors prefers-reduced-motion.",
+    "responsiveBehavior": "Stacks cleanly into a single column below lg with a 380px minimum height on the photograph; expands to a 680px split stage on desktop.",
+    "adaptationNotes": "Flip column order with lg:order-first if the photography should lead on the left, or replace the quote card with a compact KPI strip for data-heavy tools.",
+    "customizationHooks": [
+      "Adjust the column split (e.g., 5/7 or 7/5) to emphasize copy or imagery",
+      "Swap star icon fill color to match brand accent tokens",
+      "Replace the static imageLabel pill with an interactive project link",
+      "Swap reviewer avatar and quote props from a CMS or testimonials API"
+    ]
+  }
+}
