@@ -54,9 +54,9 @@ jobs:
       - name: Test CLI
         run: bun run cli:test
 
-      - name: Ensure npm supports Trusted Publishing (OIDC)
-        run: npm install -g npm@^11.5.1
+      - name: Ensure npm supports Staged Trusted Publishing (OIDC)
+        run: npm install -g npm@latest
 
-      - name: Publish to npm
+      - name: Stage publish to npm
         working-directory: packages/cli
-        run: npm publish --provenance --access public
+        run: npm stage publish --provenance --access public
