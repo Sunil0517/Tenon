@@ -4,6 +4,35 @@ import * as React from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { COMPONENT_LOADERS } from "@/registry/loaders";
 import { getRegistryEntry } from "@/registry/index.generated";
+import {
+  CUSTOM_THEME_STORAGE_KEY,
+  PRESET_STORAGE_KEY,
+} from "@/components/site/ThemeProvider";
+import {
+  DEFAULT_PRESET_ID,
+  isValidPresetId,
+  sanitizeThemeVars,
+} from "@/lib/theme-presets";
+
+const CUSTOM_THEME_STYLE_ID = "tenon-custom-theme-style";
+
+function buildCustomThemeCss(
+  lightVars: Record<string, string>,
+  darkVars: Record<string, string>
+): string {
+  const serializeBlock = (vars: Record<string, string>) => {
+    const entries = Object.entries(vars).map(([key, val]) => `  ${key}: ${val};`);
+    if (!("--brand" in vars)) {
+      entries.push("  --brand: var(--primary);");
+    }
+    if (!("--brand-foreground" in vars)) {
+      entries.push("  --brand-foreground: var(--primary-foreground);");
+    }
+    return entries.join("\n");
+  };
+
+  return `[data-theme-preset="custom"] {\n${serializeBlock(lightVars)}\n}\n.dark[data-theme-preset="custom"] {\n${serializeBlock(darkVars)}\n}`;
+}
 
 class PreviewCatchBoundary extends React.Component<
   { children: React.ReactNode },
@@ -36,6 +65,7 @@ function PreviewInner() {
   const searchParams = useSearchParams();
   const slug = typeof params?.slug === "string" ? params.slug : "";
   const themeParam = searchParams.get("theme");
+  const presetParam = searchParams.get("preset");
   const entry = getRegistryEntry(slug);
 
   const [LoadedComp, setLoadedComp] = React.useState<React.ComponentType<
@@ -52,7 +82,59 @@ function PreviewInner() {
       root.classList.remove("dark");
       root.style.colorScheme = "light";
     }
-  }, [themeParam]);
+
+    let target: string | null = null;
+    if (presetParam === "custom" || (presetParam && isValidPresetId(presetParam))) {
+      target = presetParam;
+    } else {
+      try {
+        target = window.localStorage.getItem(PRESET_STORAGE_KEY);
+      } catch {
+        target = null;
+      }
+    }
+
+    if (target === "custom") {
+      let rawCustom: string | null = null;
+      try {
+        rawCustom = window.localStorage.getItem(CUSTOM_THEME_STORAGE_KEY);
+      } catch {
+        rawCustom = null;
+      }
+
+      let lightVars: Record<string, string> = {};
+      let darkVars: Record<string, string> = {};
+      if (rawCustom) {
+        try {
+          const parsed = JSON.parse(rawCustom) as {
+            lightVars?: Record<string, string>;
+            darkVars?: Record<string, string>;
+          } | null;
+          if (parsed && typeof parsed === "object") {
+            lightVars = sanitizeThemeVars(parsed.lightVars ?? {});
+            darkVars = sanitizeThemeVars(parsed.darkVars ?? {});
+          }
+        } catch {
+          // Ignore malformed custom theme JSON.
+        }
+      }
+
+      let styleEl = document.getElementById(
+        CUSTOM_THEME_STYLE_ID
+      ) as HTMLStyleElement | null;
+      if (!styleEl) {
+        styleEl = document.createElement("style");
+        styleEl.id = CUSTOM_THEME_STYLE_ID;
+        document.head.appendChild(styleEl);
+      }
+      styleEl.textContent = buildCustomThemeCss(lightVars, darkVars);
+      root.setAttribute("data-theme-preset", "custom");
+    } else if (target && isValidPresetId(target) && target !== DEFAULT_PRESET_ID) {
+      root.setAttribute("data-theme-preset", target);
+    } else {
+      root.removeAttribute("data-theme-preset");
+    }
+  }, [themeParam, presetParam]);
 
   const loader = slug ? COMPONENT_LOADERS[slug] : undefined;
 
@@ -96,8 +178,8 @@ function PreviewInner() {
     <div
       className={
         themeParam === "dark"
-          ? "dark min-h-screen w-full bg-[#090a0c] text-[#f4f4f5]"
-          : "min-h-screen w-full bg-[#fafafa] text-[#0f1115]"
+          ? "dark min-h-screen w-full bg-background text-foreground"
+          : "min-h-screen w-full bg-background text-foreground"
       }
     >
       <PreviewCatchBoundary>

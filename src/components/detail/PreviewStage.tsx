@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import type { RegistryIndexEntry } from "@/registry/types";
 import { COMPONENT_LOADERS } from "@/registry/loaders";
+import { useTheme } from "@/components/site/ThemeProvider";
 import { cn } from "@/lib/utils";
 
 type ViewportMode = "desktop" | "tablet" | "mobile";
@@ -60,6 +61,7 @@ const HEIGHT_CLASS_MAP: Record<NonNullable<RegistryIndexEntry["previewHeight"]>,
 };
 
 export function PreviewStage({ entry }: PreviewStageProps) {
+  const { preset, customTheme } = useTheme();
   const [viewport, setViewport] = React.useState<ViewportMode>("desktop");
   const [themeOverride, setThemeOverride] = React.useState<PreviewTheme | null>(null);
   const [replayKey, setReplayKey] = React.useState(0);
@@ -100,7 +102,12 @@ export function PreviewStage({ entry }: PreviewStageProps) {
   }, [loader]);
 
   const minHeightClass = HEIGHT_CLASS_MAP[entry.previewHeight ?? "md"];
-  const iframeSrc = `/preview/${entry.slug}?theme=${previewTheme}&r=${replayKey}`;
+  const encodedPreset = encodeURIComponent(preset);
+  const iframeSrc = `/preview/${entry.slug}?theme=${previewTheme}&preset=${encodedPreset}&r=${replayKey}`;
+  const customThemeKey = React.useMemo(
+    () => (preset === "custom" && customTheme ? JSON.stringify(customTheme) : ""),
+    [preset, customTheme]
+  );
 
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
@@ -166,7 +173,7 @@ export function PreviewStage({ entry }: PreviewStageProps) {
           </button>
 
           <Link
-            href={`/preview/${entry.slug}?theme=${previewTheme}`}
+            href={`/preview/${entry.slug}?theme=${previewTheme}&preset=${encodedPreset}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-card px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
@@ -187,11 +194,9 @@ export function PreviewStage({ entry }: PreviewStageProps) {
           <div
             key={`${previewTheme}-${replayKey}`}
             className={cn(
-              "w-full overflow-hidden transition-colors",
+              "w-full overflow-hidden bg-background text-foreground transition-colors",
               minHeightClass,
-              previewTheme === "dark"
-                ? "dark bg-[#090a0c] text-[#f4f4f5]"
-                : "bg-[#fafafa] text-[#0f1115]"
+              previewTheme === "dark" && "dark"
             )}
           >
             {loadError ? (
@@ -221,7 +226,7 @@ export function PreviewStage({ entry }: PreviewStageProps) {
               <span>{previewTheme}</span>
             </div>
             <iframe
-              key={`${viewport}-${previewTheme}-${replayKey}`}
+              key={`${viewport}-${previewTheme}-${preset}-${customThemeKey}-${replayKey}`}
               src={iframeSrc}
               title={`${entry.title} ${viewport} preview`}
               className={cn("block w-full border-0 bg-background", minHeightClass, "h-[640px]")}

@@ -81,6 +81,8 @@
   --brand-foreground: #090a0c;
 }
 
+@import "./themes.css";
+
 @layer base {
   * {
     border-color: var(--border);

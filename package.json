@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test": "bun test",
     "registry:compile": "bun run scripts/pipeline/compile-registry.ts",
-    "registry:validate": "bun run scripts/pipeline/validate-registry.ts"
+    "registry:validate": "bun run scripts/pipeline/validate-registry.ts",
+    "theme:sync": "bun run scripts/pipeline/sync-theme-presets.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",

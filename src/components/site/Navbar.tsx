@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Bookmark, Menu, Search, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
+import { ThemePresetPicker } from "./ThemePresetPicker";
 import { CommandSearch, openCommandSearch } from "./CommandSearch";
 import { getSavedSlugs, subscribeSaved } from "@/lib/bookmarks";
 import { cn } from "@/lib/utils";
@@ -115,6 +116,7 @@ export function Navbar() {
               <Search className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
 
+            <ThemePresetPicker />
             <ThemeToggle />
 
             <button
