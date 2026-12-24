@@ -85,6 +85,9 @@ export function buildRootMetadata(): Metadata {
     },
     alternates: {
       canonical: SITE_URL,
+      types: {
+        "text/plain": `${SITE_URL}/llms.txt`,
+      },
     },
     icons: {
       icon: [

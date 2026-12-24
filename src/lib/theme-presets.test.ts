@@ -11,6 +11,7 @@ import {
   parseTweakcnThemeId,
   sanitizeThemeVars,
 } from "./theme-presets";
+import { extractThemeFromTweakcnHtml, parsePastedCssTheme } from "./parse-css-theme";
 
 const REQUIRED_COLOR_VARS = [
   "--background",
@@ -100,6 +101,36 @@ describe("theme presets catalog", () => {
       "--background": "rgb(10, 10, 12)",
       "--radius": "0.75rem",
     });
+  });
+
+  it("parses pasted :root and .dark CSS blocks safely", () => {
+    const parsed = parsePastedCssTheme(`
+      :root {
+        --background: oklch(0.99 0 0);
+        --primary: #7c3aed;
+        --evil: url(https://evil.example);
+      }
+      .dark {
+        --background: #0d0d12;
+        --primary: #a78bfa;
+      }
+    `);
+    expect(parsed.lightVars).toEqual({
+      "--background": "oklch(0.99 0 0)",
+      "--primary": "#7c3aed",
+    });
+    expect(parsed.darkVars).toEqual({
+      "--background": "#0d0d12",
+      "--primary": "#a78bfa",
+    });
+  });
+
+  it("extracts embedded theme JSON from tweakcn HTML fallback safely", () => {
+    const html = `<html><head><title>Midnight Ocean | tweakcn</title></head><body><script>self.__next_f.push([1,"{\\"styles\\":{\\"light\\":{\\"background\\":\\"#fff\\",\\"foreground\\":\\"#111\\",\\"primary\\":\\"#0055ff\\",\\"secondary\\":\\"#eee\\",\\"accent\\":\\"#dde\\"},\\"dark\\":{\\"background\\":\\"#09090b\\",\\"primary\\":\\"#60a5fa\\"}}}"])</script></body></html>`;
+    const extracted = extractThemeFromTweakcnHtml(html);
+    expect(extracted?.name).toBe("Midnight Ocean");
+    expect(extracted?.lightVars["--primary"]).toBe("#0055ff");
+    expect(extracted?.darkVars["--primary"]).toBe("#60a5fa");
   });
 
   it("passes clean-room hash scan on generated TS and CSS outputs", () => {

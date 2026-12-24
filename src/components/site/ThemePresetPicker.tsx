@@ -22,17 +22,18 @@ import {
   THEME_PRESETS,
   type ThemePreset,
 } from "@/lib/theme-presets";
+import { parsePastedCssTheme } from "@/lib/parse-css-theme";
 import { cn } from "@/lib/utils";
 
 type SourceFilter = "all" | "official" | "community";
+type ImportMode = "url" | "css";
 
-interface TweakcnThemeResponse {
-  name?: unknown;
-  title?: unknown;
-  cssVars?: {
-    light?: Record<string, unknown>;
-    dark?: Record<string, unknown>;
-  };
+interface ProxyThemeResponse {
+  id?: string;
+  name?: string;
+  lightVars?: Record<string, unknown>;
+  darkVars?: Record<string, unknown>;
+  error?: string;
 }
 
 const emptySubscribe = () => () => {};
@@ -108,7 +109,10 @@ export function ThemePresetPicker({ className }: { className?: string }) {
   const [sourceFilter, setSourceFilter] = React.useState<SourceFilter>("all");
   const [copied, setCopied] = React.useState(false);
   const [importOpen, setImportOpen] = React.useState(false);
+  const [importMode, setImportMode] = React.useState<ImportMode>("url");
   const [importInput, setImportInput] = React.useState("");
+  const [cssInput, setCssInput] = React.useState("");
+  const [cssNameInput, setCssNameInput] = React.useState("");
   const [importError, setImportError] = React.useState<string | null>(null);
   const [isImporting, setIsImporting] = React.useState(false);
 
@@ -235,6 +239,33 @@ export function ThemePresetPicker({ className }: { className?: string }) {
     e.preventDefault();
     setImportError(null);
 
+    if (importMode === "css") {
+      const parsed = parsePastedCssTheme(cssInput);
+      if (Object.keys(parsed.lightVars).length === 0 && Object.keys(parsed.darkVars).length === 0) {
+        setImportError("Paste valid :root { ... } CSS variables copied from tweakcn.");
+        return;
+      }
+
+      const lightVars =
+        Object.keys(parsed.lightVars).length > 0 ? parsed.lightVars : parsed.darkVars;
+      const darkVars =
+        Object.keys(parsed.darkVars).length > 0 ? parsed.darkVars : parsed.lightVars;
+      const label = cssNameInput.trim() || "Pasted Theme";
+
+      applyCustomTheme({
+        id: "custom-css",
+        name: label,
+        lightVars,
+        darkVars,
+      });
+
+      setCssInput("");
+      setCssNameInput("");
+      setImportError(null);
+      setImportOpen(false);
+      return;
+    }
+
     const id = parseTweakcnThemeId(importInput);
     if (!id) {
       setImportError("Enter a valid tweakcn theme URL or ID.");
@@ -244,47 +275,29 @@ export function ThemePresetPicker({ className }: { className?: string }) {
     setIsImporting(true);
     try {
       const response = await fetch(
-        `https://tweakcn.com/r/themes/${encodeURIComponent(id)}.json`,
+        `/api/tweakcn-theme?id=${encodeURIComponent(id)}`,
         { headers: { accept: "application/json" } }
       );
+      const data = (await response.json().catch(() => null)) as ProxyThemeResponse | null;
+
       if (!response.ok) {
-        setImportError(`Could not load theme "${id}" (HTTP ${response.status}).`);
+        setImportError(
+          data?.error ||
+            `Could not load "${id}" (HTTP ${response.status}). Try "Paste CSS" instead.`
+        );
         return;
       }
 
-      const data = (await response.json()) as TweakcnThemeResponse;
-      const rawLight = data?.cssVars?.light;
-      if (!rawLight || typeof rawLight !== "object" || Array.isArray(rawLight)) {
-        setImportError("Theme response is missing cssVars.light.");
-        return;
-      }
-
-      const lightVars = sanitizeThemeVars(rawLight);
+      const lightVars = sanitizeThemeVars(data?.lightVars ?? {});
       if (Object.keys(lightVars).length === 0) {
-        setImportError("Theme contains no supported CSS variables.");
+        setImportError("Theme contains no supported CSS variables. Try \"Paste CSS\".");
         return;
       }
 
-      const rawDark =
-        data?.cssVars?.dark &&
-        typeof data.cssVars.dark === "object" &&
-        !Array.isArray(data.cssVars.dark)
-          ? data.cssVars.dark
-          : {};
-      const darkVars = sanitizeThemeVars(rawDark);
-
-      const title =
-        typeof data.title === "string" && data.title.trim()
-          ? data.title.trim()
-          : undefined;
-      const name =
-        typeof data.name === "string" && data.name.trim()
-          ? data.name.trim()
-          : undefined;
-
+      const darkVars = sanitizeThemeVars(data?.darkVars ?? {});
       applyCustomTheme({
-        id,
-        name: title || name || id,
+        id: typeof data?.id === "string" && data.id.trim() ? data.id.trim() : id,
+        name: typeof data?.name === "string" && data.name.trim() ? data.name.trim() : id,
         lightVars,
         darkVars,
       });
@@ -293,7 +306,7 @@ export function ThemePresetPicker({ className }: { className?: string }) {
       setImportError(null);
       setImportOpen(false);
     } catch {
-      setImportError("Failed to fetch theme from tweakcn.");
+      setImportError("Network error while importing. Try \"Paste CSS\" instead.");
     } finally {
       setIsImporting(false);
     }
@@ -471,32 +484,102 @@ export function ThemePresetPicker({ className }: { className?: string }) {
             </div>
 
             {importOpen ? (
-              <form onSubmit={handleImportSubmit} className="mt-2 space-y-1.5">
-                <div className="flex items-center gap-1.5">
-                  <input
-                    type="text"
-                    value={importInput}
-                    onChange={(e) => {
-                      setImportInput(e.target.value);
-                      if (importError) setImportError(null);
-                    }}
-                    placeholder="https://tweakcn.com/themes/<id> or ID"
-                    aria-label="tweakcn theme URL or ID"
-                    disabled={isImporting}
-                    className="h-7 min-w-0 flex-1 rounded-md border border-border bg-background px-2 font-mono text-[11px] text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
-                  />
-                  <button
-                    type="submit"
-                    disabled={isImporting}
-                    className="inline-flex h-7 shrink-0 items-center justify-center rounded-md bg-primary px-2.5 text-[11px] font-medium text-primary-foreground transition-opacity hover:opacity-90 cursor-pointer disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    {isImporting ? "Loading…" : "Load"}
-                  </button>
+              <form onSubmit={handleImportSubmit} className="mt-2 space-y-2">
+                <div className="flex items-center gap-1 rounded-md border border-border bg-background p-0.5">
+                  {(
+                    [
+                      { id: "url", label: "URL / ID" },
+                      { id: "css", label: "Paste CSS" },
+                    ] as const
+                  ).map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => {
+                        setImportMode(tab.id);
+                        setImportError(null);
+                      }}
+                      aria-pressed={importMode === tab.id}
+                      className={cn(
+                        "flex-1 rounded px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer",
+                        importMode === tab.id
+                          ? "bg-accent text-foreground"
+                          : "text-muted-foreground hover:text-foreground"
+                      )}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
                 </div>
+
+                {importMode === "url" ? (
+                  <div className="flex items-center gap-1.5">
+                    <input
+                      type="text"
+                      value={importInput}
+                      onChange={(e) => {
+                        setImportInput(e.target.value);
+                        if (importError) setImportError(null);
+                      }}
+                      placeholder="https://tweakcn.com/themes/<id> or ID"
+                      aria-label="tweakcn theme URL or ID"
+                      disabled={isImporting}
+                      className="h-7 min-w-0 flex-1 rounded-md border border-border bg-background px-2 font-mono text-[11px] text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+                    />
+                    <button
+                      type="submit"
+                      disabled={isImporting}
+                      className="inline-flex h-7 shrink-0 items-center justify-center rounded-md bg-primary px-2.5 text-[11px] font-medium text-primary-foreground transition-opacity hover:opacity-90 cursor-pointer disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {isImporting ? "Loading…" : "Load"}
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-1.5">
+                    <input
+                      type="text"
+                      value={cssNameInput}
+                      onChange={(e) => setCssNameInput(e.target.value)}
+                      placeholder="Theme name (optional)"
+                      aria-label="Custom theme name"
+                      className="h-7 w-full rounded-md border border-border bg-background px-2 text-[11px] text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    />
+                    <textarea
+                      value={cssInput}
+                      onChange={(e) => {
+                        setCssInput(e.target.value);
+                        if (importError) setImportError(null);
+                      }}
+                      rows={4}
+                      placeholder=":root { --background: ...; --primary: ...; } .dark { ... }"
+                      aria-label="Paste tweakcn CSS variables"
+                      className="w-full resize-y rounded-md border border-border bg-background p-2 font-mono text-[10px] leading-relaxed text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    />
+                    <button
+                      type="submit"
+                      className="inline-flex h-7 w-full items-center justify-center rounded-md bg-primary px-2.5 text-[11px] font-medium text-primary-foreground transition-opacity hover:opacity-90 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      Apply CSS Theme
+                    </button>
+                  </div>
+                )}
+
                 {importError ? (
-                  <p role="alert" className="text-[11px] text-destructive">
-                    {importError}
-                  </p>
+                  <div role="alert" className="space-y-1 text-[11px] text-destructive">
+                    <p>{importError}</p>
+                    {importMode === "url" ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setImportMode("css");
+                          setImportError(null);
+                        }}
+                        className="font-medium text-brand underline underline-offset-2 cursor-pointer"
+                      >
+                        Switch to Paste CSS →
+                      </button>
+                    ) : null}
+                  </div>
                 ) : null}
               </form>
             ) : null}

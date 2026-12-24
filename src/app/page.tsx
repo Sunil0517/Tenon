@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  ChevronDown,
   Code2,
   FolderOpen,
   Image as ImageIcon,
@@ -69,8 +70,52 @@ export default function HomePage() {
     .sort((a, b) => (b.addedAt || "").localeCompare(a.addedAt || ""))
     .slice(0, 3);
 
+  const homeFaqs = [
+    {
+      question: "What is Tenon UI?",
+      answer: `Tenon UI (also known as TenonUI) is a free, open-source library of ${totalCount} standalone React, Next.js, and Tailwind CSS v4 UI components across ${CATEGORIES.length} categories. Every component includes live responsive previews, light/dark theme presets, copy-paste TSX source code, and a structured AI prompt.`,
+    },
+    {
+      question: "Are Tenon UI components free for commercial projects?",
+      answer:
+        "Yes. Every component in Tenon UI is released under the MIT license, making it free for personal projects, startups, agencies, and commercial SaaS products with no attribution required.",
+    },
+    {
+      question: "How do I use Tenon UI with Cursor, Claude, ChatGPT, or Gemini?",
+      answer:
+        "Open any component detail page or the AI Prompt Studio to generate a component-specific Markdown prompt. Tune your target stack (Next.js, React + Vite, or plain HTML), palette mood, motion intensity, and brand context, then paste it straight into your AI editor.",
+    },
+    {
+      question: "Do components support dark mode and custom Tailwind v4 themes?",
+      answer:
+        "Yes. Components use Shadcn-compatible Tailwind CSS v4 semantic tokens supporting light mode, dark mode, 40+ built-in tweakcn color presets, and live community theme imports from tweakcn.com/community.",
+    },
+    {
+      question: "Do I need to install a Tenon npm package?",
+      answer:
+        "No. Each component is a single standalone TSX file you copy directly into your project with zero lock-in. Just install the lightweight peer dependency listed on the page (such as lucide-react or framer-motion) and paste the shared globals.css tokens.",
+    },
+  ];
+
+  const homeFaqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: homeFaqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqJsonLd) }}
+      />
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-border bg-background">
         <div
@@ -377,6 +422,46 @@ export default function HomePage() {
                 in seconds.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Frequently Asked Questions (AEO / SXO) */}
+      <section
+        aria-labelledby="home-faq-heading"
+        className="border-t border-border bg-background"
+      >
+        <div className="mx-auto max-w-4xl px-4 py-20 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-brand">
+              FAQ
+            </p>
+            <h2
+              id="home-faq-heading"
+              className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
+            >
+              Frequently asked questions
+            </h2>
+            <p className="mt-2 text-sm text-muted-foreground sm:text-base">
+              Quick answers about copying components, AI prompts, licensing, and themes.
+            </p>
+          </div>
+
+          <div className="mt-10 divide-y divide-border rounded-xl border border-border bg-card">
+            {homeFaqs.map((faq) => (
+              <details key={faq.question} className="group p-5 sm:p-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-foreground sm:text-base">
+                  <span>{faq.question}</span>
+                  <ChevronDown
+                    className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
